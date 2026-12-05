@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-whiteboard="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PE AI — SPORTS TALK: 스포츠를 배우고 즐기는 새로운 방법. 중학교 체육·스포츠 전문 무료 지식 검색 챗봇, 백과사전, 퀴즈, 교과학습 플랫폼" />
+  <meta name="theme-color" content="#059669" />
+  <title>PE AI — SPORTS TALK | 스포츠를 배우고 즐기는 새로운 방법</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- PC 좌측 사이드바 -->
+    <aside class="sidebar" aria-label="주 메뉴">
+      <div class="brand-box" id="brandHomeTrigger" role="button" tabindex="0" aria-label="홈으로 이동">
+        <div class="brand-logo">PE</div>
+        <div>
+          <div class="brand-sub">PE AI PLATFORM</div>
+          <div class="brand-title">SPORTS TALK</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="pcSidebarNav">
+        <button class="nav-btn active" data-route="home"><span class="nav-icon">🏠</span><span>HOME · 메인</span></button>
+        <button class="nav-btn" data-route="talk"><span class="nav-icon">💬</span><span>SPORTS TALK · 챗봇</span></button>
+        <button class="nav-btn" data-route="wiki"><span class="nav-icon">📘</span><span>SPORTS WIKI · 백과</span></button>
+        <button class="nav-btn" data-route="event"><span class="nav-icon">🏆</span><span>SPORTS EVENT · 대회</span></button>
+        <button class="nav-btn" data-route="quiz"><span class="nav-icon">🎯</span><span>SPORTS QUIZ · 퀴즈</span></button>
+        <button class="nav-btn" data-route="lab"><span class="nav-icon">🧬</span><span>SPORTS LAB · 교과</span></button>
+        <button class="nav-btn" data-route="game"><span class="nav-icon">🎮</span><span>SPORTS GAME · 게임</span></button>
+        <button class="nav-btn" data-route="teacher"><span class="nav-icon">👨‍🏫</span><span>TEACHER · 교사모드</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="zero-cost-badge">⚡ AI API 0원 · 오프라인 지원</div>
+        <div>로그인·개인정보 수집 없음</div>
+        <div id="sidebarStatsText">검증 데이터 로딩 중...</div>
+      </div>
+    </aside>
+
+    <!-- 우측 메인 영역 -->
+    <div class="main-area">
+      <header class="top-header">
+        <form class="header-search-wrap" id="globalSearchForm" role="search">
+          <input
+            type="search"
+            id="globalSearchInput"
+            class="search-input"
+            placeholder="궁금한 스포츠 규칙·종목·체력을 검색해 보세요 (예: 오프사이드, 피클볼, PAPS)"
+            aria-label="스포츠 통합 검색"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary btn-sm">검색</button>
+        </form>
+
+        <div class="header-actions">
+          <button type="button" id="whiteboardToggleBtn" class="btn btn-outline btn-sm" title="교실 전자칠판 큰 글씨 모드 전환">
+            🖥️ 칠판모드
+          </button>
+          <button type="button" id="themeToggleBtn" class="btn btn-outline btn-sm" title="라이트/다크 모드 전환">
+            🌙 다크
+          </button>
+        </div>
+      </header>
+
+      <main id="appMain" class="page-content" tabindex="-1">
+        <div class="panel-card center-box">
+          <p>PE AI 스포츠 지식 데이터베이스를 불러오는 중입니다...</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 스마트폰·태블릿 하단 내비게이션 -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="모바일 하단 메뉴">
+    <button class="mob-nav-btn active" data-route="home"><span>🏠</span><span>홈</span></button>
+    <button class="mob-nav-btn" data-route="talk"><span>💬</span><span>챗봇</span></button>
+    <button class="mob-nav-btn" data-route="wiki"><span>📘</span><span>백과</span></button>
+    <button class="mob-nav-btn" data-route="quiz"><span>🎯</span><span>퀴즈</span></button>
+    <button class="mob-nav-btn" id="mobileMoreBtn"><span>☰</span><span>전체메뉴</span></button>
+  </nav>
+
+  <!-- 모바일 전체 메뉴 드로어 -->
+  <div class="mobile-drawer hidden" id="mobileDrawer">
+    <div class="mobile-drawer-sheet">
+      <div class="flex-between mb-sm">
+        <strong>전체 학습 메뉴 바로가기</strong>
+        <button class="btn btn-sm btn-outline" id="closeDrawerBtn">닫기</button>
+      </div>
+      <div class="card-grid cols-2">
+        <button class="btn btn-outline" data-drawer-route="event">🏆 스포츠 이벤트</button>
+        <button class="btn btn-outline" data-drawer-route="lab">🧬 체육 교과 학습</button>
+        <button class="btn btn-outline" data-drawer-route="game">🎮 체육 학습 게임</button>
+        <button class="btn btn-outline" data-drawer-route="teacher">👨‍🏫 교사용 관리 모드</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 전자칠판 전체화면 퀴즈 쇼 스테이지 -->
+  <div id="fullscreenQuizOverlay" class="fullscreen-stage hidden" role="dialog" aria-modal="true" aria-label="전자칠판 전체화면 퀴즈"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

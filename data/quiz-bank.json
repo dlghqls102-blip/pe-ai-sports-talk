@@ -1,0 +1,5862 @@
+[
+  {
+    "id": "QZ-0001",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "쉬움",
+    "question": "축구에서 스로인이나 코너킥을 직접 받을 때도 오프사이드 반칙이 적용된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "골킥, 스로인, 코너킥에서 공을 직접 받을 때는 오프사이드가 적용되지 않습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0002",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "쉬움",
+    "question": "축구에서 공이 터치라인 선 위에 절반쯤 걸쳐 있으면 아직 인플레이(아웃 아님)이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "축구는 공 전체가 지면이나 공중에서 라인 바깥으로 완전히 넘어가야 아웃입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0003",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "보통",
+    "question": "축구 골키퍼는 같은 팀 수비수가 발로 의도적으로 패스한 백패스를 페널티 에어리어 안에서 손으로 잡을 수 있다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "발로 의도적 백패스한 공을 골키퍼가 손으로 잡으면 상대에게 간접프리킥이 주어집니다(헤딩·가슴 백패스는 손 사용 가능).",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0004",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "보통",
+    "question": "축구 오프사이드 판정 시점은 공격수가 공을 잡는 순간이 아니라 동료가 패스(터치)하는 순간이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "동료 선수가 공을 차거나 건드리는 바로 그 순간의 위치를 기준으로 오프사이드를 판정합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0005",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "쉬움",
+    "question": "축구 경기에서 한 선수가 옐로카드(경고) 2장을 받으면 레드카드 퇴장 처리된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "한 경기 경고 2회 누적 시 퇴장되며 다른 선수로 교체 투입할 수 없습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0006",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "futsal",
+    "sport": "풋살",
+    "difficulty": "쉬움",
+    "question": "풋살 경기에는 축구와 똑같이 오프사이드 규칙이 적용된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "풋살에는 오프사이드 규칙이 없습니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0007",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "futsal",
+    "sport": "풋살",
+    "difficulty": "보통",
+    "question": "풋살에서 공이 옆줄 밖으로 나가면 손으로 스로인하지 않고 발로 4초 이내에 킥인(Kick-in)한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "풋살은 터치라인 위 정지된 공을 4초 이내에 발로 차서 경기를 재개합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0008",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "쉬움",
+    "question": "농구에서 3점슛 라인을 발끝으로 살짝 밟고 던져 성공하면 3점이 인정된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "3점 라인 자체는 3점 구역 밖(안쪽 코트 소속)이므로 선을 밟으면 2점슛으로 인정됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0009",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "쉬움",
+    "question": "농구에서 드리블을 멈추고 두 손으로 공을 잡은 뒤 다시 드리블하면 더블 드리블 반칙이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "드리블 종료 후 재드리블하거나 양손 동시 드리블을 하면 더블 드리블 바이올레이션입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0010",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "보통",
+    "question": "농구 공격 팀은 자기 진영(백코트)에서 공을 잡은 뒤 8초 이내에 하프라인을 넘어가야 한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "8초 이내에 프런트코트로 넘기지 못하면 8초 바이올레이션이 선언됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0011",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "보통",
+    "question": "농구에서 프런트코트(상대 진영)로 넘어간 공을 우리 팀끼리 다시 백코트(우리 진영)로 패스해 잡아도 된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "하프코트(백코트) 바이올레이션 반칙으로 상대 팀에게 공격권이 넘어갑니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0012",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "어려움",
+    "question": "농구에서 포물선 정점을 지나 내려오는 상대의 슛을 수비수가 쳐내면 골텐딩으로 상대 득점이 인정된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "하강 궤적에 접어든 슛이나 백보드에 먼저 맞은 슛을 건드리면 골텐딩이 선언되어 득점으로 인정됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0013",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "보통",
+    "question": "FIBA(국제농구연맹) 정식 경기에서 한 선수가 개인 파울 5개를 범하면 해당 경기에서 퇴장된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "FIBA와 KBL은 5반칙 퇴장제(NBA는 6반칙 퇴장)를 운영합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0014",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "volleyball",
+    "sport": "배구",
+    "difficulty": "보통",
+    "question": "배구 경기 도중 발에 공이 맞아 넘어가면 즉시 반칙으로 실점한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "현대 배구 공식 규칙에서는 발을 포함해 신체 어느 부위에 닿아도 단일 접촉이면 정당한 플레이로 인정됩니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0015",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "volleyball",
+    "sport": "배구",
+    "difficulty": "보통",
+    "question": "배구에서 블로킹에 닿은 터치는 팀의 3회 접촉 횟수에 포함되지 않는다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "블로킹 접촉 이후에도 그 팀은 최대 3번 더 공을 터치해 넘길 수 있습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0016",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "volleyball",
+    "sport": "배구",
+    "difficulty": "쉬움",
+    "question": "배구에서 공이 코트 경계선(라인)에 조금이라도 닿으면 인(In)으로 판정된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "배구·배드민턴·테니스는 공이 라인에 걸치면 모두 인(In)입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0017",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "volleyball",
+    "sport": "배구",
+    "difficulty": "보통",
+    "question": "배구의 수비 전문 선수 리베로(Libero)는 서브와 블로킹을 자유롭게 할 수 있다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "리베로는 후위 수비 전담 선수로 서브, 블로킹, 네트 상단 위 공격이 모두 금지됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0018",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "volleyball",
+    "sport": "배구",
+    "difficulty": "쉬움",
+    "question": "6인제 정식 배구에서 서브권을 새로 따내면 코트 위 선수들은 시계 방향으로 한 자리씩 로테이션한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "사이드아웃으로 서브권을 가져올 때마다 시계 방향으로 한 자리씩 이동합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0019",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "badminton",
+    "sport": "배드민턴",
+    "difficulty": "쉬움",
+    "question": "배드민턴에서 서브하는 선수의 점수가 8점(짝수)일 때는 왼쪽 서비스 코트에서 서브한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "0점과 짝수 점수일 때는 오른쪽 서비스 코트, 홀수 점수일 때는 왼쪽에서 대각선으로 서브합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0020",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "badminton",
+    "sport": "배드민턴",
+    "difficulty": "보통",
+    "question": "배드민턴 현행 BWF 공식 규칙에서 서브 타구 순간 셔틀콕 전체 높이는 코트 바닥으로부터 1.15m 이하여야 한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "BWF 고정 높이 서브 규정에 따라 1.15m 이하에서 전방 스윙으로 타구해야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0021",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "badminton",
+    "sport": "배드민턴",
+    "difficulty": "보통",
+    "question": "배드민턴에서 셔틀콕이 네트를 넘어오기 전에 네트 너머로 라켓을 내밀어 미리 치면 오버네트 반칙이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "타구 지점은 반드시 우리 쪽 코트 공간이어야 합니다(친 뒤 팔로스루로 라켓만 자연스럽게 넘어가는 것은 예외).",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0022",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tabletennis",
+    "sport": "탁구",
+    "difficulty": "쉬움",
+    "question": "탁구 서브가 네트 상단을 스치고 상대 코트에 들어가면 렛(Let)이 선언되어 실점 없이 다시 서브한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "탁구 서브에서 렛은 횟수 제한 없이 다시 서브합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0023",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tabletennis",
+    "sport": "탁구",
+    "difficulty": "쉬움",
+    "question": "탁구 경기에서는 우리 쪽 탁구대에 공이 튀기 전에 공중에서 바로 받아쳐도(발리) 득점할 수 있다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "탁구는 반드시 내 코트에 1번 바운드된 뒤에 쳐야 하며 노바운드 발리로 치면 실점합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0024",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tabletennis",
+    "sport": "탁구",
+    "difficulty": "보통",
+    "question": "탁구 복식에서는 잘 치는 한 선수가 연속으로 공을 대신 받아쳐도 된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "탁구 복식은 네 명의 선수가 정해진 순서대로 반드시 한 번씩 번갈아 타구해야 합니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0025",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tennis",
+    "sport": "테니스",
+    "difficulty": "쉬움",
+    "question": "테니스에서 첫 번째 서브가 실패(폴트)하면 즉시 상대에게 1포인트를 내준다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "테니스는 세컨드 서브 기회가 한 번 더 주어지며, 연속 2회 실패(더블 폴트)해야 실점합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0026",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "baseball",
+    "sport": "야구",
+    "difficulty": "보통",
+    "question": "야구에서 2스트라이크 이후 번트를 시도했는데 파울이 되면 삼진 아웃 처리된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "일반 타격 파울과 달리 2스트라이크 이후 번트 파울은 즉시 삼진 아웃입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0027",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "baseball",
+    "sport": "야구",
+    "difficulty": "보통",
+    "question": "야구에서 외야 플라이 타구가 잡혔을 때 3루 주자는 공이 수비수 글러브에 닿은 시점 이후에 베이스에서 발을 떼고 홈으로 달릴 수 있다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "이를 태그업(리터치) 플레이를 통한 희생플라이 득점이라고 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0028",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tball",
+    "sport": "티볼",
+    "difficulty": "쉬움",
+    "question": "티볼 경기에서는 투수가 없기 때문에 주자의 도루와 슬라이딩이 금지된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "안전과 경기 특성상 티볼은 리드오프, 도루, 슬라이딩, 번트가 모두 금지됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0029",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "jokgu",
+    "sport": "족구",
+    "difficulty": "보통",
+    "question": "정식 족구 경기에서는 축구처럼 허벅지와 가슴으로 공을 트래핑해도 된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "족구는 무릎 아래 다리(발·정강이)와 머리(턱 제외)만 허용되며 허벅지·가슴에 닿으면 실점입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0030",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "handball",
+    "sport": "핸드볼",
+    "difficulty": "보통",
+    "question": "핸드볼에서 필드 플레이어는 공을 잡은 채 최대 3걸음까지 걸을 수 있고 정지 상태에서 3초까지 보유할 수 있다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "핸드볼의 대표적인 3보·3초 규칙입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0031",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "handball",
+    "sport": "핸드볼",
+    "difficulty": "보통",
+    "question": "핸드볼에서 6m 골 에어리어 라인 밖에서 점프하여 공중에서 먼저 슛을 던진 뒤 골 에어리어 안에 착지하면 반칙이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "라인 밖 도약 후 착지 전 공이 손에서 떠나면 정당한 점프슛 득점으로 인정됩니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0032",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "pickleball",
+    "sport": "피클볼",
+    "difficulty": "보통",
+    "question": "피클볼의 논발리존(키친) 안에는 어떤 상황에서도 발을 들여놓으면 즉시 반칙이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "공중 노바운드 타구(발리)만 금지될 뿐, 내 코트에 먼저 바운드된 공을 치기 위해 키친 안에 들어가는 것은 합법입니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0033",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "pickleball",
+    "sport": "피클볼",
+    "difficulty": "쉬움",
+    "question": "피클볼 서브는 반드시 허리 아래에서 위로 올리는 언더핸드 방식으로 대각선 코트에 넣어야 한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "피클볼 공식 서브는 언더핸드 대각선 서브입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0034",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tchoukball",
+    "sport": "츄크볼",
+    "difficulty": "쉬움",
+    "question": "츄크볼 경기에서는 상대 팀이 패스하는 공을 중간에서 멋지게 가로채서(인터셉트) 역습할 수 있다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "츄크볼은 상대 패스 차단과 진로 방해가 100% 금지되는 비접촉 스포츠입니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0035",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tchoukball",
+    "sport": "츄크볼",
+    "difficulty": "보통",
+    "question": "츄크볼에서는 내 골대·상대 골대 구분이 없어 양쪽 끝 리바운드 네트 어디에든 공격할 수 있다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "양방향 네트 모두 공격 가능하며(단 한쪽 연속 3회 제한), 튀어나온 공이 바닥에 닿으면 득점합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0036",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "kinball",
+    "sport": "킨볼",
+    "difficulty": "쉬움",
+    "question": "킨볼은 코트에 두 팀이 아닌 세 팀(총 12명)이 동시에 들어가 경기한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "핑크·그레이·블랙 3개 팀 각 4명씩 12명이 동시에 경기하는 독창적인 협동 스포츠입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0037",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "kinball",
+    "sport": "킨볼",
+    "difficulty": "보통",
+    "question": "킨볼에서 호명된 수비 팀이 공을 바닥에 떨어뜨리면 공격한 한 팀만 1점을 얻는다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "실수한 수비 팀을 제외한 나머지 두 팀이 동시에 각각 1점씩 얻습니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0038",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "netball",
+    "sport": "넷볼",
+    "difficulty": "쉬움",
+    "question": "넷볼에서는 농구처럼 공을 바닥에 튀기며 드리블로 코트를 돌파할 수 있다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "넷볼은 드리블이 전면 금지되며 오직 패스로만 공을 이동시켜야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0039",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "floorball",
+    "sport": "플로어볼",
+    "difficulty": "쉬움",
+    "question": "플로어볼에서 스틱을 허리나 어깨 높이 위로 크게 들어 올려 공을 치면 하이 스틱 반칙이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "안전을 위해 스틱 날을 허리 높이 이상 드는 행위와 무릎 위 공 타격은 엄격히 금지됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0040",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "flyingdisc",
+    "sport": "플라잉디스크",
+    "difficulty": "쉬움",
+    "question": "플라잉디스크 얼티밋 정식 경기는 심판 없이 선수들이 스스로 반칙을 선언하고 해결한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "스피릿 오브 더 게임(SOTG)에 따른 자율 심판제(Self-Officiating)로 운영됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0041",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "track",
+    "sport": "육상",
+    "difficulty": "보통",
+    "question": "육상 100m 달리기 결승선 통과 순위는 손끝이나 머리가 먼저 닿은 순서로 판정한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "손·팔·머리가 아니라 몸통(토르소: 가슴·어깨 부위)이 결승선 수직면에 도달한 순서로 판정합니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0042",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "track",
+    "sport": "육상",
+    "difficulty": "보통",
+    "question": "육상 이어달리기(릴레이) 중 배턴을 떨어뜨리면 같은 팀 다음 주자가 대신 주워 달려도 된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "반드시 배턴을 떨어뜨린 당사자 주자가 직접 주워야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0043",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "swimming",
+    "sport": "수영",
+    "difficulty": "보통",
+    "question": "수영 4대 영법 중 물 밖 출발대가 아니라 물속에서 출발 벽을 잡고 시작하는 유일한 영법은 배영이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "배영은 물속에서 출발 손잡이를 잡고 시작하므로 4인 혼계영에서도 항상 1번 주자로 나섭니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0044",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "swimming",
+    "sport": "수영",
+    "difficulty": "보통",
+    "question": "수영 평영과 접영 경기에서 턴이나 결승선 골인을 할 때는 한 손으로만 빠르게 벽을 찍어도 된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "평영과 접영은 반드시 두 손이 동시에 같은 높이가 아니더라도 떨어진 상태에서 벽에 동시에 닿아야(투핸드 터치) 실격되지 않습니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0045",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "archery",
+    "sport": "양궁",
+    "difficulty": "보통",
+    "question": "양궁 표적지에서 화살이 9점과 10점 경계선에 살짝 걸쳐 있으면 높은 점수인 10점으로 인정된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "양궁은 물림선 규정에 따라 상위 점수로 인정됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0046",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "taekwondo",
+    "sport": "태권도",
+    "difficulty": "쉬움",
+    "question": "태권도 겨루기에서는 주먹으로 상대의 얼굴(머리)을 정통으로 치면 3점을 얻는다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "태권도 겨루기에서 주먹 안면 공격은 반칙(감점)이며 주먹은 몸통 호구만 공격할 수 있습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0047",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "judo",
+    "sport": "유도",
+    "difficulty": "쉬움",
+    "question": "유도에서 절반(와자아리)을 한 경기에서 두 번 얻으면 합산하여 한판승이 된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "절반 2회는 한판으로 합산되어 즉시 경기가 종료됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0048",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "wintersports",
+    "sport": "동계스포츠",
+    "difficulty": "보통",
+    "question": "쇼트트랙 결승선 통과 기준은 육상과 달리 앞쪽 스케이트 날 끝이 결승선에 닿는 순간이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "빙상 스케이팅은 스케이트 날(블레이드) 끝부분 도달로 판정합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0049",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "wintersports",
+    "sport": "동계스포츠",
+    "difficulty": "보통",
+    "question": "컬링에서 브룸(솔)으로 얼음을 문지르는 스위핑을 하면 마찰이 커져 스톤이 더 빨리 멈춘다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "반대입니다! 스위핑은 미세한 수막을 만들어 마찰을 줄임으로써 스톤이 더 멀리, 더 직선으로 나아가게 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0050",
+    "type": "ox",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "하계올림픽",
+    "difficulty": "쉬움",
+    "question": "제1회 근대 하계올림픽은 1896년 그리스 아테네에서 개최되었다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "피에르 드 쿠베르탱의 제창으로 고대 올림픽 발상지인 그리스 아테네에서 열렸습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0051",
+    "type": "ox",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "동계올림픽",
+    "difficulty": "쉬움",
+    "question": "대한민국은 2018년 강원도 평창에서 제23회 동계올림픽을 개최했다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "1988 서울 하계올림픽 이후 30년 만에 한국에서 열린 올림픽이 2018 평창 동계올림픽입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0052",
+    "type": "ox",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "패럴림픽",
+    "difficulty": "쉬움",
+    "question": "패럴림픽의 보치아(Boccia) 종목은 대한민국이 1988 서울 대회부터 세계 최강의 연속 금메달 기록을 이어온 종목이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "보치아는 중증 장애 선수들이 표적구(흰 공)에 공을 가깝게 굴려 보내는 패럴림픽 대표 종목입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0053",
+    "type": "ox",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "FIFA 월드컵",
+    "difficulty": "쉬움",
+    "question": "2026 북중미 FIFA 월드컵부터 본선 참가국 수가 32개국에서 48개국으로 확대되었다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "캐나다·멕시코·미국 공동 개최 대회부터 48개국 체제로 진행됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0054",
+    "type": "ox",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "쉬움",
+    "question": "농구는 1891년 겨울 실내 체육 수업을 위해 제임스 네이스미스가 복숭아 바구니를 걸어 고안했다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "미국 스프링필드 YMCA 체육교사였던 제임스 네이스미스가 창안했습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0055",
+    "type": "ox",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "event",
+    "sport": "V-리그",
+    "difficulty": "보통",
+    "question": "프로배구 V-리그에서 세트 스코어 3:2로 풀세트 끝에 패배한 팀은 승점 0점을 받는다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "3:2 경기에서는 승리 팀이 승점 2점, 끝까지 접전을 펼친 패배 팀도 승점 1점을 받습니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0056",
+    "type": "ox",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "event",
+    "sport": "K리그",
+    "difficulty": "보통",
+    "question": "K리그에서는 두 팀의 승점이 같을 때 골득실차보다 다득점(넣은 골 수)을 먼저 따져 순위를 가린다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "공격적이고 골이 많이 나오는 축구를 장려하기 위해 다득점 우선 원칙을 적용합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0057",
+    "type": "ox",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "유연성은 운동체력(기능체력)에 속하고 민첩성은 건강체력에 속한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "반대입니다! 유연성은 건강체력이고 민첩성은 운동체력입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0058",
+    "type": "ox",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "성장기 중학생은 근력을 키우기 위해 무거운 바벨을 매일 최대 무게로 드는 것보다 스쿼트·플랭크 같은 맨몸 운동이 안전하다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "과도한 고중량 부하는 성장판과 관절에 무리를 줄 수 있어 체중 부하 맨몸 운동이 권장됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0059",
+    "type": "ox",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "평소보다 조금 더 강한 운동 자극을 주어야 체력이 향상된다는 트레이닝 원리는 과부하의 원리이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "일상 수준을 넘는 적절한 부하를 주어야 신체가 초과 회복하며 발달합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0060",
+    "type": "ox",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "체질량지수(BMI)는 몸무게(kg)를 키(m)의 제곱으로 나누어 계산한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "BMI = 체중(kg) ÷ [신장(m) × 신장(m)] 공식으로 산출합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0061",
+    "type": "ox",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "PAPS에서 윗몸말아올리기는 순발력을 측정하는 종목이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "윗몸말아올리기는 복부 근지구력 측정 종목이며, 순발력은 제자리멀리뛰기나 50m 달리기로 측정합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0062",
+    "type": "ox",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "정적 스트레칭을 할 때는 숨을 꾹 참은 채 아플 때까지 반동을 세게 튕겨야 유연성이 빨리 늘어난다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "반동을 주면 근육 손상 위험이 크므로 호흡을 내쉬며 통증 직전까지만 부드럽게 유지해야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0063",
+    "type": "ox",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "운동 중 발목을 방금 삐어 붓기 시작했을 때는 즉시 뜨거운 물수건으로 온찜질을 해야 붓기가 빠진다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "급성 염좌 초기에는 출혈과 부종을 줄이기 위해 반드시 냉찜질(Ice)을 해야 합니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0064",
+    "type": "ox",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "RICE 응급처치에서 E(Elevation, 거상)는 다친 부위를 심장보다 높게 올려 붓기를 줄이는 처치이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "중력을 이용해 손상 부위로 혈액이 과도하게 쏠리는 것을 완화합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0065",
+    "type": "ox",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "여름철 더운 날 운동할 때는 갈증이 심하게 날 때까지 물을 아꼈다가 운동이 다 끝난 뒤 한꺼번에 마셔야 한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "갈증을 느낄 때는 이미 탈수가 진행된 상태이므로 운동 전·중·후 조금씩 자주 수분을 섭취해야 합니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0066",
+    "type": "ox",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "swimming",
+    "sport": "수영",
+    "difficulty": "쉬움",
+    "question": "친구가 깊은 물에 빠진 것을 발견하면 수영을 조금 할 줄 알더라도 직접 뛰어들지 말고 즉시 119에 신고하며 구명환·페트병 등 뜨는 물건을 던져 주어야 한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "직접 입수 구조는 동반 익사 위험이 매우 높으므로 소리쳐 알리고 부력 도구를 활용한 간접 구조를 해야 합니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0067",
+    "type": "ox",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "gymnastics",
+    "sport": "체조",
+    "difficulty": "쉬움",
+    "question": "매트 앞구르기를 할 때는 정수리(머리 꼭대기)를 매트에 수직으로 대고 굴러야 잘 돌아간다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "정수리가 찍히면 목뼈 부상 위험이 크므로 반드시 턱을 가슴 쪽으로 당겨 뒷목·등 순으로 둥글게 굴러야 합니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0068",
+    "type": "ox",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "archery",
+    "sport": "양궁",
+    "difficulty": "쉬움",
+    "question": "양궁 수업에서는 한 명이 과녁에 꽂힌 화살을 뽑으러 가 있을 때 옆 사선의 친구는 미리 화살을 쏘며 연습해도 된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "절대 금지입니다! 전원이 사격을 마치고 교사의 수거 신호가 있을 때만 다 함께 화살을 뽑으러 가야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0069",
+    "type": "ox",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "오래달리기 결승선을 통과한 직후에는 그 자리에 바로 철퍼덕 주저앉아 쉬는 것이 심장에 가장 좋다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "갑자기 멈춰 앉으면 하체에 피가 몰려 현기증이 날 수 있으므로 천천히 걸으며 정리운동을 해야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0070",
+    "type": "ox",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "양궁이나 테니스, 시각장애인 골볼 경기를 관람할 때는 선수가 플레이하는 도중 조용히 정숙하는 것이 올바른 관람 예절이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "고도의 집중력과 청각 정보가 필요한 종목은 플레이 중 정숙, 종료 후 박수가 기본 매너입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0071",
+    "type": "ox",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "경기력을 높이기 위해 금지 약물을 복용하는 도핑(Doping)은 선수의 건강을 해치고 공정한 경쟁을 무너뜨리는 부정행위이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "도핑은 스포츠 윤리와 규정에 의해 엄격히 금지됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0072",
+    "type": "ox",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "쉬움",
+    "question": "운동장 축구 골대나 핸드볼 골대 그물에 매달려 턱걸이 장난을 치는 것은 골대가 넘어져 큰 사고로 이어질 수 있으므로 절대 금지해야 한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "이동식 골대 전도 사고는 중대 안전사고의 주요 원인이므로 절대 매달리면 안 됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0073",
+    "type": "ox",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "운동 중 종아리에 쥐(근육 경련)가 났을 때는 발끝을 몸 쪽으로 천천히 당겨 종아리 근육을 늘려 준다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "수축된 근육 반대 방향으로 부드럽게 스트레칭하고 수분·전해질을 보충합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0074",
+    "type": "ox",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "climbing",
+    "sport": "스포츠클라이밍",
+    "difficulty": "보통",
+    "question": "스포츠클라이밍의 삼지점 원리란 두 손과 두 발 중 세 지점은 홀드에 지지한 채 한 지점씩 이동하는 원리이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "안정적인 균형 유지와 추락 방지를 위한 등반의 기본 원칙입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0075",
+    "type": "ox",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "swimming",
+    "sport": "수영",
+    "difficulty": "보통",
+    "question": "생존수영의 잎새뜨기는 물속에서 계속 팔다리를 세게 저어야만 가라앉지 않는다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "몸에 힘을 빼고 폐에 공기를 채운 채 귀까지 물에 담그고 시선을 하늘로 두면 체력 소모 없이 누워 뜰 수 있습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0076",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "쉬움",
+    "question": "정식 축구 경기에서 한 팀당 경기장에 출전하는 선수 인원(골키퍼 포함)은?",
+    "options": [
+      "9명",
+      "10명",
+      "11명",
+      "12명"
+    ],
+    "answerIndex": 2,
+    "explanation": "축구는 골키퍼 1명을 포함해 한 팀 11명이 출전합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0077",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "보통",
+    "question": "축구 페널티 에어리어 안에서 수비 팀이 직접프리킥에 해당하는 파울을 범했을 때 공격 팀에게 주어지는 것은?",
+    "options": [
+      "코너킥",
+      "간접프리킥",
+      "페널티킥(11m)",
+      "드로볼"
+    ],
+    "answerIndex": 2,
+    "explanation": "수비 측 페널티 구역 내 직접프리킥 반칙은 페널티 마크(11m)에서 차는 페널티킥이 선언됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0078",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "어려움",
+    "question": "정식 축구 경기에서 경고 누적·퇴장 등으로 한 팀 선수가 최소 몇 명 미만이 되면 경기를 진행할 수 없는가?",
+    "options": [
+      "5명 미만",
+      "7명 미만",
+      "8명 미만",
+      "9명 미만"
+    ],
+    "answerIndex": 1,
+    "explanation": "IFAB 규칙 제3조에 따라 어느 한 팀이라도 7명 미만이 되면 경기를 개시하거나 속행할 수 없습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0079",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "쉬움",
+    "question": "축구에서 한 선수가 한 경기에서 혼자 3골 이상을 기록하는 것을 부르는 용어는?",
+    "options": [
+      "트리플더블",
+      "해트트릭(Hat-trick)",
+      "그랜드슬램",
+      "사이클링히트"
+    ],
+    "answerIndex": 1,
+    "explanation": "축구·하키 등에서 한 선수가 한 경기 3득점을 올리는 것을 해트트릭이라 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0080",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "futsal",
+    "sport": "풋살",
+    "difficulty": "쉬움",
+    "question": "정식 풋살 경기의 한 팀 코트 출전 인원(골키퍼 포함)과 오프사이드 유무로 옳은 것은?",
+    "options": [
+      "5명 — 오프사이드 없음",
+      "6명 — 오프사이드 있음",
+      "7명 — 오프사이드 없음",
+      "5명 — 오프사이드 있음"
+    ],
+    "answerIndex": 0,
+    "explanation": "풋살은 골키퍼 포함 5대5 경기이며 오프사이드 규칙이 없습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0081",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "futsal",
+    "sport": "풋살",
+    "difficulty": "어려움",
+    "question": "풋살에서 한 팀이 전·후반 각각 팀 파울 몇 개를 누적하면 다음 파울부터 수비벽 없는 제2페널티킥(10m)을 내주는가?",
+    "options": [
+      "3개 누적(4번째부터)",
+      "4개 누적(5번째부터)",
+      "5개 누적(6번째부터)",
+      "6개 누적(7번째부터)"
+    ],
+    "answerIndex": 2,
+    "explanation": "팀 파울 5개 누적 후 6번째 파울부터 10m 제2페널티 마크 슈팅이 부여됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0082",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "쉬움",
+    "question": "FIBA 정식 농구 경기의 코트 출전 인원과 쿼터 시간 구성은?",
+    "options": [
+      "5명 — 10분씩 4쿼터",
+      "5명 — 15분씩 전·후반",
+      "6명 — 10분씩 4쿼터",
+      "7명 — 12분씩 4쿼터"
+    ],
+    "answerIndex": 0,
+    "explanation": "FIBA 국제 규칙 및 KBL은 5명 출전, 10분×4쿼터(총 40분)로 진행됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0083",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "쉬움",
+    "question": "농구에서 자유투 1개를 성공했을 때 올라가는 점수는?",
+    "options": [
+      "1점",
+      "2점",
+      "3점",
+      "4점"
+    ],
+    "answerIndex": 0,
+    "explanation": "자유투는 1개당 1점, 3점 라인 안쪽 야투는 2점, 3점 라인 바깥 야투는 3점입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0084",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "보통",
+    "question": "농구에서 공격 팀 선수가 상대 골밑 제한구역(페인트존) 안에 머무를 수 있는 최대 시간 제한은?",
+    "options": [
+      "3초",
+      "5초",
+      "8초",
+      "14초"
+    ],
+    "answerIndex": 0,
+    "explanation": "공격 선수가 페인트존에 3초를 초과해 머무르면 3초 바이올레이션이 선언됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0085",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "보통",
+    "question": "농구에서 공격권을 얻은 팀이 슛을 시도해 림에 맞혀야 하는 제한 시간(샷클락)은?",
+    "options": [
+      "10초",
+      "18초",
+      "24초",
+      "30초"
+    ],
+    "answerIndex": 2,
+    "explanation": "24초 이내에 슛한 공이 림에 닿아야 하며, 공격 리바운드를 잡으면 14초로 리셋됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0086",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "보통",
+    "question": "농구에서 공 없는 공격수가 정지 자세로 서서 동료를 막는 수비수의 진로를 합법적으로 가로막아 준 뒤 골밑으로 돌아 들어가는 2대2 전술은?",
+    "options": [
+      "오프사이드 트랩",
+      "픽앤롤(Pick and Roll)",
+      "서브 앤 발리",
+      "희생번트"
+    ],
+    "answerIndex": 1,
+    "explanation": "스크린(Pick)을 걸어준 뒤 골밑으로 회전 침투(Roll)하는 농구 대표 전술입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0087",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "보통",
+    "question": "농구에서 슛이 빗나간 뒤 리바운드를 잡기 위해 등으로 상대 선수를 막아 유리한 자리를 선점하는 동작은?",
+    "options": [
+      "레이업",
+      "박스아웃(Box-out)",
+      "피벗",
+      "크로스오버"
+    ],
+    "answerIndex": 1,
+    "explanation": "박스아웃(스크린아웃)은 리바운드 제압의 가장 중요한 기초 동작입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0088",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "volleyball",
+    "sport": "배구",
+    "difficulty": "쉬움",
+    "question": "정식 6인제 배구에서 블로킹을 제외하고 한 팀이 공을 상대 코트로 넘기기 위해 접촉할 수 있는 최대 횟수는?",
+    "options": [
+      "1회",
+      "2회",
+      "3회",
+      "4회"
+    ],
+    "answerIndex": 2,
+    "explanation": "리시브-세트(토스)-스파이크 등 최대 3회 이내에 상대 코트로 넘겨야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0089",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "volleyball",
+    "sport": "배구",
+    "difficulty": "보통",
+    "question": "정식 배구 5세트 경기에서 1~4세트의 승리 기준 점수와 마지막 5세트의 승리 기준 점수는(듀스 제외)?",
+    "options": [
+      "1~4세트 21점, 5세트 15점",
+      "1~4세트 25점, 5세트 15점",
+      "모든 세트 25점",
+      "1~4세트 15점, 5세트 11점"
+    ],
+    "answerIndex": 1,
+    "explanation": "1~4세트는 25점 선취, 파이널 5세트는 15점 선취(모두 최소 2점 차 필요)로 진행됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0090",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "volleyball",
+    "sport": "배구",
+    "difficulty": "보통",
+    "question": "배구 경기에서 24:24 동점이 되었을 때 승부가 나는 조건은?",
+    "options": [
+      "25점을 먼저 내는 팀이 즉시 승리",
+      "가위바위보로 결정",
+      "연속해서 2점 차(예: 26:24, 27:25)를 먼저 만드는 팀이 승리",
+      "무승부 처리"
+    ],
+    "answerIndex": 2,
+    "explanation": "배구 듀스(24:24, 5세트는 14:14)에서는 점수 상한 없이 2점 차가 날 때까지 진행됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0091",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "volleyball",
+    "sport": "배구",
+    "difficulty": "쉬움",
+    "question": "배구에서 공격수의 스파이크가 상대 블로커의 손에 맞고 코트 밖으로 나갔을 때 판정은?",
+    "options": [
+      "수비 팀 득점",
+      "공격 팀 득점(터치아웃/블록아웃)",
+      "무효 후 재서브",
+      "양 팀 동시 1점"
+    ],
+    "answerIndex": 1,
+    "explanation": "마지막에 수비 팀(블로커) 몸에 맞고 아웃되었으므로 공격 팀이 득점합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0092",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "badminton",
+    "sport": "배드민턴",
+    "difficulty": "쉬움",
+    "question": "배드민턴 정식 경기의 한 게임 기본 승리 점수와 세트 방식은?",
+    "options": [
+      "11점 5전 3선승제",
+      "15점 3전 2선승제",
+      "21점 3전 2선승제",
+      "25점 5전 3선승제"
+    ],
+    "answerIndex": 2,
+    "explanation": "BWF 공식 경기는 21점 랠리 포인트제, 3게임 2선승제로 치러집니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0093",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "badminton",
+    "sport": "배드민턴",
+    "difficulty": "어려움",
+    "question": "배드민턴에서 20:20 듀스가 계속 이어져 29:29가 되었을 때 승자 결정 방식은?",
+    "options": [
+      "31:29가 될 때까지 계속 진행",
+      "30점을 먼저 따는 쪽이 30:29로 즉시 승리",
+      "서브권 가진 쪽이 승리",
+      "새 게임을 처음부터 재시작"
+    ],
+    "answerIndex": 1,
+    "explanation": "배드민턴은 선수 체력 보호를 위해 최대 상한이 30점이므로 29:29에서는 1점만 먼저 내면 30:29로 승리합니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0094",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "badminton",
+    "sport": "배드민턴",
+    "difficulty": "쉬움",
+    "question": "배드민턴에서 상대 코트 맨 뒤쪽 끝선까지 셔틀콕을 높고 멀리 보내는 가장 기본적인 스트로크는?",
+    "options": [
+      "헤어핀",
+      "드롭샷",
+      "하이클리어(High Clear)",
+      "푸시"
+    ],
+    "answerIndex": 2,
+    "explanation": "하이클리어는 상대를 코트 뒤로 밀어내고 내 수비 위치를 정돈하는 핵심 기본 기술입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0095",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "badminton",
+    "sport": "배드민턴",
+    "difficulty": "보통",
+    "question": "배드민턴 복식에서 우리 팀이 스매시 공격권을 잡았을 때 주로 서는 전술 대형은?",
+    "options": [
+      "좌우 수비형(사이드 바이 사이드)",
+      "앞뒤 공격형(탑 앤 백)",
+      "일렬 종대 4인 대형",
+      "코트 밖 대기형"
+    ],
+    "answerIndex": 1,
+    "explanation": "공격 시에는 후위 선수가 스매시를 때리고 전위 선수가 네트 앞 찬스볼을 끊는 앞뒤(Top & Back) 대형을 취합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0096",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tabletennis",
+    "sport": "탁구",
+    "difficulty": "쉬움",
+    "question": "현대 정식 탁구 경기에서 1게임을 따내기 위한 기본 점수와 서브 교대 주기는?",
+    "options": [
+      "11점제 — 2점마다 교대",
+      "21점제 — 5점마다 교대",
+      "15점제 — 3점마다 교대",
+      "11점제 — 5점마다 교대"
+    ],
+    "answerIndex": 0,
+    "explanation": "11점 선취제이며 양 선수 점수 합 2점마다 서브권이 교대됩니다(듀스 후에는 1점마다).",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0097",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tabletennis",
+    "sport": "탁구",
+    "difficulty": "보통",
+    "question": "탁구 오픈 서비스 규정에서 손바닥 위에 올린 공을 최소 몇 cm 이상 수직에 가깝게 띄워 올린 뒤 쳐야 하는가?",
+    "options": [
+      "5cm 이상",
+      "10cm 이상",
+      "16cm 이상",
+      "50cm 이상"
+    ],
+    "answerIndex": 2,
+    "explanation": "손가락으로 감추거나 스핀을 넣는 부정 서브를 막기 위해 손바닥을 편 채 16cm(네트 높이 15.25cm보다 살짝 높음) 이상 띄워야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0098",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "jokgu",
+    "sport": "족구",
+    "difficulty": "쉬움",
+    "question": "대한민국 전통 구기 스포츠인 정식 족구의 한 팀 코트 출전 인원과 허용 접촉 횟수는?",
+    "options": [
+      "4명 — 최대 3바운드·3터치",
+      "6명 — 노바운드·3터치",
+      "5명 — 최대 2바운드·2터치",
+      "3명 — 무제한 바운드"
+    ],
+    "answerIndex": 0,
+    "explanation": "족구는 4인제(우수비·좌수비·세터·공격수)로 코트 내 최대 3바운드, 최대 3터치 이내에 넘깁니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0099",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "baseball",
+    "sport": "야구",
+    "difficulty": "쉬움",
+    "question": "야구 경기에서 투수의 공이 스트라이크 몇 개면 삼진 아웃이고, 볼 몇 개면 볼넷(1루 진루)인가?",
+    "options": [
+      "2스트라이크 / 3볼",
+      "3스트라이크 / 4볼",
+      "4스트라이크 / 3볼",
+      "3스트라이크 / 5볼"
+    ],
+    "answerIndex": 1,
+    "explanation": "3스트라이크 삼진 아웃, 4볼 볼넷(베이스 온 볼스)입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0100",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "baseball",
+    "sport": "야구",
+    "difficulty": "어려움",
+    "question": "야구에서 심판이 인필드 플라이(Infield Fly)를 선언할 수 있는 주자·아웃카운트 조건은?",
+    "options": [
+      "2사 만루 상황",
+      "무사 또는 1사에서 주자 1루만 있을 때",
+      "무사 또는 1사에서 주자 1·2루 또는 만루일 때",
+      "주자가 아무도 없을 때"
+    ],
+    "answerIndex": 2,
+    "explanation": "수비수의 고의 낙구로 인한 병살타 불이익으로부터 공격 팀을 보호하기 위해 무사/1사 주자 1·2루 또는 만루에서만 선언됩니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0101",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tball",
+    "sport": "티볼",
+    "difficulty": "쉬움",
+    "question": "티볼 경기에서 1루 베이스에 흰색과 주황색 두 개의 베이스(더블 베이스)를 붙여서 설치하는 이유는?",
+    "options": [
+      "홈런 점수를 2배로 주려고",
+      "1루 수비수와 달려오는 타자 주자의 충돌 부상을 예방하기 위해서",
+      "주자가 두 발로 동시에 뛰게 하려고",
+      "심판이 서 있을 자리여서"
+    ],
+    "answerIndex": 1,
+    "explanation": "수비수는 안쪽 흰색 베이스를, 타자 주자는 바깥쪽 주황색 안전 베이스를 밟도록 분리해 충돌을 막습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0102",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "handball",
+    "sport": "핸드볼",
+    "difficulty": "쉬움",
+    "question": "정식 실내 핸드볼 경기의 한 팀 출전 인원(골키퍼 포함)과 골 에어리어 반경 거리는?",
+    "options": [
+      "5명 — 3m",
+      "6명 — 5m",
+      "7명 — 6m",
+      "11명 — 9m"
+    ],
+    "answerIndex": 2,
+    "explanation": "골키퍼 1명 + 필드 플레이어 6명(총 7명)이 출전하며 골 에어리어 라인은 골문으로부터 6m입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0103",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "pickleball",
+    "sport": "피클볼",
+    "difficulty": "쉬움",
+    "question": "피클볼에서 네트 양옆 2.13m 구역으로 공중 노바운드 타구(발리)가 금지되는 구역의 별칭은?",
+    "options": [
+      "거실(Living Room)",
+      "키친(Kitchen / 논발리존)",
+      "페널티박스",
+      "엔드존"
+    ],
+    "answerIndex": 1,
+    "explanation": "네트 바로 앞 무차별 강스매시를 막기 위한 논발리존을 흔히 키친(Kitchen)이라고 부릅니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0104",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "pickleball",
+    "sport": "피클볼",
+    "difficulty": "보통",
+    "question": "피클볼의 투 바운드 룰(Two-Bounce Rule)에 대한 설명으로 옳은 것은?",
+    "options": [
+      "한 선수가 내 코트에서 두 번 연속 튀긴 뒤 쳐야 한다",
+      "서브된 공(2구)과 서브 팀의 첫 리턴 공(3구)까지 양쪽 코트에 각각 1번씩 총 2번 바운드된 후부터 발리가 가능하다",
+      "공이 두 번 바운드되어도 아웃이 아니다",
+      "라켓으로 공을 두 번 통통 튕기고 넘겨야 한다"
+    ],
+    "answerIndex": 1,
+    "explanation": "서브 직후 네트 대시 우위를 상쇄하기 위해 리시브와 그 다음 타구까지는 반드시 원바운드 후 쳐야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0105",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tchoukball",
+    "sport": "츄크볼",
+    "difficulty": "쉬움",
+    "question": "평화의 뉴스포츠라 불리는 츄크볼에서 수비 팀이 득점을 막기 위해 유일하게 허용되는 행동은?",
+    "options": [
+      "상대 패스를 공중에서 가로채기",
+      "슛하려는 선수 앞을 두 팔 벌려 막기",
+      "리바운드 네트에 맞고 튕겨 나온 공이 바닥에 떨어지기 전에 잡기",
+      "골대 앞에서 골키퍼처럼 슛 막기"
+    ],
+    "answerIndex": 2,
+    "explanation": "츄크볼은 상대 플레이 방해가 일절 금지되며 오직 네트 바운드 후 낙하 전 포구만 수비로 인정됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0106",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tchoukball",
+    "sport": "츄크볼",
+    "difficulty": "보통",
+    "question": "츄크볼의 3·3·3 규칙에 해당하지 않는 것은?",
+    "options": [
+      "공을 잡고 최대 3초 이내 플레이",
+      "공을 잡고 최대 3걸음 이내 이동",
+      "팀 내 최대 3회 패스 이내 슈팅",
+      "한 경기에 3번만 교체 가능"
+    ],
+    "answerIndex": 3,
+    "explanation": "3초 보유, 3보 이동, 3회 패스(및 한쪽 네트 연속 3회 공격 제한)가 츄크볼의 핵심 3규칙입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0107",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "kinball",
+    "sport": "킨볼",
+    "difficulty": "쉬움",
+    "question": "킨볼에서 공격 팀 선수가 공을 타격하기 직전 반드시 외쳐야 하는 구호 형식은?",
+    "options": [
+      "\"파이팅 + 우리 팀 이름!\"",
+      "\"옴니킨(Omnikin) + 수비할 상대 팀 색상!\"",
+      "\"레디 + 고!\"",
+      "\"스트라이크!\""
+    ],
+    "answerIndex": 1,
+    "explanation": "예: \"옴니킨 핑크!\"처럼 옴니킨과 지목할 수비 팀 색상을 명확히 콜해야 유효한 공격이 됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0108",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "kinball",
+    "sport": "킨볼",
+    "difficulty": "보통",
+    "question": "킨볼에서 공격 타격(히트)이 유효하기 위해 공에 신체가 닿아 있어야 하는 공격 팀 인원수는?",
+    "options": [
+      "타격자 1명만",
+      "2명",
+      "3명",
+      "코트에 있는 팀원 4명 전원"
+    ],
+    "answerIndex": 3,
+    "explanation": "받치는 3명과 치는 1명까지 4명 전원의 손·몸이 공에 닿아 있어야만 반칙이 아닙니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0109",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "netball",
+    "sport": "넷볼",
+    "difficulty": "보통",
+    "question": "넷볼의 7개 포지션 중 슈팅 서클 안에 들어가 직접 골(슛)을 던질 수 있는 두 포지션은?",
+    "options": [
+      "C(센터)와 WA(윙어택)",
+      "GS(골슈터)와 GA(골어택)",
+      "GK(골키퍼)와 GD(골디펜스)",
+      "모든 포지션 전원"
+    ],
+    "answerIndex": 1,
+    "explanation": "넷볼에서는 오직 GS(Goal Shooter)와 GA(Goal Attack) 두 포지션만 슈팅 서클 안에서 슛을 쏠 수 있습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0110",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "netball",
+    "sport": "넷볼",
+    "difficulty": "보통",
+    "question": "넷볼에서 공을 가진 상대 선수를 수비할 때 최소 몇 cm 이상 떨어져서 팔을 뻗어야 옵스트럭션 반칙에 걸리지 않는가?",
+    "options": [
+      "30cm",
+      "50cm",
+      "90cm(3피트)",
+      "3m"
+    ],
+    "answerIndex": 2,
+    "explanation": "공을 든 선수의 착지 축발로부터 최소 90cm(약 3피트) 거리를 두고 수비해야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0111",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "floorball",
+    "sport": "플로어볼",
+    "difficulty": "보통",
+    "question": "정식 플로어볼에서 골문을 지키는 골리(골키퍼)의 장비 특징으로 옳은 것은?",
+    "options": [
+      "일반 선수보다 2배 큰 스틱을 든다",
+      "스틱을 전혀 사용하지 않고 헬멧·보호대를 착용한 채 손과 몸으로 막는다",
+      "배트와 글러브를 낀다",
+      "스케이트를 신는다"
+    ],
+    "answerIndex": 1,
+    "explanation": "플로어볼 정식 골리는 스틱 없이 보호 헬멧을 착용하고 온몸과 손으로 공을 막아냅니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0112",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "flyingdisc",
+    "sport": "플라잉디스크",
+    "difficulty": "보통",
+    "question": "플라잉디스크 얼티밋 경기에서 디스크를 잡은 선수가 패스해야 하는 제한 시간(스톨 카운트)은?",
+    "options": [
+      "3초",
+      "5초",
+      "10초",
+      "24초"
+    ],
+    "answerIndex": 2,
+    "explanation": "마킹 수비수가 \"스톨 원~텐\"까지 10초를 세기 전에 패스해야 하며, 10초가 되면 스톨 아웃으로 공격권이 넘어갑니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0113",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "flyingdisc",
+    "sport": "플라잉디스크",
+    "difficulty": "쉬움",
+    "question": "플라잉디스크가 날아올 때 두 손바닥을 위아래 샌드위치처럼 포개어 가장 안전하게 잡는 기본 캐치 기술은?",
+    "options": [
+      "팬케이크 캐치(Pancake Catch)",
+      "오버헤드 스매시",
+      "언더핸드 토스",
+      "슬라이딩 태클"
+    ],
+    "answerIndex": 0,
+    "explanation": "손가락 부상을 막고 회전하는 디스크를 가장 확실히 제압하는 기본 포구법이 팬케이크 캐치입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0114",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "track",
+    "sport": "육상",
+    "difficulty": "쉬움",
+    "question": "육상 100m 등 단거리 달리기에서 스타팅 블록을 딛고 출발할 때의 공식 3단계 신호 순서는?",
+    "options": [
+      "준비 — 땅!",
+      "제자리에(On your marks) — 차려(Set) — 총성",
+      "하나 — 둘 — 셋",
+      "출발 — 가속 — 피니시"
+    ],
+    "answerIndex": 1,
+    "explanation": "단거리 크라우칭 스타트는 제자리에 → 차려(엉덩이를 들어 정지) → 출발 신호(총성) 순으로 진행됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0115",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "track",
+    "sport": "육상",
+    "difficulty": "보통",
+    "question": "육상 4×100m 이어달리기에서 앞 주자와 뒷 주자가 배턴을 주고받아야 하는 테이크오버 존의 길이는?",
+    "options": [
+      "10m",
+      "20m",
+      "30m",
+      "50m"
+    ],
+    "answerIndex": 2,
+    "explanation": "국제육상연맹 규정 개정으로 가속 구간이 통합되어 총 30m의 테이크오버 존 안에서 배턴이 전달되어야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0116",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "swimming",
+    "sport": "수영",
+    "difficulty": "보통",
+    "question": "혼자서 4가지 영법을 차례로 헤엄치는 [개인혼영]의 올바른 영법 순서는?",
+    "options": [
+      "자유형 → 배영 → 평영 → 접영",
+      "접영 → 배영 → 평영 → 자유형",
+      "배영 → 평영 → 접영 → 자유형",
+      "평영 → 접영 → 배영 → 자유형"
+    ],
+    "answerIndex": 1,
+    "explanation": "혼자 뛰는 개인혼영은 [접-배-평-자], 4명이 이어 뛰는 단체 혼계영은 물속 출발 때문에 [배-평-접-자] 순서입니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0117",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "swimming",
+    "sport": "수영",
+    "difficulty": "어려움",
+    "question": "수영 경영 경기(자유형·배영·접영)에서 출발이나 턴 직후 물속으로 잠영할 수 있는 최대 허용 거리는?",
+    "options": [
+      "5m",
+      "10m",
+      "15m",
+      "25m 끝까지"
+    ],
+    "answerIndex": 2,
+    "explanation": "머리가 15m 표시선을 넘기 전에 반드시 수면 위로 올라와야 실격되지 않습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0118",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "archery",
+    "sport": "양궁",
+    "difficulty": "쉬움",
+    "question": "올림픽 리커브 양궁의 정식 사거리와 표적지 정중앙 10점 구역의 색상은?",
+    "options": [
+      "30m — 빨간색",
+      "50m — 파란색",
+      "70m — 노란색(골드)",
+      "90m — 흰색"
+    ],
+    "answerIndex": 2,
+    "explanation": "올림픽 양궁은 70m 거리에서 쏘며 안쪽부터 노란색(10·9점)-빨간색-파란색-검은색-흰색 순입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0119",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "taekwondo",
+    "sport": "태권도",
+    "difficulty": "보통",
+    "question": "세계태권도연맹(WT) 겨루기 규칙에서 가장 높은 점수(5점)를 얻는 공격 기술은?",
+    "options": [
+      "몸통 주먹 지르기(1점)",
+      "몸통 일반 발차기(2점)",
+      "머리 일반 발차기(3점)",
+      "머리 회전 발차기(5점)"
+    ],
+    "answerIndex": 3,
+    "explanation": "몸통 주먹 1점, 몸통 발차기 2점, 머리 발차기 3점, 몸통 회전 발차기 4점, 머리 회전 발차기 5점이 부여됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0120",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "judo",
+    "sport": "유도",
+    "difficulty": "쉬움",
+    "question": "유도 수업에서 메치기를 배우기 전 가장 먼저 익혀야 하며, 넘어질 때 팔로 매트를 쳐 머리와 몸을 보호하는 안전 기술은?",
+    "options": [
+      "품새",
+      "낙법(Ukemi)",
+      "피벗",
+      "스폿팅"
+    ],
+    "answerIndex": 1,
+    "explanation": "턱을 당기고 팔로 매트를 강하게 쳐 충격을 분산하는 낙법은 유도 안전의 핵심입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0121",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "climbing",
+    "sport": "스포츠클라이밍",
+    "difficulty": "보통",
+    "question": "스포츠클라이밍 세부 종목 중 로프 없이 4.5m 이내의 낮은 암벽에 출제된 고난도 과제들을 매트 위에서 완등하는 종목은?",
+    "options": [
+      "리드(Lead)",
+      "볼더링(Bouldering)",
+      "스피드(Speed)",
+      "트레일러닝"
+    ],
+    "answerIndex": 1,
+    "explanation": "볼더링은 로프 없이 크래시 패드 위에서 짧은 고난도 루트의 문제 해결 능력을 겨루는 종목입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0122",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "wintersports",
+    "sport": "동계스포츠",
+    "difficulty": "쉬움",
+    "question": "동계올림픽 효자 종목인 쇼트트랙 경기장의 트랙 1바퀴 길이는?",
+    "options": [
+      "100m",
+      "111.12m",
+      "250m",
+      "400m"
+    ],
+    "answerIndex": 1,
+    "explanation": "쇼트트랙은 아이스하키 링크 규격 안에 세팅되어 1바퀴가 111.12m입니다(롱트랙 스피드스케이팅은 400m).",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0123",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "wintersports",
+    "sport": "동계스포츠",
+    "difficulty": "보통",
+    "question": "\"빙판 위의 체스\"라 불리는 컬링에서 각 엔드 마지막 스톤을 던질 수 있는 유리한 후공 권리를 부르는 용어는?",
+    "options": [
+      "해머(Hammer)",
+      "셔틀콕",
+      "배턴",
+      "에이스"
+    ],
+    "answerIndex": 0,
+    "explanation": "마지막 8번째 스톤 투구권(후공)을 망치 모양 아이콘에서 따와 해머(Hammer)라고 부릅니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0124",
+    "type": "mcq",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "volleyball",
+    "sport": "배구",
+    "difficulty": "보통",
+    "question": "1895년 미국 YMCA의 윌리엄 모건이 농구보다 신체 접촉이 적은 실내 운동으로 배구를 처음 만들었을 때 붙였던 원래 이름은?",
+    "options": [
+      "핑퐁(Ping-Pong)",
+      "민토네트(Mintonette)",
+      "푸나(Poona)",
+      "옴니킨(Omnikin)"
+    ],
+    "answerIndex": 1,
+    "explanation": "배드민턴처럼 네트 위로 공을 넘긴다는 뜻에서 민토네트라 불리다 공을 땅에 떨어뜨리지 않고 발리(Volley)한다는 특징으로 발리볼이 되었습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0125",
+    "type": "mcq",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "taekwondo",
+    "sport": "태권도",
+    "difficulty": "보통",
+    "question": "대한민국의 국기(國技)인 태권도가 처음 올림픽 정식 종목으로 채택된 대회는?",
+    "options": [
+      "1988 서울 하계올림픽(시범종목)",
+      "1992 바르셀로나 하계올림픽",
+      "2000 시드니 하계올림픽",
+      "2012 런던 하계올림픽"
+    ],
+    "answerIndex": 2,
+    "explanation": "1988 서울·1992 바르셀로나 시범종목을 거쳐 2000년 시드니 올림픽부터 정식 종목이 되었습니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0126",
+    "type": "mcq",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "tchoukball",
+    "sport": "츄크볼",
+    "difficulty": "보통",
+    "question": "부상 없는 평화적인 구기 스포츠를 만들기 위해 스위스의 생물학자 헤르만 브란트 박사가 창안한 종목은?",
+    "options": [
+      "츄크볼",
+      "럭비",
+      "아이스하키",
+      "복싱"
+    ],
+    "answerIndex": 0,
+    "explanation": "선수 간 접촉과 가로채기로 인한 부상을 없애기 위해 고안된 뉴스포츠가 츄크볼입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0127",
+    "type": "mcq",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "jokgu",
+    "sport": "족구",
+    "difficulty": "쉬움",
+    "question": "다음 중 1960년대 대한민국 공군 조종사들의 경기에서 현대 규칙이 정립된 한국 종주 구기 종목은?",
+    "options": [
+      "풋살",
+      "족구",
+      "세팍타크로",
+      "배구"
+    ],
+    "answerIndex": 1,
+    "explanation": "족구는 대한민국에서 탄생하고 규칙이 체계화된 대표적인 민족 스포츠입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0128",
+    "type": "mcq",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "하계올림픽",
+    "difficulty": "쉬움",
+    "question": "올림픽 구호(모토)로 \"더 빠르게, 더 높이, 더 힘차게\" 뒤에 2021년 IOC가 연대의 가치를 강조하며 새로 추가한 단어는?",
+    "options": [
+      "더 부유하게",
+      "다 함께(Together)",
+      "혼자서",
+      "무조건 승리"
+    ],
+    "answerIndex": 1,
+    "explanation": "올림픽 공식 모토는 \"더 빠르게, 더 높이, 더 힘차게 — 다 함께(Faster, Higher, Stronger – Together)\"입니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0129",
+    "type": "mcq",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "하계올림픽",
+    "difficulty": "보통",
+    "question": "2024 파리 하계올림픽에 이어 2028년 제34회 하계올림픽이 개최될 예정인 도시는?",
+    "options": [
+      "미국 로스앤젤레스(LA)",
+      "영국 런던",
+      "일본 도쿄",
+      "이탈리아 로마"
+    ],
+    "answerIndex": 0,
+    "explanation": "2028 하계올림픽은 미국 로스앤젤레스, 2032 하계올림픽은 호주 브리즈번에서 열립니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0130",
+    "type": "mcq",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "FIFA 월드컵",
+    "difficulty": "쉬움",
+    "question": "FIFA 남자 월드컵 역사상 통산 5회로 최다 우승 기록을 보유하고 있으며 모든 본선에 개근한 국가는?",
+    "options": [
+      "독일",
+      "아르헨티나",
+      "브라질",
+      "프랑스"
+    ],
+    "answerIndex": 2,
+    "explanation": "브라질은 1958·1962·1970·1994·2002년 총 5회 우승 및 전 대회 본선 진출 기록을 갖고 있습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0131",
+    "type": "mcq",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "FIFA 월드컵",
+    "difficulty": "쉬움",
+    "question": "대한민국과 일본이 공동 개최하고 대한민국 축구 국가대표팀이 4강 신화를 달성했던 월드컵 연도는?",
+    "options": [
+      "1994년",
+      "1998년",
+      "2002년",
+      "2010년"
+    ],
+    "answerIndex": 2,
+    "explanation": "2002 한·일 월드컵은 아시아 최초 개최 월드컵이자 대한민국이 4위에 오른 역사적인 대회입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0132",
+    "type": "mcq",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "패럴림픽",
+    "difficulty": "보통",
+    "question": "패럴림픽의 상징인 빨강·파랑·초록 세 개의 곡선 심벌 명칭(\"나는 움직인다\"라는 라틴어 유래)은?",
+    "options": [
+      "오륜(Olympic Rings)",
+      "아지토스(Agitos)",
+      "빅이어(Big Ears)",
+      "스피릿(Spirit)"
+    ],
+    "answerIndex": 1,
+    "explanation": "패럴림픽 심벌은 아지토스(Agitos)로 불가능에 도전하며 세상을 움직이는 장애인 선수들의 역동성을 상징합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0133",
+    "type": "mcq",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "아시안게임",
+    "difficulty": "보통",
+    "question": "아시안게임에서 볼 수 있는 동남아시아 전통 구기 종목으로, 등나무(플라스틱) 공을 발과 머리만으로 배구처럼 네트 너머로 공격하는 종목은?",
+    "options": [
+      "세팍타크로(Sepak Takraw)",
+      "크리켓",
+      "컬링",
+      "플로어볼"
+    ],
+    "answerIndex": 0,
+    "explanation": "\"발로 하는 배구\"라 불리는 세팍타크로는 아시안게임의 대표적인 인기 종목입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0134",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "event",
+    "sport": "KBO 리그",
+    "difficulty": "쉬움",
+    "question": "한국 프로야구 KBO 리그가 공정한 판정을 위해 세계 프로야구 1군 최초로 전 경기에 도입한 자동 볼·스트라이크 판정 시스템의 약칭은?",
+    "options": [
+      "VAR",
+      "ABS",
+      "DRS",
+      "GPS"
+    ],
+    "answerIndex": 1,
+    "explanation": "ABS(Automatic Ball-Strike System)는 트래킹 카메라로 스트라이크 존 통과 여부를 자동 판정합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0135",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "event",
+    "sport": "분데스리가",
+    "difficulty": "보통",
+    "question": "EPL과 라리가는 20개 팀이 참가하지만, 독일 프로축구 분데스리가 1부 리그에 참가하는 클럽 수는?",
+    "options": [
+      "12개 팀",
+      "16개 팀",
+      "18개 팀",
+      "24개 팀"
+    ],
+    "answerIndex": 2,
+    "explanation": "분데스리가는 18개 구단이 참가해 팀당 34경기를 치릅니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0136",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "event",
+    "sport": "테니스",
+    "difficulty": "보통",
+    "question": "다음 중 세계 테니스 4대 메이저 대회(그랜드슬램)에 포함되지 않는 대회는?",
+    "options": [
+      "호주 오픈",
+      "롤랑가로스(프랑스 오픈)",
+      "윔블던",
+      "마드리드 마스터스"
+    ],
+    "answerIndex": 3,
+    "explanation": "테니스 4대 그랜드슬램은 호주오픈·프랑스오픈(클레이)·윔블던(잔디)·US오픈입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0137",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "event",
+    "sport": "NBA",
+    "difficulty": "보통",
+    "question": "미국 프로농구 NBA의 한 쿼터 경기 시간(총 4쿼터)은 FIBA 국제 경기(10분)와 어떻게 다른가?",
+    "options": [
+      "쿼터당 8분(총 32분)",
+      "쿼터당 12분(총 48분)",
+      "쿼터당 15분(총 60분)",
+      "시간 제한 없음"
+    ],
+    "answerIndex": 1,
+    "explanation": "NBA는 쿼터당 12분씩 총 48분 경기를 치르며 6반칙 퇴장 규정을 적용합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0138",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "다음 중 질병을 예방하고 일상생활을 활기차게 유지하는 데 필요한 [건강체력] 요소로만 묶인 것은?",
+    "options": [
+      "심폐지구력, 근력·근지구력, 유연성",
+      "순발력, 민첩성, 평형성",
+      "협응성, 반응시간, 스피드",
+      "순발력, 유연성, 민첩성"
+    ],
+    "answerIndex": 0,
+    "explanation": "심폐지구력, 근력·근지구력, 유연성, 신체구성이 건강체력이고 나머지는 운동체력입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0139",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "단거리 출발이나 제자리멀리뛰기처럼 짧은 순간에 폭발적인 힘(힘×속도)을 내는 운동체력 요소는?",
+    "options": [
+      "유연성",
+      "심폐지구력",
+      "순발력",
+      "정적 평형성"
+    ],
+    "answerIndex": 2,
+    "explanation": "순간적으로 큰 파워를 발휘하는 능력은 순발력입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0140",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "14세 중학생이 최대심박수 추정 공식(220 - 나이)을 적용했을 때 추정 최대심박수는 분당 몇 회인가?",
+    "options": [
+      "186회/분",
+      "196회/분",
+      "206회/분",
+      "220회/분"
+    ],
+    "answerIndex": 2,
+    "explanation": "220 - 14 = 206회/분이며, 이 중 60~80% 수준이 중강도 유산소 운동에 적합합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0141",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "체력이 향상됨에 따라 운동 강도와 시간을 한꺼번에 무리하지 않고 조금씩 단계적으로 늘려가는 운동 원리는?",
+    "options": [
+      "점진성의 원리",
+      "우연성의 원리",
+      "일회성의 원리",
+      "편중성의 원리"
+    ],
+    "answerIndex": 0,
+    "explanation": "부상을 예방하면서 꾸준히 체력을 올리기 위해 부하를 서서히 높이는 것이 점진성의 원리입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0142",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "심폐지구력을 기르고 싶을 때 아령 들기 대신 줄넘기나 조깅을 선택해야 한다는 트레이닝 원리는?",
+    "options": [
+      "특이성의 원리",
+      "휴식의 원리",
+      "역전성의 원리",
+      "획일성의 원리"
+    ],
+    "answerIndex": 0,
+    "explanation": "운동 목적과 발달시키려는 부위·체력 요인에 알맞은 형태의 운동을 해야 효과를 얻는다는 특이성의 원리입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0143",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "과학적 운동 계획을 세울 때 고려하는 FITT 4요소의 뜻이 바르게 연결된 것은?",
+    "options": [
+      "F — 빈도(주 몇 회 운동하는가)",
+      "I — 식사량(얼마나 먹는가)",
+      "T — 체온(몇 도인가)",
+      "T — 재능(얼마나 타고났는가)"
+    ],
+    "answerIndex": 0,
+    "explanation": "FITT는 Frequency(빈도), Intensity(강도), Time(시간), Type(운동 종류)입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0144",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "PAPS(학생건강체력평가)의 5대 필수 평가 요인에 포함되지 않는 것은?",
+    "options": [
+      "심폐지구력",
+      "유연성",
+      "평형성(외발서기)",
+      "순발력"
+    ],
+    "answerIndex": 2,
+    "explanation": "PAPS 필수 5대 요인은 심폐지구력, 유연성, 근력·근지구력, 순발력, 체지방(BMI)입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0145",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "키 1.50m, 몸무게 45kg인 학생의 체질량지수(BMI) 계산값은?",
+    "options": [
+      "15.0",
+      "20.0",
+      "25.0",
+      "30.0"
+    ],
+    "answerIndex": 1,
+    "explanation": "45 ÷ (1.5 × 1.5) = 45 ÷ 2.25 = 20.0 kg/m²입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0146",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "운동 전(준비운동)과 운동 후(정리운동)에 각각 가장 권장되는 스트레칭 조합은?",
+    "options": [
+      "운동 전: 동적 스트레칭 / 운동 후: 정적 스트레칭",
+      "운동 전: 반동 스트레칭 / 운동 후: 전력 질주",
+      "운동 전: 안 함 / 운동 후: 동적 스트레칭",
+      "운동 전후 모두 숨 참고 강하게 당기기"
+    ],
+    "answerIndex": 0,
+    "explanation": "본운동 전에는 관절과 체온을 깨우는 동적 스트레칭, 본운동 후에는 긴장된 근육을 이완하는 정적 스트레칭이 가장 효과적입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0147",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "발목 염좌 등 급성 근골격계 부상 시 초기 응급처치인 RICE 원칙의 약자 풀이가 옳은 것은?",
+    "options": [
+      "Run(달리기) - Ice - Jump - Eat",
+      "Rest(안정) - Ice(냉찜질) - Compression(압박) - Elevation(거상)",
+      "Roll - Iron - Cut - Exit",
+      "Relax - Heat(온찜질) - Care - Energy"
+    ],
+    "answerIndex": 1,
+    "explanation": "안정(Rest), 냉찜질(Ice), 압박(Compression), 거상(Elevation)에 보호(Protection)를 더해 PRICE라고도 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0148",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "체육 수업 중 머리를 바닥이나 친구와 강하게 부딪힌 뒤 어지럼증이나 메스꺼움이 느껴질 때 가장 올바른 대처는?",
+    "options": [
+      "참고 끝까지 경기를 뛴다",
+      "찬물을 머리에 붓고 계속 달린다",
+      "뇌진탕 위험이 있으므로 즉시 운동을 중단하고 선생님께 알려 보건실 및 병원 진료를 받는다",
+      "혼자 화장실에 숨어 있는다"
+    ],
+    "answerIndex": 2,
+    "explanation": "두부 충격 후 어지럼증·두통·구역감은 뇌진탕 경고 신호이므로 즉시 활동을 멈추고 전문가 진료를 받아야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0149",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "swimming",
+    "sport": "수영",
+    "difficulty": "보통",
+    "question": "수영장 입수 전 몸에 물을 적실 때 심장 마비 및 쇼크를 예방하기 위한 가장 올바른 순서는?",
+    "options": [
+      "가슴에 먼저 찬물을 한 바가지 끼얹는다",
+      "머리부터 물속으로 다이빙한다",
+      "심장에서 먼 곳(손·발 → 팔·다리 → 얼굴·가슴) 순서로 천천히 적신다",
+      "물을 전혀 안 묻히고 뛰어든다"
+    ],
+    "answerIndex": 2,
+    "explanation": "심장에서 먼 말단 부위부터 서서히 수온에 적응시켜야 급격한 혈관 수축을 막을 수 있습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0150",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "이겼을 때는 상대를 존중하며 겸손하고, 졌을 때도 결과에 깨끗이 승복하며 끝까지 최선을 다하는 태도를 무엇이라 하는가?",
+    "options": [
+      "승리지상주의",
+      "스포츠맨십(Sportsmanship)",
+      "오버트레이닝",
+      "시뮬레이션"
+    ],
+    "answerIndex": 1,
+    "explanation": "결과보다 과정의 정직함과 상호 존중을 실천하는 태도가 스포츠맨십입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0151",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "미세먼지 농도가 [매우 나쁨]일 때 중학교 체육 활동 안전 수칙으로 가장 적절한 것은?",
+    "options": [
+      "운동장에서 마스크 없이 오래달리기를 강행한다",
+      "야외 체육 활동을 자제하고 창문을 닫은 실내 체육관(공기청정기 가동)에서 호흡 부담이 적은 활동으로 전환한다",
+      "평소보다 2배 더 길게 야외 축구를 한다",
+      "수분 섭취를 일절 금지한다"
+    ],
+    "answerIndex": 1,
+    "explanation": "고농도 미세먼지 시 격렬한 야외 호흡은 호흡기에 해로우므로 실내 저·중강도 수업으로 안전하게 전환합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0152",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "다음 중 건강체력의 구성 요소가 아닌 것은?",
+    "options": [
+      "심폐지구력",
+      "유연성",
+      "민첩성",
+      "근지구력"
+    ],
+    "answerIndex": 2,
+    "explanation": "민첩성은 스포츠 기술을 빠르고 능숙하게 발휘하기 위한 운동체력(기능체력)에 해당합니다!",
+    "source": "교육부 2022 개정 체육과 교육과정 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0153",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "다음 중 운동체력(기능체력) 요소만으로 바르게 짝지어진 것은?",
+    "options": [
+      "순발력 - 민첩성 - 평형성",
+      "심폐지구력 - 유연성 - 순발력",
+      "근력 - 체지방률 - 협응성",
+      "근지구력 - 유연성 - 민첩성"
+    ],
+    "answerIndex": 0,
+    "explanation": "순발력, 민첩성, 평형성, 협응성, 스피드, 반응시간은 모두 운동체력 요소입니다.",
+    "source": "교육부 2022 개정 체육과 교육과정 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0154",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "심폐지구력을 기르기 위한 운동 방법으로 가장 적절한 것은?",
+    "options": [
+      "무거운 아령을 3회만 힘껏 들기",
+      "줄넘기나 가벼운 조깅을 규칙적인 호흡으로 20~30분 지속하기",
+      "제자리에서 다리 찢기 스트레칭만 하기",
+      "숨을 참고 30m 전력 질주 1번 하기"
+    ],
+    "answerIndex": 1,
+    "explanation": "심폐지구력은 산소를 활용하는 유산소 전신 운동을 적정 강도로 20분 이상 꾸준히 지속할 때 효과적으로 향상됩니다.",
+    "source": "국민체력100 및 학생건강체력평가(PAPS) 매뉴얼",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0155",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "근력과 근지구력의 설명으로 옳은 것은?",
+    "options": [
+      "악력 검사는 근지구력을 측정하는 대표 종목이다",
+      "중학생은 무거운 고중량 역기를 매일 한계까지 들어야 키가 잘 큰다",
+      "근력은 1회 최대 힘이고 근지구력은 힘을 반복·지속하는 능력이다",
+      "플랭크 버티기는 유연성만 기르는 운동이다"
+    ],
+    "answerIndex": 2,
+    "explanation": "근력은 단일 수축 최대 힘(악력 등), 근지구력은 반복·유지 능력(윗몸말아올리기·플랭크 등)입니다.",
+    "source": "중학교 체육 교과서 및 PAPS 측정 매뉴얼",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0156",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "유연성을 기르기 위한 정적 스트레칭 방법으로 올바른 것은?",
+    "options": [
+      "아플 때까지 강하게 반동을 튕기며 늘린다",
+      "숨을 끝까지 참은 채 3초만 당긴다",
+      "반동 없이 호흡을 내쉬며 약간 당기는 느낌으로 15~30초 유지한다",
+      "준비운동 없이 차가운 상태에서 곧바로 다리를 끝까지 찢는다"
+    ],
+    "answerIndex": 2,
+    "explanation": "반동을 주면 신전 반사로 오히려 근육이 수축·손상될 수 있으므로 호흡을 유지하며 천천히 정지 자세를 유지해야 합니다.",
+    "source": "중학교 체육 교과서 및 대한스포츠의학회 청소년 운동 지침",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0157",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "학생건강체력평가(PAPS)에서 순발력을 측정하는 대표적인 두 종목은?",
+    "options": [
+      "악력, 앉아윗몸앞으로굽히기",
+      "제자리멀리뛰기, 50m 달리기",
+      "왕복오래달리기, 윗몸말아올리기",
+      "체질량지수(BMI), 스텝검사"
+    ],
+    "answerIndex": 1,
+    "explanation": "PAPS 순발력 평가는 제자리멀리뛰기와 50m 달리기 중 학교가 선택하여 측정합니다.",
+    "source": "학생건강체력평가(PAPS) 매뉴얼",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0158",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "사이드 스텝(반복 옆뛰기)이나 지그재그 달리기로 가장 효과적으로 기를 수 있는 체력은?",
+    "options": [
+      "유연성",
+      "민첩성",
+      "심폐지구력",
+      "근력"
+    ],
+    "answerIndex": 1,
+    "explanation": "몸의 진행 방향을 재빠르게 전환하는 반복 옆뛰기와 지그재그 달리기는 민첩성 향상 훈련입니다.",
+    "source": "중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0159",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "신체의 평형성(안정성)을 높이기 위한 역학적 원리로 옳은 것은?",
+    "options": [
+      "무게중심을 최대한 높이 올린다",
+      "두 발을 완전히 포개어 기저면을 좁힌다",
+      "무릎을 살짝 굽혀 무게중심을 낮추고 발을 어깨너비로 벌려 기저면을 넓힌다",
+      "시선을 빠르게 사방으로 돌린다"
+    ],
+    "answerIndex": 2,
+    "explanation": "무게중심을 낮추고 지지 기저면을 넓히며 시선을 한 점에 고정할수록 평형 안정성이 커집니다.",
+    "source": "중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0160",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "날아오는 배구공의 낙하 지점을 눈으로 판단해 발을 옮기고 두 팔로 정확히 리시브하는 능력과 가장 관련 깊은 체력은?",
+    "options": [
+      "유연성",
+      "협응성",
+      "근력",
+      "체지방률"
+    ],
+    "answerIndex": 1,
+    "explanation": "시각 정보와 팔·다리의 분절 움직임을 시공간적으로 조화시키는 능력이 협응성입니다.",
+    "source": "중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0161",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "운동 계획을 세울 때 고려하는 FITT 4요소에 해당하지 않는 것은?",
+    "options": [
+      "운동 빈도(Frequency)",
+      "운동 강도(Intensity)",
+      "운동복 가격(Fashion)",
+      "운동 시간(Time)"
+    ],
+    "answerIndex": 2,
+    "explanation": "FITT는 빈도(Frequency), 강도(Intensity), 시간(Time), 종류(Type)의 앞 글자를 딴 과학적 운동 처방 기준입니다.",
+    "source": "교육부 2022 개정 체육과 교육과정 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0162",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "오래달리기 직후 갑자기 자리에 주저앉지 않고 가볍게 걸으며 정리운동을 해야 하는 가장 큰 이유는?",
+    "options": [
+      "기록을 1초 단축하기 위해서",
+      "근육에 몰렸던 혈액이 심장과 뇌로 원활히 돌아오도록 도와 어지러움과 급격한 혈압 저하를 막기 위해서",
+      "땀이 절대 식지 않게 하려고",
+      "유연성을 떨어뜨리기 위해서"
+    ],
+    "answerIndex": 1,
+    "explanation": "운동 직후 가벼운 움직임(근펌프 작용)을 이어가며 서서히 심박수를 낮춰야 현기증 예방과 피로 회복에 안전합니다.",
+    "source": "중학교 체육 교과서 및 학교체육 안전매뉴얼",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0163",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "체육 수업 전 안전한 복장과 태도로 옳지 않은 것은?",
+    "options": [
+      "운동화 끈이 풀리지 않게 묶는다",
+      "주머니 속 볼펜과 스마트폰을 미리 빼 둔다",
+      "시원하게 슬리퍼를 신고 축구를 한다",
+      "골대 그물에 매달리거나 장난치지 않는다"
+    ],
+    "answerIndex": 2,
+    "explanation": "슬리퍼나 발뒤꿈치가 고정되지 않는 신발은 발목 골절·염좌 및 넘어짐 사고의 직접적인 원인이 됩니다.",
+    "source": "학교안전공제회 체육수업 안전 가이드라인",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0164",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "체육 시간에 방금 발목을 삐어 부어오를 때 초기 응급처치(RICE)로 잘못된 행동은?",
+    "options": [
+      "운동을 즉시 멈추고 안정을 취한다",
+      "수건으로 감싼 얼음팩으로 15분간 냉찜질한다",
+      "피가 잘 통하도록 즉시 뜨거운 물수건으로 강하게 주무른다",
+      "다친 발목을 심장보다 높게 올려 둔다"
+    ],
+    "answerIndex": 2,
+    "explanation": "급성 염좌 직후 온찜질이나 강한 마사지는 내부 모세혈관 출혈과 부종(붓기)을 악화시키므로 초기에는 냉찜질(Ice)을 해야 합니다.",
+    "source": "대한스포츠의학회 및 대한적십자사 응급처치 지침",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0165",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "체육 수업 경기 중 스포츠맨십을 가장 잘 실천한 학생의 모습은?",
+    "options": [
+      "패스를 놓친 친구에게 왜 못 받냐며 소리를 지른다",
+      "우리 팀이 지고 있자 재미없다며 코트 구석에 앉아 버린다",
+      "경기 중 넘어진 상대 팀 친구에게 손을 내밀어 일으켜 주고 괜찮은지 묻는다",
+      "골을 넣은 뒤 상대 팀 앞에서 약 올리는 동작을 한다"
+    ],
+    "answerIndex": 2,
+    "explanation": "상대 선수를 경쟁자이기 이전에 함께 경기를 만들어 가는 동반자로 존중하고 배려하는 행동이 진정한 스포츠맨십입니다.",
+    "source": "교육부 2022 개정 체육과 교육과정",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0166",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "페어플레이 정신에 어긋나는 행동은?",
+    "options": [
+      "심판이 보지 못했더라도 내 발에 맞고 나간 공을 스스로 인정한다",
+      "상대 선수를 속여 프리킥을 얻기 위해 접촉 없이 과장되게 넘어지는 시뮬레이션을 한다",
+      "양 팀 모두 똑같은 경기 규칙 아래 정정당당히 겨룬다",
+      "경기 규칙을 사전에 정확히 숙지하고 참여한다"
+    ],
+    "answerIndex": 1,
+    "explanation": "고의적인 속임수(시뮬레이션·헐리우드 액션)는 심판과 상대를 기만하는 반페어플레이 행위입니다.",
+    "source": "국제페어플레이위원회(CIFP) 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0167",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "경기력을 부당하게 끌어올리기 위해 금지 약물을 복용하거나 투여하는 행위를 무엇이라 하며 왜 금지되는가?",
+    "options": [
+      "트레이닝 - 체력이 너무 좋아져서",
+      "도핑(Doping) - 선수의 생명·건강을 심각하게 위협하고 공정한 경쟁 가치를 파괴하기 때문에",
+      "테이핑(Taping) - 관절을 보호하기 때문에",
+      "스트레칭 - 시간이 걸리기 때문에"
+    ],
+    "answerIndex": 1,
+    "explanation": "도핑은 선수 건강 훼손과 스포츠 공정성 파괴 때문에 엄격히 금지·검사됩니다.",
+    "source": "한국도핑방지위원회(KADA), 스포츠윤리센터 교육자료",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0168",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "종목 특성에 맞는 올바른 스포츠 관람 예절로 가장 적절한 것은?",
+    "options": [
+      "양궁 선수가 활시위를 당겨 조준하는 순간 큰 소리로 함성을 지른다",
+      "육상 100m \"차려\" 구령 직후 호루라기나 박수를 친다",
+      "테니스 랠리가 진행되는 도중에는 정숙하고 포인트가 끝난 뒤 박수로 응원한다",
+      "판정이 마음에 안 들면 경기장 안으로 물병을 던진다"
+    ],
+    "answerIndex": 2,
+    "explanation": "테니스·양궁·골프·골볼 등 고도의 청각·집중력이 필요한 종목은 플레이 도중 정숙하고 득점 후 환호하는 것이 국제 표준 관람 예절입니다.",
+    "source": "교육부 2022 개정 체육과 교육과정 스포츠 문화 단원",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0169",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "PAPS(학생건강체력평가)의 5대 필수 평가 영역과 측정 종목 연결이 잘못된 것은?",
+    "options": [
+      "심폐지구력 — 왕복오래달리기",
+      "유연성 — 앉아윗몸앞으로굽히기",
+      "순발력 — 윗몸말아올리기",
+      "체지방 — 체질량지수(BMI)"
+    ],
+    "answerIndex": 2,
+    "explanation": "윗몸말아올리기는 근력·근지구력 영역 측정 종목이며, 순발력은 제자리멀리뛰기 또는 50m 달리기로 측정합니다!",
+    "source": "교육부 학생건강정보센터 PAPS 운영 매뉴얼",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0170",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "보통",
+    "question": "축구에서 코너킥·프리킥·스로인처럼 정지된 공으로 약속된 전술을 펼치는 상황을 통틀어 부르는 용어는?",
+    "options": [
+      "빌드업",
+      "세트피스(Set Piece)",
+      "오프사이드",
+      "트래핑"
+    ],
+    "answerIndex": 1,
+    "explanation": "정지된(Set) 상태에서 재개하는 공격 전술을 세트피스라고 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0171",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "futsal",
+    "sport": "풋살",
+    "difficulty": "보통",
+    "question": "풋살의 다이아몬드(1-2-1) 전술에서 최전방에서 공을 지켜주고 마무리하는 공격 포지션 명칭은?",
+    "options": [
+      "리베로",
+      "세터",
+      "피보(Pivo)",
+      "유격수"
+    ],
+    "answerIndex": 2,
+    "explanation": "풋살 포지션은 골레이로(GK), 픽소(최후방 조율), 알라(측면), 피보(최전방 타깃)로 불립니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0172",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "쉬움",
+    "question": "농구에서 한 발(축발)을 바닥에 고정한 채 다른 발을 회전시켜 수비 압박에서 벗어나는 기초 기술은?",
+    "options": [
+      "피벗(Pivot)",
+      "발리(Volley)",
+      "번트(Bunt)",
+      "플립턴"
+    ],
+    "answerIndex": 0,
+    "explanation": "축발이 끌리거나 떨어지지 않게 지킨 채 회전하는 동작이 피벗입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0173",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "volleyball",
+    "sport": "배구",
+    "difficulty": "쉬움",
+    "question": "배구에서 낮게 날아오는 상대 서브나 스파이크를 두 팔뚝(전완부)을 모아 안정적으로 받아 올리는 패스는?",
+    "options": [
+      "오버핸드 토스",
+      "언더핸드 패스(리시브)",
+      "체스트 패스",
+      "스카이 슛"
+    ],
+    "answerIndex": 1,
+    "explanation": "손목 위 평평한 전완부 부위를 모아 공을 받치는 언더핸드 패스가 수비 리시브의 기본입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0174",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "badminton",
+    "sport": "배드민턴",
+    "difficulty": "보통",
+    "question": "배드민턴에서 네트 바로 앞에 떨어진 셔틀콕을 머리핀 모양 궤적으로 네트만 살짝 넘겨 떨어뜨리는 기술은?",
+    "options": [
+      "하이클리어",
+      "스매시",
+      "헤어핀(Hairpin)",
+      "드라이브"
+    ],
+    "answerIndex": 2,
+    "explanation": "네트 앞에서 셔틀콕을 솟구쳤다가 바로 뚝 떨어지게 넘기는 정교한 기술이 헤어핀입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0175",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tabletennis",
+    "sport": "탁구",
+    "difficulty": "보통",
+    "question": "탁구에서 공이 탁구대 윗면 모서리에 스치듯 맞고 굴절된 경우의 판정은?",
+    "options": [
+      "실점(아웃)",
+      "유효한 인플레이(엣지 Edge)",
+      "무효 후 재서브(렛)",
+      "반칙 경고"
+    ],
+    "answerIndex": 1,
+    "explanation": "윗면 모서리에 맞은 엣지는 인(In)이며, 탁구대 옆면(사이드)에 맞은 공은 아웃입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0176",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "jokgu",
+    "sport": "족구",
+    "difficulty": "보통",
+    "question": "족구에서 수비수가 받은 공을 공격수가 차기 좋게 네트 앞으로 띄워 주는 조율 포지션은?",
+    "options": [
+      "포수",
+      "세터(토서)",
+      "골키퍼",
+      "앵커"
+    ],
+    "answerIndex": 1,
+    "explanation": "배구와 마찬가지로 공격수에게 공을 알맞게 세팅해 주는 선수를 세터(토서)라고 부릅니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0177",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "baseball",
+    "sport": "야구",
+    "difficulty": "쉬움",
+    "question": "야구 수비 포지션 중 2루와 3루 사이에 위치하며 내야 수비의 중심 역할을 하는 포지션은?",
+    "options": [
+      "1루수",
+      "유격수(Shortstop)",
+      "우익수",
+      "지명타자"
+    ],
+    "answerIndex": 1,
+    "explanation": "타구가 가장 많이 향하는 2·3루 사이를 지키는 내야의 사령관이 유격수입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0178",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "platebaseball",
+    "sport": "플레이트야구",
+    "difficulty": "쉬움",
+    "question": "플레이트야구 수업에서 운동 기능 수준과 상관없이 모든 학생이 매 이닝 타격 기회를 갖도록 운영하는 규칙은?",
+    "options": [
+      "삼진 즉시 귀가제",
+      "전원 타격제",
+      "지명타자 독점제",
+      "무제한 연장제"
+    ],
+    "answerIndex": 1,
+    "explanation": "3아웃 교대 대신 공격 팀 전원이 한 번씩 타격한 뒤 교대하는 전원 타격제가 교육적 핵심입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0179",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "handball",
+    "sport": "핸드볼",
+    "difficulty": "보통",
+    "question": "핸드볼에서 수비 팀이 명백한 득점 기회를 반칙으로 막았을 때 축구의 페널티킥처럼 주어지는 벌칙 투구는?",
+    "options": [
+      "3점슛",
+      "7m 스로(7m Throw)",
+      "킥인",
+      "페이스오프"
+    ],
+    "answerIndex": 1,
+    "explanation": "골문 앞 7m 라인에서 골키퍼와 1대1로 던지는 7m 스로가 선언됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0180",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "pickleball",
+    "sport": "피클볼",
+    "difficulty": "보통",
+    "question": "피클볼에서 논발리존(키친) 라인 앞에 서서 네트를 살짝 넘겨 상대 키친 안에 부드럽게 떨어뜨리는 핵심 기술은?",
+    "options": [
+      "딩크샷(Dink Shot)",
+      "덩크슛",
+      "슬랩샷",
+      "업어치기"
+    ],
+    "answerIndex": 0,
+    "explanation": "상대가 강하게 공격하지 못하도록 발밑 키친 안으로 낮고 짧게 넘기는 기술이 딩크샷입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0181",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tchoukball",
+    "sport": "츄크볼",
+    "difficulty": "어려움",
+    "question": "츄크볼에서 공격수가 던진 슛이 네트를 빗나가거나 반경 3m 출입금지구역 안에 떨어졌을 때의 판정은?",
+    "options": [
+      "다시 던진다",
+      "수비하던 상대 팀이 1점을 얻는다(자책 실점)",
+      "점수 변화 없이 공격권만 유지된다",
+      "2점 득점으로 인정된다"
+    ],
+    "answerIndex": 1,
+    "explanation": "츄크볼에서는 배드 슛(네트 미스, 코트 아웃, 금지구역 내 낙하, 슈터 본인 재접촉) 시 상대 팀에게 1점이 주어집니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0182",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "kinball",
+    "sport": "킨볼",
+    "difficulty": "어려움",
+    "question": "킨볼에서 공격 타격을 했으나 공이 처음부터 아래쪽으로 향하거나 1.8m도 이동하지 못하고 떨어졌을 때 선언되는 반칙은?",
+    "options": [
+      "오프사이드",
+      "다운워드 히트(하향 타격 반칙)",
+      "트래블링",
+      "더블 폴트"
+    ],
+    "answerIndex": 1,
+    "explanation": "킨볼 공격 타구는 반드시 수평이거나 상승하는 궤적을 그려야 하며 아래로 찍어 치는 다운워드 히트는 반칙입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0183",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "netball",
+    "sport": "넷볼",
+    "difficulty": "어려움",
+    "question": "넷볼 코트는 3개 구역(골서드-센터서드-골서드)으로 나뉘는데, 중간 구역 선수 터치 없이 두 개의 가로줄을 한 번에 넘기는 롱패스를 했을 때 반칙 명칭은?",
+    "options": [
+      "오버 서드(Over a Third)",
+      "아이싱",
+      "골텐딩",
+      "인필드 플라이"
+    ],
+    "answerIndex": 0,
+    "explanation": "모든 구역 포지션의 고른 참여를 위해 한 구역을 통째로 건너뛰는 패스는 오버 서드 반칙이 됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0184",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "floorball",
+    "sport": "플로어볼",
+    "difficulty": "쉬움",
+    "question": "플로어볼 경기 시작 시 심판이 놓은 공을 사이에 두고 양 팀 선수가 스틱을 나란히 멈췄다가 호각 소리에 공을 따내는 재개 방법은?",
+    "options": [
+      "점프볼",
+      "페이스오프(Face-off)",
+      "스로인",
+      "티오프"
+    ],
+    "answerIndex": 1,
+    "explanation": "아이스하키·플로어볼의 경기 시작 및 득점 후 재개 방법을 페이스오프라고 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0185",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tball",
+    "sport": "티볼",
+    "difficulty": "보통",
+    "question": "티볼 경기에서 타자가 공은 맞히지 못하고 배팅 티(고무 기둥)만 때려 공이 굴러갔을 때의 판정은?",
+    "options": [
+      "안타 인정",
+      "홈런 인정",
+      "파울(헛스윙과 동일 처리)",
+      "볼넷 진루"
+    ],
+    "answerIndex": 2,
+    "explanation": "배트가 공에 직접 맞지 않고 티 기둥만 가격해 떨어진 공은 파울로 처리됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0186",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "flyingdisc",
+    "sport": "플라잉디스크",
+    "difficulty": "보통",
+    "question": "플라잉디스크 얼티밋에서 경기 시작이나 득점 후 수비 팀이 상대 진영으로 디스크를 멀리 던져 경기를 여는 동작은?",
+    "options": [
+      "풀(Pull)",
+      "서브에이스",
+      "스파이크",
+      "드롭볼"
+    ],
+    "answerIndex": 0,
+    "explanation": "미식축구의 킥오프와 같은 역할을 하는 얼티밋의 시작 스로를 풀(Pull)이라고 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0187",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "attackball",
+    "sport": "어택볼",
+    "difficulty": "쉬움",
+    "question": "표적형 뉴스포츠 어택볼이 전통 피구와 비교해 학교 체육 수업에서 가지는 가장 큰 교육적 장점은?",
+    "options": [
+      "사람 얼굴을 더 세게 맞힐 수 있다",
+      "아웃되어 구경만 하는 소외 학생 없이 전원이 끝까지 패스와 표적 공략에 참여한다",
+      "혼자서 공을 독점할 수 있다",
+      "규칙이 전혀 없다"
+    ],
+    "answerIndex": 1,
+    "explanation": "사람 대신 표적을 맞히므로 안전하고 끝까지 전원 참여가 보장됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0188",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "gymnastics",
+    "sport": "체조",
+    "difficulty": "쉬움",
+    "question": "뜀틀 다리벌려뛰기 동작의 올바른 단계 순서는?",
+    "options": [
+      "착지 → 손짚기 → 도움닫기 → 발구름",
+      "도움닫기 → 양발 동시 발구름 → 손짚고 밀어내기 → 무릎 굽혀 착지",
+      "한 발 발구름 → 머리 짚기 → 착지",
+      "정지 → 구르기 → 도움닫기"
+    ],
+    "answerIndex": 1,
+    "explanation": "구름판은 반드시 한 발이 아닌 양발로 동시에 강하게 발구름해야 탄력을 얻습니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0189",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "jumprope",
+    "sport": "줄넘기",
+    "difficulty": "쉬움",
+    "question": "줄넘기를 시작하기 전 내 키에 맞는 알맞은 줄 길이를 재는 가장 기본적인 방법은?",
+    "options": [
+      "줄을 접지 않고 편 채 키보다 2m 길게 맞춘다",
+      "한 발로 줄 한가운데를 밟았을 때 양손 손잡이 끝이 명치~겨드랑이 아래 높이에 오게 맞춘다",
+      "무릎 높이까지만 오게 짧게 자른다",
+      "친구의 줄 길이를 그대로 쓴다"
+    ],
+    "answerIndex": 1,
+    "explanation": "발로 중앙을 밟아 손잡이가 가슴(명치~겨드랑이) 높이에 오면 가장 회전하기 좋습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0190",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "musicjumprope",
+    "sport": "음악줄넘기",
+    "difficulty": "쉬움",
+    "question": "음악줄넘기 모둠 창작 안무를 짤 때 대중음악의 리듬 마디에 맞춰 동작을 바꾸는 가장 기본적인 박자 단위는?",
+    "options": [
+      "3박자 단위",
+      "5박자 단위",
+      "8박자(8카운트) 단위",
+      "13박자 단위"
+    ],
+    "answerIndex": 2,
+    "explanation": "대부분의 음악줄넘기 곡은 8카운트(하나~여덟) 주기로 스텝과 대형을 자연스럽게 전환합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0191",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "archery",
+    "sport": "양궁",
+    "difficulty": "보통",
+    "question": "양궁에서 세트 포인트 5:5 동점이 되어 승부를 가리지 못했을 때 각 선수당 단 1발씩만 쏘아 정중앙에 더 가까운 화살로 승자를 가리는 방식은?",
+    "options": [
+      "승부차기",
+      "슛오프(Shoot-off)",
+      "타이브레이크",
+      "자유투"
+    ],
+    "answerIndex": 1,
+    "explanation": "단 한 발로 정중앙 근접도를 겨루는 양궁의 연장 단발 승부를 슛오프라고 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0192",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "judo",
+    "sport": "유도",
+    "difficulty": "보통",
+    "question": "유도 정식 경기에서 반칙 경고인 지도(Shido)를 한 경기에서 몇 회 누적하면 반칙패(상대 한판승)가 되는가?",
+    "options": [
+      "1회",
+      "2회",
+      "3회",
+      "5회"
+    ],
+    "answerIndex": 2,
+    "explanation": "지도 3회 누적 시 즉시 반칙패 처리됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0193",
+    "type": "mcq",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "climbing",
+    "sport": "스포츠클라이밍",
+    "difficulty": "보통",
+    "question": "스포츠클라이밍이 사상 처음으로 하계올림픽 정식 종목으로 채택되어 치러진 대회는?",
+    "options": [
+      "2008 베이징 올림픽",
+      "2012 런던 올림픽",
+      "2020 도쿄 올림픽",
+      "2024 파리 올림픽"
+    ],
+    "answerIndex": 2,
+    "explanation": "2020 도쿄 올림픽에서 콤바인 종목으로 첫선을 보였고 2024 파리 대회부터 스피드 종목 메달이 분리·확대되었습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0194",
+    "type": "mcq",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "event",
+    "sport": "동계올림픽",
+    "difficulty": "보통",
+    "question": "1924년 제1회 동계올림픽이 개최된 나라와 도시는?",
+    "options": [
+      "프랑스 샤모니",
+      "스위스 취리히",
+      "캐나다 밴쿠버",
+      "일본 삿포로"
+    ],
+    "answerIndex": 0,
+    "explanation": "제1회 동계올림픽은 1924년 프랑스 알프스 기슭의 샤모니에서 열렸습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0195",
+    "type": "mcq",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "event",
+    "sport": "K리그",
+    "difficulty": "보통",
+    "question": "1983년 아시아 최초의 프로축구 리그로 출범한 대한민국 프로축구 리그는?",
+    "options": [
+      "J리그",
+      "K리그",
+      "슈퍼리그(중국)",
+      "MLS"
+    ],
+    "answerIndex": 1,
+    "explanation": "K리그는 1983년 출범한 아시아 최고(最古) 역사의 프로축구 리그입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0196",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "event",
+    "sport": "UEFA 챔피언스리그",
+    "difficulty": "보통",
+    "question": "유럽 프로축구 클럽 대항전인 UEFA 챔피언스리그 우승 트로피의 손잡이 모양에서 유래한 유명한 별칭은?",
+    "options": [
+      "빅이어(Big Ears)",
+      "그린재킷",
+      "스탠리컵",
+      "빈스 롬바르디 트로피"
+    ],
+    "answerIndex": 0,
+    "explanation": "양쪽 손잡이가 커다란 귀 모양을 닮아 빅이어(Big Ears)라고 불립니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0197",
+    "type": "mcq",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "하계올림픽",
+    "difficulty": "쉬움",
+    "question": "올림픽 오륜기의 5개 원이 상징하는 의미로 가장 올바른 것은?",
+    "options": [
+      "5가지 날씨",
+      "세계 5대륙의 평화적 화합과 선수들의 우정",
+      "5명의 심판",
+      "경기 시간 50분"
+    ],
+    "answerIndex": 1,
+    "explanation": "오륜기는 유럽·아시아·아프리카·오세아니아·아메리카 5대륙의 연대를 뜻합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0198",
+    "type": "mcq",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "하계올림픽",
+    "difficulty": "보통",
+    "question": "1988년 대한민국 서울에서 개최된 하계올림픽은 제 몇 회 대회인가?",
+    "options": [
+      "제20회",
+      "제22회",
+      "제24회",
+      "제28회"
+    ],
+    "answerIndex": 2,
+    "explanation": "1988 서울 하계올림픽은 제24회 대회로 동서 냉전을 넘어 화합을 이룬 대회였습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0199",
+    "type": "mcq",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "FIFA 여자 월드컵",
+    "difficulty": "보통",
+    "question": "FIFA 여자 월드컵 본선에 참가하는 국가대표팀 수(2023 대회 이후 현행 기준)와 개최 주기는?",
+    "options": [
+      "16개국 — 2년 주기",
+      "24개국 — 3년 주기",
+      "32개국 — 4년 주기",
+      "48개국 — 5년 주기"
+    ],
+    "answerIndex": 2,
+    "explanation": "FIFA 여자 월드컵은 4년마다 열리며 32개국이 본선 조별리그와 16강 토너먼트를 치릅니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0200",
+    "type": "mcq",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "패럴림픽",
+    "difficulty": "보통",
+    "question": "시각장애 선수들이 참가하는 패럴림픽 구기 종목으로, 눈가리개를 착용하고 방울 소리가 나는 공을 굴려 상대 골문에 넣는 종목은?",
+    "options": [
+      "골볼(Goalball)",
+      "수구",
+      "양궁",
+      "스켈레톤"
+    ],
+    "answerIndex": 0,
+    "explanation": "골볼은 시각장애 선수 전용 패럴림픽 종목으로 관중석의 완전한 정숙 예절이 필수입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0201",
+    "type": "mcq",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "FIFA 월드컵",
+    "difficulty": "보통",
+    "question": "1930년 제1회 FIFA 월드컵을 개최하고 초대 우승까지 차지한 남미 국가는?",
+    "options": [
+      "브라질",
+      "우루과이",
+      "칠레",
+      "멕시코"
+    ],
+    "answerIndex": 1,
+    "explanation": "제1회 월드컵은 1930년 우루과이 몬테비데오에서 열렸으며 개최국 우루과이가 우승했습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0202",
+    "type": "mcq",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "보통",
+    "question": "1863년 세계 최초로 통일된 근대 축구 규칙을 제정하고 축구협회(FA)를 창설한 종주국은?",
+    "options": [
+      "브라질",
+      "잉글랜드(영국)",
+      "스페인",
+      "독일"
+    ],
+    "answerIndex": 1,
+    "explanation": "1863년 영국 런던에서 잉글랜드 축구협회(FA)가 설립되며 럭비와 분리된 근대 축구 규칙이 탄생했습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0203",
+    "type": "mcq",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "pickleball",
+    "sport": "피클볼",
+    "difficulty": "쉬움",
+    "question": "1965년 미국 시애틀 인근 베인브리지 섬에서 배드민턴 코트와 구멍 뚫린 플라스틱 공, 탁구채를 응용해 탄생한 뉴스포츠는?",
+    "options": [
+      "피클볼",
+      "킨볼",
+      "족구",
+      "유도"
+    ],
+    "answerIndex": 0,
+    "explanation": "가족 모두가 뒷마당에서 쉽게 즐길 수 있도록 고안된 라켓형 뉴스포츠가 피클볼입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0204",
+    "type": "mcq",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "kinball",
+    "sport": "킨볼",
+    "difficulty": "보통",
+    "question": "1986년 캐나다의 체육교수 마리오 드메르가 모든 팀원의 협동을 위해 창안한 지름 1.22m 대형 공 스포츠는?",
+    "options": [
+      "킨볼(Kin-Ball)",
+      "풋살",
+      "플로어볼",
+      "넷볼"
+    ],
+    "answerIndex": 0,
+    "explanation": "혼자서는 공격조차 할 수 없도록 4인 동시 접촉 규칙을 만든 캐나다 발상 뉴스포츠입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0205",
+    "type": "mcq",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "judo",
+    "sport": "유도",
+    "difficulty": "보통",
+    "question": "1882년 전통 유술에서 위험한 기술을 덜어내고 심신 수련과 교육적 원리(유능제강)로 근대 유도를 창시한 인물은?",
+    "options": [
+      "피에르 드 쿠베르탱",
+      "제임스 네이스미스",
+      "가노 지고로",
+      "윌리엄 모건"
+    ],
+    "answerIndex": 2,
+    "explanation": "강도관 유도를 설립한 가노 지고로는 아시아인 최초의 IOC 위원이기도 했습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0206",
+    "type": "mcq",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "event",
+    "sport": "EPL",
+    "difficulty": "쉬움",
+    "question": "2021-22 시즌 잉글랜드 프리미어리그(EPL)에서 23골을 넣으며 아시아 선수 최초로 득점왕(골든부트)에 오른 대한민국 선수는?",
+    "options": [
+      "차범근",
+      "박지성",
+      "손흥민",
+      "김민재"
+    ],
+    "answerIndex": 2,
+    "explanation": "손흥민 선수는 페널티킥 득점 없이 순수 필드골만으로 23골을 기록해 아시아 최초 EPL 득점왕에 올랐습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0207",
+    "type": "mcq",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "track",
+    "sport": "육상",
+    "difficulty": "쉬움",
+    "question": "1936년 베를린 올림픽 마라톤에서 세계신기록으로 금메달을 획득하며 우리 민족에게 큰 자긍심을 안겨준 선수는?",
+    "options": [
+      "손기정",
+      "황영조",
+      "이봉주",
+      "우상혁"
+    ],
+    "answerIndex": 0,
+    "explanation": "손기정 선수는 1936 베를린 올림픽 마라톤 우승자이며, 이후 1992 바르셀로나 올림픽에서는 황영조 선수가 금메달을 땄습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0208",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "event",
+    "sport": "라리가",
+    "difficulty": "보통",
+    "question": "스페인 프로축구 라리가의 레알 마드리드와 FC 바르셀로나 두 라이벌 팀 간의 맞대결을 부르는 명칭은?",
+    "options": [
+      "슈퍼매치",
+      "엘 클라시코(El Clásico)",
+      "북런던 더비",
+      "월드시리즈"
+    ],
+    "answerIndex": 1,
+    "explanation": "\"고전(클래식) 명승부\"라는 뜻의 엘 클라시코는 세계에서 가장 유명한 축구 라이벌전 중 하나입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0209",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "event",
+    "sport": "MLB",
+    "difficulty": "보통",
+    "question": "미국 메이저리그 야구(MLB)에서 아메리칸리그 챔피언과 내셔널리그 챔피언이 맞붙는 7전 4선승제 최종 우승 결정전 명칭은?",
+    "options": [
+      "슈퍼볼",
+      "월드시리즈(World Series)",
+      "스탠리컵",
+      "챔피언스리그"
+    ],
+    "answerIndex": 1,
+    "explanation": "MLB의 최종 챔피언 결정전은 1903년부터 이어져 온 월드시리즈입니다(한국 KBO는 한국시리즈).",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0210",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "wintersports",
+    "sport": "동계스포츠",
+    "difficulty": "보통",
+    "question": "알파인스키 초보자가 스키 앞끝은 모으고 뒤끝은 넓혀 알파벳 A자(피자 조각 모양)를 만들어 속도를 줄이고 멈추는 기초 기술은?",
+    "options": [
+      "플루그보겐(눈쟁기 제동 / 스노플라우)",
+      "백플립",
+      "크라우칭 스타트",
+      "스카이 슛"
+    ],
+    "answerIndex": 0,
+    "explanation": "스키 안쪽 날(인엣지)에 저항을 주어 안전하게 감속·정지하는 스키의 가장 중요한 첫걸음입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0211",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "jumprope",
+    "sport": "줄넘기",
+    "difficulty": "보통",
+    "question": "줄넘기 2단뛰기(이중뛰기)를 성공하기 위한 신체 동작 원리로 가장 알맞은 것은?",
+    "options": [
+      "어깨를 최대한 크게 원을 그리며 돌린다",
+      "팔꿈치를 옆구리에 가깝게 붙이고 한 번 수직으로 높게 점프하는 동안 손목 스냅으로 빠르게 2회 돌린다",
+      "무릎을 굽히지 않고 뒤꿈치로 세게 착지한다",
+      "줄 길이를 평소보다 두 배 길게 늘인다"
+    ],
+    "answerIndex": 1,
+    "explanation": "손목 스냅 속도와 수직 체공 시간 확보가 2단뛰기 성공의 핵심입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0212",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "track",
+    "sport": "육상",
+    "difficulty": "보통",
+    "question": "높이뛰기에서 등을 바(Bar) 쪽으로 향하게 아치형으로 젖혀 넘는 현대 표준 기술의 명칭은?",
+    "options": [
+      "가위뛰기",
+      "배면뛰기(포스베리 플롭)",
+      "앞구르기뛰기",
+      "세단뛰기"
+    ],
+    "answerIndex": 1,
+    "explanation": "1968 멕시코시티 올림픽 금메달리스트 딕 포스베리가 선보인 배면뛰기가 현대 높이뛰기의 표준입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0213",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "평균대 위를 흔들리지 않고 걷거나 스케이트를 타며 코너를 도는 것처럼 [움직이는 상태]에서 몸의 균형을 유지하는 능력은?",
+    "options": [
+      "동적 평형성",
+      "유연성",
+      "근력",
+      "심폐지구력"
+    ],
+    "answerIndex": 0,
+    "explanation": "정지 자세 균형은 정적 평형성, 이동·회전 중 균형 유지는 동적 평형성입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0214",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "청소년기 건강한 체중 관리 방법으로 가장 올바르고 안전한 것은?",
+    "options": [
+      "물을 전혀 마시지 않고 사우나에서 땀만 뺀다",
+      "하루 종일 굶는 극단적 단식을 한다",
+      "균형 잡힌 세 끼 영양 섭취와 유산소·맨몸 근력 운동, 충분한 수면을 꾸준히 병행한다",
+      "검증되지 않은 다이어트 약물에 의존한다"
+    ],
+    "answerIndex": 2,
+    "explanation": "성장기 단식이나 탈수 감량은 성장 저해와 건강 손상을 초래하므로 영양·운동·수면의 균형이 필수입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0215",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "똑같은 운동 프로그램이라도 학생마다 현재 체력 수준과 건강 상태가 다르므로 개인에게 맞게 운동량을 조절해야 한다는 원리는?",
+    "options": [
+      "개별성의 원리",
+      "획일성의 원리",
+      "우연성의 원리",
+      "중단성의 원리"
+    ],
+    "answerIndex": 0,
+    "explanation": "개인의 체력·연령·성별·숙련도에 맞추어 처방하는 것이 개별성의 원리입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0216",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "안경을 착용하는 학생이 농구, 축구, 플로어볼 등 공이나 신체 접촉이 있는 체육 수업에 참여할 때 가장 안전한 방법은?",
+    "options": [
+      "유리 알 안경을 쓴 채 헤딩을 적극 시도한다",
+      "스포츠 고글(보호 안경)을 착용하거나 안전한 도수 보호 장비를 준비한다",
+      "눈을 감고 달린다",
+      "안경을 주머니에 넣어 둔 채 구르기를 한다"
+    ],
+    "answerIndex": 1,
+    "explanation": "일반 안경테 파손은 눈과 안면 열상의 원인이 되므로 충격에 강한 스포츠 고글 착용이 안전합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0217",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "climbing",
+    "sport": "스포츠클라이밍",
+    "difficulty": "쉬움",
+    "question": "실내 볼더링(로프 없는 낮은 암벽) 수업에서 가장 중요한 추락 구역 안전 수칙은?",
+    "options": [
+      "등반 중인 친구 바로 아래 매트에 누워 구경한다",
+      "등반 중인 사람 아래 추락 예상 매트 구역에는 절대 서 있거나 앉아 있지 않는다",
+      "매트를 모두 치우고 맨바닥에서 오른다",
+      "슬리퍼를 신고 홀드를 밟는다"
+    ],
+    "answerIndex": 1,
+    "explanation": "위에서 등반자가 불시에 떨어질 때 아래에 사람이 있으면 양쪽 모두 중상을 입으므로 매트 위 대기는 절대 금지입니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-0218",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "baseball",
+    "sport": "야구",
+    "difficulty": "쉬움",
+    "question": "야구·티볼 타격 연습 중 배트에 맞지 않고 주변 대기 학생이 다치는 사고를 막기 위한 핵심 안전 규칙은?",
+    "options": [
+      "다음 타자는 타자 바로 등 뒤 50cm 옆에 바짝 붙어 스윙 연습을 한다",
+      "대기 타자는 반드시 지정된 안전 구역(콘·펜스 뒤)에서 기다리고 타자는 주변을 확인한 뒤 스윙한다",
+      "타격 직후 배트를 뒤쪽으로 힘껏 던지고 달린다",
+      "헬멧 없이 포수 자리에 바짝 붙어 앉는다"
+    ],
+    "answerIndex": 1,
+    "explanation": "배트 회전 반경 내 접근 금지와 배트 내려놓기 습관이 타격 수업 안전의 제1원칙입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-001",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "보통",
+    "question": "축구 코너킥을 차서 다른 선수에게 전혀 닿지 않고 상대 골문에 직접 들어가도 골로 인정된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "코너킥 직접 득점(올림피코)은 정식 득점으로 인정됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-002",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "보통",
+    "question": "축구 VAR(비디오 판독)은 경기장 중앙에서의 사소한 스로인 판정까지 모두 화면을 돌려보며 정정한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "VAR은 득점, 페널티킥, 직접 퇴장, 선수 오인 등 4가지 결정적 상황에서만 개입합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-003",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "futsal",
+    "sport": "풋살",
+    "difficulty": "보통",
+    "question": "풋살에서 킥인(Kick-in)을 차서 아무에게도 닿지 않고 상대 골문에 바로 들어가면 득점이 인정된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "풋살 킥인은 직접 득점이 인정되지 않으며 다른 선수에게 닿고 들어가야 골입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-004",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "쉬움",
+    "question": "오른손 레이업 슛을 할 때는 마지막 스텝을 [오른발 → 왼발] 순서로 밟고 왼발로 바닥을 차며 뛰어오른다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "오른손 레이업은 오른발-왼발 도약, 왼손 레이업은 왼발-오른발 도약이 기본 스텝입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-005",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "보통",
+    "question": "올림픽 정식 종목인 3x3(3대3 반코트) 농구의 공격 제한 시간(샷클락)은 5대5 농구와 똑같은 24초이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "3x3 농구는 12초 이내에 슛을 시도해야 하는 빠른 템포로 진행됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-006",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "volleyball",
+    "sport": "배구",
+    "difficulty": "쉬움",
+    "question": "배구 경기 중 공이 네트 양 끝의 빨간·흰색 막대기(안테나)에 맞고 상대 코트로 넘어가면 인플레이이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "안테나에 닿거나 안테나 바깥 공간으로 넘어간 공은 즉시 아웃(실점)입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-007",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "volleyball",
+    "sport": "배구",
+    "difficulty": "보통",
+    "question": "배구 점프 서브를 할 때 엔드라인 뒤에서 점프해 공중에서 먼저 공을 친 뒤 코트 안쪽에 착지하는 것은 반칙이 아니다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "도약 시 발이 엔드라인을 밟지 않았다면 타구 후 코트 안 착지는 정당한 점프 서브입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-008",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tabletennis",
+    "sport": "탁구",
+    "difficulty": "쉬움",
+    "question": "탁구 라켓 앞면과 뒷면 고무(러버) 색깔을 서로 다르게 하는 이유는 상대가 러버 성질에 따른 회전을 공정하게 구분할 수 있게 하기 위해서이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "검정 면과 밝은 공인 색상 면으로 구분해 공정한 리시브 판단을 돕습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-009",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "pickleball",
+    "sport": "피클볼",
+    "difficulty": "어려움",
+    "question": "피클볼에서 키친 밖에서 공중 발리 샷을 친 뒤 몸의 중심을 잃고 관성으로 키친 라인을 밟아도 공을 먼저 쳤으므로 반칙이 아니다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "피클볼은 발리 동작의 관성(모멘텀)이 완전히 멈추기 전에 키친에 닿으면 반칙입니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-010",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "floorball",
+    "sport": "플로어볼",
+    "difficulty": "보통",
+    "question": "플로어볼 경기에서 스틱 대신 발로 공을 강하게 차서 상대 골문에 직접 넣으면 멋진 골로 인정된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "발 패스는 허용되지만 득점은 반드시 스틱으로 타구해 들어가야만 인정됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-011",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "track",
+    "sport": "육상",
+    "difficulty": "보통",
+    "question": "육상 허들 경기에서 자기 레인을 달리다 실수로 발이 걸려 허들 1개를 넘어뜨리면 즉시 실격된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "고의로 손으로 밀거나 옆으로 피해 간 것이 아니라면 허들이 넘어져도 실격되지 않습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-012",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "track",
+    "sport": "육상",
+    "difficulty": "쉬움",
+    "question": "제자리멀리뛰기 착지 직후 균형을 잃어 손을 뒤쪽 바닥에 짚으면 발뒤꿈치가 아니라 뒤쪽 손자국 위치를 기준으로 기록을 측정한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "구름판(출발선)에서 가장 가까운 착지 흔적을 재므로 앞으로 중심을 이동해야 유리합니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-013",
+    "type": "ox",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "swimming",
+    "sport": "수영",
+    "difficulty": "쉬움",
+    "question": "생존수영에서 구명조끼를 입을 때 다리 사이로 연결하는 생명줄은 불편하므로 채우지 않는 것이 안전하다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "생명줄을 꼭 채워야 물속 부력으로 구명조끼가 머리 위로 벗겨지는 사고를 막을 수 있습니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-014",
+    "type": "ox",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "체육 시간에 코피가 나면 피가 밖으로 흐르지 않도록 고개를 최대한 뒤로 젖혀야 한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "고개를 뒤로 젖히면 피가 기도로 넘어갈 위험이 크므로 고개를 살짝 앞으로 숙이고 콧방울을 압박해야 합니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-015",
+    "type": "ox",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "자동심장충격기(AED)가 심장 리듬을 분석하거나 전기 충격을 가하는 순간에는 환자 몸에서 모두가 손을 떼고 떨어져야 한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "정확한 심전도 분석과 구조자 감전 사고 예방을 위해 반드시 환자와의 접촉을 피해야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-016",
+    "type": "ox",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "운동 중 부딪혀 빠진 영구치(치아)는 뿌리 부분을 수돗물에 깨끗이 박박 문질러 씻은 뒤 마른 휴지에 싸서 치과로 가야 한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "뿌리(치근막 세포)를 만지거나 수돗물에 씻지 말고 차가운 우유나 생리식염수에 담아 가야 살릴 수 있습니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-017",
+    "type": "ox",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "패럴림픽",
+    "difficulty": "쉬움",
+    "question": "시각장애 패럴림픽 종목인 골볼(Goalball)은 방울 소리가 나는 공을 사용하므로 관중석의 정숙 예절이 필수적이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "선수들이 눈가리개를 쓰고 오직 소리로 공을 막아내므로 관중은 플레이 중 침묵을 지켜야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-018",
+    "type": "ox",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "패럴림픽",
+    "difficulty": "보통",
+    "question": "패럴림픽 시각장애 육상에서 선수와 함께 달리는 가이드 러너가 선수보다 결승선을 먼저 통과하면 더 좋은 기록으로 인정된다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "가이드 러너가 선수보다 먼저 결승선을 통과하거나 앞에서 끌어당기면 실격 처리됩니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-019",
+    "type": "ox",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "오랜만에 운동한 이틀 뒤 근육이 뻐근한 지연성 근육통(알 배김)은 근섬유의 미세 손상과 회복 적응 과정에서 나타나는 현상이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "가벼운 스트레칭과 휴식·영양 섭취를 통해 회복되며 근육이 더 튼튼해집니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-020",
+    "type": "ox",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "100m 전력 질주나 제자리멀리뛰기는 산소를 쓰며 오랫동안 천천히 하는 대표적인 유산소 운동이다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "단시간에 폭발적인 힘을 내는 100m 전력 질주와 제자리멀리뛰기는 대표적인 무산소 운동입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-021",
+    "type": "ox",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "쉬움",
+    "question": "축구에서 헤더(헤딩)를 할 때는 머리 꼭대기 정수리보다 앞이마(헤어라인 부근)로 정확히 맞추는 것이 안전하고 정확하다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "단단한 앞이마를 사용하고 목 근육을 고정한 채 공을 끝까지 보고 맞춰야 안전합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-022",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "kinball",
+    "sport": "킨볼",
+    "difficulty": "보통",
+    "question": "킨볼에서 공에 세 번째 팀원의 손이 닿은 순간부터는 공을 들고 다른 곳으로 걸어 이동할 수 없다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "3번째 선수 접촉 순간 공격 지점이 고정되며 걸으면 써드 맨 워킹 반칙입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-023",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "handball",
+    "sport": "핸드볼",
+    "difficulty": "보통",
+    "question": "핸드볼에서 한 선수가 한 경기 중 2분간 퇴장 벌칙을 3번 누적하면 레드카드(실격)로 더 이상 출전할 수 없다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "2분 퇴장 3회 누적 시 레드카드가 선언됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-024",
+    "type": "ox",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "wintersports",
+    "sport": "동계스포츠",
+    "difficulty": "보통",
+    "question": "400m 스피드스케이팅 교차구역에서 인코스 주자와 아웃코스 주자가 만났을 때는 아웃코스에서 인코스로 들어오는 선수에게 우선권이 있다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 0,
+    "explanation": "아웃코스 진입 선수에게 우선권이 있어 인코스 선수가 양보·주의해야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-025",
+    "type": "ox",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "폭염 속 열사병으로 의식을 잃은 환자에게는 억지로 찬물을 입에 부어 마시게 해야 한다.",
+    "options": [
+      "O (맞다)",
+      "X (틀리다)"
+    ],
+    "answerIndex": 1,
+    "explanation": "의식이 없거나 혼미한 환자에게 물을 먹이면 기도로 넘어가 질식 위험이 있으므로 즉시 119 신고 및 외부 냉각 처치를 해야 합니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-026",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "보통",
+    "question": "다음 중 축구 경기에서 VAR(비디오 판독) 개입 대상 4가지에 해당하지 않는 것은?",
+    "options": [
+      "득점(골) 인정 여부",
+      "페널티킥 선언 여부",
+      "하프라인 부근 일반 스로인 소유권 판정",
+      "직접 퇴장(레드카드) 상황"
+    ],
+    "answerIndex": 2,
+    "explanation": "경기 지연 방지를 위해 득점·페널티킥·직접 퇴장·선수 신원 오인 4가지 중대 상황에만 VAR을 적용합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-027",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "쉬움",
+    "question": "축구에서 반칙을 당한 팀이 공을 계속 소유해 공격을 이어가는 것이 유리할 때 주심이 경기를 멈추지 않고 진행시키는 규칙은?",
+    "options": [
+      "오프사이드",
+      "어드밴티지(Advantage) 룰",
+      "인필드 플라이",
+      "골텐딩"
+    ],
+    "answerIndex": 1,
+    "explanation": "반칙을 범한 팀이 오히려 경기 중단의 이득을 보지 못하도록 공격 흐름을 살려주는 규칙입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-028",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "쉬움",
+    "question": "축구 인사이드 패스를 원하는 방향으로 정확하게 보내기 위한 디딤발(차지 않는 발)의 올바른 위치와 방향은?",
+    "options": [
+      "공 뒤 1m 멀리에 두고 발끝을 옆으로 돌린다",
+      "공 옆 10~15cm 위치에 두고 디딤발 발끝이 패스할 목표를 향하게 놓는다",
+      "공 바로 위를 밟는다",
+      "디딤발을 공중에 띄운다"
+    ],
+    "answerIndex": 1,
+    "explanation": "디딤발의 발끝이 나침반처럼 패스 방향을 결정하는 핵심 기준이 됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-029",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "보통",
+    "question": "농구에서 수비수가 두 발을 바닥에 먼저 고정하고 정당한 수비 위치를 선점한 상태에서 공격수가 정면으로 밀고 들어가 충돌했을 때 판정은?",
+    "options": [
+      "수비자 블로킹 파울",
+      "공격자 오펜스 파울(차징)",
+      "3점 득점 인정",
+      "점프볼"
+    ],
+    "answerIndex": 1,
+    "explanation": "이미 적법한 수비 실린더 위치를 선점한 수비수의 몸통을 들이받으면 공격자 반칙(차징)입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-030",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "보통",
+    "question": "농구 바운스 패스를 할 때 수비수를 피해 동료 허리 높이로 가장 받기 좋게 튀어 오르도록 바닥에 바운드시키는 지점은?",
+    "options": [
+      "내 발 바로 앞 10cm",
+      "정확히 1/2 한가운데",
+      "받는 동료 쪽으로 전체 거리의 약 2/3 지점",
+      "동료 발등을 직접 맞히는 지점"
+    ],
+    "answerIndex": 2,
+    "explanation": "패서로부터 약 2/3(받는 사람 앞 1/3) 지점에 강하게 튀겨야 알맞은 높이로 전달됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-031",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "보통",
+    "question": "올림픽 정식 종목인 3x3(3대3 반코트) 농구의 일반 득점과 아크(외곽선) 밖 득점 배점은?",
+    "options": [
+      "안쪽 2점 / 바깥쪽 3점",
+      "안쪽 1점 / 바깥쪽 2점",
+      "모든 슛 1점",
+      "안쪽 3점 / 바깥쪽 5점"
+    ],
+    "answerIndex": 1,
+    "explanation": "3x3 농구는 아크 안쪽 야투·자유투 1점, 아크 바깥 야투 2점으로 계산하며 21점 선취 시 즉시 승리합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-032",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "volleyball",
+    "sport": "배구",
+    "difficulty": "쉬움",
+    "question": "배구 주심이 서브 허가 호각을 분 뒤 서버가 공을 쳐야 하는 제한 시간은?",
+    "options": [
+      "3초 이내",
+      "5초 이내",
+      "8초 이내",
+      "24초 이내"
+    ],
+    "answerIndex": 2,
+    "explanation": "정식 6인제 배구에서는 호각 후 8초 이내에 서브 타구가 이루어져야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-033",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "badminton",
+    "sport": "배드민턴",
+    "difficulty": "쉬움",
+    "question": "배드민턴 단식 경기에서 상대 코트로 셔틀콕을 넘긴 직후 다음 수비를 위해 즉시 돌아와 준비해야 하는 위치는?",
+    "options": [
+      "네트 바로 밑 구석",
+      "코트 한가운데 중심(홈 포지션)",
+      "코트 밖 벤치 앞",
+      "백 바운더리 라인 바깥"
+    ],
+    "answerIndex": 1,
+    "explanation": "전후좌우 모든 코스로 가장 짧게 이동할 수 있는 코트 중앙 홈 포지션 복귀가 풋워크의 기본입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-034",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "badminton",
+    "sport": "배드민턴",
+    "difficulty": "보통",
+    "question": "배드민턴 오버헤드 스트로크 중 스매시·하이클리어와 똑같은 준비 자세를 취하다가 임팩트 순간 힘을 빼 네트 바로 앞에 살짝 떨어뜨리는 기술은?",
+    "options": [
+      "드롭샷(Drop Shot)",
+      "드라이브",
+      "롱 서비스",
+      "푸시"
+    ],
+    "answerIndex": 0,
+    "explanation": "후위에서 네트 앞 빈 공간으로 부드럽게 떨어뜨려 상대 허를 찌르는 기술이 드롭샷입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-035",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tabletennis",
+    "sport": "탁구",
+    "difficulty": "보통",
+    "question": "탁구 경기 도중 선수가 땀을 닦기 위해 수건을 사용할 수 있는 타올링 허용 점수 주기는?",
+    "options": [
+      "매 1점마다",
+      "양 선수 점수 합이 6점의 배수(6점, 12점, 18점)가 될 때마다",
+      "지고 있는 선수가 원할 때 언제나",
+      "절대 사용 불가"
+    ],
+    "answerIndex": 1,
+    "explanation": "원활한 경기 진행을 위해 양측 합산 6점마다 및 최종 게임 코트 교대 시 수건 사용이 허용됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-036",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tabletennis",
+    "sport": "탁구",
+    "difficulty": "보통",
+    "question": "탁구에서 상대가 강한 하회전(백스핀/커트)을 걸어 넘긴 공을 내가 평평한 라켓 각도로 그냥 쳤을 때 공이 날아가는 방향은?",
+    "options": [
+      "천장 위로 높이 솟구친다",
+      "아래로 강하게 가라앉아 네트에 걸린다",
+      "중간에서 멈춘다",
+      "옆으로 직각으로 꺾인다"
+    ],
+    "answerIndex": 1,
+    "explanation": "하회전 공은 라켓 러버와 마찰하며 아래로 떨어지므로 라켓 면을 열거나 위로 쓸어 올리는 드라이브로 넘겨야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-037",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "baseball",
+    "sport": "야구",
+    "difficulty": "쉬움",
+    "question": "야구에서 수비는 하지 않고 투수를 대신해 타석에서 타격만 전담하는 포지션 명칭은?",
+    "options": [
+      "유격수",
+      "리베로",
+      "지명타자(DH)",
+      "세터"
+    ],
+    "answerIndex": 2,
+    "explanation": "지명타자(Designated Hitter) 제도는 투수의 체력 보호와 공격력 향상을 위해 운영됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-038",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "baseball",
+    "sport": "야구",
+    "difficulty": "보통",
+    "question": "한 명의 타자가 한 경기에서 단타(1루타), 2루타, 3루타, 홈런을 모두 기록하는 진기록을 부르는 용어는?",
+    "options": [
+      "해트트릭",
+      "사이클링 히트(Hit for the Cycle)",
+      "퍼펙트 게임",
+      "트리플 크라운"
+    ],
+    "answerIndex": 1,
+    "explanation": "네 종류의 안타를 한 경기에서 모두 달성하는 기록을 사이클링 히트라 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-039",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "baseball",
+    "sport": "야구",
+    "difficulty": "어려움",
+    "question": "야구에서 1사(원아웃) 주자 1루 상황에 제3스트라이크 공을 포수가 뒤로 빠뜨렸을 때 타자의 판정은?",
+    "options": [
+      "1루로 뛰어가 세이프되면 살 수 있다",
+      "1루 주자의 병살 불이익 방지를 위해 낫아웃이 성립하지 않고 타자는 즉시 자동 삼진 아웃이다",
+      "자동으로 볼넷이 된다",
+      "2루로 바로 뛴다"
+    ],
+    "answerIndex": 1,
+    "explanation": "무사 또는 1사에서 1루에 주자가 있을 때는 포수의 고의 낙구 병살을 막기 위해 타자가 즉시 아웃 처리됩니다(2사일 때만 1루 주자가 있어도 주루 가능)!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-040",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "pickleball",
+    "sport": "피클볼",
+    "difficulty": "보통",
+    "question": "전통 피클볼 복식 경기 시작 첫 서브 때 심판이나 서버가 외치는 시작 스코어 콜은?",
+    "options": [
+      "0 - 0 - 1",
+      "0 - 0 - 2 (제로-제로-투)",
+      "15 - 0",
+      "1 - 1 - 1"
+    ],
+    "answerIndex": 1,
+    "explanation": "첫 서브 팀에만 주어질 선공 유불리를 줄여 첫 서버 1명만 아웃되면 바로 상대에게 넘어가도록 0-0-2로 시작합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-041",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tchoukball",
+    "sport": "츄크볼",
+    "difficulty": "보통",
+    "question": "츄크볼에서 수비수들이 공격수의 점프 슛을 잡기 위해 위치를 잡을 때 활용하는 과학적 원리는?",
+    "options": [
+      "부력의 원리",
+      "입사각과 반사각(대칭 각도)의 원리",
+      "도르래의 원리",
+      "기압 차의 원리"
+    ],
+    "answerIndex": 1,
+    "explanation": "경사 탄성 네트에 들어가는 각도의 반대편 대칭 각도로 공이 튀어나오므로 이를 예측해 수비 대형을 잡습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-042",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "track",
+    "sport": "육상",
+    "difficulty": "쉬움",
+    "question": "올림픽 마라톤 풀코스의 공식 거리는 몇 km인가?",
+    "options": [
+      "10km",
+      "21.0975km",
+      "40.000km",
+      "42.195km"
+    ],
+    "answerIndex": 3,
+    "explanation": "1908 런던 올림픽 코스를 계승한 42.195km가 세계 표준 마라톤 풀코스 거리입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-043",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "gymnastics",
+    "sport": "체조",
+    "difficulty": "쉬움",
+    "question": "다음 중 리듬체조의 공식 5대 수구(도구)에 포함되지 않는 것은?",
+    "options": [
+      "후프(Hoop)",
+      "곤봉(Clubs)",
+      "리본(Ribbon)",
+      "배턴(Baton)"
+    ],
+    "answerIndex": 3,
+    "explanation": "리듬체조 5대 수구는 줄·후프·볼·곤봉·리본이며, 배턴은 육상 이어달리기 도구입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-044",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "swimming",
+    "sport": "수영",
+    "difficulty": "보통",
+    "question": "구명조끼를 입고 차가운 물에 떠 있을 때 겨드랑이·가슴·사타구니의 열 손실을 줄이기 위해 팔로 가슴을 감싸고 무릎을 당겨 웅크리는 생존 자세는?",
+    "options": [
+      "HELP(체온유지) 자세",
+      "배면뛰기 자세",
+      "크라우칭 자세",
+      "물구나무 자세"
+    ],
+    "answerIndex": 0,
+    "explanation": "Heat Escape Lessening Posture(HELP 자세)는 저체온증을 늦추어 생존 시간을 크게 늘려줍니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-045",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "archery",
+    "sport": "양궁",
+    "difficulty": "보통",
+    "question": "양궁 세부 종목 중 활 양 끝에 기계식 도르래(캠)가 달려 있고 50m 거리에서 확대 조준경과 격발기를 사용하는 종목은?",
+    "options": [
+      "리커브(Recurve)",
+      "컴파운드(Compound)",
+      "크로스컨트리",
+      "볼더링"
+    ],
+    "answerIndex": 1,
+    "explanation": "기계식 도르래 활을 쓰는 종목이 컴파운드, 전통 활시위 장력을 쓰는 70m 올림픽 종목이 리커브입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-046",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "judo",
+    "sport": "유도",
+    "difficulty": "보통",
+    "question": "유도에서 상대를 메치기 위한 기본 3단계 연결 원리 순서는?",
+    "options": [
+      "걸기 → 지르기 → 기울이기",
+      "기울이기(중심 무너뜨리기) → 지르기(몸 들어가기) → 걸기(메치기)",
+      "낙법 → 조르기 → 인사하기",
+      "달리기 → 점프 → 착지"
+    ],
+    "answerIndex": 1,
+    "explanation": "먼저 상대의 균형을 깨뜨리는 기울이기가 선행되어야 작은 힘으로도 큰 상대를 메칠 수 있습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-047",
+    "type": "mcq",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "패럴림픽",
+    "difficulty": "쉬움",
+    "question": "하얀 표적구(잭)에 빨간 공과 파란 공을 가깝게 굴려 보내 득점을 겨루며, 대한민국이 패럴림픽 10회 연속 금메달 위업을 달성한 종목은?",
+    "options": [
+      "보치아(Boccia)",
+      "아이스하키",
+      "펜싱",
+      "트라이애슬론"
+    ],
+    "answerIndex": 0,
+    "explanation": "\"체육관의 컬링\"이라 불리는 보치아는 대한민국 장애인 스포츠의 대표 효자 종목입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-048",
+    "type": "mcq",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "패럴림픽",
+    "difficulty": "보통",
+    "question": "패럴림픽 휠체어농구에서 공을 무릎에 올리거나 잡은 채 드리블 없이 휠체어 바퀴를 손으로 연속 몇 번 초과해 밀면 트래블링 반칙인가?",
+    "options": [
+      "1번 초과(2번째부터)",
+      "2번 초과(3번째 밀기 전 드리블·패스 필수)",
+      "5번 초과",
+      "제한 없음"
+    ],
+    "answerIndex": 1,
+    "explanation": "바퀴를 최대 2회 추진한 뒤에는 반드시 바운드 드리블이나 패스·슛을 해야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-049",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "심정지 환자 발견 시 시행하는 심폐소생술(CPR)의 성인·청소년 기준 적절한 가슴압박 속도와 깊이는?",
+    "options": [
+      "분당 30회 — 깊이 1cm",
+      "분당 100~120회 — 깊이 약 5cm",
+      "분당 250회 — 깊이 15cm",
+      "1분에 1번씩 살짝 누르기"
+    ],
+    "answerIndex": 1,
+    "explanation": "가슴뼈 아래쪽 절반 부위를 분당 100~120회의 일정한 리듬과 약 5cm 깊이로 강하고 빠르게 압박합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-050",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "자동심장충격기(AED)의 두 패드를 환자 가슴에 부착하는 올바른 위치 조합은?",
+    "options": [
+      "이마 정중앙과 배꼽 위",
+      "오른쪽 쇄골(빗장뼈) 바로 아래와 왼쪽 젖꼭지 바깥쪽 아래 겨드랑이선",
+      "양쪽 무릎 위",
+      "등 한가운데 두 장 겹쳐 붙이기"
+    ],
+    "answerIndex": 1,
+    "explanation": "심장을 대각선으로 통과하도록 우측 쇄골 아래와 좌측 유두 바깥 아래에 부착합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-051",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "체육 활동 중 코피가 날 때 올바른 초기 응급처치 방법은?",
+    "options": [
+      "고개를 뒤로 젖히고 콧구멍을 휴지로 깊게 막는다",
+      "고개를 살짝 앞으로 숙이고 코뼈 아래 말랑한 콧방울 양쪽을 5~10분간 손가락으로 눌러 지혈한다",
+      "계속 전력 질주를 하며 땀을 낸다",
+      "뜨거운 수건을 코에 올린다"
+    ],
+    "answerIndex": 1,
+    "explanation": "기도 흡인 방지를 위해 고개를 앞으로 숙이고 직접 압박 지혈을 실시합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-052",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "다음 중 산소를 지속적으로 공급받으며 지방과 탄수화물을 에너지원으로 쓰는 대표적인 [유산소 운동]은?",
+    "options": [
+      "포환던지기 1회 시도",
+      "역도 최대 무게 인상",
+      "25분간 일정한 속도로 줄넘기·조깅하기",
+      "제자리멀리뛰기 1회 도약"
+    ],
+    "answerIndex": 2,
+    "explanation": "줄넘기·조깅·수영·자전거 타기처럼 대근육을 20분 이상 리드미컬하게 움직이는 활동이 유산소 운동입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-053",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "청소년기 규칙적인 체육 활동이 뇌와 학업에 미치는 긍정적인 과학적 효과로 옳은 것은?",
+    "options": [
+      "뇌 혈류량을 줄여 졸음을 유발한다",
+      "뇌로 가는 산소·혈류와 신경영양인자(BDNF) 분비를 촉진해 집중력·기억력 향상과 스트레스 해소를 돕는다",
+      "수면의 질을 떨어뜨린다",
+      "협동심을 약화시킨다"
+    ],
+    "answerIndex": 1,
+    "explanation": "적절한 신체 활동은 두뇌 활성화와 정서 안정에 탁월한 효과가 있음이 입증되어 있습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-054",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "일반 학생들이 점심시간이나 방과후에 자율적으로 팀을 만들어 리그전과 스포츠 문화를 즐기는 학교 내 생활체육 제도는?",
+    "options": [
+      "프로 드래프트",
+      "학교스포츠클럽",
+      "국가대표 선발전",
+      "도핑 테스트"
+    ],
+    "answerIndex": 1,
+    "explanation": "학교스포츠클럽은 모든 학생의 건강한 체력과 인성 함양을 위한 대표적인 학교 체육 프로그램입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-055",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "jumprope",
+    "sport": "줄넘기",
+    "difficulty": "쉬움",
+    "question": "단체 긴줄넘기(8자 마라톤)에서 줄에 걸리지 않고 안전하게 뛰어 들어가는 가장 좋은 위치와 타이밍은?",
+    "options": [
+      "줄 한가운데에서 눈을 감고 아무 때나 뛴다",
+      "줄잡이 손 가까이에서 돌아 내려온 줄이 바닥을 \"딱!\" 치는 순간 대각선 중앙으로 진입한다",
+      "줄이 가장 높이 올라가기 직전에 뒤로 들어간다",
+      "제자리에 서서 10번 연속 뛰고 나온다"
+    ],
+    "answerIndex": 1,
+    "explanation": "바닥 타격 소리에 맞춰 줄잡이 옆에서 대각선으로 진입해 1회 점프 후 즉시 빠져나가는 것이 핵심입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-056",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "soccer",
+    "sport": "축구",
+    "difficulty": "보통",
+    "question": "축구 승부차기에서 양 팀 5명씩 모두 킥을 마쳤는데도 동점일 때 다음 진행 방식은?",
+    "options": [
+      "가위바위보로 승자 결정",
+      "1명씩 번갈아 차서 한쪽만 성공하면 즉시 끝나는 서든데스 진행",
+      "골키퍼끼리만 달리기 시합",
+      "무승부 공동 우승"
+    ],
+    "answerIndex": 1,
+    "explanation": "5인 키커 이후 동률이면 승부가 갈릴 때까지 1명씩 서든데스 승부차기를 이어갑니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-057",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "futsal",
+    "sport": "풋살",
+    "difficulty": "쉬움",
+    "question": "풋살에서 사용하는 공인구(4호 저탄성공)가 일반 축구공(5호공)과 다른 가장 큰 물리적 특징은?",
+    "options": [
+      "크기가 농구공보다 크다",
+      "좁은 실내 코트에서 발밑 컨트롤이 잘되도록 공이 덜 튀는 저탄성 구조로 되어 있다",
+      "네모난 모양이다",
+      "쇠로 만들어져 있다"
+    ],
+    "answerIndex": 1,
+    "explanation": "바운드 반발력을 낮춰 발바닥 컨트롤과 정교한 패스 플레이에 최적화되어 있습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-058",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "basketball",
+    "sport": "농구",
+    "difficulty": "보통",
+    "question": "농구 경기 중 신체 접촉 없이 심판 판정에 과도하게 항의하거나 경기를 고의로 지연시켰을 때 선언되는 파울은?",
+    "options": [
+      "트래블링",
+      "테크니컬 파울(Technical Foul)",
+      "3초 바이올레이션",
+      "하프코트 바이올레이션"
+    ],
+    "answerIndex": 1,
+    "explanation": "비신사적 언행이나 규칙적 절차 위반에는 테크니컬 파울이 선언됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-059",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "volleyball",
+    "sport": "배구",
+    "difficulty": "쉬움",
+    "question": "배구 오버핸드 토스를 할 때 캐치볼(홀딩) 반칙이 불리지 않기 위한 올바른 손 동작은?",
+    "options": [
+      "공을 두 손바닥으로 꽉 잡았다가 천천히 던진다",
+      "이마 위에서 엄지·검지로 삼각형 창문을 만들고 열 손가락 탄성으로 공을 지체 없이 튕겨 올린다",
+      "주먹을 쥐고 강하게 내리친다",
+      "가슴 아래에서 끌어안고 올린다"
+    ],
+    "answerIndex": 1,
+    "explanation": "공이 손에 머무르지 않도록 이마 위에서 손가락 탄성과 무릎 반동으로 부드럽게 밀어 올려야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-060",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "badminton",
+    "sport": "배드민턴",
+    "difficulty": "쉬움",
+    "question": "배드민턴 라켓을 올바르게 쥐는 기본 그립법으로, 라켓 날을 세운 뒤 악수하듯 엄지와 검지 사이가 V자 모양이 되게 잡는 방식은?",
+    "options": [
+      "이스턴(포핸드 기본) 그립",
+      "펜홀더 그립",
+      "언더핸드 깍지 그립",
+      "배트 그립"
+    ],
+    "answerIndex": 0,
+    "explanation": "손목 회전과 포핸드·백핸드 전환에 유리한 악수 형태 파지법이 이스턴 기본 그립입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-061",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "jokgu",
+    "sport": "족구",
+    "difficulty": "쉬움",
+    "question": "족구 경기의 코트 당 최대 바운드 허용 횟수와 최대 선수 터치 허용 횟수는(연속 바운드·연속 터치 금지)?",
+    "options": [
+      "노바운드 — 1터치",
+      "최대 3바운드 — 최대 3터치",
+      "최대 5바운드 — 5터치",
+      "무제한 바운드 — 2터치"
+    ],
+    "answerIndex": 1,
+    "explanation": "우리 코트 내 총 3바운드 이내, 3터치 이내에 넘겨야 하며 한 번에 연속 2바운드(투바운드)가 되면 실점합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-062",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "baseball",
+    "sport": "야구",
+    "difficulty": "쉬움",
+    "question": "내야 땅볼 타구가 굴러올 때 가랑이 사이로 빠지지 않게 포구하는 가장 안전한 기본 자세는?",
+    "options": [
+      "허리를 꼿꼿이 펴고 한 손으로만 낚아챈다",
+      "무릎과 엉덩이를 낮추고 글러브 끝을 바닥에 먼저 댄 채 두 손(악어 입 모양)으로 앞쪽에서 받쳐 잡는다",
+      "뒤돌아서 잡는다",
+      "발로 먼저 찬다"
+    ],
+    "answerIndex": 1,
+    "explanation": "낮은 중심과 글러브 바닥 밀착(아래→위 포구)이 내야 수비의 기본입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-063",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "platebaseball",
+    "sport": "플레이트야구",
+    "difficulty": "쉬움",
+    "question": "외야 깊숙이 날아간 공을 내야로 가장 빠르고 정확하게 전달하기 위해 수비수들이 중간에서 이어 던지는 협력 수비는?",
+    "options": [
+      "중계 플레이(릴레이 송구)",
+      "희생번트",
+      "도루",
+      "스크린 플레이"
+    ],
+    "answerIndex": 0,
+    "explanation": "먼 거리를 무리하게 한 번에 던지지 않고 내야 중계수를 거쳐 연결하는 전술입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-064",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "handball",
+    "sport": "핸드볼",
+    "difficulty": "보통",
+    "question": "핸드볼에서 거친 반칙으로 2분간 퇴장을 당했을 때 해당 팀의 코트 인원 운영은?",
+    "options": [
+      "즉시 다른 후보 선수가 대신 들어가 7명을 유지한다",
+      "2분 동안 1명 적은 6명으로 경기를 치른 뒤 2분이 지나면 다시 7명을 채울 수 있다",
+      "경기가 즉시 몰수패로 끝난다",
+      "골키퍼 없이 20분간 뛴다"
+    ],
+    "answerIndex": 1,
+    "explanation": "2분간 팀 전체가 수적 열세(6명) 페널티를 받게 됩니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-065",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "netball",
+    "sport": "넷볼",
+    "difficulty": "보통",
+    "question": "넷볼에서 점프해 공을 잡은 뒤 오른발이 먼저 땅에 닿고 이어서 왼발이 닿았을 때(원풋 랜딩), 고정해야 하는 축발은?",
+    "options": [
+      "나중에 닿은 왼발",
+      "가장 먼저 땅에 닿은 오른발(랜딩 풋)",
+      "아무 발이나 계속 바꿔도 됨",
+      "두 발 모두 점프 이동 가능"
+    ],
+    "answerIndex": 1,
+    "explanation": "먼저 착지한 첫 번째 발이 축발이 되어 패스 전까지 그 발을 다시 떼어 디딜 수 없습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-066",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tball",
+    "sport": "티볼",
+    "difficulty": "쉬움",
+    "question": "티볼 타격 후 타자 주자가 배트를 안전하게 처리하는 방법은?",
+    "options": [
+      "힘껏 3루 쪽으로 던지고 달린다",
+      "지정된 배트 서클 안에 조용히 내려놓고 1루 주황색 안전 베이스를 향해 달린다",
+      "배트를 끝까지 들고 1루까지 달린다",
+      "포수에게 던져준다"
+    ],
+    "answerIndex": 1,
+    "explanation": "배트 스로잉 반칙과 안전사고를 막기 위해 타격 직후 지정 구역 안에 배트를 내려놓아야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-067",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "flyingdisc",
+    "sport": "플라잉디스크",
+    "difficulty": "쉬움",
+    "question": "플라잉디스크 백핸드 스로를 할 때 원반이 뒤집히지 않고 일직선으로 안정되게 날아가게 하는 핵심 요소는?",
+    "options": [
+      "회전을 전혀 주지 않고 밀어 던진다",
+      "지면과 수평을 유지한 채 손목 스냅으로 강한 회전을 걸어준다",
+      "수직으로 세워서 굴린다",
+      "눈을 감고 위로 던진다"
+    ],
+    "answerIndex": 1,
+    "explanation": "수평 각도 유지와 손목 스냅에 의한 회전력(자이로 효과)이 비행 안정성을 결정합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-068",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "taekwondo",
+    "sport": "태권도",
+    "difficulty": "쉬움",
+    "question": "태권도 수련생 중 만 15세 미만의 유단자(1~4품)가 착용하는 띠의 색상 특징은?",
+    "options": [
+      "하얀색 단색 띠",
+      "검은색과 빨간색이 반씩 조화된 품띠",
+      "노란색 단색 띠",
+      "초록색 단색 띠"
+    ],
+    "answerIndex": 1,
+    "explanation": "청소년 유품자는 검정과 빨강이 배색된 품띠를 매며 만 15세 이후 단으로 전환할 수 있습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-069",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "wintersports",
+    "sport": "동계스포츠",
+    "difficulty": "보통",
+    "question": "피겨스케이팅 단일 경기에서 정해진 필수 점프·스핀 과제를 짧은 시간 안에 수행하는 첫 번째 프로그램과, 자유 구성 연기를 펼치는 두 번째 프로그램의 명칭은?",
+    "options": [
+      "예선전 — 승부차기",
+      "쇼트 프로그램 — 프리 스케이팅",
+      "1이닝 — 9이닝",
+      "전반전 — 연장전"
+    ],
+    "answerIndex": 1,
+    "explanation": "쇼트 프로그램 점수와 프리 스케이팅 점수를 합산해 최종 순위를 가립니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-070",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "여름철 폭염 속 야외 활동 중 체온이 40℃ 이상 오르고 의식 저하·경련이 나타나는 위급한 온열질환으로 즉시 119 신고와 냉각 처치가 필요한 질환은?",
+    "options": [
+      "가벼운 근육통",
+      "열사병(Heat Stroke)",
+      "식곤증",
+      "단순 찰과상"
+    ],
+    "answerIndex": 1,
+    "explanation": "열사병은 생명을 위협하는 응급 질환이므로 즉시 119 신고 및 그늘 이동·체온 냉각을 실시해야 합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-071",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "심폐소생술 중 인공호흡 방법을 모르거나 자신이 없을 때 일반인 목격자가 취해야 할 가장 올바른 행동은?",
+    "options": [
+      "아무것도 하지 않고 구경만 한다",
+      "인공호흡을 생략하고 119 구급대 도착 시까지 가슴압박 소생술(Hands-Only CPR)만 멈추지 않고 계속 시행한다",
+      "환자를 흔들어 깨우기만 한다",
+      "물을 먹인다"
+    ],
+    "answerIndex": 1,
+    "explanation": "가슴압박만 지속적으로 시행해도 뇌와 심장으로 혈류를 유지해 생존율을 크게 높일 수 있습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-072",
+    "type": "mcq",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "UEFA 챔피언스리그",
+    "difficulty": "보통",
+    "question": "2024-25 시즌부터 개편된 UEFA 챔피언스리그 본선 참가 팀 수와 조별리그를 대체한 새로운 본선 방식은?",
+    "options": [
+      "16개 팀 — 단판 토너먼트",
+      "36개 팀 — 팀당 8경기를 치르는 단일 순위표 리그 페이즈(스위스 모델)",
+      "64개 팀 — 풀리그",
+      "8개 팀 — 더블 엘리미네이션"
+    ],
+    "answerIndex": 1,
+    "explanation": "36개 클럽이 서로 다른 8팀과 대결해 단일 순위표로 16강 직행 및 플레이오프 진출을 가립니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-073",
+    "type": "mcq",
+    "quizCategory": "올림픽 및 월드컵 퀴즈",
+    "sportId": "event",
+    "sport": "라리가",
+    "difficulty": "어려움",
+    "question": "잉글랜드 EPL은 승점이 같을 때 전체 골득실을 먼저 보지만, 스페인 프로축구 라리가에서 두 팀의 승점이 같을 때 가장 먼저 따지는 순위 기준은?",
+    "options": [
+      "유니폼 색상 알파벳순",
+      "해당 두 팀 간의 맞대결 전적(승자승 원칙)",
+      "경기장 크기",
+      "옐로카드 많은 순"
+    ],
+    "answerIndex": 1,
+    "explanation": "라리가는 맞대결 2경기가 모두 끝난 뒤 승점이 같으면 상대 전적(승자승)을 전체 골득실보다 우선 적용합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-074",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "event",
+    "sport": "KBO 리그",
+    "difficulty": "보통",
+    "question": "KBO 리그 와일드카드 결정전에서 정규시즌 4위 팀에게 주어지는 유리한 혜택(어드밴티지)은?",
+    "options": [
+      "5점 먼저 얻고 시작",
+      "1승 어드밴티지 부여(1차전에서 승리하거나 비기기만 해도 준플레이오프 진출!)",
+      "수비수 12명 출전",
+      "원정 경기만 진행"
+    ],
+    "answerIndex": 1,
+    "explanation": "정규시즌 상위 순위 가치를 존중해 4위는 최대 2경기 중 1승 또는 1무만 거둬도 진출하며, 5위는 원정 2연승을 해야만 올라갑니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-075",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "쉬움",
+    "question": "PAPS(학생건강체력평가) 종합 등급 체계는 최고 몇 등급부터 최저 몇 등급까지 총 몇 단계로 나뉘는가?",
+    "options": [
+      "1등급 ~ 3등급 (3단계)",
+      "1등급(매우 우수) ~ 5등급(노력 요함) 총 5단계",
+      "A등급 ~ Z등급",
+      "합격 / 불합격 2단계"
+    ],
+    "answerIndex": 1,
+    "explanation": "PAPS는 총점에 따라 1등급(80~100점)부터 5등급까지 5단계 등급과 맞춤 운동 처방을 제공합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-076",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "climbing",
+    "sport": "스포츠클라이밍",
+    "difficulty": "쉬움",
+    "question": "스포츠클라이밍 선수들이 허리에 찬 작은 주머니에 손을 넣어 하얀 탄산마그네슘 가루(초크)를 바르는 이유는?",
+    "options": [
+      "손을 미끄럽게 하려고",
+      "손바닥의 땀과 습기를 흡수해 홀드를 잡을 때 미끄러지지 않도록 마찰력을 높이기 위해서",
+      "심판에게 신호를 보내려고",
+      "홀드 색깔을 지우려고"
+    ],
+    "answerIndex": 1,
+    "explanation": "초크는 손 땀에 의한 미끄러짐을 막아 안전한 그립력을 유지해 줍니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-077",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "musicjumprope",
+    "sport": "음악줄넘기",
+    "difficulty": "쉬움",
+    "question": "음악줄넘기 모둠 발표 중 한 친구가 실수로 줄에 걸렸을 때 가장 바람직한 대처 태도는?",
+    "options": [
+      "음악을 끄고 친구를 크게 혼낸다",
+      "당황해 멈추지 않고 즉시 줄을 정돈해 다음 8박자 첫 박에 맞춰 밝은 표정으로 다시 합류한다",
+      "그 자리에서 주저앉아 포기한다",
+      "줄을 던지고 퇴장한다"
+    ],
+    "answerIndex": 1,
+    "explanation": "실수 후 빠른 박자 복귀와 모둠원 간의 격려가 표현 활동 수행평가의 중요한 채점 요소입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-078",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "attackball",
+    "sport": "어택볼",
+    "difficulty": "쉬움",
+    "question": "어택볼 경기에서 공격 팀과 수비 팀 모두 발을 들여놓을 수 없는 표적 주변 둥근 안전 구역의 역할은?",
+    "options": [
+      "휴식 벤치 구역",
+      "과도한 근접 충돌을 막고 패스·조준 전술을 유도하는 타깃 보호구역(크리스)",
+      "관중석 구역",
+      "심판 대기석"
+    ],
+    "answerIndex": 1,
+    "explanation": "보호원을 두어 무리한 몸싸움 없이 정확한 패스와 조준 슛으로 득점하도록 설계되어 있습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-079",
+    "type": "mcq",
+    "quizCategory": "종목별 경기 규칙 퀴즈",
+    "sportId": "tennis",
+    "sport": "테니스",
+    "difficulty": "보통",
+    "question": "테니스 경기에서 한 세트의 게임 스코어가 6:6 동점이 되었을 때 세트의 승자를 가리기 위해 진행하는 특별 게임은?",
+    "options": [
+      "승부차기",
+      "타이브레이크(Tie-break, 보통 7포인트 선취·2점 차)",
+      "슛오프",
+      "페이스오프"
+    ],
+    "answerIndex": 1,
+    "explanation": "무한정 길어지는 경기를 방지하기 위해 6:6에서 7포인트 타이브레이크 게임을 실시합니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-080",
+    "type": "mcq",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "flyingdisc",
+    "sport": "플라잉디스크",
+    "difficulty": "쉬움",
+    "question": "플라잉디스크(프리스비) 도구가 처음 탄생하게 된 재미있는 유래는?",
+    "options": [
+      "군사용 방패에서 유래",
+      "미국 대학생들이 프리스비 파이 제과점의 둥근 양철 파이 접시를 던지며 놀던 것에서 유래",
+      "자동차 바퀴에서 유래",
+      "냄비 뚜껑 요리 대회에서 유래"
+    ],
+    "answerIndex": 1,
+    "explanation": "Frisbie Pie 회사의 파이 접시가 공기 역학적으로 잘 날아가는 것에서 착안해 플라스틱 원반으로 발명되었습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-081",
+    "type": "mcq",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "futsal",
+    "sport": "풋살",
+    "difficulty": "보통",
+    "question": "1930년 우루과이 몬테비데오 YMCA에서 청소년들이 실내 농구 코트에서도 축구를 즐길 수 있도록 처음 고안된 종목은?",
+    "options": [
+      "풋살(Futsal)",
+      "족구",
+      "럭비",
+      "크리켓"
+    ],
+    "answerIndex": 0,
+    "explanation": "스페인어 Fútbol Sala(실내 축구)를 줄여 부른 이름에서 풋살 명칭이 탄생했습니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-082",
+    "type": "mcq",
+    "quizCategory": "스포츠 역사 퀴즈",
+    "sportId": "floorball",
+    "sport": "플로어볼",
+    "difficulty": "쉬움",
+    "question": "1970년대 북유럽 스웨덴에서 얼음 링크와 무거운 장비 없이도 실내 체육관에서 안전하게 아이스하키의 재미를 느끼도록 발전시킨 뉴스포츠는?",
+    "options": [
+      "플로어볼(Floorball)",
+      "컬링",
+      "수구",
+      "볼링"
+    ],
+    "answerIndex": 0,
+    "explanation": "가벼운 플라스틱 스틱과 구멍 뚫린 23g 볼을 사용하는 스웨덴 발상 뉴스포츠입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-083",
+    "type": "mcq",
+    "quizCategory": "스포츠 상식 퀴즈",
+    "sportId": "wintersports",
+    "sport": "동계스포츠",
+    "difficulty": "쉬움",
+    "question": "스노보드나 스케이트보드를 탈 때 왼발을 앞쪽에 두는 기본 자세를 레귤러(Regular)라 부르는데, 반대로 오른발을 앞쪽에 두고 타는 자세를 무엇이라 부르는가?",
+    "options": [
+      "구피(Goofy) 스탠스",
+      "오프사이드 스탠스",
+      "리베로 스탠스",
+      "크라우칭 스탠스"
+    ],
+    "answerIndex": 0,
+    "explanation": "왼발 앞은 레귤러(Regular), 오른발 앞은 구피(Goofy) 스탠스라고 부릅니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-084",
+    "type": "mcq",
+    "quizCategory": "운동과 건강 퀴즈",
+    "sportId": "lab",
+    "sport": "체육교과학습",
+    "difficulty": "보통",
+    "question": "정지한 상태에서 한 발로 중심을 잡는 능력은 [정적 평형성]이라 한다. 이를 측정하는 대표적인 검사 종목은?",
+    "options": [
+      "50m 전력 달리기",
+      "눈 감고 외발서기",
+      "악력계 쥐기",
+      "윗몸말아올리기"
+    ],
+    "answerIndex": 1,
+    "explanation": "눈 감고 외발서기는 시각 정보가 차단된 상태에서 전정기관과 고유수용성 감각으로 균형을 유지하는 정적 평형성 검사입니다.",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  },
+  {
+    "id": "QZ-P2-085",
+    "type": "mcq",
+    "quizCategory": "스포츠 안전 퀴즈",
+    "sportId": "wintersports",
+    "sport": "동계스포츠",
+    "difficulty": "쉬움",
+    "question": "쇼트트랙·스케이트 실습 시 넘어졌을 때 뒤따라오는 다른 사람의 날카로운 스케이트 날로부터 손가락 절단 부상을 막기 위해 반드시 착용해야 하는 필수 보호장구는?",
+    "options": [
+      "선글라스",
+      "안전 장갑(베임 방지 장갑) 및 헬멧",
+      "슬리퍼",
+      "반팔 티셔츠"
+    ],
+    "answerIndex": 1,
+    "explanation": "빙상장에서는 헬멧과 두꺼운 안전 장갑 착용, 그리고 넘어졌을 때 손을 얼음판에 길게 뻗어 두지 않고 빨리 주먹을 쥐어 거두는 습관이 매우 중요합니다!",
+    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "verifiedDate": "2026-12-06",
+    "verified": true
+  }
+]

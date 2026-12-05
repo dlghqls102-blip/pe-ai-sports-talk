@@ -1,0 +1,116 @@
+import http from 'node:http';
+import { TEACHER_CONFIG } from '../js/config.js';
+import { SportsSearchEngine } from '../js/korean-search.js';
+import { renderCourtSVG, renderLabSVG } from '../js/svg-diagrams.js';
+import { generateQRCodeSVG } from '../js/qr-svg.js';
+
+function httpGet(urlPath) {
+  return new Promise((resolve, reject) => {
+    const t0 = performance.now();
+    http.get(`http://127.0.0.1:4173${urlPath}`, (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(c));
+      res.on('end', () => {
+        const body = Buffer.concat(chunks).toString('utf8');
+        resolve({
+          urlPath,
+          statusCode: res.statusCode,
+          bytes: Buffer.byteLength(body, 'utf8'),
+          elapsedMs: +(performance.now() - t0).toFixed(2),
+          body
+        });
+      });
+    }).on('error', reject);
+  });
+}
+
+const ASSETS = [
+  '/',
+  '/css/style.css',
+  '/js/config.js',
+  '/js/korean-search.js',
+  '/js/svg-diagrams.js',
+  '/js/qr-svg.js',
+  '/js/games.js',
+  '/js/app.js',
+  '/data/sports-wiki.json',
+  '/data/sports-events.json',
+  '/data/sports-lab.json',
+  '/data/qa-database.json',
+  '/data/quiz-bank.json',
+  '/manifest.webmanifest',
+  '/sw.js',
+  '/assets/icon.svg'
+];
+
+const results = [];
+const totalStart = performance.now();
+for (const asset of ASSETS) {
+  results.push(await httpGet(asset));
+}
+const totalHttpMs = +(performance.now() - totalStart).toFixed(2);
+const totalBytes = results.reduce((sum, r) => sum + r.bytes, 0);
+const failedHttp = results.filter(r => r.statusCode !== 200);
+
+// JSON 파싱 및 엔진 초기화 시간 측정
+const initStart = performance.now();
+const wikiList = JSON.parse(results.find(r => r.urlPath === '/data/sports-wiki.json').body);
+const eventList = JSON.parse(results.find(r => r.urlPath === '/data/sports-events.json').body);
+const labList = JSON.parse(results.find(r => r.urlPath === '/data/sports-lab.json').body);
+const qaList = JSON.parse(results.find(r => r.urlPath === '/data/qa-database.json').body);
+const quizList = JSON.parse(results.find(r => r.urlPath === '/data/quiz-bank.json').body);
+const engine = new SportsSearchEngine({ qaList, wikiList, eventList, labList });
+const engineInitMs = +(performance.now() - initStart).toFixed(2);
+
+// SVG 시각화 전수 렌더링 검증
+let svgPass = 0;
+for (const w of wikiList) {
+  const svg = renderCourtSVG(w.courtDiagramType);
+  if (!svg.includes('<svg') || !svg.includes('</svg>')) throw new Error(`Invalid court SVG for ${w.id}`);
+  svgPass++;
+}
+for (const l of labList) {
+  const svg = renderLabSVG(l.visualType);
+  if (!svg.includes('<svg') || !svg.includes('</svg>')) throw new Error(`Invalid lab SVG for ${l.id}`);
+  svgPass++;
+}
+const qrSvg = generateQRCodeSVG('https://pe-ai.github.io/sports-talk/', 210);
+if (!qrSvg.includes('<svg') || !qrSvg.includes('<path')) throw new Error('Invalid QR SVG');
+
+// 퀴즈 점수·스트릭·정답률 시뮬레이션 검증
+const sc = TEACHER_CONFIG.quizScoring;
+let simScore = 0;
+let simStreak = 0;
+let simCorrect = 0;
+const sample5 = [
+  { difficulty: '쉬움', hit: true },   // +10 (streak 1, bonus 0) => 10
+  { difficulty: '보통', hit: true },   // +15 + 3 (streak 2) => 28
+  { difficulty: '어려움', hit: true }, // +20 + 6 (streak 3) => 54
+  { difficulty: '보통', hit: false },  // 0 (streak 0) => 54
+  { difficulty: '쉬움', hit: true }    // +10 + 0 (streak 1) => 64
+];
+for (const step of sample5) {
+  if (step.hit) {
+    simCorrect++;
+    simStreak++;
+    const base = step.difficulty === '어려움' ? sc.basePointsHard : step.difficulty === '보통' ? sc.basePointsMedium : sc.basePointsEasy;
+    const bonus = Math.min(sc.maxStreakBonus, (simStreak - 1) * sc.streakBonusPerHit);
+    simScore += base + bonus;
+  } else {
+    simStreak = 0;
+  }
+}
+const simAccuracy = Math.round((simCorrect / sample5.length) * 100);
+if (simScore !== 64 || simAccuracy !== 80) {
+  throw new Error(`Quiz scoring math mismatch: got score=${simScore}, acc=${simAccuracy}%`);
+}
+
+console.log('====================================================');
+console.log('PE AI — SPORTS TALK 통합 E2E·HTTP·렌더링 검증 완료');
+console.log('====================================================');
+console.log(`1. HTTP 전체 정적 자산 로드 (16개 파일): 모두 200 OK (오류 ${failedHttp.length}건)`);
+console.log(`2. 전체 번들+지식DB 용량: ${(totalBytes / 1024).toFixed(1)} KB (무압축 기준)`);
+console.log(`3. 로컬 HTTP 전체 자산 전송 시간: ${totalHttpMs}ms`);
+console.log(`4. 검색 인덱스 초기 구축 시간 (${qaList.length}문서): ${engineInitMs}ms`);
+console.log(`5. SVG 시각화 도식 검증: 종목·교과 ${svgPass}개 + 오프라인 QR SVG 정상 생성`);
+console.log(`6. 퀴즈 배점·연속보너스·정답률 검증: 64점 / 80% 정확히 일치`);

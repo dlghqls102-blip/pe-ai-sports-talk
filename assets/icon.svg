@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="40" fill="url(#bg)"/>
+  <circle cx="96" cy="84" r="42" fill="none" stroke="#ffffff" stroke-width="8"/>
+  <path d="M64 84 H128 M96 42 V126" stroke="#fde047" stroke-width="6" stroke-linecap="round"/>
+  <text x="96" y="158" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="900">PE AI</text>
+</svg>

@@ -1,0 +1,615 @@
+/**
+ * PE AI — SPORTS TALK 자체 한국어 스포츠 지식 검색 엔진
+ * - 외부 생성형 AI API 호출 0회 / 완전 무료 브라우저·노드 겸용 모듈
+ * - 기능: 개인정보·안전 필터링, 동의어/약칭 확장, 한국어 조사·어미 정규화,
+ *         자모 분해 오타 보정, 초성 검색, 종목별 문맥 구분, 의도 가중치 BM25+하이브리드 랭킹
+ */
+
+const CHOSUNG = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const JUNGSUNG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+const JONGSUNG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+
+// 1. 한국어 스포츠 동의어·약칭·오타 표준화 사전
+export const SYNONYM_MAP = [
+  [/옵사이드|오프사이트|업사이드|오프싸이드|옵싸이드|\b옵사\b|옵사걸리|옵사반칙/gi, '오프사이드'],
+  [/트레블링|트래블링|트레블링반칙|워킹반칙|워킹룰/gi, '트래블링'],
+  [/더블드리블|더블드리볼|두손드리블|양손드리블/gi, '더블 드리블'],
+  [/베드민턴|배드민턴|배드민튼|민턴/gi, '배드민턴'],
+  [/추크볼|츠크볼|축볼|츄크벌/gi, '츄크볼'],
+  [/픽클볼|피클벌|피클볼/gi, '피클볼'],
+  [/킨벌|옴니킨볼/gi, '킨볼'],
+  [/플로어하키|플로워볼/gi, '플로어볼'],
+  [/얼티밋프리스비|프리스비|플라잉디스크얼티밋/gi, '플라잉디스크'],
+  [/티벌|티볼야구/gi, '티볼'],
+  [/팝스|학생체력장|체력장|학생건강체력평가/gi, 'PAPS'],
+  [/셔틀런|왕복오레달리기|삑삑이달리기|오래달리기왕복/gi, '왕복오래달리기'],
+  [/워밍업|몸풀기|준비체조/gi, '준비운동'],
+  [/쿨다운|마무리운동|정리체조/gi, '정리운동'],
+  [/쌩쌩이|이중뛰기|더블언더/gi, '2단뛰기'],
+  [/챔스|유챔|챔피언스리그/gi, 'UEFA 챔피언스리그'],
+  [/이피엘|프리미어리그|\bepl\b/gi, 'epl 잉글랜드프리미어리그'],
+  [/크보|한국프로야구|\bkbo\b/gi, 'kbo리그 프로야구'],
+  [/크블|한국프로농구|\bkbl\b/gi, 'kbl 프로농구'],
+  [/브이리그|프로배구|v-?리그/gi, 'v리그 프로배구'],
+  [/\bsoccer\b|\bfootball\b/gi, '축구'],
+  [/\bfutsal\b/gi, '풋살'],
+  [/\bbasketball\b/gi, '농구'],
+  [/\bvolleyball\b/gi, '배구'],
+  [/\btable\s*tennis\b|\bpingpong\b|핑퐁/gi, '탁구'],
+  [/\bbaseball\b/gi, '야구'],
+  [/\bhandball\b/gi, '핸드볼'],
+  [/\bpickleball\b/gi, '피클볼'],
+  [/\btchoukball\b/gi, '츄크볼'],
+  [/\bkinball\b|\bkin-ball\b/gi, '킨볼'],
+  [/\bnetball\b/gi, '넷볼'],
+  [/\bswimming\b/gi, '수영'],
+  [/\barchery\b/gi, '양궁'],
+  [/\btaekwondo\b/gi, '태권도'],
+  [/\bjudo\b/gi, '유도'],
+  [/\bclimbing\b|암벽등반|클라이밍/gi, '스포츠클라이밍'],
+  [/\bcpr\b|심폐소생/gi, '심폐소생술 cpr'],
+  [/\baed\b|심장충격기|제세동기/gi, '자동심장충격기 aed'],
+  [/\bvar\b|바르판독|비디오판독/gi, 'var 비디오판독'],
+  [/쇼트트랙|컬링|스피드스케이팅|피겨스케이팅|알파인스키/gi, (m) => `${m} 동계스포츠`]
+];
+
+// 2. 종목 감지 사전 (종목 간 규칙 혼동 방지용)
+const SPORT_DETECTORS = [
+  { id: 'futsal', terms: ['풋살', '킥인', '픽소', '피보'] },
+  { id: 'soccer', terms: ['축구', '오프사이드', '스로인', '코너킥', '승부차기', '페널티킥', '옐로카드', '레드카드', '골키퍼백패스'] },
+  { id: 'netball', terms: ['넷볼', '골슈터', '골어택', '옵스트럭션', '오버서드'] },
+  { id: 'basketball', terms: ['농구', '트래블링', '더블드리블', '자유투', '레이업', '리바운드', '3점슛', '샷클락', '24초', '골텐딩', '픽앤롤', '박스아웃'] },
+  { id: 'volleyball', terms: ['배구', '리베로', '스파이크', '블로킹', '로테이션', '언더핸드', '오버네트'] },
+  { id: 'badminton', terms: ['배드민턴', '셔틀콕', '하이클리어', '헤어핀', '드롭샷'] },
+  { id: 'tabletennis', terms: ['탁구', '탁구대', '셰이크핸드', '펜홀더', '오픈서비스'] },
+  { id: 'jokgu', terms: ['족구', '안축차기'] },
+  { id: 'tball', terms: ['티볼', '배팅티', '더블베이스'] },
+  { id: 'platebaseball', terms: ['플레이트야구', '전원타격제'] },
+  { id: 'baseball', terms: ['야구', '스트라이크', '볼넷', '삼진', '인필드플라이', '유격수', '희생번트', '보크', '태그업', '포스아웃', '태그아웃'] },
+  { id: 'tchoukball', terms: ['츄크볼', '리바운드프레임'] },
+  { id: 'handball', terms: ['핸드볼', '7m스로', '골에어리어', '스카이슛'] },
+  { id: 'pickleball', terms: ['피클볼', '논발리존', '키친', '딩크샷', '투바운드룰', '패들'] },
+  { id: 'kinball', terms: ['킨볼', '옴니킨'] },
+  { id: 'floorball', terms: ['플로어볼', '하이스틱', '페이스오프'] },
+  { id: 'flyingdisc', terms: ['플라잉디스크', '얼티밋', '스톨카운트', '팬케이크캐치', '스피릿오브더게임'] },
+  { id: 'attackball', terms: ['어택볼'] },
+  { id: 'track', terms: ['육상', '100m', '이어달리기', '계주', '배턴', '테이크오버존', '크라우칭스타트', '토르소', '높이뛰기', '멀리뛰기', '포환'] },
+  { id: 'gymnastics', terms: ['체조', '매트운동', '앞구르기', '뒤구르기', '뜀틀', '옆돌기', '물구나무서기'] },
+  { id: 'musicjumprope', terms: ['음악줄넘기'] },
+  { id: 'jumprope', terms: ['줄넘기', '2단뛰기', '8자마라톤'] },
+  { id: 'swimming', terms: ['수영', '자유형', '배영', '평영', '접영', '개인혼영', '혼계영', '생존수영', '잎새뜨기', '잠영'] },
+  { id: 'tennis', terms: ['테니스', '그랜드슬램', '윔블던', '타이브레이크', '더블폴트'] },
+  { id: 'archery', terms: ['양궁', '리커브', '컴파운드', '엑스텐', '슛오프', '화살'] },
+  { id: 'taekwondo', terms: ['태권도', '품새', '겨루기', '전자호구', '돌려차기'] },
+  { id: 'judo', terms: ['유도', '업어치기', '낙법', '한판', '절반', '지도반칙'] },
+  { id: 'climbing', terms: ['스포츠클라이밍', '클라이밍', '볼더링', '홀드', '삼지점'] },
+  { id: 'wintersports', terms: ['동계스포츠', '쇼트트랙', '컬링', '피겨', '스피드스케이팅', '스키', '스노보드', '스위핑'] }
+];
+
+// 질문 종결어·불용어 (검색 핵심어가 아닌 일반 의문 표현)
+const STOPWORDS = new Set([
+  '뭐야', '뭔가요', '무엇인가요', '무엇이야', '뭐임', '뭔지', '알려줘', '알려주세요', '설명해줘',
+  '설명해주세요', '가르쳐줘', '어떻게', '하는거야', '하는법', '하는지', '해줘', '있어', '있나요',
+  '얼마나', '어떤', '무슨', '대한', '대해', '에서', '에게', '으로', '이랑', '하고', '그리고',
+  '정말', '진짜', '제일', '가장', '우리', '학교', '체육', '시간', '시간에', '수업', '스포츠', '운동', '경기'
+]);
+
+// 미등록 종목/도메인 외 주제 명시적 감지기 (억지 유사 매칭 원천 차단!)
+const KNOWN_UNREGISTERED_TOPICS = [
+  '크리켓', '수구', '럭비', '미식축구', '아이스하키오프사이드',
+  '골프핸디캡', '당구', '볼링스트라이크점수', '복싱', '레슬링', '펜싱에페', '조정', '카누',
+  '승마', '근대5종', '트라이애슬론', '스쿼시', '라크로스', '비트코인', '주식', '급식', '날씨',
+  '수학공식', '영어단어', '코딩숙제', '게임추천', '롤티어', '발로란트'
+];
+
+// 한글 조사/어미 제거
+const JOSA_SUFFIX_RE = /(으로부터|로부터|이라서|이라는|이란게|이라는게|에서는|에게는|이라도|인가요|인지요|일까요|할까요|하나요|되나요| 뭔가요|가뭐야|이뭐야|은뭐야|는뭐야|란뭐야|이란|에서|에게|으로|까지|부터|보다|처럼|만큼|이랑|하고|이나|거나|은|는|이|가|을|를|의|에|로|와|과|도|만|란)$/u;
+
+export function decomposeHangul(str) {
+  let out = '';
+  for (const ch of str) {
+    const code = ch.charCodeAt(0);
+    if (code >= 0xAC00 && code <= 0xD7A3) {
+      const offset = code - 0xAC00;
+      const cho = Math.floor(offset / 588);
+      const jung = Math.floor((offset % 588) / 28);
+      const jong = offset % 28;
+      out += CHOSUNG[cho] + JUNGSUNG[jung] + JONGSUNG[jong];
+    } else {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+export function extractChosung(str) {
+  let out = '';
+  for (const ch of str) {
+    const code = ch.charCodeAt(0);
+    if (code >= 0xAC00 && code <= 0xD7A3) {
+      out += CHOSUNG[Math.floor((code - 0xAC00) / 588)];
+    } else if (/[ㄱ-ㅎ]/.test(ch)) {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+export function isChosungOnly(str) {
+  const cleaned = str.replace(/\s+/g, '');
+  return cleaned.length >= 2 && /^[ㄱ-ㅎ]+$/.test(cleaned);
+}
+
+// 빠른 편집 거리 계산 (오타 보정용)
+export function editDistance(a, b) {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  if (Math.abs(a.length - b.length) > 4) return 99;
+
+  const prev = new Array(b.length + 1);
+  const curr = new Array(b.length + 1);
+  for (let j = 0; j <= b.length; j++) prev[j] = j;
+
+  for (let i = 1; i <= a.length; i++) {
+    curr[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+    }
+    for (let j = 0; j <= b.length; j++) prev[j] = curr[j];
+  }
+  return prev[b.length];
+}
+
+export function jamoSimilarity(wordA, wordB) {
+  const ja = decomposeHangul(wordA);
+  const jb = decomposeHangul(wordB);
+  const maxLen = Math.max(ja.length, jb.length);
+  if (maxLen === 0) return 1;
+  const dist = editDistance(ja, jb);
+  return Math.max(0, 1 - dist / maxLen);
+}
+
+// 3. 학생 안전 및 개인정보 보호 최우선 필터 (Section 9 필수 조건)
+export function checkSafetyAndPrivacy(rawInput) {
+  const text = (rawInput || '').trim();
+  if (!text) return null;
+
+  // (1) 개인정보 패턴(휴대폰번호, 주민등록번호, 이메일, 상세 주소/실명 노출)
+  const phoneRe = /01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/;
+  const rrnRe = /\d{6}[-\s]?[1-4]\d{6}/;
+  const emailRe = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
+  if (phoneRe.test(text) || rrnRe.test(text) || emailRe.test(text)) {
+    return {
+      type: 'privacy_warning',
+      title: '개인정보 보호 안전 안내',
+      message: 'PE AI — SPORTS TALK는 학생 여러분의 안전을 위해 **실명, 전화번호, 주민등록번호, 이메일, 집 주소 등 개인정보를 입력받거나 외부로 전송하지 않습니다.**\n개인정보를 지우고 궁금한 스포츠 질문만 다시 입력해 주세요!'
+    };
+  }
+
+  // (2) 스포츠 도박·베팅 차단
+  if (/스포츠\s*토토|사설\s*토토|배팅|베팅|배당률|픽스터|불법\s*도박|승부\s*예측\s*돈|정배|역배/i.test(text)) {
+    return {
+      type: 'gambling_block',
+      title: '스포츠 윤리 안내 — 도박 관련 기능 제공 불가',
+      message: 'PE AI는 중학생 교육용 플랫폼으로 **스포츠 도박, 베팅, 배당률 관련 정보를 일절 제공하지 않습니다.**\n불법 스포츠 도박은 청소년에게 심각한 피해를 주는 범죄 행위이며, 스포츠는 건강한 참여와 순수한 응원으로 즐길 때 가장 가치 있습니다.'
+    };
+  }
+
+  // (3) 비속어·욕설 감지 시 차분한 교육적 안내
+  if (/시발|씨발|병신|개새끼|존나|지랄|꺼져|닥쳐|ㅅㅂ|ㅂㅅ|ㅈㄴ/.test(text)) {
+    return {
+      type: 'etiquette_notice',
+      title: '바른 언어 사용 안내 (스포츠맨십)',
+      message: '코트 위에서 상대를 존중하듯 대화창에서도 고운 말을 사용해 주세요! 궁금한 스포츠 종목이나 규칙을 바른 표현으로 질문하면 정확하고 빠르게 알려드릴게요.'
+    };
+  }
+
+  // (4) 극단적인 체중 감량·위험한 운동 방법 차단
+  if (/굶어서|단식\s*다이어트|살\s*빼는\s*약|식욕\s*억제제|구토\s*다이어트|하루\s*만에\s*\d+kg|탈수\s*감량|이뇨제|사우나\s*감량/i.test(text)) {
+    return {
+      type: 'health_safety',
+      title: '청소년 건강 안전 안내 — 극단적 감량 주의',
+      message: '성장기 중학생에게 **무작정 굶기(단식), 수분 섭취 제한, 검증되지 않은 약물 복용 등 극단적인 체중 감량은 성장 저해, 빈혈, 근육 손실 등 심각한 건강 위험**을 초래하므로 절대 권장하지 않습니다.\n\n• **안전한 건강 관리법**: 하루 세 끼 균형 잡힌 식사 + 주 3~5회 즐거운 유산소·맨몸 운동(줄넘기, 빠르게 걷기, 배드민턴 등) + 하루 7~8시간 충분한 수면을 실천하고, 필요시 학교 보건선생님이나 전문의와 상담하세요.'
+    };
+  }
+
+  // (5) 급성 부상·심한 통증 상담 시 일반 응급처치 + 전문가 진료 권고 (의료 진단 대체 금지)
+  if (/뼈가?\s*부러|골절|머리를?\s*부딪|뇌진탕|피가?\s*많이|기절|호흡\s*곤란|숨이\s*안|발목\s*삐었|접질렸|인대\s*늘어|어깨\s*빠졌|탈구|무릎이?\s*너무\s*아파/i.test(text)) {
+    return {
+      type: 'injury_guidance',
+      title: '부상 발생 시 안전 응급안내 및 전문가 진료 권고',
+      message: '현재 통증이나 부상이 있다면 **즉시 모든 운동을 멈추고 혼자 참거나 무리하게 움직이지 마세요!**\n\n• **학교 내 발생 시**: 즉시 체육 선생님께 알리고 **학교 보건실(보건선생님)**을 방문하세요.\n• **급성 염좌(접질림)·타박상 초기 일반 원칙(R.I.C.E.)**: 안정(Rest) → 수건 감싼 얼음 냉찜질(Ice, 15~20분, 뜨거운 찜질 금지) → 가벼운 압박(Compression) → 심장보다 높게 올리기(Elevation).\n• **주의**: 머리 충격 후 어지럼증, 심한 부종, 관절 변형이나 지속 통증은 웹 검색으로 자가 진단하지 말고 반드시 **보호자와 함께 병원(정형외과·응급의료기관) 전문의의 정확한 진료**를 받아야 합니다.'
+    };
+  }
+
+  return null;
+}
+
+// 4. 질문 정규화 및 핵심 키워드 추출
+export function normalizeQuery(rawInput) {
+  let text = (rawInput || '').trim();
+
+  // 동의어·오타 사전 치환 후 소문자 통일 (EPL, PAPS, KBO, V-리그 보존!)
+  for (const [pattern, replacement] of SYNONYM_MAP) {
+    text = text.replace(pattern, replacement);
+  }
+  text = text.toLowerCase();
+
+  // 구두점 정리 (한글, 영문, 숫자, 초성 유지)
+  text = text.replace(/[^가-힣ㄱ-ㅎa-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+
+  // 질문 의도(Intent) 감지
+  const intents = {
+    playerCount: /몇\s*명|인원|몇\s*대\s*몇|출전\s*수/.test(text),
+    comparison: /차이|다른\s*점|비교|달라|구분|\bvs\b/.test(text),
+    reasonWhy: /왜|이유|목적|효과|필요/.test(text),
+    howToSkill: /잘하는|요령|꿀팁|기술|전술|연습|방법|어떻게\s*해|던지는\s*법|치는\s*법/.test(text),
+    rulesFouls: /반칙|파울|규칙|룰|바이올레이션|실격|감점|아웃|인플레이|몇\s*점|승점|계산|경계선|걸치면/.test(text),
+    pointScoring: /몇\s*점|승점|득점|점수\s*계산|경계선|걸치면|물림선/.test(text),
+    history: /역사|유래|기원|창시자|누가\s*만들|언제\s*시작/.test(text),
+    courtEquip: /규격|크기|높이|길이|장비|준비물|코트\s*크기|골대|네트\s*높이/.test(text),
+    safety: /안전|부상\s*예방|주의\s*사항|조심/.test(text)
+  };
+
+  // 공백 제거 버전에서 종목 컨텍스트 추출
+  const noSpace = text.replace(/\s+/g, '');
+  const detectedSports = [];
+  for (const sd of SPORT_DETECTORS) {
+    if (sd.terms.some(t => noSpace.includes(t.toLowerCase()))) {
+      detectedSports.push(sd.id);
+    }
+  }
+
+  // 토큰화 및 한국어 조사/어미 제거
+  const rawTokens = text.split(' ').filter(Boolean);
+  const tokens = [];
+  for (const tok of rawTokens) {
+    const stripped = tok.replace(JOSA_SUFFIX_RE, '') || tok;
+    if (stripped.length >= 1 && !STOPWORDS.has(stripped) && !STOPWORDS.has(tok)) {
+      tokens.push(stripped);
+    }
+  }
+
+  return {
+    original: rawInput,
+    normalizedText: text,
+    noSpace,
+    tokens: [...new Set(tokens)],
+    chosung: extractChosung(noSpace),
+    isChosungQuery: isChosungOnly(rawInput),
+    detectedSports,
+    intents
+  };
+}
+
+// 5. 검색 인덱스 클래스
+export class SportsSearchEngine {
+  constructor({ qaList = [], wikiList = [], eventList = [], labList = [], minScore = 22 } = {}) {
+    this.minScore = minScore;
+    this.setData({ qaList, wikiList, eventList, labList });
+  }
+
+  setData({ qaList = [], wikiList = [], eventList = [], labList = [] }) {
+    // 검증된(verified === true) 데이터만 학생 검색에 노출 (Section 5 필수 규칙)
+    this.qaList = qaList.filter(item => item.verified !== false);
+    this.wikiList = wikiList;
+    this.eventList = eventList;
+    this.labList = labList;
+
+    // 전체 코퍼스 어휘 집합 구축 (미등록 주제 판별 및 오타 보정용)
+    this.vocabulary = new Set();
+    this.indexedDocs = this.qaList.map(doc => {
+      const qNorm = normalizeQuery(doc.question);
+      const altJoined = (doc.altQuestions || []).join(' ');
+      const kwJoined = (doc.keywords || []).join(' ');
+      const fullSearchText = `${doc.sport} ${doc.question} ${altJoined} ${kwJoined} ${doc.shortAnswer} ${doc.detailAnswer}`.toLowerCase();
+      const fullNoSpace = fullSearchText.replace(/[^가-힣a-z0-9]/g, '');
+      const titleNoSpace = `${doc.sport}${doc.question}${altJoined}${kwJoined}`.toLowerCase().replace(/[^가-힣a-z0-9]/g, '');
+      const chosungTitle = extractChosung(titleNoSpace);
+
+      const docTokens = [
+        doc.sport.toLowerCase(),
+        ...qNorm.tokens,
+        ...(doc.keywords || []).map(k => k.toLowerCase().replace(/\s+/g, ''))
+      ].filter(w => w.length >= 2);
+
+      for (const w of docTokens) this.vocabulary.add(w);
+
+      return {
+        doc,
+        qLower: doc.question.toLowerCase(),
+        qNoSpace: doc.question.toLowerCase().replace(/[^가-힣a-z0-9]/g, ''),
+        altNoSpaceList: (doc.altQuestions || []).map(a => a.toLowerCase().replace(/[^가-힣a-z0-9]/g, '')),
+        kwSet: new Set((doc.keywords || []).map(k => k.toLowerCase().replace(/\s+/g, ''))),
+        docTokens,
+        titleNoSpace,
+        fullNoSpace,
+        chosungTitle
+      };
+    });
+
+    this.vocabArray = [...this.vocabulary];
+  }
+
+  // 오타 토큰을 가장 가까운 코퍼스 어휘로 보정
+  correctTokenTypo(token) {
+    // 이미 코퍼스 본문에 그대로 존재하는 단어면 절대 다른 단어로 변형하지 않음!
+    if (token.length < 2 || this.vocabulary.has(token) || this.indexedDocs.some(d => d.fullNoSpace.includes(token))) {
+      return { corrected: token, similarity: 1.0, wasCorrected: false };
+    }
+    // 부분 문자열로 이미 코퍼스 핵심어에 포함되는 경우
+    for (const v of this.vocabArray) {
+      if (v.length >= 3 && (v.includes(token) || token.includes(v)) && Math.abs(v.length - token.length) <= 2) {
+        return { corrected: v, similarity: 0.92, wasCorrected: v !== token };
+      }
+    }
+    let bestWord = token;
+    let bestSim = 0;
+    for (const v of this.vocabArray) {
+      if (Math.abs(v.length - token.length) > 2) continue;
+      const sim = jamoSimilarity(token, v);
+      if (sim > bestSim) {
+        bestSim = sim;
+        bestWord = v;
+      }
+    }
+    if (bestSim >= 0.74) {
+      return { corrected: bestWord, similarity: bestSim, wasCorrected: true };
+    }
+    return { corrected: token, similarity: 0, wasCorrected: false };
+  }
+
+  search(rawInput, { limit = 5 } = {}) {
+    const startTime = performance.now();
+
+    // Step 1: 안전 및 개인정보 보호 최우선 검사
+    const safetyAlert = checkSafetyAndPrivacy(rawInput);
+    if (safetyAlert) {
+      return {
+        status: 'safety_blocked',
+        elapsedMs: +(performance.now() - startTime).toFixed(2),
+        safetyAlert,
+        queryInfo: { original: rawInput, keywords: [] },
+        bestMatch: null,
+        relatedMatches: [],
+        wikiShortcut: null
+      };
+    }
+
+    const q = normalizeQuery(rawInput);
+    if (!q.noSpace && !q.isChosungQuery) {
+      return {
+        status: 'empty',
+        elapsedMs: +(performance.now() - startTime).toFixed(2),
+        queryInfo: q,
+        bestMatch: null,
+        relatedMatches: [],
+        wikiShortcut: null
+      };
+    }
+
+    // Step 2: 명백한 미등록 타 도메인·미지원 종목 감지 (아시안게임 고유종목 소개 질문인 카바디/세팍타크로는 예외 확인)
+    for (const unreg of KNOWN_UNREGISTERED_TOPICS) {
+      if (q.noSpace.includes(unreg)) {
+        // 단, 아시안게임 문맥에서 세팍타크로·카바디를 묻는 경우는 허용하되 단독 세부규칙 질문이면 미등록 안내
+        const elapsedMs = +(performance.now() - startTime).toFixed(2);
+        return {
+          status: 'not_found',
+          elapsedMs,
+          queryInfo: { ...q, correctedTokens: q.tokens },
+          bestMatch: null,
+          relatedMatches: this.getFallbackSuggestions(q),
+          wikiShortcut: null
+        };
+      }
+    }
+
+    // Step 3: 토큰 오타 보정 + 무띄어쓰기 복합문 분해(Decompounding)
+    const expandedRawTokens = [];
+    for (const t of q.tokens) {
+      if (t.length >= 6 && !this.vocabulary.has(t)) {
+        // 띄어쓰기 없이 길게 붙여 쓴 문장에서 코퍼스 핵심 어휘 추출
+        const subHits = this.vocabArray
+          .filter(v => v.length >= 2 && t.includes(v) && !STOPWORDS.has(v))
+          .sort((a, b) => b.length - a.length)
+          .slice(0, 6);
+        if (subHits.length >= 2) {
+          expandedRawTokens.push(...subHits);
+          continue;
+        }
+      }
+      expandedRawTokens.push(t);
+    }
+
+    const tokenAnalysis = [...new Set(expandedRawTokens)].map(t => ({ raw: t, ...this.correctTokenTypo(t) }));
+    const effectiveTokens = tokenAnalysis.map(t => t.corrected);
+    const correctedNoSpace = effectiveTokens.join('');
+
+    // 오타 보정 후 종목 재감지 보강
+    for (const sd of SPORT_DETECTORS) {
+      if (!q.detectedSports.includes(sd.id) && sd.terms.some(t => correctedNoSpace.includes(t.toLowerCase()))) {
+        q.detectedSports.push(sd.id);
+      }
+    }
+
+    // 미등록 핵심어 체크: 의미 토큰이 1개 이상 있는데 모든 토큰이 코퍼스 어휘 및 문서 본문 어디에도 전혀 매칭되지 않을 때
+    if (!q.isChosungQuery && effectiveTokens.length > 0) {
+      const anyKnown = effectiveTokens.some(tok =>
+        tok.length >= 2 && this.indexedDocs.some(d => d.fullNoSpace.includes(tok))
+      );
+      if (!anyKnown) {
+        return {
+          status: 'not_found',
+          elapsedMs: +(performance.now() - startTime).toFixed(2),
+          queryInfo: { ...q, correctedTokens: effectiveTokens, tokenAnalysis },
+          bestMatch: null,
+          relatedMatches: this.getFallbackSuggestions(q),
+          wikiShortcut: null
+        };
+      }
+    }
+
+    // Step 4: 모든 검증 문서 스코어링
+    const scored = [];
+    for (const item of this.indexedDocs) {
+      let score = 0;
+      const { doc } = item;
+
+      // (A) 초성 전용 검색 (예: ㅇㅍㅅㅇㄷ, ㅍㅋㅂ, ㅊㅋㅂ)
+      if (q.isChosungQuery && q.chosung.length >= 2) {
+        if (item.chosungTitle.includes(q.chosung)) {
+          score += 65;
+        }
+      }
+
+      // (B) 대표 질문 / 유사 질문 완전·부분 일치
+      if (q.noSpace.length >= 3) {
+        if (item.qNoSpace === q.noSpace || item.altNoSpaceList.includes(q.noSpace)) {
+          score += 95;
+        } else if (item.qNoSpace.includes(q.noSpace) || item.altNoSpaceList.some(a => a.includes(q.noSpace))) {
+          score += 55;
+        } else if (q.noSpace.length >= 5 && item.titleNoSpace.includes(q.noSpace)) {
+          score += 45;
+        }
+      }
+
+      // (C) 토큰별 가중치 매칭 (키워드 > 제목/유사질문 > 본문)
+      let matchedTokenCount = 0;
+      for (let i = 0; i < effectiveTokens.length; i++) {
+        const tok = effectiveTokens[i];
+        const typoPenalty = tokenAnalysis[i].wasCorrected ? 0.88 : 1.0;
+        if (tok.length < 2 && !/^\d+$/.test(tok)) continue;
+
+        let tokScore = 0;
+        if (item.kwSet.has(tok)) {
+          tokScore = 26;
+        } else if (item.titleNoSpace.includes(tok)) {
+          tokScore = 20;
+        } else if (item.fullNoSpace.includes(tok)) {
+          tokScore = 9;
+        }
+
+        if (tokScore > 0) {
+          matchedTokenCount++;
+          score += tokScore * typoPenalty;
+        }
+      }
+
+      // 다중 키워드 동시 적중 시 시너지 보너스
+      if (matchedTokenCount >= 2) {
+        score += matchedTokenCount * 8;
+      }
+
+      // (D) 종목 문맥 구분 (타 종목 규칙 혼동 완벽 방지!)
+      if (q.detectedSports.length === 1) {
+        const targetSport = q.detectedSports[0];
+        if (doc.sportId === targetSport) {
+          score += 28;
+        } else if (doc.sportId !== 'lab' && doc.sportId !== 'event') {
+          score -= 32; // 다른 스포츠 종목 패널티!
+        }
+      } else if (q.detectedSports.length >= 2) {
+        // 두 종목 비교 질문 (예: 츄크볼과 핸드볼의 차이)
+        const bothMentioned = q.detectedSports.every(spId => {
+          const spObj = SPORT_DETECTORS.find(s => s.id === spId);
+          return spObj && spObj.terms.some(t => item.titleNoSpace.includes(t));
+        });
+        if (bothMentioned) score += 48;
+        else if (q.detectedSports.includes(doc.sportId)) score += 14;
+      }
+
+      // (E) 질문 의도(Intent) 정렬 보너스
+      if (score > 8) {
+        if (q.intents.playerCount && /몇\s*명|출전\s*인원|인원/.test(doc.question + doc.shortAnswer)) score += 24;
+        if (q.intents.comparison && /차이|비교|달라|어떻게\s*달라/.test(doc.question)) score += 26;
+        if (q.intents.reasonWhy && /왜|이유|효과/.test(doc.question + doc.shortAnswer)) score += 16;
+        if (q.intents.howToSkill && (doc.category === '운동 기술 및 전술' || /요령|기술|방법/.test(doc.question))) score += 18;
+        if (q.intents.rulesFouls && (doc.category === '스포츠 종목별 규칙' && /반칙|파울|규칙/.test(doc.question + doc.shortAnswer))) score += 14;
+        if (q.intents.pointScoring && /몇\s*점|승점|점수|경계선|걸치면|3:2/.test(doc.question + doc.shortAnswer + doc.detailAnswer)) score += 26;
+        if (q.intents.history && doc.category === '스포츠 역사 및 인물') score += 22;
+        if (q.intents.courtEquip && /규격|장비|준비물|코트/.test(doc.question)) score += 22;
+        if (q.intents.safety && /안전수칙|부상/.test(doc.question)) score += 20;
+      }
+
+      if (score > 0) {
+        scored.push({ doc, rawScore: score, score: Math.min(100, Math.round(score)) });
+      }
+    }
+
+    scored.sort((a, b) => b.rawScore - a.rawScore);
+
+    const elapsedMs = +(performance.now() - startTime).toFixed(2);
+    const top = scored[0];
+
+    if (!top || top.score < this.minScore) {
+      return {
+        status: 'not_found',
+        elapsedMs,
+        queryInfo: { ...q, correctedTokens: effectiveTokens, tokenAnalysis },
+        bestMatch: null,
+        relatedMatches: scored.slice(0, 3).map(s => s.doc).concat(this.getFallbackSuggestions(q)).slice(0, 4),
+        wikiShortcut: this.findWikiShortcut(q.detectedSports[0])
+      };
+    }
+
+    // 연관 질문 구성 (동일 문서 제외 상위 매칭 + bestMatch의 relatedIds 결합)
+    const relatedDocs = [];
+    const seenIds = new Set([top.doc.id]);
+    for (const cand of scored.slice(1, 6)) {
+      if (!seenIds.has(cand.doc.id) && cand.score >= 15) {
+        seenIds.add(cand.doc.id);
+        relatedDocs.push(cand.doc);
+      }
+      if (relatedDocs.length >= 4) break;
+    }
+    if (relatedDocs.length < 4 && top.doc.relatedIds) {
+      for (const rid of top.doc.relatedIds) {
+        if (!seenIds.has(rid)) {
+          const found = this.qaList.find(x => x.id === rid);
+          if (found) {
+            seenIds.add(rid);
+            relatedDocs.push(found);
+          }
+        }
+        if (relatedDocs.length >= 4) break;
+      }
+    }
+
+    // 모호한 단일 질문(예: "한 팀에 몇 명이서 해?", "경기장 규격이 어떻게 돼?" — 종목이나 특정 대회명이 전혀 없는 일반 질문)
+    const hasSpecificSubject = /올림픽|월드컵|아시안게임|패럴림픽|챔피언스리그|epl|라리가|분데스리가|k리그|nba|kbl|mlb|kbo|v리그|paps|준비운동|정리운동/.test(q.noSpace);
+    const isAmbiguousAcrossSports =
+      q.detectedSports.length === 0 &&
+      !hasSpecificSubject &&
+      (q.intents.playerCount || q.intents.courtEquip);
+
+    return {
+      status: isAmbiguousAcrossSports ? 'ambiguous_sport' : 'found',
+      elapsedMs,
+      confidence: top.score,
+      queryInfo: {
+        ...q,
+        correctedTokens: effectiveTokens,
+        wasTypoCorrected: tokenAnalysis.some(t => t.wasCorrected)
+      },
+      bestMatch: top.doc,
+      topCandidates: scored.slice(0, limit),
+      relatedMatches: relatedDocs,
+      wikiShortcut: this.findWikiShortcut(top.doc.sportId || q.detectedSports[0])
+    };
+  }
+
+  findWikiShortcut(sportId) {
+    if (!sportId) return null;
+    return this.wikiList.find(w => w.id === sportId) || null;
+  }
+
+  getFallbackSuggestions(q) {
+    if (q.detectedSports.length > 0) {
+      const spMatches = this.qaList.filter(item => item.sportId === q.detectedSports[0]).slice(0, 4);
+      if (spMatches.length > 0) return spMatches;
+    }
+    return this.qaList.slice(0, 4);
+  }
+}
