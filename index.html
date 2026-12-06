@@ -41,6 +41,9 @@
         <button class="nav-btn" data-route="lab">
           <span class="nav-icon" data-icon="activity"></span><span>교과 · PAPS</span>
         </button>
+        <button class="nav-btn" data-route="media">
+          <span class="nav-icon" data-icon="video"></span><span>수업 영상</span>
+        </button>
         <button class="nav-btn" data-route="game">
           <span class="nav-icon" data-icon="gamepad"></span><span>체육 게임</span>
         </button>
@@ -107,10 +110,11 @@
         <button class="btn btn-sm btn-outline" id="closeDrawerBtn">닫기</button>
       </div>
       <div class="card-grid cols-2">
+        <button class="btn btn-outline" data-drawer-route="media">수업 영상 · 모션</button>
+        <button class="btn btn-outline" data-drawer-route="game">체육 게임 (14종)</button>
         <button class="btn btn-outline" data-drawer-route="event">주요 대회</button>
         <button class="btn btn-outline" data-drawer-route="lab">교과 · PAPS</button>
-        <button class="btn btn-outline" data-drawer-route="game">체육 게임</button>
-        <button class="btn btn-outline" data-drawer-route="teacher">교사 도구</button>
+        <button class="btn btn-outline" data-drawer-route="teacher" style="grid-column:span 2;">교사 수업 도구</button>
       </div>
     </div>
   </div>

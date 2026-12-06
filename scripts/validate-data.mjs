@@ -40,7 +40,18 @@ for (const q of quiz) {
 }
 
 // 3. 소스코드 내 외부 유료 AI API 호출 및 인증 키 노출 점검
-const codeFiles = ['index.html', 'js/config.js', 'js/icons.js', 'js/korean-search.js', 'js/app.js', 'js/games.js', 'js/svg-diagrams.js', 'js/qr-svg.js'];
+const codeFiles = [
+  'index.html',
+  'js/config.js',
+  'js/icons.js',
+  'js/korean-search.js',
+  'js/classroom-media.js',
+  'js/arcade-games.js',
+  'js/app.js',
+  'js/games.js',
+  'js/svg-diagrams.js',
+  'js/qr-svg.js'
+];
 const forbiddenPatterns = [/api\.openai\.com/i, /generativelanguage\.googleapis\.com/i, /api\.anthropic\.com/i, /sk-[a-zA-Z0-9]{20,}/, /AIza[0-9A-Za-z-_]{35}/];
 for (const rel of codeFiles) {
   const content = fs.readFileSync(path.join(ROOT, rel), 'utf8');

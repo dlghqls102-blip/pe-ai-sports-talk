@@ -29,6 +29,8 @@ const jsModules = [
   'js/korean-search.js',
   'js/svg-diagrams.js',
   'js/qr-svg.js',
+  'js/classroom-media.js',
+  'js/arcade-games.js',
   'js/games.js',
   'js/app.js'
 ].map(rel => `// --- ${rel} ---\n` + stripModuleSyntax(fs.readFileSync(path.join(ROOT, rel), 'utf8'))).join('\n\n');

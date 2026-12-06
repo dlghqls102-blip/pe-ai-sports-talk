@@ -1,3 +1,5 @@
+import { ARCADE_CATALOG, launchArcadeGame, stopActiveArcade } from './arcade-games.js';
+
 // ---------------------------------------------------------------------------
 // 공통 유틸: HTML 이스케이프(교사·CSV 등록 문항 안전 표시), 고른 섞기, 실행 중 게임 타이머 정리
 // ---------------------------------------------------------------------------
@@ -17,10 +19,11 @@ function withShuffledOptions(q) {
 }
 
 const activeTimers = new Set();
-// 다른 메뉴로 이동하거나 다른 게임을 시작할 때 남아 있는 타이머를 모두 정리
+// 다른 메뉴로 이동하거나 다른 게임을 시작할 때 남아 있는 타이머와 캔버스 루프를 모두 정리
 export function stopActiveGame() {
   for (const t of activeTimers) clearInterval(t);
   activeTimers.clear();
+  stopActiveArcade();
 }
 
 /**
@@ -167,136 +170,204 @@ const OFFSIDE_SCENARIOS = [
   }
 ];
 
-export function renderGamesHub(container, { quizList, onRecordScore, bestScores }) {
-  container.innerHTML = `
-    <div class="section-header">
-      <div>
-        <h2>체육 학습 게임</h2>
-        <p class="muted-text">경기 규칙, 심판 판정, 경기장 구역과 포지션 전술을 직접 조작하며 익히는 활동입니다.</p>
+export function renderGamesHub(container, { quizList, onRecordScore, bestScores, initialTab = 'all' }) {
+  let activeTab = initialTab;
+
+  const renderHubBody = () => {
+    const showArcade = activeTab === 'all' || activeTab === 'arcade';
+    const showBrain = activeTab === 'all' || activeTab === 'brain';
+
+    container.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h2>체육 학습 · 아케이드 게임</h2>
+          <p class="muted-text">직접 조작하는 플래시 감성 실기 아케이드 5종과 규칙·심판 판정 게임 9종으로 체육 원리를 익힙니다.</p>
+        </div>
       </div>
-    </div>
 
-    <div class="card-grid cols-3" id="gameSelectorGrid">
-      <article class="feature-card interactive-card" data-game="guess">
-        <div class="card-top-row">
-          <span class="num-badge">01</span>
-          <span class="pill-badge">최고 ${bestScores.guess || 0}점</span>
+      <div class="panel-card mb-md" id="gameTabFilterCard">
+        <div class="chip-row" style="margin-top:0;">
+          <button type="button" class="prompt-chip surface ${activeTab === 'all' ? 'active' : ''}" data-gtab="all">전체 게임 (14종)</button>
+          <button type="button" class="prompt-chip surface ${activeTab === 'arcade' ? 'active' : ''}" data-gtab="arcade">플래시형 실기 아케이드 (5종 · 1~2인)</button>
+          <button type="button" class="prompt-chip surface ${activeTab === 'brain' ? 'active' : ''}" data-gtab="brain">규칙 · 심판 · 전술 게임 (9종)</button>
         </div>
-        <h3>종목 단서 맞히기</h3>
-        <p class="muted-text mt-xs">단계별 규칙 단서를 보고 어떤 종목인지 적은 힌트로 맞힙니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
+      </div>
 
-      <article class="feature-card interactive-card" data-game="oxsurvival">
-        <div class="card-top-row">
-          <span class="num-badge">02</span>
-          <span class="pill-badge">최다 ${bestScores.oxsurvival || 0}연속</span>
-        </div>
-        <h3>경기 규칙 OX 서바이벌</h3>
-        <p class="muted-text mt-xs">기회 3번 안에 헷갈리는 종목별 규칙 OX를 연속으로 해결합니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
+      <div id="gameSelectorGrid">
+        ${showArcade ? `
+          <div class="mb-md">
+            <div class="flex-between mb-sm">
+              <h3>플래시형 스포츠 아케이드 (실시간 물리 · 타이밍 조작)</h3>
+              <span class="pill-badge accent">전자칠판 · 태블릿 · 키보드 호환</span>
+            </div>
+            <div class="card-grid cols-3">
+              ${ARCADE_CATALOG.map((ag, idx) => `
+                <article class="feature-card interactive-card arcade-highlight-card" data-arcade="${ag.id}">
+                  <div class="card-top-row">
+                    <span class="pill-badge accent">${esc(ag.badge)}</span>
+                    <span class="pill-badge">${esc(ag.bestLabel(bestScores))}</span>
+                  </div>
+                  <h3>${esc(ag.title)}</h3>
+                  <p class="muted-text mt-xs">${esc(ag.desc)}</p>
+                  <button type="button" class="btn btn-primary btn-sm full-width mt-sm">게임 실행 (A0${idx + 1})</button>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
 
-      <article class="feature-card interactive-card" data-game="matching">
-        <div class="card-top-row">
-          <span class="num-badge">03</span>
-          <span class="pill-badge">${bestScores.matching ? '최단 ' + bestScores.matching + '회' : '미기록'}</span>
-        </div>
-        <h3>스포츠 용어 카드 매칭</h3>
-        <p class="muted-text mt-xs">핵심 스포츠 용어 6개와 뜻풀이 카드를 빠르게 짝지웁니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
+        ${showBrain ? `
+          <div>
+            <div class="flex-between mb-sm">
+              <h3>규칙 · 심판 판정 · 전술 두뇌 게임</h3>
+              <span class="pill-badge">수행평가 · 필기 대비</span>
+            </div>
+            <div class="card-grid cols-3">
+              <article class="feature-card interactive-card" data-game="guess">
+                <div class="card-top-row">
+                  <span class="num-badge">01</span>
+                  <span class="pill-badge">최고 ${bestScores.guess || 0}점</span>
+                </div>
+                <h3>종목 단서 맞히기</h3>
+                <p class="muted-text mt-xs">단계별 규칙 단서를 보고 어떤 종목인지 적은 힌트로 맞힙니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
 
-      <article class="feature-card interactive-card" data-game="offside">
-        <div class="card-top-row">
-          <span class="num-badge">04</span>
-          <span class="pill-badge">최고 ${bestScores.offside || 0}점</span>
-        </div>
-        <h3>축구 오프사이드 판정</h3>
-        <p class="muted-text mt-xs">패스 순간의 선수·공 위치를 보고 온사이드와 오프사이드를 판정합니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
+              <article class="feature-card interactive-card" data-game="oxsurvival">
+                <div class="card-top-row">
+                  <span class="num-badge">02</span>
+                  <span class="pill-badge">최다 ${bestScores.oxsurvival || 0}연속</span>
+                </div>
+                <h3>경기 규칙 OX 서바이벌</h3>
+                <p class="muted-text mt-xs">기회 3번 안에 헷갈리는 종목별 규칙 OX를 연속으로 해결합니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
 
-      <article class="feature-card interactive-card" data-game="bballjudge">
-        <div class="card-top-row">
-          <span class="num-badge">05</span>
-          <span class="pill-badge">최고 ${bestScores.bballjudge || 0}점</span>
-        </div>
-        <h3>농구 반칙 심판 판정</h3>
-        <p class="muted-text mt-xs">피벗, 차징, 골텐딩, 백코트 바이올레이션 상황을 구분합니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
+              <article class="feature-card interactive-card" data-game="matching">
+                <div class="card-top-row">
+                  <span class="num-badge">03</span>
+                  <span class="pill-badge">${bestScores.matching ? '최단 ' + bestScores.matching + '회' : '미기록'}</span>
+                </div>
+                <h3>스포츠 용어 카드 매칭</h3>
+                <p class="muted-text mt-xs">핵심 스포츠 용어 6개와 뜻풀이 카드를 빠르게 짝지웁니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
 
-      <article class="feature-card interactive-card" data-game="courtspot">
-        <div class="card-top-row">
-          <span class="num-badge">06</span>
-          <span class="pill-badge">최고 ${bestScores.courtspot || 0}점</span>
-        </div>
-        <h3>경기장 핵심 구역 맞히기</h3>
-        <p class="muted-text mt-xs">경기장 도식에 표시된 주요 구역의 명칭과 규칙을 확인합니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
+              <article class="feature-card interactive-card" data-game="offside">
+                <div class="card-top-row">
+                  <span class="num-badge">04</span>
+                  <span class="pill-badge">최고 ${bestScores.offside || 0}점</span>
+                </div>
+                <h3>축구 오프사이드 판정</h3>
+                <p class="muted-text mt-xs">패스 순간의 선수·공 위치를 보고 온사이드와 오프사이드를 판정합니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
 
-      <article class="feature-card interactive-card" data-game="tactics">
-        <div class="card-top-row">
-          <span class="num-badge">07</span>
-          <span class="pill-badge">최고 ${bestScores.tactics || 0}점</span>
-        </div>
-        <h3>전술 배치 시뮬레이터</h3>
-        <p class="muted-text mt-xs">축구 4-3-3, 풋살 다이아몬드, 농구 2-3 지역방어 역할을 익힙니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
+              <article class="feature-card interactive-card" data-game="bballjudge">
+                <div class="card-top-row">
+                  <span class="num-badge">05</span>
+                  <span class="pill-badge">최고 ${bestScores.bballjudge || 0}점</span>
+                </div>
+                <h3>농구 반칙 심판 판정</h3>
+                <p class="muted-text mt-xs">피벗, 차징, 골텐딩, 백코트 바이올레이션 상황을 구분합니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
 
-      <article class="feature-card interactive-card" data-game="worldcup">
-        <div class="card-top-row">
-          <span class="num-badge">08</span>
-          <span class="pill-badge">${bestScores.worldcupChamp ? '선호: ' + esc(bestScores.worldcupChamp) : '16강'}</span>
-        </div>
-        <h3>체육 종목 16강 토너먼트</h3>
-        <p class="muted-text mt-xs">16개 수업 종목 중 가장 관심 있는 종목을 고르고 특징을 살펴봅니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
+              <article class="feature-card interactive-card" data-game="courtspot">
+                <div class="card-top-row">
+                  <span class="num-badge">06</span>
+                  <span class="pill-badge">최고 ${bestScores.courtspot || 0}점</span>
+                </div>
+                <h3>경기장 핵심 구역 맞히기</h3>
+                <p class="muted-text mt-xs">경기장 도식에 표시된 주요 구역의 명칭과 규칙을 확인합니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
 
-      <article class="feature-card interactive-card" data-game="speedquiz">
-        <div class="card-top-row">
-          <span class="num-badge">09</span>
-          <span class="pill-badge">최고 ${bestScores.speedquiz || 0}점</span>
-        </div>
-        <h3>60초 스피드 퀴즈</h3>
-        <p class="muted-text mt-xs">제한 시간 60초 동안 최대한 많은 체육 상식 문항을 풀어봅니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
-    </div>
+              <article class="feature-card interactive-card" data-game="tactics">
+                <div class="card-top-row">
+                  <span class="num-badge">07</span>
+                  <span class="pill-badge">최고 ${bestScores.tactics || 0}점</span>
+                </div>
+                <h3>전술 배치 시뮬레이터</h3>
+                <p class="muted-text mt-xs">축구 4-3-3, 풋살 다이아몬드, 농구 2-3 지역방어 역할을 익힙니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
 
-    <div id="activeGameStage" class="game-stage hidden"></div>
-  `;
+              <article class="feature-card interactive-card" data-game="worldcup">
+                <div class="card-top-row">
+                  <span class="num-badge">08</span>
+                  <span class="pill-badge">${bestScores.worldcupChamp ? '선호: ' + esc(bestScores.worldcupChamp) : '16강'}</span>
+                </div>
+                <h3>체육 종목 16강 토너먼트</h3>
+                <p class="muted-text mt-xs">16개 수업 종목 중 가장 관심 있는 종목을 고르고 특징을 살펴봅니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
 
-  const stage = container.querySelector('#activeGameStage');
-  const grid = container.querySelector('#gameSelectorGrid');
+              <article class="feature-card interactive-card" data-game="speedquiz">
+                <div class="card-top-row">
+                  <span class="num-badge">09</span>
+                  <span class="pill-badge">최고 ${bestScores.speedquiz || 0}점</span>
+                </div>
+                <h3>60초 스피드 퀴즈</h3>
+                <p class="muted-text mt-xs">제한 시간 60초 동안 최대한 많은 체육 상식 문항을 풀어봅니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
+            </div>
+          </div>
+        ` : ''}
+      </div>
 
-  const backToHub = () => {
-    stopActiveGame();
-    stage.classList.add('hidden');
-    grid.classList.remove('hidden');
+      <div id="activeGameStage" class="game-stage hidden"></div>
+    `;
+
+    const stage = container.querySelector('#activeGameStage');
+    const grid = container.querySelector('#gameSelectorGrid');
+    const filterCard = container.querySelector('#gameTabFilterCard');
+
+    container.querySelectorAll('[data-gtab]').forEach(btn => {
+      btn.onclick = () => {
+        stopActiveGame();
+        activeTab = btn.dataset.gtab;
+        renderHubBody();
+      };
+    });
+
+    const backToHub = () => {
+      stopActiveGame();
+      renderHubBody();
+    };
+
+    grid.querySelectorAll('[data-arcade]').forEach(card => {
+      card.addEventListener('click', () => {
+        stopActiveGame();
+        filterCard.classList.add('hidden');
+        grid.classList.add('hidden');
+        stage.classList.remove('hidden');
+        launchArcadeGame(card.dataset.arcade, stage, { onBack: backToHub, onRecordScore, bestScores });
+      });
+    });
+
+    grid.querySelectorAll('[data-game]').forEach(card => {
+      card.addEventListener('click', () => {
+        const gameType = card.dataset.game;
+        stopActiveGame();
+        filterCard.classList.add('hidden');
+        grid.classList.add('hidden');
+        stage.classList.remove('hidden');
+        if (gameType === 'guess') startGuessSportGame(stage, { onBack: backToHub, onRecordScore });
+        if (gameType === 'oxsurvival') startOxSurvivalGame(stage, { quizList, onBack: backToHub, onRecordScore });
+        if (gameType === 'matching') startTermMatchingGame(stage, { onBack: backToHub, onRecordScore });
+        if (gameType === 'offside') startOffsideJudgeGame(stage, { onBack: backToHub, onRecordScore });
+        if (gameType === 'bballjudge') startBasketballJudgeGame(stage, { onBack: backToHub, onRecordScore });
+        if (gameType === 'courtspot') startCourtSpotGame(stage, { onBack: backToHub, onRecordScore });
+        if (gameType === 'tactics') startTacticsSimulator(stage, { onBack: backToHub, onRecordScore });
+        if (gameType === 'worldcup') startSportsWorldCup(stage, { onBack: backToHub, onRecordScore });
+        if (gameType === 'speedquiz') startSpeedQuizGame(stage, { quizList, onBack: backToHub, onRecordScore });
+      });
+    });
   };
 
-  grid.querySelectorAll('[data-game]').forEach(card => {
-    card.addEventListener('click', () => {
-      const gameType = card.dataset.game;
-      stopActiveGame();
-      grid.classList.add('hidden');
-      stage.classList.remove('hidden');
-      if (gameType === 'guess') startGuessSportGame(stage, { onBack: backToHub, onRecordScore });
-      if (gameType === 'oxsurvival') startOxSurvivalGame(stage, { quizList, onBack: backToHub, onRecordScore });
-      if (gameType === 'matching') startTermMatchingGame(stage, { onBack: backToHub, onRecordScore });
-      if (gameType === 'offside') startOffsideJudgeGame(stage, { onBack: backToHub, onRecordScore });
-      if (gameType === 'bballjudge') startBasketballJudgeGame(stage, { onBack: backToHub, onRecordScore });
-      if (gameType === 'courtspot') startCourtSpotGame(stage, { onBack: backToHub, onRecordScore });
-      if (gameType === 'tactics') startTacticsSimulator(stage, { onBack: backToHub, onRecordScore });
-      if (gameType === 'worldcup') startSportsWorldCup(stage, { onBack: backToHub, onRecordScore });
-      if (gameType === 'speedquiz') startSpeedQuizGame(stage, { quizList, onBack: backToHub, onRecordScore });
-    });
-  });
+  renderHubBody();
 }
 
 function startGuessSportGame(stage, { onBack, onRecordScore }) {

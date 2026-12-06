@@ -1083,6 +1083,92 @@ input, select, textarea, .search-input {
   .header-actions .btn { padding: 0.4rem 0.55rem; }
 }
 
+/* ==========================================================================
+   v1.4 교실 수업 영상 · 모션 시범기 및 HTML5 캔버스 스포츠 아케이드
+   ========================================================================== */
+.motion-sim-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.motion-canvas-box,
+.arcade-canvas-wrap {
+  width: 100%;
+  background: #0f172a;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  line-height: 0;
+}
+
+.motion-canvas-box canvas,
+.arcade-canvas-wrap canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.motion-big-timer {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+  letter-spacing: -0.02em;
+}
+
+.theater-frame-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 320px;
+  max-height: calc(100vh - 170px);
+  aspect-ratio: 16 / 9;
+  background: #000000;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+
+.theater-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.arcade-highlight-card {
+  border-color: var(--border-strong);
+}
+
+.arcade-touch-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.arcade-pad-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.arcade-pad-btn {
+  min-width: 58px;
+  min-height: 48px;
+  font-weight: 800;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+@media (max-width: 820px) {
+  .motion-sim-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1115,6 +1201,9 @@ input, select, textarea, .search-input {
         </button>
         <button class="nav-btn" data-route="lab">
           <span class="nav-icon" data-icon="activity"></span><span>교과 · PAPS</span>
+        </button>
+        <button class="nav-btn" data-route="media">
+          <span class="nav-icon" data-icon="video"></span><span>수업 영상</span>
         </button>
         <button class="nav-btn" data-route="game">
           <span class="nav-icon" data-icon="gamepad"></span><span>체육 게임</span>
@@ -1182,10 +1271,11 @@ input, select, textarea, .search-input {
         <button class="btn btn-sm btn-outline" id="closeDrawerBtn">닫기</button>
       </div>
       <div class="card-grid cols-2">
+        <button class="btn btn-outline" data-drawer-route="media">수업 영상 · 모션</button>
+        <button class="btn btn-outline" data-drawer-route="game">체육 게임 (14종)</button>
         <button class="btn btn-outline" data-drawer-route="event">주요 대회</button>
         <button class="btn btn-outline" data-drawer-route="lab">교과 · PAPS</button>
-        <button class="btn btn-outline" data-drawer-route="game">체육 게임</button>
-        <button class="btn btn-outline" data-drawer-route="teacher">교사 도구</button>
+        <button class="btn btn-outline" data-drawer-route="teacher" style="grid-column:span 2;">교사 수업 도구</button>
       </div>
     </div>
   </div>
@@ -1211,7 +1301,7 @@ const TEACHER_CONFIG = {
   projectName: 'PE AI',
   serviceName: 'SPORTS TALK',
   slogan: '스포츠를 배우고 즐기는 새로운 방법',
-  version: '1.3.1',
+  version: '1.4.0',
   lastVerifiedDate: '2026-12-06',
 
   // 2. 이번 학기 중점 수업 종목 ID (홈 화면 상단 '이번 주 체육 수업 종목'에 우선 노출)
@@ -1248,6 +1338,7 @@ const TEACHER_CONFIG = {
     studyProgress: 'pe_ai_sportstalk_v1_study_progress',
     teacherCustomQA: 'pe_ai_sportstalk_v1_teacher_qa',
     teacherCustomQuiz: 'pe_ai_sportstalk_v1_teacher_quiz',
+    teacherCustomVideos: 'pe_ai_sportstalk_v1_teacher_videos',
     teacherSettings: 'pe_ai_sportstalk_v1_teacher_settings'
   }
 };
@@ -1276,7 +1367,9 @@ const ICONS = {
   menu: `<svg ${SVG_ATTR}><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>`,
   printer: `<svg ${SVG_ATTR}><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>`,
   arrowRight: `<svg ${SVG_ATTR}><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`,
-  external: `<svg ${SVG_ATTR}><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`
+  external: `<svg ${SVG_ATTR}><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
+  video: `<svg ${SVG_ATTR}><rect x="2" y="5" width="15" height="14" rx="2"/><polygon points="17 10 22 7 22 17 17 14 17 10"/></svg>`,
+  play: `<svg ${SVG_ATTR}><polygon points="6 4 20 12 6 20 6 4"/></svg>`
 };
 
 
@@ -2723,7 +2816,2807 @@ function generateQRCodeSVG(text, size = 200) {
 }
 
 
+// --- js/classroom-media.js ---
+/**
+ * PE AI — SPORTS TALK 교실 수업 영상관 · 오프라인 모션 교본 모듈
+ * 1) 인터넷 없이도 교실 전자칠판에서 즉시 작동하는 60fps 모션 시범기 4종 (준비운동·셔틀런·CPR·전술 로테이션)
+ * 2) 종목·단원별 공식 교육 영상 큐레이션 및 시청 전 학생 관찰 발문
+ * 3) 교사가 직접 등록한 유튜브 링크의 프라이버시 보호형(youtube-nocookie, 클릭 시 로드) 칠판 극장 플레이어
+ */
+
+const mediaEsc = (v) => String(v ?? '')
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+
+let activeMediaRaf = null;
+let activeMediaTimer = null;
+let activeMediaAudioCtx = null;
+
+function stopActiveMedia() {
+  if (activeMediaRaf) {
+    cancelAnimationFrame(activeMediaRaf);
+    activeMediaRaf = null;
+  }
+  if (activeMediaTimer) {
+    clearInterval(activeMediaTimer);
+    activeMediaTimer = null;
+  }
+  if (activeMediaAudioCtx) {
+    try { activeMediaAudioCtx.close(); } catch (_) { /* ignore */ }
+    activeMediaAudioCtx = null;
+  }
+}
+
+function playMediaBeep(freq = 880, duration = 0.12, type = 'sine', muted = false) {
+  if (muted) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!activeMediaAudioCtx || activeMediaAudioCtx.state === 'closed') {
+      activeMediaAudioCtx = new Ctx();
+    }
+    if (activeMediaAudioCtx.state === 'suspended') {
+      activeMediaAudioCtx.resume().catch(() => {});
+    }
+    const osc = activeMediaAudioCtx.createOscillator();
+    const gain = activeMediaAudioCtx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.2, activeMediaAudioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, activeMediaAudioCtx.currentTime + duration);
+    osc.connect(gain).connect(activeMediaAudioCtx.destination);
+    osc.start();
+    osc.stop(activeMediaAudioCtx.currentTime + duration + 0.01);
+  } catch (_) { /* 오디오 미지원 환경 무시 */ }
+}
+
+// 유튜브 주소에서 11자리 영상 ID 추출 (watch?v=, youtu.be/, shorts/, embed/ 지원)
+function extractYoutubeId(rawUrl) {
+  const str = String(rawUrl || '').trim();
+  if (!str) return null;
+  if (/^[A-Za-z0-9_-]{11}$/.test(str)) return str;
+  try {
+    const u = new URL(str);
+    const host = u.hostname.replace(/^www\./, '').toLowerCase();
+    if (host === 'youtu.be') {
+      const seg = u.pathname.split('/').filter(Boolean)[0] || '';
+      return /^[A-Za-z0-9_-]{11}$/.test(seg) ? seg : null;
+    }
+    if (host.endsWith('youtube.com') || host.endsWith('youtube-nocookie.com')) {
+      const v = u.searchParams.get('v');
+      if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+      const parts = u.pathname.split('/').filter(Boolean);
+      const idx = parts.findIndex(p => ['shorts', 'embed', 'live'].includes(p));
+      if (idx >= 0 && /^[A-Za-z0-9_-]{11}$/.test(parts[idx + 1] || '')) return parts[idx + 1];
+    }
+  } catch (_) { /* 잘못된 URL */ }
+  return null;
+}
+
+function sanitizeTeacherVideo(item) {
+  if (!item || typeof item !== 'object') return null;
+  const videoId = extractYoutubeId(item.url || item.videoId);
+  const title = String(item.title ?? '').trim().slice(0, 120);
+  if (!videoId || !title) return null;
+  const startSec = Math.max(0, Math.min(36000, parseInt(item.startSec, 10) || 0));
+  return {
+    id: String(item.id || `TV-${Date.now()}`).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) || `TV-${Date.now()}`,
+    title,
+    sportId: String(item.sportId || 'general').slice(0, 40),
+    category: String(item.category || '교사 등록 영상').slice(0, 40),
+    videoId,
+    url: `https://www.youtube.com/watch?v=${videoId}`,
+    startSec,
+    note: String(item.note ?? '').trim().slice(0, 300)
+  };
+}
+
+// 종목·단원별 공식 기관 영상 자료 및 교육 검색 큐레이션 (가짜 영상 ID 없이 검증된 공공 포털·정확한 검색어 연결)
+const CURATED_CLASSROOM_VIDEOS = [
+  {
+    id: 'CV-WARMUP',
+    sportId: 'lab',
+    category: '안전 · 준비운동',
+    title: '국민체력100 표준 동적 준비운동 · 정리운동 루틴',
+    duration: '약 5분',
+    motionPreset: 'warmup',
+    points: [
+      '정적 스트레칭보다 가벼운 관절 가동(동적 스트레칭)을 먼저 시작하는 이유 확인하기',
+      '심장에서 먼 손목·발목부터 몸통 중심 순으로 체온을 올리는 순서 따라 하기'
+    ],
+    officialName: '국민체력100 운동처방 영상실',
+    officialUrl: 'https://nfa.kspo.or.kr/',
+    ytQuery: '국민체력100 준비운동 동적 스트레칭'
+  },
+  {
+    id: 'CV-CPR',
+    sportId: 'lab',
+    category: '안전 · 응급처치',
+    title: '심폐소생술(CPR) 가슴압박 30회 및 자동심장충격기(AED) 사용법',
+    duration: '약 4분',
+    motionPreset: 'cpr',
+    points: [
+      '어깨를 두드리며 반응 확인 후 특정인을 지목해 119 신고와 AED를 요청하는 절차 보기',
+      '성인 기준 깊이 5~6cm, 분당 100~120회 속도와 패드 부착 위치 두 곳 익히기'
+    ],
+    officialName: '대한심폐소생협회 교육자료실',
+    officialUrl: 'https://www.kacpr.org/',
+    ytQuery: '질병관리청 대한심폐소생협회 표준 심폐소생술 AED 교육영상'
+  },
+  {
+    id: 'CV-PAPS',
+    sportId: 'lab',
+    category: 'PAPS · 체력측정',
+    title: 'PAPS 왕복오래달리기 · 제자리멀리뛰기 · 악력 측정 바른 자세',
+    duration: '약 6분',
+    motionPreset: 'shuttlerun',
+    points: [
+      '왕복오래달리기에서 신호음이 울리기 전에 출발선을 밟고 기다려야 하는 규칙 확인하기',
+      '제자리멀리뛰기 출발선 침범 주의와 발뒤꿈치 기준 착지 계측 위치 살펴보기'
+    ],
+    officialName: '학생건강정보센터 PAPS 안내',
+    officialUrl: 'https://www.schoolhealth.kr/',
+    ytQuery: '중학교 PAPS 왕복오래달리기 제자리멀리뛰기 측정 요령'
+  },
+  {
+    id: 'CV-SOCCER',
+    sportId: 'soccer',
+    category: '구기 스포츠',
+    title: '축구 인사이드 패스 · 트래핑 기본기와 오프사이드 판정 장면',
+    duration: '약 5분',
+    motionPreset: 'tactics:offside',
+    points: [
+      '인사이드 패스 시 디딤발 위치와 발목 90도 고정 자세 관찰하기',
+      '공을 받는 순간이 아니라 동료의 발에서 공이 떠나는 순간 수비라인 위치 비교하기'
+    ],
+    officialName: '대한축구협회(KFA)',
+    officialUrl: 'https://www.kfa.or.kr/',
+    ytQuery: '중학교 체육 축구 인사이드 패스 오프사이드 규칙 설명'
+  },
+  {
+    id: 'CV-FUTSAL',
+    sportId: 'futsal',
+    category: '구기 스포츠',
+    title: '풋살 발바닥 컨트롤(솔 트래핑)과 4초 규칙 · 킥인 시범',
+    duration: '약 4분',
+    points: [
+      '바운드가 적은 풋살공을 발바닥으로 멈추는 솔 컨트롤 동작 익히기',
+      '터치라인 아웃 시 스로인이 아닌 4초 이내 킥인으로 재개하는 방식 확인하기'
+    ],
+    officialName: '한국풋살연맹',
+    officialUrl: 'https://www.kfk.or.kr/',
+    ytQuery: '풋살 규칙 킥인 발바닥 트래핑 기초'
+  },
+  {
+    id: 'CV-BASKETBALL',
+    sportId: 'basketball',
+    category: '구기 스포츠',
+    title: '농구 레이업 슛 스텝 · 피벗 동작과 트래블링 반칙 구분',
+    duration: '약 5분',
+    motionPreset: 'tactics:picknroll',
+    points: [
+      '오른손 레이업 시 오른발-왼발 스텝 리듬과 백보드 네모 상단 조준점 확인하기',
+      '공을 잡은 뒤 축발(피벗 풋)이 바닥에서 끌리거나 떨어지면 트래블링이 되는 순간 보기'
+    ],
+    officialName: '대한민국농구협회',
+    officialUrl: 'https://www.koreabasketball.or.kr/',
+    ytQuery: '중학교 체육 농구 오른손 레이업슛 트래블링 피벗'
+  },
+  {
+    id: 'CV-VOLLEYBALL',
+    sportId: 'volleyball',
+    category: '구기 스포츠',
+    title: '배구 언더핸드 · 오버핸드 패스 자세와 6인 시계방향 로테이션',
+    duration: '약 5분',
+    motionPreset: 'tactics:volleyball',
+    points: [
+      '언더핸드 리시브 시 팔을 휘두르지 않고 무릎 반동으로 공을 보내는 원리 확인하기',
+      '상대 서브권을 가져왔을 때 시계방향으로 한 자리씩 이동하는 순서 익히기'
+    ],
+    officialName: '대한배구협회',
+    officialUrl: 'https://www.kva.or.kr/',
+    ytQuery: '중학교 체육 배구 언더핸드 오버핸드 패스 로테이션 규칙'
+  },
+  {
+    id: 'CV-BADMINTON',
+    sportId: 'badminton',
+    category: '구기 스포츠',
+    title: '배드민턴 하이클리어 · 서비스 규칙 및 2027 BWF 15점제 안내',
+    duration: '약 5분',
+    points: [
+      '포핸드 그립(악수하듯 쥐기)과 임팩트 순간 팔꿈치를 펴 높은 타점 만들기',
+      '짝수 점수 오른쪽·홀수 점수 왼쪽 대각선 서브 구역과 단·복식 엔드라인 차이 비교하기'
+    ],
+    officialName: '대한배드민턴협회',
+    officialUrl: 'https://www.koreabadminton.org/',
+    ytQuery: '중학교 체육 배드민턴 하이클리어 서브 규칙 단식 복식 라인'
+  },
+  {
+    id: 'CV-PICKLEBALL',
+    sportId: 'pickleball',
+    category: '뉴스포츠',
+    title: '피클볼 입문 — 투 바운드 룰(4구 발리)과 논발리존(키친) 규칙',
+    duration: '약 4분',
+    motionPreset: 'tactics:pickleball',
+    points: [
+      '서브 리턴(2구)과 서버 팀 첫 타구(3구)까지 바운드시킨 뒤 4구부터 발리가 가능한 순서 보기',
+      '네트 앞 2.13m 키친 라인을 밟거나 공중 타격 후 관성으로 들어서면 폴트가 되는 장면 확인하기'
+    ],
+    officialName: '대한피클볼협회',
+    officialUrl: 'https://www.pickleballkorea.org/',
+    ytQuery: '피클볼 경기 규칙 투바운드룰 키친 입문 교육'
+  },
+  {
+    id: 'CV-TCHOUKBALL',
+    sportId: 'tchoukball',
+    category: '뉴스포츠',
+    title: '츄크볼 경기 방법 — 무접촉 수비 원칙과 바운드 네트 공격',
+    duration: '약 4분',
+    points: [
+      '상대 패스를 가로채거나 진로를 막지 않고 네트에 맞고 튀어나온 공만 수비하는 규칙 이해하기',
+      '3초·3걸음·3패스 이내에 양쪽 어느 네트로든 공격할 수 있는 특징 살펴보기'
+    ],
+    officialName: '한국츄크볼협회',
+    officialUrl: 'https://www.fitb.org/',
+    ytQuery: '중학교 뉴스포츠 츄크볼 경기 규칙 방법'
+  },
+  {
+    id: 'CV-KINBALL',
+    sportId: 'kinball',
+    category: '뉴스포츠',
+    title: '킨볼 3팀 동시 경기 방식과 옴니킨 콜 · 4인 협동 히트',
+    duration: '약 4분',
+    points: [
+      '핑크·그레이·블랙 3개 팀이 코트에 함께 들어가 1위 또는 동점 팀을 호명하는 전술 이해하기',
+      '타격 순간 팀원 4명 모두가 공에 신체를 접촉해야 인정되는 협동 규칙 확인하기'
+    ],
+    officialName: '한국킨볼협회',
+    officialUrl: 'https://www.kin-ball.kr/',
+    ytQuery: '뉴스포츠 킨볼 경기 규칙 옴니킨 수업'
+  },
+  {
+    id: 'CV-TBALL',
+    sportId: 'tball',
+    category: '뉴스포츠',
+    title: '티볼 안전한 배트 스윙(배트 던지기 금지)과 전원 타격제 규칙',
+    duration: '약 4분',
+    points: [
+      '타격 후 배트를 던지지 않고 지정 구역에 내려놓은 뒤 1루로 전력 질주하는 안전 습관 익히기',
+      '투수 없이 배팅티 위 공을 치므로 도루와 번트가 금지되는 이유 이해하기'
+    ],
+    officialName: '한국티볼연맹',
+    officialUrl: 'http://www.ktbf.or.kr/',
+    ytQuery: '중학교 체육 티볼 규칙 타격 자세 배트 던지기 안전'
+  },
+  {
+    id: 'CV-FLYINGDISC',
+    sportId: 'flyingdisc',
+    category: '뉴스포츠',
+    title: '플라잉디스크 백핸드 스로우와 얼티밋 자율 심판(SOTG) 문화',
+    duration: '약 4분',
+    points: [
+      '원반을 지면과 수평으로 유지하며 손목 스냅으로 회전력을 주는 백핸드 자세 보기',
+      '심판 없이 선수끼리 반칙을 선언하고 존중하며 해결하는 스피릿 오브 더 게임 이해하기'
+    ],
+    officialName: '대한민국플라잉디스크연맹',
+    officialUrl: 'http://www.kfdf.or.kr/',
+    ytQuery: '플라잉디스크 얼티밋 백핸드 패스 경기 규칙'
+  },
+  {
+    id: 'CV-FLOORBALL',
+    sportId: 'floorball',
+    category: '뉴스포츠',
+    title: '플로어볼 안전한 스틱 조작(하이스틱 금지) 및 드리블·패스',
+    duration: '약 4분',
+    points: [
+      '스틱 블레이드를 허리(무릎~골반) 높이 이상 들지 않는 안전 규칙 숙지하기',
+      '상대 스틱을 치거나 발을 걸지 않고 공만 컨트롤하는 비접촉 수비 확인하기'
+    ],
+    officialName: '대한플로어볼협회',
+    officialUrl: 'http://www.floorball.or.kr/',
+    ytQuery: '중학교 뉴스포츠 플로어볼 규칙 하이스틱 기초 기술'
+  },
+  {
+    id: 'CV-TABLETENNIS',
+    sportId: 'tabletennis',
+    category: '구기 스포츠',
+    title: '탁구 올바른 오픈 서브(16cm 토스)와 포핸드 랠리·복식 교대 타구',
+    duration: '약 4분',
+    points: [
+      '손바닥을 편 상태에서 공을 수직으로 16cm 이상 띄워 내 코트 → 상대 코트로 넣는 서브 보기',
+      '복식에서 서브는 오른쪽 대각선으로 넣고 파트너와 번갈아 공을 쳐야 하는 순서 익히기'
+    ],
+    officialName: '대한탁구협회',
+    officialUrl: 'http://www.koreatta.or.kr/',
+    ytQuery: '체육 수업 탁구 서브 규칙 복식 순서 포핸드 랠리'
+  },
+  {
+    id: 'CV-TRACK',
+    sportId: 'track',
+    category: '기타 스포츠',
+    title: '육상 크라우칭 스타트 · 이어달리기 테이크오버존 배턴 터치 · 허들링',
+    duration: '약 5분',
+    points: [
+      '총성 후 0.100초 미만 반응이 왜 부정출발로 판정되는지 과학적 근거 이해하기',
+      '이어달리기 30m 테이크오버존 안에서 속도를 살려 배턴을 주고받는 타이밍 관찰하기'
+    ],
+    officialName: '대한육상연맹',
+    officialUrl: 'http://www.kaaf.or.kr/',
+    ytQuery: '중학교 체육 육상 이어달리기 배턴터치 크라우칭 스타트 허들'
+  },
+  {
+    id: 'CV-JUMPROPE',
+    sportId: 'jumprope',
+    category: '기타 스포츠',
+    title: '줄넘기 2중뛰기(쌩쌩이) 손목 회전 요령과 음악줄넘기 박자 맞추기',
+    duration: '약 4분',
+    points: [
+      '팔 전체를 크게 벌리지 않고 겨드랑이를 붙인 채 손목 스냅으로 빠르게 돌리는 자세 보기',
+      '8박자 단위 음악 카운트에 맞춰 모둠 대형과 스텝을 동시에 전환하는 호흡 익히기'
+    ],
+    officialName: '대한민국줄넘기협회',
+    officialUrl: 'http://www.krf.or.kr/',
+    ytQuery: '중학교 체육 줄넘기 2중뛰기 요령 음악줄넘기 기본 스텝'
+  },
+  {
+    id: 'CV-SWIMMING',
+    sportId: 'swimming',
+    category: '기타 스포츠',
+    title: '수영 영법 기초 및 수상 안전 생존수영(잎새뜨기·구명조끼 착용법)',
+    duration: '약 5분',
+    points: [
+      '구명조끼 착용 시 다리 사이 생명줄을 반드시 채워야 조끼가 벗겨지지 않는 이유 확인하기',
+      '물에 빠졌을 때 힘을 빼고 턱을 들어 코와 입을 수면 위로 유지하는 잎새뜨기 자세 보기'
+    ],
+    officialName: '대한수영연맹',
+    officialUrl: 'https://www.korswim.co.kr/',
+    ytQuery: '학교 생존수영 잎새뜨기 구명조끼 착용법 교육영상'
+  },
+  {
+    id: 'CV-COMBAT',
+    sportId: 'judo',
+    category: '기타 스포츠',
+    title: '유도 · 태권도 매트 안전 낙법(후방·측방낙법)과 2025 유도 점수 체계',
+    duration: '약 4분',
+    points: [
+      '후방낙법 시 뒤통수가 매트에 닿지 않도록 턱을 당겨 배꼽을 바라보며 두 팔로 매트 치기',
+      '유도 한판·절반(2개 합산 한판)·유효(2025 부활) 점수의 차이와 예절 숙지하기'
+    ],
+    officialName: '대한유도회',
+    officialUrl: 'https://judo.sports.or.kr/',
+    ytQuery: '중학교 체육 유도 후방낙법 측방낙법 안전 자세'
+  },
+  {
+    id: 'CV-ARCHERY',
+    sportId: 'archery',
+    category: '기타 스포츠',
+    title: '양궁 기본 사법 8단계와 사로 안전수칙 · 경계선 점수 판정',
+    duration: '약 4분',
+    points: [
+      '모두 발사를 마치고 수거 신호가 난 뒤에야 표적지로 이동하는 절대 안전 원칙 확인하기',
+      '화살대가 두 점수 구역의 경계선에 닿아 있을 때 상위 점수로 인정하는 규칙 살펴보기'
+    ],
+    officialName: '대한양궁협회',
+    officialUrl: 'https://www.archery.or.kr/',
+    ytQuery: '양궁 경기 규칙 기본 자세 안전수칙 교육'
+  }
+];
+
+function getVideosForSport(sportId, customVideos = []) {
+  const custom = (customVideos || []).filter(v => v.sportId === sportId);
+  const curated = CURATED_CLASSROOM_VIDEOS.filter(v => v.sportId === sportId);
+  return { custom, curated };
+}
+
+// ============================================================================
+// 칠판 극장 유튜브 모달 (클릭 시에만 youtube-nocookie 로드, 개인정보 안내 표시)
+// ============================================================================
+function openYoutubeTheaterModal(video) {
+  const overlay = document.getElementById('fullscreenQuizOverlay');
+  if (!overlay || !video?.videoId) return;
+  overlay.classList.remove('hidden');
+
+  const startParam = video.startSec > 0 ? `&start=${Number(video.startSec)}` : '';
+  const embedSrc = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.videoId)}?rel=0&modestbranding=1${startParam}`;
+  const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(video.videoId)}${video.startSec > 0 ? `&t=${Number(video.startSec)}s` : ''}`;
+
+  const closeModal = () => {
+    overlay.innerHTML = '';
+    overlay.classList.add('hidden');
+    document.removeEventListener('keydown', onKey);
+  };
+  const onKey = (e) => {
+    if (e.key === 'Escape') closeModal();
+  };
+  document.addEventListener('keydown', onKey);
+
+  overlay.innerHTML = `
+    <div class="flex-between mb-sm">
+      <div>
+        <span class="pill-badge accent">${mediaEsc(video.category || '수업 영상')}</span>
+        <strong style="margin-left:0.5rem;font-size:1.15rem;">${mediaEsc(video.title)}</strong>
+      </div>
+      <div class="btn-row">
+        <a href="${mediaEsc(watchUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="color:#f8fafc;border-color:#475569;">
+          <span>유튜브 새 탭으로 열기</span> ${ICONS.external}
+        </a>
+        <button type="button" class="btn btn-danger btn-sm" id="closeTheaterModalBtn">닫기 (Esc)</button>
+      </div>
+    </div>
+
+    <div class="theater-frame-wrap">
+      <iframe
+        src="${embedSrc}"
+        title="${mediaEsc(video.title)}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </div>
+
+    ${video.note ? `
+      <div class="panel-card mt-sm" style="background:#0f172a;color:#e2e8f0;border-color:#334155;padding:0.75rem 1rem;">
+        <strong>시청 포인트:</strong> ${mediaEsc(video.note)}
+      </div>
+    ` : ''}
+    <p style="font-size:0.8rem;opacity:0.68;margin-top:0.4rem;">
+      쿠키 최소화(youtube-nocookie) 모드로 재생됩니다. 게시자가 외부 삽입을 제한한 영상은 우측 상단 [유튜브 새 탭으로 열기]를 눌러 시청하세요.
+    </p>
+  `;
+
+  overlay.querySelector('#closeTheaterModalBtn').onclick = closeModal;
+}
+
+// ============================================================================
+// 메인 렌더링: 수업 영상관 · 모션 교본 화면
+// ============================================================================
+function renderClassroomMedia(container, { wikiList, customVideos, onAddVideo, onDeleteVideo, initialPreset = 'warmup', filterSportId = 'all' }) {
+  stopActiveMedia();
+
+  let currentPreset = initialPreset || 'warmup';
+  let currentFilter = filterSportId || 'all';
+  let muted = false;
+
+  const renderPage = () => {
+    stopActiveMedia();
+
+    const sportNameOf = (sid) => {
+      if (sid === 'lab') return '교과 · 안전 · PAPS';
+      if (sid === 'general') return '공통';
+      return wikiList.find(w => w.id === sid)?.name || sid;
+    };
+
+    const filteredCustom = customVideos.filter(v => currentFilter === 'all' || v.sportId === currentFilter);
+    const filteredCurated = CURATED_CLASSROOM_VIDEOS.filter(v => {
+      if (currentFilter === 'all') return true;
+      if (currentFilter === 'lab') return v.sportId === 'lab';
+      if (currentFilter === 'newsports') return ['pickleball', 'tchoukball', 'kinball', 'tball', 'flyingdisc', 'floorball'].includes(v.sportId);
+      if (currentFilter === 'ball') return ['soccer', 'futsal', 'basketball', 'volleyball', 'badminton', 'tabletennis'].includes(v.sportId);
+      if (currentFilter === 'other') return ['track', 'jumprope', 'swimming', 'judo', 'archery'].includes(v.sportId);
+      return v.sportId === currentFilter;
+    });
+
+    const presetBase = currentPreset.split(':')[0];
+
+    container.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h2>교실 수업 영상 · 모션 교본</h2>
+          <p class="muted-text">우천·미세먼지 실내 수업이나 실기 전 규칙 안내에 바로 활용하는 오프라인 모션 시범기와 공식 영상 자료실입니다.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="mediaMuteToggleBtn">
+          ${muted ? '신호음 꺼짐 (켜기)' : '신호음 켜짐 (끄기)'}
+        </button>
+      </div>
+
+      <!-- 1. 오프라인 즉시 실행 인터랙티브 모션 시범기 -->
+      <section class="panel-card mb-md">
+        <div class="flex-between mb-sm">
+          <div>
+            <span class="pill-badge accent">오프라인 내장 시범기</span>
+            <h3 class="mt-xs">전자칠판 모션 시범 & 실기 리듬 가이드</h3>
+          </div>
+          <span class="muted-text" style="font-size:0.82rem;">인터넷 연결 없이 즉시 동작</span>
+        </div>
+
+        <div class="chip-row" style="margin-top:0;margin-bottom:0.85rem;">
+          <button type="button" class="prompt-chip surface ${presetBase === 'warmup' ? 'active' : ''}" data-preset="warmup">교실 준비운동 · 서킷 따라하기</button>
+          <button type="button" class="prompt-chip surface ${presetBase === 'shuttlerun' ? 'active' : ''}" data-preset="shuttlerun">PAPS 왕복오래달리기 페이스메이커</button>
+          <button type="button" class="prompt-chip surface ${presetBase === 'cpr' ? 'active' : ''}" data-preset="cpr">심폐소생술 110 BPM 압박 리듬</button>
+          <button type="button" class="prompt-chip surface ${presetBase === 'tactics' ? 'active' : ''}" data-preset="tactics:volleyball">구기 로테이션 · 핵심 규칙 모션</button>
+        </div>
+
+        <div id="motionSimulatorStage"></div>
+      </section>
+
+      <!-- 2. 교사용 수업 영상 플레이리스트 (등록된 유튜브 영상 칠판 극장 재생) -->
+      <section class="panel-card mb-md">
+        <div class="flex-between">
+          <div>
+            <h3>우리 반 맞춤 수업 영상 (${customVideos.length}개)</h3>
+            <p class="muted-text mt-xs">선생님이 수업에 사용할 유튜브 영상 주소를 등록하면 전자칠판 극장 모드로 깔끔하게 재생됩니다.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="toggleAddVideoFormBtn">+ 수업 영상 등록</button>
+        </div>
+
+        <form id="addCustomVideoForm" class="rule-box mt-sm hidden">
+          <div class="card-grid cols-2">
+            <div class="form-field">
+              <label for="cvTitleInput">영상 제목</label>
+              <input type="text" id="cvTitleInput" placeholder="예: 배드민턴 하이클리어 타점 슬로모션" required />
+            </div>
+            <div class="form-field">
+              <label for="cvUrlInput">유튜브 주소 (URL)</label>
+              <input type="url" id="cvUrlInput" placeholder="https://youtu.be/... 또는 https://www.youtube.com/watch?v=..." required />
+            </div>
+            <div class="form-field">
+              <label for="cvSportSelect">연결 단원 · 종목</label>
+              <select id="cvSportSelect">
+                <option value="lab">교과 · 안전 · PAPS</option>
+                ${wikiList.map(w => `<option value="${w.id}">${mediaEsc(w.name)}</option>`).join('')}
+                <option value="general">기타 공통</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="cvStartInput">시작 위치(초, 선택)</label>
+              <input type="number" id="cvStartInput" min="0" max="36000" value="0" placeholder="0" />
+            </div>
+          </div>
+          <div class="form-field mt-xs">
+            <label for="cvNoteInput">학생 시청 전 질문 · 관찰 포인트 (선택)</label>
+            <input type="text" id="cvNoteInput" placeholder="예: 라켓을 맞히는 순간 팔꿈치가 펴져 있는지 살펴보세요." />
+          </div>
+          <div class="btn-row mt-sm">
+            <button type="submit" class="btn btn-primary btn-sm">저장하기</button>
+            <span id="cvFormError" class="muted-text" style="color:#dc2626;font-size:0.84rem;"></span>
+          </div>
+        </form>
+
+        ${filteredCustom.length > 0 ? `
+          <div class="card-grid cols-3 mt-sm">
+            ${filteredCustom.map(v => `
+              <article class="feature-card">
+                <div class="card-top-row">
+                  <span class="tag-chip">${mediaEsc(sportNameOf(v.sportId))}</span>
+                  ${v.startSec > 0 ? `<span class="pill-badge">${v.startSec}초부터</span>` : '<span class="pill-badge">유튜브</span>'}
+                </div>
+                <h4 class="mt-xs">${mediaEsc(v.title)}</h4>
+                ${v.note ? `<p class="muted-text mt-xs" style="font-size:0.85rem;">관찰: ${mediaEsc(v.note)}</p>` : ''}
+                <div class="btn-row mt-sm">
+                  <button type="button" class="btn btn-primary btn-sm" data-play-tv="${mediaEsc(v.id)}">${ICONS.play} <span>칠판 극장 재생</span></button>
+                  <button type="button" class="btn btn-outline btn-sm" data-del-tv="${mediaEsc(v.id)}">삭제</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        ` : `
+          <p class="muted-text mt-sm" style="font-size:0.88rem;">아직 등록된 맞춤 영상이 없습니다. [+ 수업 영상 등록] 버튼을 눌러 수업에 쓸 유튜브 주소를 추가해 두세요.</p>
+        `}
+      </section>
+
+      <!-- 3. 단원·종목별 공식 교육 영상 가이드 & 시청 발문 -->
+      <section class="panel-card">
+        <div class="flex-between mb-sm">
+          <div>
+            <h3>단원 · 종목별 추천 교육 영상 가이드</h3>
+            <p class="muted-text mt-xs">시청 전 학생들에게 던질 핵심 관찰 질문과 공식 기관 자료실·교육 영상 검색을 바로 연결합니다.</p>
+          </div>
+        </div>
+
+        <div class="chip-row" style="margin-top:0;margin-bottom:0.9rem;">
+          <button type="button" class="prompt-chip surface ${currentFilter === 'all' ? 'active' : ''}" data-vfilter="all">전체 보기</button>
+          <button type="button" class="prompt-chip surface ${currentFilter === 'lab' ? 'active' : ''}" data-vfilter="lab">안전 · 응급 · PAPS</button>
+          <button type="button" class="prompt-chip surface ${currentFilter === 'ball' ? 'active' : ''}" data-vfilter="ball">구기 스포츠</button>
+          <button type="button" class="prompt-chip surface ${currentFilter === 'newsports' ? 'active' : ''}" data-vfilter="newsports">뉴스포츠</button>
+          <button type="button" class="prompt-chip surface ${currentFilter === 'other' ? 'active' : ''}" data-vfilter="other">육상 · 수영 · 투기 · 기타</button>
+        </div>
+
+        <div class="card-grid cols-2">
+          ${filteredCurated.map(cv => `
+            <article class="feature-card">
+              <div class="card-top-row">
+                <span class="pill-badge accent">${mediaEsc(cv.category)}</span>
+                <span class="pill-badge">권장 ${mediaEsc(cv.duration)}</span>
+              </div>
+              <h3 class="mt-xs" style="font-size:1.03rem;">${mediaEsc(cv.title)}</h3>
+              <div class="rule-box mt-xs" style="padding:0.65rem 0.8rem;">
+                <strong style="font-size:0.82rem;color:var(--brand-primary);">수업 전 관찰 발문</strong>
+                <ul class="bullet-list mt-xs" style="font-size:0.86rem;">
+                  ${cv.points.map(pt => `<li>${mediaEsc(pt)}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="btn-row mt-sm">
+                <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(cv.ytQuery)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  ${ICONS.video} <span>교육 영상 검색 열기</span>
+                </a>
+                <a href="${mediaEsc(cv.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                  <span>${mediaEsc(cv.officialName)}</span> ${ICONS.external}
+                </a>
+                ${cv.motionPreset ? `<button type="button" class="btn btn-secondary btn-sm" data-jump-preset="${mediaEsc(cv.motionPreset)}">모션 시범 보기</button>` : ''}
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      </section>
+    `;
+
+    container.querySelector('#mediaMuteToggleBtn').onclick = () => {
+      muted = !muted;
+      container.querySelector('#mediaMuteToggleBtn').textContent = muted ? '신호음 꺼짐 (켜기)' : '신호음 켜짐 (끄기)';
+    };
+
+    container.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.onclick = () => {
+        currentPreset = btn.dataset.preset;
+        renderPage();
+      };
+    });
+
+    container.querySelectorAll('[data-jump-preset]').forEach(btn => {
+      btn.onclick = () => {
+        currentPreset = btn.dataset.jumpPreset;
+        renderPage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+    });
+
+    container.querySelectorAll('[data-vfilter]').forEach(btn => {
+      btn.onclick = () => {
+        currentFilter = btn.dataset.vfilter;
+        renderPage();
+      };
+    });
+
+    const addForm = container.querySelector('#addCustomVideoForm');
+    container.querySelector('#toggleAddVideoFormBtn').onclick = () => {
+      addForm.classList.toggle('hidden');
+    };
+
+    addForm.onsubmit = (e) => {
+      e.preventDefault();
+      const title = addForm.querySelector('#cvTitleInput').value.trim();
+      const url = addForm.querySelector('#cvUrlInput').value.trim();
+      const sportId = addForm.querySelector('#cvSportSelect').value;
+      const startSec = Number(addForm.querySelector('#cvStartInput').value) || 0;
+      const note = addForm.querySelector('#cvNoteInput').value.trim();
+      const sanitized = sanitizeTeacherVideo({ title, url, sportId, startSec, note });
+      if (!sanitized) {
+        addForm.querySelector('#cvFormError').textContent = '유효한 유튜브 주소(watch?v=... 또는 youtu.be/...)와 제목을 입력해 주세요.';
+        return;
+      }
+      onAddVideo(sanitized);
+      renderPage();
+    };
+
+    container.querySelectorAll('[data-play-tv]').forEach(btn => {
+      btn.onclick = () => {
+        const target = customVideos.find(v => v.id === btn.dataset.playTv);
+        if (target) openYoutubeTheaterModal(target);
+      };
+    });
+
+    container.querySelectorAll('[data-del-tv]').forEach(btn => {
+      btn.onclick = () => {
+        onDeleteVideo(btn.dataset.delTv);
+        renderPage();
+      };
+    });
+
+    const simStage = container.querySelector('#motionSimulatorStage');
+    if (presetBase === 'warmup') mountWarmupSimulator(simStage, () => muted);
+    else if (presetBase === 'shuttlerun') mountShuttleRunSimulator(simStage, () => muted);
+    else if (presetBase === 'cpr') mountCprSimulator(simStage, () => muted);
+    else mountTacticsMotionSimulator(simStage, currentPreset.split(':')[1] || 'volleyball');
+  };
+
+  renderPage();
+}
+
+// ============================================================================
+// 모션 시범기 1: 교실 준비운동 · 서킷 루틴 따라 하기 (6단계 관절 모션)
+// ============================================================================
+function mountWarmupSimulator(stage, isMuted) {
+  const STEPS = [
+    { name: '1단계 · 어깨 · 팔 크게 원 그리기', sec: 20, cue: '양발을 어깨너비로 벌리고 팔꿈치를 편 채 앞에서 뒤로 크게 원을 그리며 견갑골을 풀어 줍니다.', mode: 'armCircle' },
+    { name: '2단계 · 몸통 좌우 회전 스트레칭', sec: 20, cue: '골반은 정면을 유지하고 상체와 팔을 좌우로 부드럽게 비틀어 척추와 옆구리 긴장을 완화합니다.', mode: 'twist' },
+    { name: '3단계 · 맨몸 스쿼트 (하체 예열)', sec: 25, cue: '무릎이 발끝 방향과 일치하도록 엉덩이를 뒤로 빼며 허벅지가 지면과 수평에 가깝게 앉았다 일어납니다.', mode: 'squat' },
+    { name: '4단계 · 제자리 무릎 높이 들기', sec: 25, cue: '상체를 세우고 양팔을 앞뒤로 경쾌하게 흔들며 무릎을 골반 높이까지 가볍게 들어 심박수를 올립니다.', mode: 'highKnee' },
+    { name: '5단계 · 팔벌려뛰기 (전신 협응)', sec: 25, cue: '앞꿈치로 사뿐히 착지해 층간 소음과 무릎 충격을 줄이면서 팔과 다리를 리듬감 있게 벌렸다 모읍니다.', mode: 'jumpingJack' },
+    { name: '6단계 · 심호흡 및 발목·손목 정리', sec: 20, cue: '코로 깊게 들이마시며 두 팔을 머리 위로 올리고 입으로 길게 내쉬며 호흡을 안정시킵니다.', mode: 'breathe' }
+  ];
+
+  let stepIdx = 0;
+  let running = true;
+  let leftSec = STEPS[0].sec;
+  let endAt = Date.now() + leftSec * 1000;
+
+  stage.innerHTML = `
+    <div class="motion-sim-grid">
+      <div class="motion-canvas-box">
+        <canvas id="warmupCanvas" width="520" height="270"></canvas>
+      </div>
+      <div class="motion-info-box">
+        <span class="pill-badge" id="wuStepBadge">${STEPS[0].name}</span>
+        <div class="motion-big-timer mt-xs" id="wuTimerText">${leftSec}초</div>
+        <p class="mt-xs" id="wuCueText" style="line-height:1.55;">${STEPS[0].cue}</p>
+        <div class="btn-row mt-md">
+          <button type="button" class="btn btn-primary btn-sm" id="wuPlayPauseBtn">일시정지</button>
+          <button type="button" class="btn btn-outline btn-sm" id="wuPrevBtn">이전 동작</button>
+          <button type="button" class="btn btn-outline btn-sm" id="wuNextBtn">다음 동작</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const canvas = stage.querySelector('#warmupCanvas');
+  const ctx = canvas.getContext('2d');
+  const updateLabels = () => {
+    const s = STEPS[stepIdx];
+    stage.querySelector('#wuStepBadge').textContent = `${s.name} (${stepIdx + 1}/${STEPS.length})`;
+    stage.querySelector('#wuCueText').textContent = s.cue;
+    stage.querySelector('#wuTimerText').textContent = `${leftSec}초`;
+    stage.querySelector('#wuPlayPauseBtn').textContent = running ? '일시정지' : '이어하기';
+  };
+
+  const goToStep = (nextIdx) => {
+    stepIdx = (nextIdx + STEPS.length) % STEPS.length;
+    leftSec = STEPS[stepIdx].sec;
+    endAt = Date.now() + leftSec * 1000;
+    playMediaBeep(740, 0.14, 'triangle', isMuted());
+    updateLabels();
+  };
+
+  stage.querySelector('#wuPlayPauseBtn').onclick = () => {
+    if (running) {
+      leftSec = Math.max(1, Math.ceil((endAt - Date.now()) / 1000));
+      running = false;
+    } else {
+      running = true;
+      endAt = Date.now() + leftSec * 1000;
+    }
+    updateLabels();
+  };
+  stage.querySelector('#wuPrevBtn').onclick = () => goToStep(stepIdx - 1);
+  stage.querySelector('#wuNextBtn').onclick = () => goToStep(stepIdx + 1);
+
+  activeMediaTimer = setInterval(() => {
+    if (!stage.isConnected) { stopActiveMedia(); return; }
+    if (!running) return;
+    const rem = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+    if (rem !== leftSec) {
+      leftSec = rem;
+      if (leftSec <= 3 && leftSec > 0) playMediaBeep(660, 0.08, 'sine', isMuted());
+      const tEl = stage.querySelector('#wuTimerText');
+      if (tEl) tEl.textContent = `${leftSec}초`;
+    }
+    if (leftSec <= 0) {
+      goToStep(stepIdx + 1);
+    }
+  }, 200);
+
+  const drawFrame = (now) => {
+    if (!stage.isConnected) return;
+    const t = (running ? now : 0) * 0.004;
+    const mode = STEPS[stepIdx].mode;
+
+    ctx.clearRect(0, 0, 520, 270);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, 520, 270);
+    // 바닥 매트
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(0, 224, 520, 46);
+    ctx.fillStyle = '#10b981';
+    ctx.fillRect(140, 222, 240, 6);
+
+    const cx = 260;
+    let hipY = 148;
+    let shoulderY = 92;
+    let headY = 66;
+    let lHand = [cx - 46, 132], rHand = [cx + 46, 132];
+    let lFoot = [cx - 26, 220], rFoot = [cx + 26, 220];
+    let lKnee = [cx - 24, 184], rKnee = [cx + 24, 184];
+
+    if (mode === 'armCircle') {
+      const ang = t * 1.4;
+      lHand = [cx - 18 - Math.cos(ang) * 44, shoulderY + Math.sin(ang) * 44];
+      rHand = [cx + 18 + Math.cos(ang) * 44, shoulderY + Math.sin(ang) * 44];
+    } else if (mode === 'twist') {
+      const sw = Math.sin(t * 1.2) * 38;
+      lHand = [cx + sw - 28, shoulderY + 14];
+      rHand = [cx + sw + 28, shoulderY + 14];
+    } else if (mode === 'squat') {
+      const dip = (Math.sin(t * 1.1) + 1) * 0.5; // 0 ~ 1
+      hipY = 144 + dip * 36;
+      shoulderY = 92 + dip * 32;
+      headY = 66 + dip * 32;
+      lKnee = [cx - 36, 184 + dip * 6];
+      rKnee = [cx + 36, 184 + dip * 6];
+      lFoot = [cx - 32, 220];
+      rFoot = [cx + 32, 220];
+      lHand = [cx - 38, shoulderY + 6 - dip * 14];
+      rHand = [cx + 38, shoulderY + 6 - dip * 14];
+    } else if (mode === 'highKnee') {
+      const phase = Math.sin(t * 2.6);
+      const liftL = Math.max(0, phase) * 38;
+      const liftR = Math.max(0, -phase) * 38;
+      lKnee = [cx - 22, 184 - liftL];
+      lFoot = [cx - 22, 220 - liftL * 0.85];
+      rKnee = [cx + 22, 184 - liftR];
+      rFoot = [cx + 22, 220 - liftR * 0.85];
+      lHand = [cx - 34, 118 + phase * 18];
+      rHand = [cx + 34, 118 - phase * 18];
+    } else if (mode === 'jumpingJack') {
+      const open = (Math.sin(t * 2.2) + 1) * 0.5;
+      const bounce = open * 10;
+      hipY -= bounce; shoulderY -= bounce; headY -= bounce;
+      const spread = 14 + open * 34;
+      lFoot = [cx - spread, 220 - bounce * 0.5];
+      rFoot = [cx + spread, 220 - bounce * 0.5];
+      lKnee = [cx - spread * 0.7, 184 - bounce * 0.7];
+      rKnee = [cx + spread * 0.7, 184 - bounce * 0.7];
+      lHand = [cx - 46 + open * 24, shoulderY + 34 - open * 74];
+      rHand = [cx + 46 - open * 24, shoulderY + 34 - open * 74];
+    } else if (mode === 'breathe') {
+      const br = (Math.sin(t * 0.75) + 1) * 0.5;
+      lHand = [cx - 42, shoulderY + 36 - br * 62];
+      rHand = [cx + 42, shoulderY + 36 - br * 62];
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(cx, 120, 46 + br * 22, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // 스틱 캐릭터 렌더링
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 7;
+    // 다리
+    ctx.beginPath(); ctx.moveTo(cx - 8, hipY); ctx.lineTo(lKnee[0], lKnee[1]); ctx.lineTo(lFoot[0], lFoot[1]); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + 8, hipY); ctx.lineTo(rKnee[0], rKnee[1]); ctx.lineTo(rFoot[0], rFoot[1]); ctx.stroke();
+    // 몸통
+    ctx.strokeStyle = '#f8fafc';
+    ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.moveTo(cx, shoulderY); ctx.lineTo(cx, hipY); ctx.stroke();
+    // 팔
+    ctx.strokeStyle = '#34d399';
+    ctx.lineWidth = 6.5;
+    ctx.beginPath(); ctx.moveTo(cx - 14, shoulderY + 4); ctx.lineTo(lHand[0], lHand[1]); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + 14, shoulderY + 4); ctx.lineTo(rHand[0], rHand[1]); ctx.stroke();
+    // 머리
+    ctx.fillStyle = '#fde047';
+    ctx.beginPath(); ctx.arc(cx, headY, 16, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 12px sans-serif';
+    ctx.fillText('전자칠판 모션 가이드 · 동작 속도에 맞춰 호흡하세요', 18, 26);
+
+    activeMediaRaf = requestAnimationFrame(drawFrame);
+  };
+  activeMediaRaf = requestAnimationFrame(drawFrame);
+}
+
+// ============================================================================
+// 모션 시범기 2: PAPS 20m 왕복오래달리기 공식 단계별 신호음 시뮬레이터
+// ============================================================================
+function mountShuttleRunSimulator(stage, isMuted) {
+  // 20m 왕복오래달리기 표준 단계별 속도 및 1회 왕복 제한 시간(초)
+  const LEVELS = [
+    { lv: 1, kmh: 8.5, secPerLap: 9.0, lapsInLv: 7 },
+    { lv: 2, kmh: 9.0, secPerLap: 8.0, lapsInLv: 8 },
+    { lv: 3, kmh: 9.5, secPerLap: 7.58, lapsInLv: 8 },
+    { lv: 4, kmh: 10.0, secPerLap: 7.2, lapsInLv: 9 },
+    { lv: 5, kmh: 10.5, secPerLap: 6.86, lapsInLv: 9 },
+    { lv: 6, kmh: 11.0, secPerLap: 6.55, lapsInLv: 10 },
+    { lv: 7, kmh: 11.5, secPerLap: 6.26, lapsInLv: 10 },
+    { lv: 8, kmh: 12.0, secPerLap: 6.0, lapsInLv: 11 }
+  ];
+
+  let lvIdx = 0;
+  let lapInLv = 1;
+  let totalLaps = 0;
+  let dir = 1; // 1: A->B, -1: B->A
+  let running = false;
+  let lapStartAt = 0;
+
+  stage.innerHTML = `
+    <div class="motion-sim-grid">
+      <div class="motion-canvas-box">
+        <canvas id="shuttleCanvas" width="520" height="250"></canvas>
+      </div>
+      <div class="motion-info-box">
+        <div class="flex-between">
+          <span class="pill-badge accent" id="srLevelBadge">1단계 (8.5 km/h)</span>
+          <span class="pill-badge" id="srLapBadge">누적 0회</span>
+        </div>
+        <div class="motion-big-timer mt-xs" id="srPaceText">1회당 9.00초</div>
+        <p class="muted-text mt-xs" style="font-size:0.86rem;">
+          초반 1~2단계에서 너무 빨리 뛰어 먼저 도착하면 체력이 급격히 소모됩니다. 화면 속 주자와 같은 일정한 속도로 신호음에 맞춰 발을 짚는 연습을 해 보세요.
+        </p>
+        <div class="form-field mt-xs">
+          <label for="srStartLvSelect">연습 시작 단계 선택</label>
+          <select id="srStartLvSelect">
+            ${LEVELS.map((l, i) => `<option value="${i}">${l.lv}단계 · ${l.kmh} km/h (1회 ${l.secPerLap}초)</option>`).join('')}
+          </select>
+        </div>
+        <div class="btn-row mt-sm">
+          <button type="button" class="btn btn-primary btn-sm" id="srToggleBtn">출발 신호음 시작</button>
+          <button type="button" class="btn btn-outline btn-sm" id="srResetBtn">초기화</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const canvas = stage.querySelector('#shuttleCanvas');
+  const ctx = canvas.getContext('2d');
+  const lvSelect = stage.querySelector('#srStartLvSelect');
+
+  const syncInfo = () => {
+    const cur = LEVELS[lvIdx];
+    stage.querySelector('#srLevelBadge').textContent = `${cur.lv}단계 (${cur.kmh} km/h)`;
+    stage.querySelector('#srLapBadge').textContent = `누적 ${totalLaps}회`;
+    stage.querySelector('#srPaceText').textContent = `1회당 ${cur.secPerLap.toFixed(2)}초`;
+    stage.querySelector('#srToggleBtn').textContent = running ? '일시정지' : '출발 신호음 시작';
+  };
+
+  lvSelect.onchange = () => {
+    running = false;
+    lvIdx = Number(lvSelect.value);
+    lapInLv = 1;
+    totalLaps = 0;
+    dir = 1;
+    syncInfo();
+  };
+
+  stage.querySelector('#srToggleBtn').onclick = () => {
+    if (!running) {
+      running = true;
+      lapStartAt = performance.now();
+      playMediaBeep(920, 0.22, 'square', isMuted());
+    } else {
+      running = false;
+    }
+    syncInfo();
+  };
+
+  stage.querySelector('#srResetBtn').onclick = () => {
+    running = false;
+    lvIdx = Number(lvSelect.value);
+    lapInLv = 1;
+    totalLaps = 0;
+    dir = 1;
+    syncInfo();
+  };
+
+  const drawShuttle = (now) => {
+    if (!stage.isConnected) return;
+    const cur = LEVELS[lvIdx];
+    let progress = 0;
+
+    if (running) {
+      const elapsed = (now - lapStartAt) / 1000;
+      if (elapsed >= cur.secPerLap) {
+        totalLaps++;
+        dir *= -1;
+        lapInLv++;
+        if (lapInLv > cur.lapsInLv && lvIdx + 1 < LEVELS.length) {
+          lvIdx++;
+          lapInLv = 1;
+          playMediaBeep(1180, 0.28, 'sawtooth', isMuted()); // 단계 상승 알림음
+        } else {
+          playMediaBeep(880, 0.18, 'square', isMuted()); // 왕복 도착 신호음
+        }
+        lapStartAt = now;
+        syncInfo();
+        progress = 0;
+      } else {
+        progress = elapsed / cur.secPerLap;
+      }
+    }
+
+    ctx.clearRect(0, 0, 520, 250);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, 520, 250);
+
+    // 트랙 레인
+    ctx.fillStyle = '#9a3412';
+    ctx.fillRect(46, 118, 428, 76);
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(68, 110); ctx.lineTo(68, 202);
+    ctx.moveTo(452, 110); ctx.lineTo(452, 202);
+    ctx.stroke();
+
+    ctx.fillStyle = '#fde047';
+    ctx.font = '700 13px sans-serif';
+    ctx.fillText('A 라인 (0m)', 38, 100);
+    ctx.fillText('B 라인 (20m)', 410, 100);
+
+    const x = dir === 1 ? 68 + progress * (452 - 68) : 452 - progress * (452 - 68);
+    // 주자 마커
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath(); ctx.arc(x, 156, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '700 11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(dir === 1 ? '→' : '←', x, 160);
+    ctx.textAlign = 'left';
+
+    // 상단 타이밍 게이지 바
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(68, 42, 384, 18);
+    ctx.fillStyle = progress > 0.85 ? '#f59e0b' : '#22c55e';
+    ctx.fillRect(68, 42, 384 * progress, 18);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '600 12px sans-serif';
+    ctx.fillText(running ? `남은 시간 ${(cur.secPerLap * (1 - progress)).toFixed(1)}초 안에 반대편 선을 밟으세요` : '시작 버튼을 누르면 실제 PAPS 신호음 간격으로 주자가 출발합니다', 68, 32);
+
+    activeMediaRaf = requestAnimationFrame(drawShuttle);
+  };
+  activeMediaRaf = requestAnimationFrame(drawShuttle);
+}
+
+// ============================================================================
+// 모션 시범기 3: 심폐소생술(CPR) 110 BPM 압박 리듬 & AED 시범기
+// ============================================================================
+function mountCprSimulator(stage, isMuted) {
+  let running = false;
+  let count = 0;
+  const intervalMs = Math.round(60000 / 110); // 110 BPM (약 545ms)
+  let lastBeatAt = performance.now();
+
+  stage.innerHTML = `
+    <div class="motion-sim-grid">
+      <div class="motion-canvas-box">
+        <canvas id="cprCanvas" width="520" height="250"></canvas>
+      </div>
+      <div class="motion-info-box">
+        <span class="pill-badge accent">권장 속도 100~120회/분 (110 BPM)</span>
+        <div class="motion-big-timer mt-xs" id="cprCountText">압박 0 / 30회</div>
+        <p class="muted-text mt-xs" style="font-size:0.86rem;">
+          양손 깍지를 끼고 팔꿈치를 곧게 편 채 체중을 실어 가슴뼈 아래쪽 절반을 <strong>5~6cm 깊이</strong>로 수직 압박하고, 압박 후에는 가슴이 원래 높이로 완전히 올라오게 이완합니다.
+        </p>
+        <div class="btn-row mt-sm">
+          <button type="button" class="btn btn-primary btn-sm" id="cprToggleBtn">110 BPM 박자음 시작</button>
+          <button type="button" class="btn btn-outline btn-sm" id="cprResetBtn">카운트 초기화</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const canvas = stage.querySelector('#cprCanvas');
+  const ctx = canvas.getContext('2d');
+
+  stage.querySelector('#cprToggleBtn').onclick = () => {
+    running = !running;
+    if (running) {
+      lastBeatAt = performance.now();
+      playMediaBeep(780, 0.07, 'triangle', isMuted());
+    }
+    stage.querySelector('#cprToggleBtn').textContent = running ? '박자음 일시정지' : '110 BPM 박자음 시작';
+  };
+
+  stage.querySelector('#cprResetBtn').onclick = () => {
+    running = false;
+    count = 0;
+    stage.querySelector('#cprCountText').textContent = '압박 0 / 30회';
+    stage.querySelector('#cprToggleBtn').textContent = '110 BPM 박자음 시작';
+  };
+
+  const drawCpr = (now) => {
+    if (!stage.isConnected) return;
+    let phase = 0;
+    if (running) {
+      const diff = now - lastBeatAt;
+      if (diff >= intervalMs) {
+        lastBeatAt = now - (diff % intervalMs);
+        count = (count % 30) + 1;
+        playMediaBeep(count === 30 ? 1040 : 780, 0.07, 'triangle', isMuted());
+        const cEl = stage.querySelector('#cprCountText');
+        if (cEl) cEl.textContent = `압박 ${count} / 30회`;
+      }
+      phase = Math.sin(((now - lastBeatAt) / intervalMs) * Math.PI); // 0 -> 1 -> 0
+    }
+
+    const pressPx = phase * 26; // 5~6cm 깊이 시각화
+
+    ctx.clearRect(0, 0, 520, 250);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, 520, 250);
+
+    // 좌측: 가슴압박 단면 시뮬레이션
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(24, 198, 250, 26);
+    // 환자 흉곽
+    ctx.fillStyle = '#334155';
+    ctx.beginPath();
+    ctx.roundRect(54, 138 + pressPx, 190, 60 - pressPx, 18);
+    ctx.fill();
+    // 기준선 (원래 가슴 높이 vs 5~6cm 목표선)
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = '#94a3b8';
+    ctx.beginPath(); ctx.moveTo(42, 138); ctx.lineTo(260, 138); ctx.stroke();
+    ctx.strokeStyle = '#22c55e';
+    ctx.beginPath(); ctx.moveTo(42, 164); ctx.lineTo(260, 164); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#22c55e';
+    ctx.font = '600 11px sans-serif';
+    ctx.fillText('5~6cm 압박 목표선', 44, 180);
+
+    // 구조자 수직 팔
+    ctx.strokeStyle = '#fde047';
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(132, 46 + pressPx * 0.6); ctx.lineTo(149, 136 + pressPx);
+    ctx.moveTo(166, 46 + pressPx * 0.6); ctx.lineTo(149, 136 + pressPx);
+    ctx.stroke();
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '700 12px sans-serif';
+    ctx.fillText('팔꿈치 수직 고정 (90°)', 88, 34);
+
+    // 우측: AED 패드 부착 위치 안내 도식
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(302, 26, 194, 198);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '700 12px sans-serif';
+    ctx.fillText('AED 패드 부착 위치 2곳', 332, 48);
+    // 상체 윤곽
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(399, 76, 16, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeRect(354, 98, 90, 104);
+    // 패드 1 (우측 쇄골 아래 - 화면상 좌측 상단)
+    ctx.fillStyle = '#f97316';
+    ctx.fillRect(362, 108, 24, 30);
+    // 패드 2 (좌측 젖꼭지 아래 겨드랑이선 - 화면상 우측 하단)
+    ctx.fillRect(416, 152, 24, 30);
+    ctx.fillStyle = '#fde047';
+    ctx.font = '600 10.5px sans-serif';
+    ctx.fillText('① 우측 쇄골 아래', 312, 214);
+    ctx.fillText('② 좌측 옆구리 아래', 404, 214);
+
+    activeMediaRaf = requestAnimationFrame(drawCpr);
+  };
+  activeMediaRaf = requestAnimationFrame(drawCpr);
+}
+
+// ============================================================================
+// 모션 시범기 4: 움직이는 구기 핵심 규칙 · 로테이션 보드
+// ============================================================================
+function mountTacticsMotionSimulator(stage, initialSub = 'volleyball') {
+  let sub = initialSub;
+  let stepProgress = 0;
+
+  stage.innerHTML = `
+    <div>
+      <div class="chip-row" style="margin-top:0;margin-bottom:0.65rem;">
+        <button type="button" class="pill-badge ${sub === 'volleyball' ? 'accent' : ''}" style="cursor:pointer;" data-tacsub="volleyball">배구 6인 시계방향 로테이션</button>
+        <button type="button" class="pill-badge ${sub === 'pickleball' ? 'accent' : ''}" style="cursor:pointer;" data-tacsub="pickleball">피클볼 투 바운드 룰 (1~4구)</button>
+        <button type="button" class="pill-badge ${sub === 'offside' ? 'accent' : ''}" style="cursor:pointer;" data-tacsub="offside">축구 온사이드 침투 vs 오프사이드</button>
+        <button type="button" class="pill-badge ${sub === 'picknroll' ? 'accent' : ''}" style="cursor:pointer;" data-tacsub="picknroll">농구 2대2 픽앤롤 전술</button>
+      </div>
+      <div class="motion-canvas-box">
+        <canvas id="tacMotionCanvas" width="640" height="250"></canvas>
+      </div>
+      <p class="muted-text mt-xs" id="tacMotionDesc" style="font-size:0.88rem;"></p>
+    </div>
+  `;
+
+  stage.querySelectorAll('[data-tacsub]').forEach(btn => {
+    btn.onclick = () => {
+      stopActiveMedia();
+      mountTacticsMotionSimulator(stage, btn.dataset.tacsub);
+    };
+  });
+
+  const canvas = stage.querySelector('#tacMotionCanvas');
+  const ctx = canvas.getContext('2d');
+  const descEl = stage.querySelector('#tacMotionDesc');
+
+  const DESCS = {
+    volleyball: '리시브 팀이 랠리에서 이겨 서브권을 가져오면(사이드아웃), 6명의 선수가 시계방향(2번→1번 서버 자리)으로 한 자리씩 이동합니다.',
+    pickleball: '1구(서브) → 2구(리턴 바운드 필수) → 3구(서버팀 바운드 필수)까지는 반드시 땅에 튀긴 뒤 쳐야 하며, 4구부터 노바운드 발리가 가능합니다(키친 구역 안 발리는 계속 금지).',
+    offside: '위쪽 공격수(초록)는 패스 순간 최종 수비수보다 뒤에서 출발해 온사이드이고, 아래쪽 공격수(빨강)는 패스 순간 이미 수비수보다 앞에 서 있어 오프사이드입니다.',
+    picknroll: '스크리너(5번)가 드리블러(1번)의 수비수를 정지 스크린(Pick)으로 막아준 뒤, 곧바로 골밑 빈 공간으로 돌아 들어가(Roll) 패스를 받습니다.'
+  };
+  descEl.textContent = DESCS[sub] || DESCS.volleyball;
+
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  const drawTac = (now) => {
+    if (!stage.isConnected) return;
+    stepProgress = ((now * 0.00035) % 1);
+
+    ctx.clearRect(0, 0, 640, 250);
+
+    if (sub === 'volleyball') {
+      ctx.fillStyle = '#1e3a8a';
+      ctx.fillRect(0, 0, 640, 250);
+      ctx.fillStyle = '#ea580c';
+      ctx.fillRect(140, 22, 360, 206);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(140, 22, 360, 206);
+      // 상단 네트 & 어택라인
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(130, 26); ctx.lineTo(510, 26); ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(140, 96); ctx.lineTo(500, 96); ctx.stroke();
+      ctx.fillStyle = '#fde047';
+      ctx.font = '700 12px sans-serif';
+      ctx.fillText('네트 방향 (전위 4 · 3 · 2번)', 245, 16);
+
+      // 배구 포지션 좌표 (4좌전, 3중전, 2우전, 1우후, 6중후, 5좌후) -> 시계방향 이동
+      const slots = [
+        [205, 64],  // 4번
+        [320, 64],  // 3번
+        [435, 64],  // 2번
+        [435, 174], // 1번 (서브 위치)
+        [320, 174], // 6번
+        [205, 174]  // 5번
+      ];
+      const ease = Math.min(1, stepProgress * 1.6);
+      slots.forEach((from, i) => {
+        const to = slots[(i + 1) % 6];
+        const px = lerp(from[0], to[0], ease);
+        const py = lerp(from[1], to[1], ease);
+        ctx.fillStyle = i === 2 ? '#fde047' : '#ffffff';
+        ctx.beginPath(); ctx.arc(px, py, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`P${i + 1}`, px, py + 4);
+      });
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillText('노란색 선수(2번→1번)가 후위 오른쪽으로 내려와 다음 서브를 넣습니다', 14, 242);
+    } else if (sub === 'pickleball') {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 640, 250);
+      ctx.fillStyle = '#0284c7';
+      ctx.fillRect(80, 28, 480, 184);
+      // 양쪽 키친(논발리존)
+      ctx.fillStyle = '#0369a1';
+      ctx.fillRect(262, 28, 116, 184);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(80, 28, 480, 184);
+      ctx.beginPath();
+      ctx.moveTo(320, 22); ctx.lineTo(320, 218); // 네트
+      ctx.moveTo(262, 28); ctx.lineTo(262, 212);
+      ctx.moveTo(378, 28); ctx.lineTo(378, 212);
+      ctx.stroke();
+
+      ctx.fillStyle = '#fde047';
+      ctx.font = '700 11px sans-serif';
+      ctx.fillText('키친 (발리 금지)', 276, 124);
+
+      // 4단계 랠리 애니메이션
+      const stageIdx = Math.floor(stepProgress * 4); // 0,1,2,3
+      const localT = (stepProgress * 4) % 1;
+      const rally = [
+        { from: [96, 178], bounce: [430, 68], to: [534, 64], label: '1구 대각선 언더핸드 서브 (바운드)' },
+        { from: [534, 64], bounce: [170, 152], to: [104, 160], label: '2구 서브 리턴 (바운드 후 타격 필수)' },
+        { from: [104, 160], bounce: [445, 148], to: [520, 150], label: '3구 서버팀 타구 (바운드 후 타격 필수)' },
+        { from: [520, 150], bounce: null, to: [236, 94], label: '4구부터 키친 밖에서 노바운드 발리 허용' }
+      ][stageIdx];
+
+      let bx, by;
+      if (rally.bounce) {
+        if (localT < 0.6) {
+          bx = lerp(rally.from[0], rally.bounce[0], localT / 0.6);
+          by = lerp(rally.from[1], rally.bounce[1], localT / 0.6);
+        } else {
+          bx = lerp(rally.bounce[0], rally.to[0], (localT - 0.6) / 0.4);
+          by = lerp(rally.bounce[1], rally.to[1], (localT - 0.6) / 0.4);
+          ctx.strokeStyle = '#fde047';
+          ctx.beginPath(); ctx.arc(rally.bounce[0], rally.bounce[1], 10, 0, Math.PI * 2); ctx.stroke();
+        }
+      } else {
+        bx = lerp(rally.from[0], rally.to[0], localT);
+        by = lerp(rally.from[1], rally.to[1], localT);
+      }
+
+      ctx.fillStyle = '#bef264';
+      ctx.beginPath(); ctx.arc(bx, by, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 13px sans-serif';
+      ctx.fillText(rally.label, 80, 234);
+    } else if (sub === 'offside') {
+      ctx.fillStyle = '#14532d';
+      ctx.fillRect(0, 0, 640, 250);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(24, 18, 592, 214);
+      // 골키퍼 + 최종 수비수 오프사이드 기준선 (x=420)
+      const defX = 420;
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = '#fde047';
+      ctx.beginPath(); ctx.moveTo(defX, 18); ctx.lineTo(defX, 232); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#fde047';
+      ctx.font = '700 11px sans-serif';
+      ctx.fillText('두 번째 최종 수비수 기준선', defX - 68, 36);
+
+      // 수비수 2명 + 골키퍼
+      [[592, 125], [defX, 82], [defX, 172]].forEach(([dx, dy], i) => {
+        ctx.fillStyle = i === 0 ? '#facc15' : '#60a5fa';
+        ctx.beginPath(); ctx.arc(dx, dy, 12, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // 패스 순간 (t=0.25에 발에서 공 출발)
+      const passMoment = 0.25;
+      const afterPass = Math.max(0, (stepProgress - passMoment) / (1 - passMoment));
+      // 패서
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(170, 125, 12, 0, Math.PI * 2); ctx.fill();
+
+      // 위쪽 공격수: 패스 순간 x=395(뒤) -> 이후 침투(온사이드!)
+      const onsideX = stepProgress < passMoment ? lerp(355, 395, stepProgress / passMoment) : lerp(395, 515, afterPass);
+      ctx.fillStyle = '#22c55e';
+      ctx.beginPath(); ctx.arc(onsideX, 74, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#dcfce7';
+      ctx.fillText('온사이드 (패스 후 돌파)', onsideX - 48, 54);
+
+      // 아래쪽 공격수: 패스 순간 이미 x=468(앞) -> 오프사이드!
+      const offsideX = lerp(462, 515, afterPass);
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath(); ctx.arc(offsideX, 186, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fecaca';
+      ctx.fillText('오프사이드 (패스 전 월선)', offsideX - 54, 214);
+
+      // 공 이동 (온사이드 선수에게 연결)
+      const ballX = stepProgress < passMoment ? 184 : lerp(184, 510, afterPass);
+      const ballY = stepProgress < passMoment ? 125 : lerp(125, 74, afterPass);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(ballX, ballY, 7, 0, Math.PI * 2); ctx.fill();
+    } else {
+      // 농구 2대2 픽앤롤
+      ctx.fillStyle = '#7c2d12';
+      ctx.fillRect(0, 0, 640, 250);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(120, 18, 400, 214);
+      ctx.beginPath(); ctx.arc(320, 42, 11, 0, Math.PI * 2); ctx.stroke(); // 림
+
+      // 0~0.4: 5번이 올라와 스크린(Pick), 0.4~1.0: 1번 돌파 + 5번 골밑 롤인(Roll) & 패스
+      const p1 = Math.min(1, stepProgress / 0.4);
+      const p2 = Math.max(0, (stepProgress - 0.4) / 0.6);
+
+      const guardX = lerp(250, 378, p2);
+      const guardY = lerp(186, 128, p2);
+      const screenerX = stepProgress < 0.4 ? lerp(360, 286, p1) : lerp(286, 316, p2);
+      const screenerY = stepProgress < 0.4 ? lerp(126, 168, p1) : lerp(168, 68, p2);
+
+      // 수비수 (스크린에 걸림)
+      ctx.fillStyle = '#94a3b8';
+      ctx.beginPath(); ctx.arc(lerp(262, 282, p1), 164, 12, 0, Math.PI * 2); ctx.fill();
+
+      // 공격 1번 & 5번
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.arc(guardX, guardY, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath(); ctx.arc(screenerX, screenerY, 14, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '700 11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('1번', guardX, guardY + 4);
+      ctx.fillText('5번', screenerX, screenerY + 4);
+      ctx.textAlign = 'left';
+
+      // 패스 공
+      const bx = p2 > 0.65 ? lerp(guardX, screenerX, (p2 - 0.65) / 0.35) : guardX + 10;
+      const by = p2 > 0.65 ? lerp(guardY, screenerY, (p2 - 0.65) / 0.35) : guardY - 6;
+      ctx.fillStyle = '#fb923c';
+      ctx.beginPath(); ctx.arc(bx, by, 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffedd5';
+      ctx.font = '700 12px sans-serif';
+      ctx.fillText(stepProgress < 0.4 ? '1단계: 5번 선수가 발을 고정해 정지 스크린(Pick) 설치' : '2단계: 수비가 걸린 사이 골밑으로 회전 침투(Roll) 후 패스 연결', 132, 222);
+    }
+
+    activeMediaRaf = requestAnimationFrame(drawTac);
+  };
+  activeMediaRaf = requestAnimationFrame(drawTac);
+}
+
+
+// --- js/arcade-games.js ---
+/**
+ * PE AI — SPORTS TALK 플래시게임 감성 HTML5 Canvas 스포츠 아케이드 5종
+ * - 외부 엔진·라이브러리 없이 순수 Canvas 2D + Web Audio로 구현 (오프라인·전자칠판·태블릿·PC 완벽 지원)
+ * - 1) 슬라임 배구 랠리 (1P AI 대결 / 2P 교실 대전 · 3회 터치 규칙 적용)
+ * - 2) 농구 포물선 슈팅 챌린지 (입사각·뱅크샷·클린샷 물리 아케이드)
+ * - 3) 양궁 바람 계산 텐링 챌린지 (풍향·풍속 보정 · 경계선 상위 점수 규칙 적용)
+ * - 4) 축구 승부차기 심리전 (1P 공수 교대 / 2P 청팀·백팀 교실 승부차기 대전)
+ * - 5) 육상 100m 허들 & 반응속도 레이스 (0.100초 부정출발 규정 · 허들 타이밍 도약)
+ */
+
+const arcEsc = (v) => String(v ?? '')
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+
+let arcadeCleanupFns = [];
+let arcadeAudioCtx = null;
+let arcadeMuted = false;
+
+function stopActiveArcade() {
+  for (const fn of arcadeCleanupFns) {
+    try { fn(); } catch (_) { /* ignore */ }
+  }
+  arcadeCleanupFns = [];
+}
+
+function registerCleanup(fn) {
+  arcadeCleanupFns.push(fn);
+}
+
+function playArcadeSfx(kind = 'hit') {
+  if (arcadeMuted) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!arcadeAudioCtx || arcadeAudioCtx.state === 'closed') arcadeAudioCtx = new Ctx();
+    if (arcadeAudioCtx.state === 'suspended') arcadeAudioCtx.resume().catch(() => {});
+
+    const now = arcadeAudioCtx.currentTime;
+    const osc = arcadeAudioCtx.createOscillator();
+    const gain = arcadeAudioCtx.createGain();
+    osc.connect(gain).connect(arcadeAudioCtx.destination);
+
+    if (kind === 'hit') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(560, now + 0.08);
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.start(now); osc.stop(now + 0.1);
+    } else if (kind === 'score') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523, now);
+      osc.frequency.setValueAtTime(659, now + 0.08);
+      osc.frequency.setValueAtTime(784, now + 0.16);
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.start(now); osc.stop(now + 0.31);
+    } else if (kind === 'foul' || kind === 'miss') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.22);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+      osc.start(now); osc.stop(now + 0.24);
+    } else if (kind === 'gun') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(920, now);
+      osc.frequency.exponentialRampToValueAtTime(180, now + 0.14);
+      gain.gain.setValueAtTime(0.3, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.start(now); osc.stop(now + 0.16);
+    }
+  } catch (_) { /* ignore */ }
+}
+
+const ARCADE_CATALOG = [
+  {
+    id: 'slimevolley',
+    badge: '1인 / 2인 대전',
+    title: '슬라임 배구 랠리',
+    desc: '고전 플래시 배구 감성의 실시간 물리 게임입니다. 배구 3회 터치 제한 규칙을 지키며 7점을 먼저 따내세요.',
+    ruleTip: '배구 규칙 적용: 한 진영에서 4번째로 공에 닿으면 오버타임(포히트) 반칙으로 상대가 득점합니다.',
+    bestLabel: (bs) => (bs.slimevolley ? `최다 승리 ${bs.slimevolley}회` : '7점 선취')
+  },
+  {
+    id: 'hoopshot',
+    badge: '물리 슈팅',
+    title: '농구 포물선 자유투 · 3점슛',
+    desc: '드래그로 발사 각도와 힘을 조절해 60초 동안 연속 득점에 도전합니다. 클린샷과 뱅크샷 물리 판정을 지원합니다.',
+    ruleTip: '역학 원리: 농구 슛은 45°~52°의 높은 입사각으로 던질수록 림 통과 면적이 넓어져 성공률이 올라갑니다.',
+    bestLabel: (bs) => `최고 ${bs.hoopshot || 0}점`
+  },
+  {
+    id: 'archerywind',
+    badge: '바람 · 조준',
+    title: '양궁 바람 계산 텐링 챌린지',
+    desc: '매 발 바뀌는 풍향·풍속을 계산해 오조준으로 6발(만점 60점)을 쏘며, 경계선 상위 점수 규정이 적용됩니다.',
+    ruleTip: '양궁 규칙 적용: 화살대가 두 점수 구역의 경계선(라인)에 살짝이라도 닿으면 더 높은 점수로 인정됩니다.',
+    bestLabel: (bs) => `최고 ${bs.archerywind || 0} / 60점`
+  },
+  {
+    id: 'penaltykick',
+    badge: '1인 / 2인 심리전',
+    title: '축구 승부차기 대결',
+    desc: '6구역 코너 조준과 파워 타이밍으로 골키퍼를 뚫거나, 교실 전자칠판에서 두 팀이 번갈아 차고 막으며 승부합니다.',
+    ruleTip: '승부차기 규칙: 양 팀 5회씩 교대로 실시하며, 동점일 경우 한쪽이 앞설 때까지 1회씩 서든데스로 이어집니다.',
+    bestLabel: (bs) => (bs.penaltykick ? `통산 ${bs.penaltykick}승` : '5라운드')
+  },
+  {
+    id: 'hurdlesprint',
+    badge: '반응속도 · 리듬',
+    title: '육상 100m 허들 스프린트',
+    desc: '총성 반응속도(0.100초 미만 부정출발 실격 규정)를 측정하고 5개의 허들을 타이밍 맞춰 넘어 최고 기록에 도전합니다.',
+    ruleTip: '육상 규칙 적용: 신경 전달 시간상 총성 후 0.100초 미만의 반응은 예측 출발로 간주되어 부정출발이 선언됩니다.',
+    bestLabel: (bs) => (bs.hurdlesprint ? `최고 ${(bs.hurdlesprint / 1000).toFixed(2)}초` : '기록 도전')
+  }
+];
+
+function renderArcadeShell(stage, { title, ruleTip, onBack, rightControlsHtml = '' }) {
+  stage.innerHTML = `
+    <div class="panel-card arcade-stage-card">
+      <div class="flex-between mb-xs">
+        <button type="button" class="btn btn-sm btn-outline" id="arcQuitBtn">← 게임 목록</button>
+        <div class="btn-row">
+          ${rightControlsHtml}
+          <button type="button" class="btn btn-sm btn-outline" id="arcMuteBtn">${arcadeMuted ? '효과음 꺼짐' : '효과음 켜짐'}</button>
+        </div>
+      </div>
+      <div class="flex-between mb-xs">
+        <h3 style="font-size:1.1rem;">${arcEsc(title)}</h3>
+        <span class="muted-text" style="font-size:0.8rem;">키보드 · 마우스 · 터치 모두 지원</span>
+      </div>
+      <div id="arcBodyWrap"></div>
+      <div class="rule-box mt-sm" style="padding:0.6rem 0.85rem;font-size:0.85rem;">
+        <strong class="text-accent">체육 원리 · 규칙 포인트:</strong> ${arcEsc(ruleTip)}
+      </div>
+    </div>
+  `;
+
+  stage.querySelector('#arcQuitBtn').onclick = () => {
+    stopActiveArcade();
+    onBack();
+  };
+  stage.querySelector('#arcMuteBtn').onclick = (e) => {
+    arcadeMuted = !arcadeMuted;
+    e.currentTarget.textContent = arcadeMuted ? '효과음 꺼짐' : '효과음 켜짐';
+  };
+  return stage.querySelector('#arcBodyWrap');
+}
+
+function launchArcadeGame(gameId, stage, { onBack, onRecordScore, bestScores }) {
+  stopActiveArcade();
+  const meta = ARCADE_CATALOG.find(g => g.id === gameId);
+  if (!meta) return;
+
+  if (gameId === 'slimevolley') startSlimeVolley(stage, meta, { onBack, onRecordScore, bestScores });
+  else if (gameId === 'hoopshot') startHoopShot(stage, meta, { onBack, onRecordScore, bestScores });
+  else if (gameId === 'archerywind') startArcheryWind(stage, meta, { onBack, onRecordScore, bestScores });
+  else if (gameId === 'penaltykick') startPenaltyKick(stage, meta, { onBack, onRecordScore, bestScores });
+  else if (gameId === 'hurdlesprint') startHurdleSprint(stage, meta, { onBack, onRecordScore, bestScores });
+}
+
+// ============================================================================
+// 1. 슬라임 배구 랠리 (1인 AI 대결 / 2인 로컬 대전 · 3터치 규칙)
+// ============================================================================
+function startSlimeVolley(stage, meta, { onBack, onRecordScore, bestScores }) {
+  let twoPlayer = false;
+
+  const mount = () => {
+    stopActiveArcade();
+    const modeBtns = `
+      <button type="button" class="btn btn-sm ${!twoPlayer ? 'btn-primary' : 'btn-outline'}" id="svMode1P">1인 (vs AI)</button>
+      <button type="button" class="btn btn-sm ${twoPlayer ? 'btn-primary' : 'btn-outline'}" id="svMode2P">2인 교실 대전</button>
+    `;
+    const wrap = renderArcadeShell(stage, { title: meta.title, ruleTip: meta.ruleTip, onBack, rightControlsHtml: modeBtns });
+    stage.querySelector('#svMode1P').onclick = () => { twoPlayer = false; mount(); };
+    stage.querySelector('#svMode2P').onclick = () => { twoPlayer = true; mount(); };
+
+    wrap.innerHTML = `
+      <div class="arcade-canvas-wrap">
+        <canvas id="svCanvas" width="720" height="380"></canvas>
+      </div>
+      <div class="arcade-touch-row mt-xs">
+        <div class="arcade-pad-group">
+          <span class="muted-text" style="font-size:0.76rem;">청팀 (A·D / W)</span>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline arcade-pad-btn" data-pad="p1L">◀</button>
+            <button type="button" class="btn btn-primary arcade-pad-btn" data-pad="p1J">점프</button>
+            <button type="button" class="btn btn-outline arcade-pad-btn" data-pad="p1R">▶</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="svResetMatchBtn">새 경기</button>
+        ${twoPlayer ? `
+          <div class="arcade-pad-group">
+            <span class="muted-text" style="font-size:0.76rem;">백팀 (←·→ / ↑)</span>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline arcade-pad-btn" data-pad="p2L">◀</button>
+              <button type="button" class="btn btn-secondary arcade-pad-btn" data-pad="p2J">점프</button>
+              <button type="button" class="btn btn-outline arcade-pad-btn" data-pad="p2R">▶</button>
+            </div>
+          </div>
+        ` : `<span class="muted-text" style="font-size:0.82rem;">7점 선취 · 내 진영 3회 이내 넘기기</span>`}
+      </div>
+    `;
+
+    const canvas = wrap.querySelector('#svCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = 720, H = 380, GROUND = 336, NET_X = 360, NET_TOP = 228;
+    const WIN_SCORE = 7;
+
+    const keys = {};
+    const onKeyDown = (e) => {
+      if (['ArrowUp', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
+      keys[e.code] = true;
+    };
+    const onKeyUp = (e) => { keys[e.code] = false; };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    registerCleanup(() => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+    });
+
+    // 터치·마우스 홀드 패드 바인딩
+    const padState = { p1L: false, p1R: false, p1J: false, p2L: false, p2R: false, p2J: false };
+    wrap.querySelectorAll('[data-pad]').forEach(btn => {
+      const k = btn.dataset.pad;
+      const setOn = (e) => { e.preventDefault(); padState[k] = true; };
+      const setOff = () => { padState[k] = false; };
+      btn.addEventListener('pointerdown', setOn);
+      btn.addEventListener('pointerup', setOff);
+      btn.addEventListener('pointerleave', setOff);
+      btn.addEventListener('pointercancel', setOff);
+    });
+
+    let scoreL = 0, scoreR = 0;
+    let touchesL = 0, touchesR = 0;
+    let bannerMsg = '서브 시작 — 3번 안에 상대 코트로 넘기세요';
+    let pauseTimer = 0.9;
+    let gameOver = false;
+    let hitCooldownL = 0, hitCooldownR = 0;
+
+    const p1 = { x: 170, y: GROUND, vx: 0, vy: 0, r: 36 };
+    const p2 = { x: 550, y: GROUND, vx: 0, vy: 0, r: 36 };
+    const ball = { x: 170, y: 150, vx: 0, vy: 0, r: 16 };
+
+    const resetRound = (serverSide, msg) => {
+      p1.x = 170; p1.y = GROUND; p1.vx = 0; p1.vy = 0;
+      p2.x = 550; p2.y = GROUND; p2.vx = 0; p2.vy = 0;
+      ball.x = serverSide === 'L' ? 180 : 540;
+      ball.y = 148;
+      ball.vx = 0;
+      ball.vy = 0;
+      touchesL = 0;
+      touchesR = 0;
+      bannerMsg = msg;
+      pauseTimer = 1.0;
+    };
+
+    wrap.querySelector('#svResetMatchBtn').onclick = () => {
+      scoreL = 0; scoreR = 0; gameOver = false;
+      resetRound('L', '새 경기 시작');
+    };
+
+    const awardPoint = (winner, reason) => {
+      if (winner === 'L') { scoreL++; playArcadeSfx('score'); }
+      else { scoreR++; playArcadeSfx(twoPlayer ? 'score' : 'foul'); }
+
+      if (scoreL >= WIN_SCORE || scoreR >= WIN_SCORE) {
+        gameOver = true;
+        if (scoreL >= WIN_SCORE && !twoPlayer) {
+          onRecordScore('slimevolley', (bestScores.slimevolley || 0) + 1);
+        }
+        bannerMsg = `${scoreL >= WIN_SCORE ? '청팀' : (twoPlayer ? '백팀' : 'AI팀')} 7점 선취 승리 (${reason}) — [새 경기]를 눌러 다시 도전하세요`;
+      } else {
+        resetRound(winner, `${reason} → ${winner === 'L' ? '청팀' : (twoPlayer ? '백팀' : 'AI')} 득점`);
+      }
+    };
+
+    let lastTs = performance.now();
+    const step = (now) => {
+      if (!canvas.isConnected) return;
+      const dt = Math.min(0.033, (now - lastTs) / 1000);
+      lastTs = now;
+
+      if (!gameOver) {
+        if (pauseTimer > 0) {
+          pauseTimer = Math.max(0, pauseTimer - dt);
+        } else {
+          hitCooldownL = Math.max(0, hitCooldownL - dt);
+          hitCooldownR = Math.max(0, hitCooldownR - dt);
+
+          // 1P 조작
+          const moveL = (keys.KeyA || (!twoPlayer && keys.ArrowLeft) || padState.p1L ? -1 : 0) +
+                        (keys.KeyD || (!twoPlayer && keys.ArrowRight) || padState.p1R ? 1 : 0);
+          p1.vx = moveL * 310;
+          if ((keys.KeyW || (!twoPlayer && (keys.ArrowUp || keys.Space)) || padState.p1J) && p1.y >= GROUND - 1) {
+            p1.vy = -520;
+          }
+
+          // 2P 또는 AI 조작
+          if (twoPlayer) {
+            const moveR = (keys.ArrowLeft || padState.p2L ? -1 : 0) + (keys.ArrowRight || padState.p2R ? 1 : 0);
+            p2.vx = moveR * 310;
+            if ((keys.ArrowUp || padState.p2J) && p2.y >= GROUND - 1) p2.vy = -520;
+          } else {
+            // 예측형 AI 슬라임
+            let targetX = 560;
+            if (ball.x > NET_X - 30 || ball.vx > 80) {
+              targetX = Math.min(W - 44, Math.max(NET_X + 46, ball.x + 14));
+              if (ball.x > NET_X + 10 && ball.y < 250 && Math.abs(ball.x - p2.x) < 52 && p2.y >= GROUND - 1) {
+                p2.vy = -510;
+              }
+            }
+            const diff = targetX - p2.x;
+            p2.vx = Math.abs(diff) > 8 ? Math.sign(diff) * 275 : 0;
+          }
+
+          // 플레이어 물리 업데이트
+          [p1, p2].forEach((p, idx) => {
+            p.vy += 1280 * dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            if (p.y > GROUND) { p.y = GROUND; p.vy = 0; }
+            if (idx === 0) p.x = Math.max(p.r, Math.min(NET_X - p.r - 6, p.x));
+            else p.x = Math.max(NET_X + p.r + 6, Math.min(W - p.r, p.x));
+          });
+
+          // 공 물리 업데이트
+          ball.vy += 760 * dt;
+          ball.x += ball.vx * dt;
+          ball.y += ball.vy * dt;
+
+          // 좌우 벽·천장 반사
+          if (ball.x < ball.r) { ball.x = ball.r; ball.vx = Math.abs(ball.vx) * 0.9; }
+          if (ball.x > W - ball.r) { ball.x = W - ball.r; ball.vx = -Math.abs(ball.vx) * 0.9; }
+          if (ball.y < ball.r) { ball.y = ball.r; ball.vy = Math.abs(ball.vy) * 0.85; }
+
+          // 네트 기둥 & 상단 충돌
+          if (ball.y + ball.r > NET_TOP && Math.abs(ball.x - NET_X) < ball.r + 5) {
+            if (ball.y < NET_TOP + 10 && ball.vy > 0) {
+              ball.y = NET_TOP - ball.r;
+              ball.vy = -Math.abs(ball.vy) * 0.78;
+            } else {
+              ball.x = ball.x < NET_X ? NET_X - ball.r - 5 : NET_X + ball.r + 5;
+              ball.vx = -ball.vx * 0.82;
+            }
+          }
+
+          // 진영 넘어감 감지 시 반대편 터치 카운트 초기화
+          if (ball.x > NET_X + 6 && touchesL > 0) touchesL = 0;
+          if (ball.x < NET_X - 6 && touchesR > 0) touchesR = 0;
+
+          // 반원 슬라임 충돌 판정
+          const checkSlimeHit = (p, side) => {
+            const dx = ball.x - p.x;
+            const dy = ball.y - p.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < p.r + ball.r && ball.y <= p.y + 8) {
+              const nx = dx / (dist || 1);
+              const ny = dy / (dist || 1);
+              ball.x = p.x + nx * (p.r + ball.r + 2);
+              ball.y = p.y + ny * (p.r + ball.r + 2);
+              const speed = 520;
+              ball.vx = nx * speed + p.vx * 0.35;
+              ball.vy = Math.min(-260, ny * speed + p.vy * 0.25);
+              playArcadeSfx('hit');
+
+              if (side === 'L' && hitCooldownL <= 0) {
+                hitCooldownL = 0.18;
+                touchesL++;
+                touchesR = 0;
+                if (touchesL > 3) awardPoint('R', '청팀 4회 접촉(오버타임) 반칙');
+              } else if (side === 'R' && hitCooldownR <= 0) {
+                hitCooldownR = 0.18;
+                touchesR++;
+                touchesL = 0;
+                if (touchesR > 3) awardPoint('L', `${twoPlayer ? '백팀' : 'AI팀'} 4회 접촉(오버타임) 반칙`);
+              }
+            }
+          };
+          checkSlimeHit(p1, 'L');
+          checkSlimeHit(p2, 'R');
+
+          // 바닥 착지 득점 판정
+          if (ball.y + ball.r >= GROUND) {
+            if (ball.x < NET_X) awardPoint('R', '청팀 코트 낙하');
+            else awardPoint('L', `${twoPlayer ? '백팀' : 'AI'} 코트 낙하`);
+          }
+        }
+      }
+
+      // 렌더링
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, W, H);
+      // 코트 바닥 (청/백 구분)
+      ctx.fillStyle = '#1e3a8a';
+      ctx.fillRect(0, GROUND, NET_X, H - GROUND);
+      ctx.fillStyle = '#7c2d12';
+      ctx.fillRect(NET_X, GROUND, NET_X, H - GROUND);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(0, GROUND - 3, W, 3);
+      // 네트
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(NET_X - 4, NET_TOP, 8, GROUND - NET_TOP);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(NET_X - 5, NET_TOP, 10, 10);
+
+      // 슬라임 그리기 함수
+      const drawSlime = (p, bodyColor, eyeDir, label) => {
+        ctx.fillStyle = bodyColor;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, Math.PI, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(p.x + eyeDir * 13, p.y - 17, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(p.x + eyeDir * 15, p.y - 17, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '700 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, p.x, GROUND + 22);
+      };
+      drawSlime(p1, '#38bdf8', 1, `청팀 (터치 ${touchesL}/3)`);
+      drawSlime(p2, '#fb923c', -1, `${twoPlayer ? '백팀' : 'AI팀'} (터치 ${touchesR}/3)`);
+
+      // 배구공
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ca8a04';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 상단 스코어보드
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+      ctx.fillRect(230, 12, 260, 48);
+      ctx.strokeStyle = '#334155';
+      ctx.strokeRect(230, 12, 260, 48);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '800 24px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${scoreL}  :  ${scoreR}`, 360, 44);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 13px sans-serif';
+      ctx.fillText(bannerMsg, 360, 82);
+      ctx.textAlign = 'left';
+
+      currentRaf = requestAnimationFrame(step);
+    };
+    let currentRaf = requestAnimationFrame(step);
+    registerCleanup(() => cancelAnimationFrame(currentRaf));
+  };
+
+  mount();
+}
+
+// ============================================================================
+// 2. 농구 포물선 슈팅 챌린지 (각도·파워 드래그 조준 · 60초 타임어택)
+// ============================================================================
+function startHoopShot(stage, meta, { onBack, onRecordScore }) {
+  const wrap = renderArcadeShell(stage, { title: meta.title, ruleTip: meta.ruleTip, onBack });
+  wrap.innerHTML = `
+    <div class="arcade-canvas-wrap">
+      <canvas id="hoopCanvas" width="720" height="380" style="touch-action:none;cursor:crosshair;"></canvas>
+    </div>
+    <div class="flex-between mt-xs">
+      <span class="muted-text" style="font-size:0.84rem;" id="hoopStatusText">공 근처에서 화면을 누른 채 당겨 각도(45°~52° 권장)와 힘을 맞춘 뒤 놓으세요.</span>
+      <button type="button" class="btn btn-outline btn-sm" id="hoopRestartBtn">다시 시작</button>
+    </div>
+  `;
+
+  const canvas = wrap.querySelector('#hoopCanvas');
+  const ctx = canvas.getContext('2d');
+  const statusEl = wrap.querySelector('#hoopStatusText');
+  const W = 720, H = 380, FLOOR = 344;
+
+  let score = 0;
+  let streak = 0;
+  let makes = 0;
+  let timeLeft = 60;
+  let endAt = Date.now() + 60000;
+  let finished = false;
+
+  const shooter = { x: 135, y: 268 };
+  const hoop = { x: 585, y: 158, baseY: 158, rimR: 28, dir: 1 };
+  let ball = { x: shooter.x, y: shooter.y, vx: 0, vy: 0, r: 14, flying: false, touchedRim: false, touchedBoard: false, passedTop: false, scoredThisShot: false };
+  let aiming = false;
+  let aimVec = { vx: 420, vy: -520, deg: 51, pct: 74 };
+  let lastJudge = '드래그하여 첫 슛을 던져 보세요';
+
+  const resetBall = () => {
+    ball = { x: shooter.x, y: shooter.y, vx: 0, vy: 0, r: 14, flying: false, touchedRim: false, touchedBoard: false, passedTop: false, scoredThisShot: false };
+    if (makes >= 3) {
+      hoop.baseY = 128 + (makes * 29) % 75;
+    }
+  };
+
+  const restart = () => {
+    score = 0; streak = 0; makes = 0;
+    timeLeft = 60; endAt = Date.now() + 60000; finished = false;
+    hoop.baseY = 158; hoop.y = 158;
+    lastJudge = '새 라운드 시작';
+    resetBall();
+  };
+  wrap.querySelector('#hoopRestartBtn').onclick = restart;
+
+  const getCanvasPt = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * W,
+      y: ((e.clientY - rect.top) / rect.height) * H
+    };
+  };
+
+  const updateAimFromPt = (pt) => {
+    // 공에서 마우스 방향(또는 슬링샷 반대 방향 둘 다 직관적이도록: 골대 쪽으로 그으면 전방 조준, 뒤로 당기면 새총 조준 모두 지원)
+    let dx = pt.x - shooter.x;
+    let dy = pt.y - shooter.y;
+    if (dx < -15) { dx = -dx * 2.2; dy = -dy * 2.2; } // 뒤로 당기기(새총 방식)
+    dx = Math.max(60, Math.min(340, dx));
+    dy = Math.min(-60, Math.max(-360, dy));
+    const power = Math.min(1, Math.max(0.38, Math.hypot(dx, dy) / 340));
+    const spd = 420 + power * 430;
+    const ang = Math.atan2(-dy, dx);
+    aimVec = {
+      vx: Math.cos(ang) * spd,
+      vy: -Math.sin(ang) * spd,
+      deg: Math.round((ang * 180) / Math.PI),
+      pct: Math.round(power * 100)
+    };
+  };
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (finished || ball.flying) return;
+    aiming = true;
+    canvas.setPointerCapture?.(e.pointerId);
+    updateAimFromPt(getCanvasPt(e));
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!aiming) return;
+    updateAimFromPt(getCanvasPt(e));
+  });
+  canvas.addEventListener('pointerup', () => {
+    if (!aiming || ball.flying || finished) return;
+    aiming = false;
+    ball.flying = true;
+    ball.vx = aimVec.vx;
+    ball.vy = aimVec.vy;
+    statusEl.textContent = `발사 각도 ${aimVec.deg}° · 파워 ${aimVec.pct}%`;
+  });
+
+  let lastTs = performance.now();
+  const loop = (now) => {
+    if (!canvas.isConnected) return;
+    const dt = Math.min(0.033, (now - lastTs) / 1000);
+    lastTs = now;
+
+    if (!finished) {
+      timeLeft = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+      if (timeLeft <= 0 && !ball.flying) {
+        finished = true;
+        onRecordScore('hoopshot', score);
+        lastJudge = `경기 종료 · 최종 ${score}점 (${makes}골 성공)`;
+      }
+    }
+
+    // 6골 이상부터 골대 상하 무빙 챌린지
+    if (makes >= 6 && !finished) {
+      hoop.y += hoop.dir * 38 * dt;
+      if (hoop.y < 105) { hoop.y = 105; hoop.dir = 1; }
+      if (hoop.y > 215) { hoop.y = 215; hoop.dir = -1; }
+    } else {
+      hoop.y = hoop.baseY;
+    }
+
+    if (ball.flying) {
+      const prevY = ball.y;
+      ball.vy += 690 * dt;
+      ball.x += ball.vx * dt;
+      ball.y += ball.vy * dt;
+
+      // 백보드 충돌 (x = hoop.x + hoop.rimR + 8)
+      const boardX = hoop.x + hoop.rimR + 8;
+      if (ball.x + ball.r > boardX && ball.x - ball.r < boardX + 10 && ball.y > hoop.y - 72 && ball.y < hoop.y + 18 && ball.vx > 0) {
+        ball.x = boardX - ball.r;
+        ball.vx = -Math.abs(ball.vx) * 0.68;
+        ball.touchedBoard = true;
+        playArcadeSfx('hit');
+      }
+
+      // 앞쪽·뒤쪽 림 끝점 원형 탄성 충돌
+      const rimPts = [[hoop.x - hoop.rimR, hoop.y], [hoop.x + hoop.rimR, hoop.y]];
+      for (const [rx, ry] of rimPts) {
+        const dx = ball.x - rx;
+        const dy = ball.y - ry;
+        const d = Math.hypot(dx, dy);
+        if (d < ball.r + 4) {
+          const nx = dx / (d || 1), ny = dy / (d || 1);
+          ball.x = rx + nx * (ball.r + 4.5);
+          ball.y = ry + ny * (ball.r + 4.5);
+          const dot = ball.vx * nx + ball.vy * ny;
+          if (dot < 0) {
+            ball.vx = (ball.vx - 1.65 * dot * nx) * 0.78;
+            ball.vy = (ball.vy - 1.65 * dot * ny) * 0.78;
+            ball.touchedRim = true;
+            playArcadeSfx('hit');
+          }
+        }
+      }
+
+      // 림 위쪽에서 아래쪽으로 통과했는지 득점 판정
+      if (ball.y < hoop.y && Math.abs(ball.x - hoop.x) < hoop.rimR - 3) {
+        ball.passedTop = true;
+      }
+      if (!ball.scoredThisShot && ball.passedTop && prevY <= hoop.y + 4 && ball.y >= hoop.y && ball.vy > 0 && Math.abs(ball.x - hoop.x) < hoop.rimR - 4) {
+        ball.scoredThisShot = true;
+        makes++;
+        streak++;
+        const isSwish = !ball.touchedRim && !ball.touchedBoard;
+        const pts = (isSwish ? 3 : 2) + Math.min(4, streak - 1);
+        score += pts;
+        onRecordScore('hoopshot', score);
+        playArcadeSfx('score');
+        lastJudge = isSwish
+          ? `클린샷 성공 (+${pts}점 · ${streak}연속)`
+          : (ball.touchedBoard ? `백보드 뱅크샷 성공 (+${pts}점 · ${streak}연속)` : `림인 득점 (+${pts}점 · ${streak}연속)`);
+      }
+
+      if (ball.y > FLOOR - ball.r || ball.x > W + 40 || ball.x < -40) {
+        if (!ball.scoredThisShot) {
+          streak = 0;
+          playArcadeSfx('miss');
+          lastJudge = `노골 (발사각 ${aimVec.deg}° — 45°~52° 포물선을 노려보세요)`;
+        }
+        resetBall();
+      }
+    }
+
+    // 화면 렌더링
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#7c2d12';
+    ctx.fillRect(0, FLOOR, W, H - FLOOR);
+    ctx.strokeStyle = '#fdba74';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, FLOOR); ctx.lineTo(W, FLOOR); ctx.stroke();
+
+    // 슈터 캐릭터
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(shooter.x - 10, shooter.y + 8, 20, FLOOR - shooter.y - 8);
+    ctx.fillStyle = '#fde047';
+    ctx.beginPath(); ctx.arc(shooter.x, shooter.y - 8, 13, 0, Math.PI * 2); ctx.fill();
+
+    // 조준 가이드 궤적 점선 (초반 0.45초 미리보기)
+    if (!ball.flying && !finished) {
+      ctx.fillStyle = aiming ? '#fde047' : 'rgba(148, 163, 184, 0.45)';
+      for (let i = 1; i <= 9; i++) {
+        const t = i * 0.05;
+        const px = shooter.x + aimVec.vx * t;
+        const py = shooter.y + aimVec.vy * t + 0.5 * 690 * t * t;
+        ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '700 12px sans-serif';
+      ctx.fillText(`조준 각도 ${aimVec.deg}° · 힘 ${aimVec.pct}%`, shooter.x - 36, shooter.y - 32);
+    }
+
+    // 백보드 & 골대 기둥 & 림·그물
+    const boardX = hoop.x + hoop.rimR + 8;
+    ctx.fillStyle = '#475569';
+    ctx.fillRect(boardX + 8, hoop.y - 30, 10, FLOOR - hoop.y + 30);
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(boardX, hoop.y - 72, 8, 90);
+    ctx.strokeStyle = '#ef4444';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(hoop.x - hoop.rimR, hoop.y);
+    ctx.lineTo(hoop.x + hoop.rimR, hoop.y);
+    ctx.stroke();
+    // 그물
+    ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+    ctx.lineWidth = 1.5;
+    for (let i = -2; i <= 2; i++) {
+      ctx.beginPath();
+      ctx.moveTo(hoop.x + i * 11, hoop.y + 2);
+      ctx.lineTo(hoop.x + i * 7, hoop.y + 34);
+      ctx.stroke();
+    }
+
+    // 농구공
+    ctx.fillStyle = '#f97316';
+    ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#7c2d12';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 상단 정보판
+    ctx.fillStyle = 'rgba(15,23,42,0.85)';
+    ctx.fillRect(16, 12, 688, 42);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 15px sans-serif';
+    ctx.fillText(`점수 ${score}점  |  연속 ${streak}골  |  남은 시간 ${timeLeft}초`, 30, 38);
+    ctx.fillStyle = '#fde047';
+    ctx.font = '600 13px sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(lastJudge, 690, 38);
+    ctx.textAlign = 'left';
+
+    currentRaf = requestAnimationFrame(loop);
+  };
+  let currentRaf = requestAnimationFrame(loop);
+  registerCleanup(() => cancelAnimationFrame(currentRaf));
+}
+
+// ============================================================================
+// 3. 양궁 바람 계산 텐링 챌린지 (6발 1엔드 · 경계선 상위 점수 규칙)
+// ============================================================================
+function startArcheryWind(stage, meta, { onBack, onRecordScore }) {
+  const wrap = renderArcadeShell(stage, { title: meta.title, ruleTip: meta.ruleTip, onBack });
+  wrap.innerHTML = `
+    <div class="arcade-canvas-wrap">
+      <canvas id="archeryCanvas" width="720" height="380" style="touch-action:none;cursor:crosshair;"></canvas>
+    </div>
+    <div class="flex-between mt-xs">
+      <span class="muted-text" style="font-size:0.84rem;" id="archeryInfoText">과녁 위에서 화면을 누른 채 바람 반대쪽으로 오조준한 뒤 손을 떼어 발사하세요.</span>
+      <button type="button" class="btn btn-outline btn-sm" id="archeryResetBtn">1엔드 다시 쏘기</button>
+    </div>
+  `;
+
+  const canvas = wrap.querySelector('#archeryCanvas');
+  const ctx = canvas.getContext('2d');
+  const infoEl = wrap.querySelector('#archeryInfoText');
+  const W = 720, H = 380;
+  const TX = 360, TY = 202, MAX_R = 140; // 10개 링 (반지름 14px 간격)
+
+  let shots = []; // [{x, y, pts, lineCutter, isX10}]
+  let wind = { x: 0, y: 0 };
+  let drawing = false;
+  let drawStart = 0;
+  let pointer = { x: TX, y: TY };
+  let sight = { x: TX, y: TY };
+  let lastResult = '1발째 준비 — 상단 풍향·풍속을 확인하세요';
+
+  const nextWind = () => {
+    wind = {
+      x: +((Math.random() * 7 - 3.5)).toFixed(1),
+      y: +((Math.random() * 5 - 2.5)).toFixed(1)
+    };
+  };
+  nextWind();
+
+  const resetEnd = () => {
+    shots = [];
+    drawing = false;
+    nextWind();
+    lastResult = '새 엔드(6발) 시작';
+    infoEl.textContent = '과녁 위에서 누른 채 바람 반대쪽으로 오조준 후 놓아 발사하세요.';
+  };
+  wrap.querySelector('#archeryResetBtn').onclick = resetEnd;
+
+  const getPt = (e) => {
+    const r = canvas.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
+  };
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (shots.length >= 6) return;
+    drawing = true;
+    drawStart = performance.now();
+    pointer = getPt(e);
+    canvas.setPointerCapture?.(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    pointer = getPt(e);
+  });
+  canvas.addEventListener('pointerup', () => {
+    if (!drawing || shots.length >= 6) return;
+    drawing = false;
+    // 바람 편차 적용 (1 m/s 당 18px 밀림)
+    const hitX = sight.x + wind.x * 18;
+    const hitY = sight.y + wind.y * 18;
+    const centerDist = Math.hypot(hitX - TX, hitY - TY);
+    const arrowShaftRadius = 3.2; // 화살대 반지름 — 경계선에 닿으면 상위 점수 인정!
+    const effectiveDist = Math.max(0, centerDist - arrowShaftRadius);
+    const rawRing = Math.ceil(centerDist / 14);
+    const cutterRing = Math.ceil(effectiveDist / 14);
+
+    let pts = effectiveDist === 0 ? 10 : Math.max(0, 11 - cutterRing);
+    if (effectiveDist > MAX_R) pts = 0;
+    const rawPts = centerDist === 0 ? 10 : (centerDist > MAX_R ? 0 : Math.max(0, 11 - rawRing));
+    const lineCutter = pts > rawPts && pts > 0;
+    const isX10 = effectiveDist <= 7;
+
+    shots.push({ x: hitX, y: hitY, pts, lineCutter, isX10 });
+    playArcadeSfx(pts >= 9 ? 'score' : (pts > 0 ? 'hit' : 'miss'));
+
+    const total = shots.reduce((s, a) => s + a.pts, 0);
+    lastResult = `${shots.length}발째: ${isX10 ? 'X-10 (정중앙)' : pts + '점'}${lineCutter ? ' [경계선 접촉 상위 점수 인정]' : ''}`;
+
+    if (shots.length >= 6) {
+      onRecordScore('archerywind', total);
+      infoEl.textContent = `6발 종료 — 합계 ${total} / 60점 기록됨 ([1엔드 다시 쏘기]로 재도전)`;
+    } else {
+      nextWind();
+    }
+  });
+
+  const RING_COLORS = ['#fde047', '#fde047', '#ef4444', '#ef4444', '#38bdf8', '#38bdf8', '#1e293b', '#1e293b', '#f8fafc', '#f8fafc'];
+
+  const renderLoop = (now) => {
+    if (!canvas.isConnected) return;
+    const holdSec = drawing ? (now - drawStart) / 1000 : 0;
+    const swayAmp = drawing ? (4 + Math.min(18, holdSec * 4.5)) : 2;
+    sight.x = pointer.x + Math.sin(now * 0.0042) * swayAmp;
+    sight.y = pointer.y + Math.cos(now * 0.0055) * swayAmp;
+
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, W, H);
+
+    // 10링 표적지 렌더링 (바깥 1점 -> 안쪽 10점)
+    for (let rIdx = 9; rIdx >= 0; rIdx--) {
+      const rad = (rIdx + 1) * 14;
+      ctx.fillStyle = RING_COLORS[rIdx];
+      ctx.beginPath(); ctx.arc(TX, TY, rad, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = rIdx >= 6 && rIdx <= 7 ? '#64748b' : '#0f172a';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+    // X-10 십자선
+    ctx.strokeStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.moveTo(TX - 5, TY); ctx.lineTo(TX + 5, TY);
+    ctx.moveTo(TX, TY - 5); ctx.lineTo(TX, TY + 5);
+    ctx.stroke();
+
+    // 기발사 탄착 화살 표시
+    shots.forEach((s, idx) => {
+      ctx.fillStyle = '#22c55e';
+      ctx.beginPath(); ctx.arc(s.x, s.y, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#052e16';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 10px sans-serif';
+      ctx.fillText(`${idx + 1}`, s.x + 6, s.y - 4);
+    });
+
+    // 조준기(사이트 핀)
+    if (shots.length < 6) {
+      ctx.strokeStyle = drawing ? '#22c55e' : 'rgba(250, 204, 21, 0.75)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(sight.x, sight.y, 13, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(sight.x - 18, sight.y); ctx.lineTo(sight.x + 18, sight.y);
+      ctx.moveTo(sight.x, sight.y - 18); ctx.lineTo(sight.x, sight.y + 18);
+      ctx.stroke();
+    }
+
+    // 좌측 상단 풍향·풍속 계기판
+    ctx.fillStyle = 'rgba(30, 41, 59, 0.92)';
+    ctx.fillRect(16, 16, 185, 118);
+    ctx.strokeStyle = '#475569';
+    ctx.strokeRect(16, 16, 185, 118);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 13px sans-serif';
+    ctx.fillText('현재 사로 바람 정보', 28, 38);
+    const wxTxt = wind.x === 0 ? '무풍' : (wind.x > 0 ? `우풍 → ${wind.x} m/s` : `← 좌풍 ${Math.abs(wind.x)} m/s`);
+    const wyTxt = wind.y === 0 ? '수직 무풍' : (wind.y > 0 ? `하풍 ↓ ${wind.y} m/s` : `↑ 상풍 ${Math.abs(wind.y)} m/s`);
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillText(wxTxt, 28, 66);
+    ctx.fillStyle = '#fde047';
+    ctx.fillText(wyTxt, 28, 90);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 11px sans-serif';
+    ctx.fillText('바람이 부는 반대쪽으로 조준', 28, 118);
+
+    // 우측 점수표
+    const sum = shots.reduce((a, b) => a + b.pts, 0);
+    ctx.fillStyle = 'rgba(30, 41, 59, 0.92)';
+    ctx.fillRect(524, 16, 180, 140);
+    ctx.strokeStyle = '#475569';
+    ctx.strokeRect(524, 16, 180, 140);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 14px sans-serif';
+    ctx.fillText(`합계: ${sum} / 60점`, 538, 40);
+    ctx.font = '600 12px sans-serif';
+    for (let i = 0; i < 6; i++) {
+      const sh = shots[i];
+      ctx.fillStyle = sh ? '#e2e8f0' : '#64748b';
+      ctx.fillText(`${i + 1}발: ${sh ? (sh.isX10 ? 'X10' : sh.pts + '점') : '-'}`, 538 + (i % 2) * 82, 68 + Math.floor(i / 2) * 26);
+    }
+
+    // 하단 판정 배너
+    ctx.fillStyle = '#fde047';
+    ctx.font = '700 13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(lastResult, TX, 366);
+    ctx.textAlign = 'left';
+
+    currentRaf = requestAnimationFrame(renderLoop);
+  };
+  let currentRaf = requestAnimationFrame(renderLoop);
+  registerCleanup(() => cancelAnimationFrame(currentRaf));
+}
+
+// ============================================================================
+// 4. 축구 승부차기 심리전 (1인 AI 공수교대 / 2인 청·백 교실 대전)
+// ============================================================================
+function startPenaltyKick(stage, meta, { onBack, onRecordScore, bestScores }) {
+  let twoPlayer = false;
+
+  const ZONES = [
+    { idx: 0, label: '좌상단', x: 225, y: 118 },
+    { idx: 1, label: '중상단', x: 360, y: 118 },
+    { idx: 2, label: '우상단', x: 495, y: 118 },
+    { idx: 3, label: '좌하단', x: 225, y: 202 },
+    { idx: 4, label: '정면 하단', x: 360, y: 202 },
+    { idx: 5, label: '우하단', x: 495, y: 202 }
+  ];
+
+  const mount = () => {
+    stopActiveArcade();
+    const modeBtns = `
+      <button type="button" class="btn btn-sm ${!twoPlayer ? 'btn-primary' : 'btn-outline'}" id="pk1PBtn">1인 (공수 교대)</button>
+      <button type="button" class="btn btn-sm ${twoPlayer ? 'btn-primary' : 'btn-outline'}" id="pk2PBtn">2인 교실 대전</button>
+    `;
+    const wrap = renderArcadeShell(stage, { title: meta.title, ruleTip: meta.ruleTip, onBack, rightControlsHtml: modeBtns });
+    stage.querySelector('#pk1PBtn').onclick = () => { twoPlayer = false; mount(); };
+    stage.querySelector('#pk2PBtn').onclick = () => { twoPlayer = true; mount(); };
+
+    let round = 1;
+    let turnSide = 'A'; // A: 청팀(내 팀) 킥, B: 백팀/AI 킥
+    let goalsA = 0, goalsB = 0;
+    let kicksA = 0, kicksB = 0;
+    let secretKickZone = null; // 2인 모드에서 키커가 먼저 고른 방향
+    let anim = null; // { kickZone, diveZone, t, outcomeText }
+    let matchDone = false;
+
+    wrap.innerHTML = `
+      <div class="arcade-canvas-wrap">
+        <canvas id="pkCanvas" width="720" height="330"></canvas>
+      </div>
+      <div id="pkPromptBar" class="panel-card mt-xs" style="padding:0.75rem 1rem;"></div>
+    `;
+
+    const canvas = wrap.querySelector('#pkCanvas');
+    const ctx = canvas.getContext('2d');
+    const promptBar = wrap.querySelector('#pkPromptBar');
+
+    const checkWinner = () => {
+      // 정규 5라운드 내 잔여 기회로 역전 불가 판정 또는 서든데스 종료 판정
+      if (kicksA <= 5 && kicksB <= 5) {
+        const remA = 5 - kicksA;
+        const remB = 5 - kicksB;
+        if (goalsA > goalsB + remB) return 'A';
+        if (goalsB > goalsA + remA) return 'B';
+        if (kicksA === 5 && kicksB === 5 && goalsA !== goalsB) return goalsA > goalsB ? 'A' : 'B';
+      } else if (kicksA === kicksB && goalsA !== goalsB) {
+        return goalsA > goalsB ? 'A' : 'B';
+      }
+      return null;
+    };
+
+    const resolveKick = (kickZone, diveZone) => {
+      const saved = kickZone === diveZone;
+      const isGoal = !saved;
+      if (turnSide === 'A') { kicksA++; if (isGoal) goalsA++; }
+      else { kicksB++; if (isGoal) goalsB++; }
+
+      playArcadeSfx(isGoal ? 'score' : 'foul');
+      const kickerName = turnSide === 'A' ? '청팀' : (twoPlayer ? '백팀' : '상대 AI');
+      anim = {
+        kickZone,
+        diveZone,
+        startAt: performance.now(),
+        text: isGoal ? `${kickerName} 골 성공 (${ZONES[kickZone].label})` : `골키퍼 완벽 선방 (${ZONES[diveZone].label})`
+      };
+
+      setTimeout(() => {
+        if (!canvas.isConnected) return;
+        const win = checkWinner();
+        if (win) {
+          matchDone = true;
+          if (win === 'A' && !twoPlayer) {
+            onRecordScore('penaltykick', (bestScores.penaltykick || 0) + 1);
+          }
+        } else {
+          if (turnSide === 'B') round++;
+          turnSide = turnSide === 'A' ? 'B' : 'A';
+          secretKickZone = null;
+        }
+        renderControls();
+      }, 950);
+    };
+
+    const renderControls = () => {
+      if (matchDone) {
+        const winLabel = goalsA > goalsB ? '청팀 최종 승리' : (twoPlayer ? '백팀 최종 승리' : 'AI 골키퍼 승리');
+        promptBar.innerHTML = `
+          <div class="flex-between">
+            <strong>${winLabel} (최종 스코어 ${goalsA} : ${goalsB})</strong>
+            <button type="button" class="btn btn-primary btn-sm" id="pkReplayBtn">다시 대결하기</button>
+          </div>
+        `;
+        promptBar.querySelector('#pkReplayBtn').onclick = mount;
+        return;
+      }
+
+      if (!twoPlayer) {
+        const isMyKick = turnSide === 'A';
+        promptBar.innerHTML = `
+          <div class="mb-xs">
+            <strong>${round > 5 ? `서든데스 ${round}라운드` : `${round}라운드`} · ${isMyKick ? '내 킥 차례: 슛할 구역을 선택하세요' : '골키퍼 수비 차례: 다이빙할 구역을 선택하세요'}</strong>
+          </div>
+          <div class="card-grid cols-3">
+            ${ZONES.map(z => `<button type="button" class="btn ${isMyKick ? 'btn-primary' : 'btn-secondary'} btn-sm" data-pkz="${z.idx}">${z.label}</button>`).join('')}
+          </div>
+        `;
+        promptBar.querySelectorAll('[data-pkz]').forEach(btn => {
+          btn.onclick = () => {
+            const pick = Number(btn.dataset.pkz);
+            const aiPick = Math.floor(Math.random() * 6);
+            promptBar.innerHTML = '<span class="muted-text">슈팅 진행 중...</span>';
+            if (isMyKick) resolveKick(pick, aiPick);
+            else resolveKick(aiPick, pick);
+          };
+        });
+      } else {
+        const attacker = turnSide === 'A' ? '청팀' : '백팀';
+        const keeper = turnSide === 'A' ? '백팀' : '청팀';
+        if (secretKickZone === null) {
+          promptBar.innerHTML = `
+            <div class="mb-xs">
+              <strong>[${attacker} 키커 차례] ${keeper} 골키퍼는 잠시 뒤를 돌아봐 주세요. 슛 방향을 선택합니다.</strong>
+            </div>
+            <div class="card-grid cols-3">
+              ${ZONES.map(z => `<button type="button" class="btn btn-primary btn-sm" data-pksecret="${z.idx}">${z.label} 선택</button>`).join('')}
+            </div>
+          `;
+          promptBar.querySelectorAll('[data-pksecret]').forEach(btn => {
+            btn.onclick = () => {
+              secretKickZone = Number(btn.dataset.pksecret);
+              renderControls();
+            };
+          });
+        } else {
+          promptBar.innerHTML = `
+            <div class="mb-xs">
+              <strong>[${keeper} 골키퍼 차례] 키커의 슈팅 방향이 입력되었습니다. 막아낼 곳으로 다이빙하세요.</strong>
+            </div>
+            <div class="card-grid cols-3">
+              ${ZONES.map(z => `<button type="button" class="btn btn-secondary btn-sm" data-pkdive="${z.idx}">${z.label} 다이빙</button>`).join('')}
+            </div>
+          `;
+          promptBar.querySelectorAll('[data-pkdive]').forEach(btn => {
+            btn.onclick = () => {
+              const dive = Number(btn.dataset.pkdive);
+              promptBar.innerHTML = '<span class="muted-text">판정 중...</span>';
+              resolveKick(secretKickZone, dive);
+            };
+          });
+        }
+      }
+    };
+    renderControls();
+
+    const drawPk = (now) => {
+      if (!canvas.isConnected) return;
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 720, 330);
+      ctx.fillStyle = '#15803d';
+      ctx.fillRect(0, 232, 720, 98);
+
+      // 골문 프레임
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 7;
+      ctx.strokeRect(165, 76, 390, 160);
+      // 6분할 점선 가이드
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(295, 76); ctx.lineTo(295, 236);
+      ctx.moveTo(425, 76); ctx.lineTo(425, 236);
+      ctx.moveTo(165, 158); ctx.lineTo(555, 158);
+      ctx.stroke();
+
+      let gkX = 360, gkY = 182;
+      let ballX = 360, ballY = 294, ballR = 13;
+
+      if (anim) {
+        const p = Math.min(1, (now - anim.startAt) / 420);
+        const kz = ZONES[anim.kickZone];
+        const dz = ZONES[anim.diveZone];
+        gkX = 360 + (dz.x - 360) * p;
+        gkY = 182 + (dz.y - 182) * p;
+        ballX = 360 + (kz.x - 360) * p;
+        ballY = 294 + (kz.y - 294) * p - Math.sin(p * Math.PI) * 28;
+        ballR = 13 - p * 3.5;
+      }
+
+      // 골키퍼
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath(); ctx.arc(gkX, gkY - 22, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(gkX - 24, gkY - 8, 48, 28);
+      // 장갑
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath(); ctx.arc(gkX - 30, gkY, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(gkX + 30, gkY, 8, 0, Math.PI * 2); ctx.fill();
+
+      // 축구공
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(ballX, ballY, ballR, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 상단 전광판
+      ctx.fillStyle = 'rgba(15,23,42,0.88)';
+      ctx.fillRect(190, 12, 340, 44);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '800 18px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`청팀 ${goalsA} (${kicksA})  :  (${kicksB}) ${goalsB} ${twoPlayer ? '백팀' : 'AI'}`, 360, 40);
+      if (anim) {
+        ctx.fillStyle = '#fde047';
+        ctx.font = '700 14px sans-serif';
+        ctx.fillText(anim.text, 360, 266);
+      }
+      ctx.textAlign = 'left';
+
+      currentRaf = requestAnimationFrame(drawPk);
+    };
+    let currentRaf = requestAnimationFrame(drawPk);
+    registerCleanup(() => cancelAnimationFrame(currentRaf));
+  };
+
+  mount();
+}
+
+// ============================================================================
+// 5. 육상 100m 허들 & 부정출발 반응속도 레이스 (0.100초 규정 적용)
+// ============================================================================
+function startHurdleSprint(stage, meta, { onBack, onRecordScore, bestScores }) {
+  const wrap = renderArcadeShell(stage, { title: meta.title, ruleTip: meta.ruleTip, onBack });
+  wrap.innerHTML = `
+    <div class="arcade-canvas-wrap">
+      <canvas id="sprintCanvas" width="720" height="320"></canvas>
+    </div>
+    <div class="arcade-touch-row mt-xs">
+      <button type="button" class="btn btn-primary btn-lg" id="spRunBtn" style="flex:1;">출발 신호 대기 / 스텝 가속 (Space)</button>
+      <button type="button" class="btn btn-secondary btn-lg" id="spJumpBtn" style="flex:1;">허들 도약 점프 (↑ 키)</button>
+      <button type="button" class="btn btn-outline btn-sm" id="spResetBtn">재출발</button>
+    </div>
+  `;
+
+  const canvas = wrap.querySelector('#sprintCanvas');
+  const ctx = canvas.getContext('2d');
+  const runBtn = wrap.querySelector('#spRunBtn');
+  const jumpBtn = wrap.querySelector('#spJumpBtn');
+
+  // 상태: ready -> set -> running -> finished / falsestart
+  let phase = 'ready';
+  let gunAt = 0;
+  let gunTimeout = null;
+  let reactionMs = null;
+  let raceStartAt = 0;
+  let finishMs = null;
+
+  let distM = 0; // 0 ~ 100m
+  let speed = 0; // m/s
+  let runnerY = 0; // 점프 높이 (px)
+  let runnerVy = 0;
+  const HURDLES = [18, 34, 50, 66, 82].map(m => ({ m, hit: false, cleared: false }));
+  let statusMsg = '[출발 신호 대기] 버튼을 누르면 "제자리에 → 차렷 → 총성"이 시작됩니다.';
+
+  const clearGunTimer = () => {
+    if (gunTimeout) { clearTimeout(gunTimeout); gunTimeout = null; }
+  };
+  registerCleanup(clearGunTimer);
+
+  const resetRace = () => {
+    clearGunTimer();
+    phase = 'ready';
+    reactionMs = null;
+    finishMs = null;
+    distM = 0;
+    speed = 0;
+    runnerY = 0;
+    runnerVy = 0;
+    HURDLES.forEach(h => { h.hit = false; h.cleared = false; });
+    statusMsg = '[스텝 가속 / Space]를 눌러 크라우칭 스타트를 준비하세요.';
+    runBtn.textContent = '크라우칭 스타트 준비 (Space)';
+  };
+  wrap.querySelector('#spResetBtn').onclick = resetRace;
+  resetRace();
+
+  const triggerStepOrStart = () => {
+    if (phase === 'ready') {
+      phase = 'set';
+      statusMsg = '제자리에... 차렷... (총성이 울리기 전에 누르면 부정출발입니다)';
+      runBtn.textContent = '총성 후 즉시 터치 / 연타 (Space)';
+      const delay = 1300 + Math.random() * 1400;
+      gunAt = performance.now() + delay;
+      gunTimeout = setTimeout(() => {
+        if (phase !== 'set') return;
+        phase = 'gun';
+        raceStartAt = performance.now();
+        playArcadeSfx('gun');
+        statusMsg = '탕 — 출발 (스텝 가속을 연타하고 허들 앞에서 점프하세요)';
+      }, delay);
+      return;
+    }
+
+    if (phase === 'set') {
+      clearGunTimer();
+      phase = 'falsestart';
+      playArcadeSfx('foul');
+      statusMsg = '부정출발 실격 — 총성이 울리기 전에 출발했습니다. [재출발]을 누르세요.';
+      return;
+    }
+
+    if (phase === 'gun') {
+      const rt = Math.round(performance.now() - raceStartAt);
+      if (rt < 100) {
+        phase = 'falsestart';
+        playArcadeSfx('foul');
+        statusMsg = `부정출발 판정 (반응속도 ${(rt / 1000).toFixed(3)}초 — 세계육상연맹 기준 0.100초 미만)`;
+        return;
+      }
+      reactionMs = rt;
+      phase = 'running';
+      speed = 6.2;
+      statusMsg = `정상 출발 (반응속도 ${(rt / 1000).toFixed(3)}초) — 리듬감 있게 가속하세요`;
+      return;
+    }
+
+    if (phase === 'running') {
+      speed = Math.min(11.4, speed + 0.95);
+    }
+  };
+
+  const triggerJump = () => {
+    if (phase === 'running' && runnerY <= 1) {
+      runnerVy = 410;
+      playArcadeSfx('hit');
+    }
+  };
+
+  runBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); triggerStepOrStart(); });
+  jumpBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); triggerJump(); });
+
+  const onKeyDown = (e) => {
+    if (e.repeat) return;
+    if (e.code === 'Space') { e.preventDefault(); triggerStepOrStart(); }
+    else if (e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); triggerJump(); }
+  };
+  window.addEventListener('keydown', onKeyDown);
+  registerCleanup(() => window.removeEventListener('keydown', onKeyDown));
+
+  let lastTs = performance.now();
+  const loop = (now) => {
+    if (!canvas.isConnected) return;
+    const dt = Math.min(0.033, (now - lastTs) / 1000);
+    lastTs = now;
+
+    if (phase === 'running') {
+      speed = Math.max(3.0, speed - 2.35 * dt);
+      distM += speed * dt;
+
+      if (runnerY > 0 || runnerVy > 0) {
+        runnerY += runnerVy * dt;
+        runnerVy -= 1150 * dt;
+        if (runnerY < 0) { runnerY = 0; runnerVy = 0; }
+      }
+
+      for (const h of HURDLES) {
+        if (!h.hit && !h.cleared && Math.abs(distM - h.m) < 0.75) {
+          if (runnerY >= 28) {
+            h.cleared = true;
+          } else {
+            h.hit = true;
+            speed = Math.max(2.6, speed * 0.52);
+            playArcadeSfx('foul');
+            statusMsg = `${h.m}m 허들 걸림 감속 — 초록색 도약 구역에서 미리 점프하세요`;
+          }
+        }
+      }
+
+      if (distM >= 100) {
+        distM = 100;
+        phase = 'finished';
+        finishMs = Math.round(now - raceStartAt);
+        playArcadeSfx('score');
+        const prevBest = bestScores.hurdlesprint;
+        if (!prevBest || finishMs < prevBest) {
+          onRecordScore('hurdlesprint', finishMs);
+        }
+        statusMsg = `결승선 통과 ${(finishMs / 1000).toFixed(2)}초 (스타트 반응 ${(reactionMs / 1000).toFixed(3)}초)`;
+      }
+    }
+
+    // 렌더링 (카메라가 주자 distM을 따라 이동: 1m = 36px)
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, 0, 720, 320);
+    ctx.fillStyle = '#9a3412';
+    ctx.fillRect(0, 212, 720, 108);
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, 212); ctx.lineTo(720, 212); ctx.stroke();
+
+    const runnerScreenX = 150;
+    const pxPerM = 36;
+
+    // 트랙 거리 표지 & 결승선
+    for (let m = 0; m <= 100; m += 10) {
+      const sx = runnerScreenX + (m - distM) * pxPerM;
+      if (sx < -40 || sx > 760) continue;
+      ctx.strokeStyle = m === 100 ? '#fde047' : 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = m === 100 ? 5 : 1.5;
+      ctx.beginPath(); ctx.moveTo(sx, 212); ctx.lineTo(sx, 320); ctx.stroke();
+      ctx.fillStyle = '#fed7aa';
+      ctx.font = '700 11px sans-serif';
+      ctx.fillText(m === 100 ? 'FINISH 100m' : `${m}m`, sx - 14, 304);
+    }
+
+    // 허들 및 권장 도약 구역 렌더링
+    for (const h of HURDLES) {
+      const hx = runnerScreenX + (h.m - distM) * pxPerM;
+      if (hx < -60 || hx > 760) continue;
+      // 권장 점프 발구름 구역 (허들 앞 2.5m ~ 0.8m)
+      ctx.fillStyle = 'rgba(34, 197, 94, 0.35)';
+      ctx.fillRect(hx - 90, 214, 62, 12);
+      // 허들 본체
+      ctx.strokeStyle = h.hit ? '#ef4444' : '#f8fafc';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      if (h.hit) {
+        ctx.moveTo(hx, 232); ctx.lineTo(hx + 28, 226);
+      } else {
+        ctx.moveTo(hx, 232); ctx.lineTo(hx, 188);
+        ctx.strokeStyle = '#ef4444';
+        ctx.moveTo(hx - 6, 188); ctx.lineTo(hx + 6, 188);
+      }
+      ctx.stroke();
+    }
+
+    // 주자 렌더링
+    const baseY = 228 - runnerY;
+    const legSwing = phase === 'running' ? Math.sin(distM * 3.6) * 14 : 0;
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(runnerScreenX, baseY - 26); ctx.lineTo(runnerScreenX, baseY - 54);
+    ctx.moveTo(runnerScreenX, baseY - 26); ctx.lineTo(runnerScreenX - legSwing, baseY);
+    ctx.moveTo(runnerScreenX, baseY - 26); ctx.lineTo(runnerScreenX + legSwing, baseY);
+    ctx.stroke();
+    ctx.fillStyle = '#fde047';
+    ctx.beginPath(); ctx.arc(runnerScreenX + 2, baseY - 64, 11, 0, Math.PI * 2); ctx.fill();
+
+    // 상단 계기판
+    const liveSec = phase === 'running' ? ((now - raceStartAt) / 1000).toFixed(2) : (finishMs ? (finishMs / 1000).toFixed(2) : '0.00');
+    ctx.fillStyle = 'rgba(15,23,42,0.88)';
+    ctx.fillRect(16, 12, 688, 52);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '800 16px sans-serif';
+    ctx.fillText(`거리 ${distM.toFixed(1)}m / 100m   |   시간 ${liveSec}초   |   반응속도 ${reactionMs ? (reactionMs / 1000).toFixed(3) + '초' : '-'}`, 28, 36);
+    ctx.fillStyle = phase === 'falsestart' ? '#fca5a5' : '#fde047';
+    ctx.font = '600 12.5px sans-serif';
+    ctx.fillText(statusMsg, 28, 56);
+
+    currentRaf = requestAnimationFrame(loop);
+  };
+  let currentRaf = requestAnimationFrame(loop);
+  registerCleanup(() => cancelAnimationFrame(currentRaf));
+}
+
+
 // --- js/games.js ---
+
 // ---------------------------------------------------------------------------
 // 공통 유틸: HTML 이스케이프(교사·CSV 등록 문항 안전 표시), 고른 섞기, 실행 중 게임 타이머 정리
 // ---------------------------------------------------------------------------
@@ -2743,10 +5636,11 @@ function withShuffledOptions(q) {
 }
 
 const activeTimers = new Set();
-// 다른 메뉴로 이동하거나 다른 게임을 시작할 때 남아 있는 타이머를 모두 정리
+// 다른 메뉴로 이동하거나 다른 게임을 시작할 때 남아 있는 타이머와 캔버스 루프를 모두 정리
 function stopActiveGame() {
   for (const t of activeTimers) clearInterval(t);
   activeTimers.clear();
+  stopActiveArcade();
 }
 
 /**
@@ -2893,136 +5787,204 @@ const OFFSIDE_SCENARIOS = [
   }
 ];
 
-function renderGamesHub(container, { quizList, onRecordScore, bestScores }) {
-  container.innerHTML = `
-    <div class="section-header">
-      <div>
-        <h2>체육 학습 게임</h2>
-        <p class="muted-text">경기 규칙, 심판 판정, 경기장 구역과 포지션 전술을 직접 조작하며 익히는 활동입니다.</p>
+function renderGamesHub(container, { quizList, onRecordScore, bestScores, initialTab = 'all' }) {
+  let activeTab = initialTab;
+
+  const renderHubBody = () => {
+    const showArcade = activeTab === 'all' || activeTab === 'arcade';
+    const showBrain = activeTab === 'all' || activeTab === 'brain';
+
+    container.innerHTML = `
+      <div class="section-header">
+        <div>
+          <h2>체육 학습 · 아케이드 게임</h2>
+          <p class="muted-text">직접 조작하는 플래시 감성 실기 아케이드 5종과 규칙·심판 판정 게임 9종으로 체육 원리를 익힙니다.</p>
+        </div>
       </div>
-    </div>
 
-    <div class="card-grid cols-3" id="gameSelectorGrid">
-      <article class="feature-card interactive-card" data-game="guess">
-        <div class="card-top-row">
-          <span class="num-badge">01</span>
-          <span class="pill-badge">최고 ${bestScores.guess || 0}점</span>
+      <div class="panel-card mb-md" id="gameTabFilterCard">
+        <div class="chip-row" style="margin-top:0;">
+          <button type="button" class="prompt-chip surface ${activeTab === 'all' ? 'active' : ''}" data-gtab="all">전체 게임 (14종)</button>
+          <button type="button" class="prompt-chip surface ${activeTab === 'arcade' ? 'active' : ''}" data-gtab="arcade">플래시형 실기 아케이드 (5종 · 1~2인)</button>
+          <button type="button" class="prompt-chip surface ${activeTab === 'brain' ? 'active' : ''}" data-gtab="brain">규칙 · 심판 · 전술 게임 (9종)</button>
         </div>
-        <h3>종목 단서 맞히기</h3>
-        <p class="muted-text mt-xs">단계별 규칙 단서를 보고 어떤 종목인지 적은 힌트로 맞힙니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
+      </div>
 
-      <article class="feature-card interactive-card" data-game="oxsurvival">
-        <div class="card-top-row">
-          <span class="num-badge">02</span>
-          <span class="pill-badge">최다 ${bestScores.oxsurvival || 0}연속</span>
-        </div>
-        <h3>경기 규칙 OX 서바이벌</h3>
-        <p class="muted-text mt-xs">기회 3번 안에 헷갈리는 종목별 규칙 OX를 연속으로 해결합니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
+      <div id="gameSelectorGrid">
+        ${showArcade ? `
+          <div class="mb-md">
+            <div class="flex-between mb-sm">
+              <h3>플래시형 스포츠 아케이드 (실시간 물리 · 타이밍 조작)</h3>
+              <span class="pill-badge accent">전자칠판 · 태블릿 · 키보드 호환</span>
+            </div>
+            <div class="card-grid cols-3">
+              ${ARCADE_CATALOG.map((ag, idx) => `
+                <article class="feature-card interactive-card arcade-highlight-card" data-arcade="${ag.id}">
+                  <div class="card-top-row">
+                    <span class="pill-badge accent">${esc(ag.badge)}</span>
+                    <span class="pill-badge">${esc(ag.bestLabel(bestScores))}</span>
+                  </div>
+                  <h3>${esc(ag.title)}</h3>
+                  <p class="muted-text mt-xs">${esc(ag.desc)}</p>
+                  <button type="button" class="btn btn-primary btn-sm full-width mt-sm">게임 실행 (A0${idx + 1})</button>
+                </article>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
 
-      <article class="feature-card interactive-card" data-game="matching">
-        <div class="card-top-row">
-          <span class="num-badge">03</span>
-          <span class="pill-badge">${bestScores.matching ? '최단 ' + bestScores.matching + '회' : '미기록'}</span>
-        </div>
-        <h3>스포츠 용어 카드 매칭</h3>
-        <p class="muted-text mt-xs">핵심 스포츠 용어 6개와 뜻풀이 카드를 빠르게 짝지웁니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
+        ${showBrain ? `
+          <div>
+            <div class="flex-between mb-sm">
+              <h3>규칙 · 심판 판정 · 전술 두뇌 게임</h3>
+              <span class="pill-badge">수행평가 · 필기 대비</span>
+            </div>
+            <div class="card-grid cols-3">
+              <article class="feature-card interactive-card" data-game="guess">
+                <div class="card-top-row">
+                  <span class="num-badge">01</span>
+                  <span class="pill-badge">최고 ${bestScores.guess || 0}점</span>
+                </div>
+                <h3>종목 단서 맞히기</h3>
+                <p class="muted-text mt-xs">단계별 규칙 단서를 보고 어떤 종목인지 적은 힌트로 맞힙니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
 
-      <article class="feature-card interactive-card" data-game="offside">
-        <div class="card-top-row">
-          <span class="num-badge">04</span>
-          <span class="pill-badge">최고 ${bestScores.offside || 0}점</span>
-        </div>
-        <h3>축구 오프사이드 판정</h3>
-        <p class="muted-text mt-xs">패스 순간의 선수·공 위치를 보고 온사이드와 오프사이드를 판정합니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
+              <article class="feature-card interactive-card" data-game="oxsurvival">
+                <div class="card-top-row">
+                  <span class="num-badge">02</span>
+                  <span class="pill-badge">최다 ${bestScores.oxsurvival || 0}연속</span>
+                </div>
+                <h3>경기 규칙 OX 서바이벌</h3>
+                <p class="muted-text mt-xs">기회 3번 안에 헷갈리는 종목별 규칙 OX를 연속으로 해결합니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
 
-      <article class="feature-card interactive-card" data-game="bballjudge">
-        <div class="card-top-row">
-          <span class="num-badge">05</span>
-          <span class="pill-badge">최고 ${bestScores.bballjudge || 0}점</span>
-        </div>
-        <h3>농구 반칙 심판 판정</h3>
-        <p class="muted-text mt-xs">피벗, 차징, 골텐딩, 백코트 바이올레이션 상황을 구분합니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
+              <article class="feature-card interactive-card" data-game="matching">
+                <div class="card-top-row">
+                  <span class="num-badge">03</span>
+                  <span class="pill-badge">${bestScores.matching ? '최단 ' + bestScores.matching + '회' : '미기록'}</span>
+                </div>
+                <h3>스포츠 용어 카드 매칭</h3>
+                <p class="muted-text mt-xs">핵심 스포츠 용어 6개와 뜻풀이 카드를 빠르게 짝지웁니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
 
-      <article class="feature-card interactive-card" data-game="courtspot">
-        <div class="card-top-row">
-          <span class="num-badge">06</span>
-          <span class="pill-badge">최고 ${bestScores.courtspot || 0}점</span>
-        </div>
-        <h3>경기장 핵심 구역 맞히기</h3>
-        <p class="muted-text mt-xs">경기장 도식에 표시된 주요 구역의 명칭과 규칙을 확인합니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
+              <article class="feature-card interactive-card" data-game="offside">
+                <div class="card-top-row">
+                  <span class="num-badge">04</span>
+                  <span class="pill-badge">최고 ${bestScores.offside || 0}점</span>
+                </div>
+                <h3>축구 오프사이드 판정</h3>
+                <p class="muted-text mt-xs">패스 순간의 선수·공 위치를 보고 온사이드와 오프사이드를 판정합니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
 
-      <article class="feature-card interactive-card" data-game="tactics">
-        <div class="card-top-row">
-          <span class="num-badge">07</span>
-          <span class="pill-badge">최고 ${bestScores.tactics || 0}점</span>
-        </div>
-        <h3>전술 배치 시뮬레이터</h3>
-        <p class="muted-text mt-xs">축구 4-3-3, 풋살 다이아몬드, 농구 2-3 지역방어 역할을 익힙니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
+              <article class="feature-card interactive-card" data-game="bballjudge">
+                <div class="card-top-row">
+                  <span class="num-badge">05</span>
+                  <span class="pill-badge">최고 ${bestScores.bballjudge || 0}점</span>
+                </div>
+                <h3>농구 반칙 심판 판정</h3>
+                <p class="muted-text mt-xs">피벗, 차징, 골텐딩, 백코트 바이올레이션 상황을 구분합니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
 
-      <article class="feature-card interactive-card" data-game="worldcup">
-        <div class="card-top-row">
-          <span class="num-badge">08</span>
-          <span class="pill-badge">${bestScores.worldcupChamp ? '선호: ' + esc(bestScores.worldcupChamp) : '16강'}</span>
-        </div>
-        <h3>체육 종목 16강 토너먼트</h3>
-        <p class="muted-text mt-xs">16개 수업 종목 중 가장 관심 있는 종목을 고르고 특징을 살펴봅니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
+              <article class="feature-card interactive-card" data-game="courtspot">
+                <div class="card-top-row">
+                  <span class="num-badge">06</span>
+                  <span class="pill-badge">최고 ${bestScores.courtspot || 0}점</span>
+                </div>
+                <h3>경기장 핵심 구역 맞히기</h3>
+                <p class="muted-text mt-xs">경기장 도식에 표시된 주요 구역의 명칭과 규칙을 확인합니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
 
-      <article class="feature-card interactive-card" data-game="speedquiz">
-        <div class="card-top-row">
-          <span class="num-badge">09</span>
-          <span class="pill-badge">최고 ${bestScores.speedquiz || 0}점</span>
-        </div>
-        <h3>60초 스피드 퀴즈</h3>
-        <p class="muted-text mt-xs">제한 시간 60초 동안 최대한 많은 체육 상식 문항을 풀어봅니다.</p>
-        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
-      </article>
-    </div>
+              <article class="feature-card interactive-card" data-game="tactics">
+                <div class="card-top-row">
+                  <span class="num-badge">07</span>
+                  <span class="pill-badge">최고 ${bestScores.tactics || 0}점</span>
+                </div>
+                <h3>전술 배치 시뮬레이터</h3>
+                <p class="muted-text mt-xs">축구 4-3-3, 풋살 다이아몬드, 농구 2-3 지역방어 역할을 익힙니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
 
-    <div id="activeGameStage" class="game-stage hidden"></div>
-  `;
+              <article class="feature-card interactive-card" data-game="worldcup">
+                <div class="card-top-row">
+                  <span class="num-badge">08</span>
+                  <span class="pill-badge">${bestScores.worldcupChamp ? '선호: ' + esc(bestScores.worldcupChamp) : '16강'}</span>
+                </div>
+                <h3>체육 종목 16강 토너먼트</h3>
+                <p class="muted-text mt-xs">16개 수업 종목 중 가장 관심 있는 종목을 고르고 특징을 살펴봅니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
 
-  const stage = container.querySelector('#activeGameStage');
-  const grid = container.querySelector('#gameSelectorGrid');
+              <article class="feature-card interactive-card" data-game="speedquiz">
+                <div class="card-top-row">
+                  <span class="num-badge">09</span>
+                  <span class="pill-badge">최고 ${bestScores.speedquiz || 0}점</span>
+                </div>
+                <h3>60초 스피드 퀴즈</h3>
+                <p class="muted-text mt-xs">제한 시간 60초 동안 최대한 많은 체육 상식 문항을 풀어봅니다.</p>
+                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
+              </article>
+            </div>
+          </div>
+        ` : ''}
+      </div>
 
-  const backToHub = () => {
-    stopActiveGame();
-    stage.classList.add('hidden');
-    grid.classList.remove('hidden');
+      <div id="activeGameStage" class="game-stage hidden"></div>
+    `;
+
+    const stage = container.querySelector('#activeGameStage');
+    const grid = container.querySelector('#gameSelectorGrid');
+    const filterCard = container.querySelector('#gameTabFilterCard');
+
+    container.querySelectorAll('[data-gtab]').forEach(btn => {
+      btn.onclick = () => {
+        stopActiveGame();
+        activeTab = btn.dataset.gtab;
+        renderHubBody();
+      };
+    });
+
+    const backToHub = () => {
+      stopActiveGame();
+      renderHubBody();
+    };
+
+    grid.querySelectorAll('[data-arcade]').forEach(card => {
+      card.addEventListener('click', () => {
+        stopActiveGame();
+        filterCard.classList.add('hidden');
+        grid.classList.add('hidden');
+        stage.classList.remove('hidden');
+        launchArcadeGame(card.dataset.arcade, stage, { onBack: backToHub, onRecordScore, bestScores });
+      });
+    });
+
+    grid.querySelectorAll('[data-game]').forEach(card => {
+      card.addEventListener('click', () => {
+        const gameType = card.dataset.game;
+        stopActiveGame();
+        filterCard.classList.add('hidden');
+        grid.classList.add('hidden');
+        stage.classList.remove('hidden');
+        if (gameType === 'guess') startGuessSportGame(stage, { onBack: backToHub, onRecordScore });
+        if (gameType === 'oxsurvival') startOxSurvivalGame(stage, { quizList, onBack: backToHub, onRecordScore });
+        if (gameType === 'matching') startTermMatchingGame(stage, { onBack: backToHub, onRecordScore });
+        if (gameType === 'offside') startOffsideJudgeGame(stage, { onBack: backToHub, onRecordScore });
+        if (gameType === 'bballjudge') startBasketballJudgeGame(stage, { onBack: backToHub, onRecordScore });
+        if (gameType === 'courtspot') startCourtSpotGame(stage, { onBack: backToHub, onRecordScore });
+        if (gameType === 'tactics') startTacticsSimulator(stage, { onBack: backToHub, onRecordScore });
+        if (gameType === 'worldcup') startSportsWorldCup(stage, { onBack: backToHub, onRecordScore });
+        if (gameType === 'speedquiz') startSpeedQuizGame(stage, { quizList, onBack: backToHub, onRecordScore });
+      });
+    });
   };
 
-  grid.querySelectorAll('[data-game]').forEach(card => {
-    card.addEventListener('click', () => {
-      const gameType = card.dataset.game;
-      stopActiveGame();
-      grid.classList.add('hidden');
-      stage.classList.remove('hidden');
-      if (gameType === 'guess') startGuessSportGame(stage, { onBack: backToHub, onRecordScore });
-      if (gameType === 'oxsurvival') startOxSurvivalGame(stage, { quizList, onBack: backToHub, onRecordScore });
-      if (gameType === 'matching') startTermMatchingGame(stage, { onBack: backToHub, onRecordScore });
-      if (gameType === 'offside') startOffsideJudgeGame(stage, { onBack: backToHub, onRecordScore });
-      if (gameType === 'bballjudge') startBasketballJudgeGame(stage, { onBack: backToHub, onRecordScore });
-      if (gameType === 'courtspot') startCourtSpotGame(stage, { onBack: backToHub, onRecordScore });
-      if (gameType === 'tactics') startTacticsSimulator(stage, { onBack: backToHub, onRecordScore });
-      if (gameType === 'worldcup') startSportsWorldCup(stage, { onBack: backToHub, onRecordScore });
-      if (gameType === 'speedquiz') startSpeedQuizGame(stage, { quizList, onBack: backToHub, onRecordScore });
-    });
-  });
+  renderHubBody();
 }
 
 function startGuessSportGame(stage, { onBack, onRecordScore }) {
@@ -3907,6 +6869,7 @@ function startSpeedQuizGame(stage, { quizList, onBack, onRecordScore }) {
 
 
 
+
 const state = {
   route: 'home',
   wikiList: [],
@@ -3944,6 +6907,9 @@ const state = {
 
   customQA: [],
   customQuiz: [],
+  customVideos: [],
+  mediaPreset: 'warmup',
+  mediaFilterSportId: 'all',
   teacherSettings: null,
   wrongQuizIds: [],
   completedLabIds: [],
@@ -4091,6 +7057,7 @@ function loadLocalData() {
   state.chatMessages = Array.isArray(chat) ? chat.filter(m => m && typeof m === 'object').slice(-40) : [];
   state.customQA = sanitizeList(storeGetJSON(keys.teacherCustomQA, []), sanitizeQA);
   state.customQuiz = sanitizeList(storeGetJSON(keys.teacherCustomQuiz, []), sanitizeQuiz);
+  state.customVideos = sanitizeList(storeGetJSON(keys.teacherCustomVideos, []), sanitizeTeacherVideo);
   state.teacherSettings = sanitizeTeacherSettings(storeGetJSON(keys.teacherSettings, null));
   const wrong = storeGetJSON(keys.wrongNote, []);
   state.wrongQuizIds = Array.isArray(wrong) ? wrong.filter(id => typeof id === 'string') : [];
@@ -4338,8 +7305,9 @@ function navigateTo(route) {
     clearInterval(state.quizSession.timerId);
     state.quizSession.timerId = null;
   }
-  // 게임 타이머는 메뉴를 떠나면 정리 (전광판 타이머는 수업 중 다른 메뉴를 봐도 계속 진행)
+  // 게임·모션 시범기 타이머는 메뉴를 떠나면 정리 (전광판 타이머는 수업 중 다른 메뉴를 봐도 계속 진행)
   stopActiveGame();
+  stopActiveMedia();
   state.route = route;
 
   document.querySelectorAll('[data-route]').forEach(btn => {
@@ -4356,6 +7324,22 @@ function navigateTo(route) {
     case 'event': renderEvents(main); break;
     case 'quiz': renderQuiz(main); break;
     case 'lab': renderLab(main); break;
+    case 'media':
+      renderClassroomMedia(main, {
+        wikiList: state.wikiList,
+        customVideos: state.customVideos,
+        initialPreset: state.mediaPreset || 'warmup',
+        filterSportId: state.mediaFilterSportId || 'all',
+        onAddVideo: (vid) => {
+          state.customVideos.unshift(vid);
+          storeSet(TEACHER_CONFIG.storageKeys.teacherCustomVideos, JSON.stringify(state.customVideos));
+        },
+        onDeleteVideo: (vidId) => {
+          state.customVideos = state.customVideos.filter(v => v.id !== vidId);
+          storeSet(TEACHER_CONFIG.storageKeys.teacherCustomVideos, JSON.stringify(state.customVideos));
+        }
+      });
+      break;
     case 'game':
       renderGamesHub(main, {
         quizList: state.quizList,
@@ -4363,9 +7347,9 @@ function navigateTo(route) {
         onRecordScore: (gameKey, val) => {
           if (typeof val === 'string') {
             state.gameBestScores[gameKey] = val;
-          } else if (gameKey === 'matching') {
-            const prev = state.gameBestScores.matching;
-            if (!prev || val < prev) state.gameBestScores.matching = val;
+          } else if (gameKey === 'matching' || gameKey === 'hurdlesprint') {
+            const prev = state.gameBestScores[gameKey];
+            if (!prev || val < prev) state.gameBestScores[gameKey] = val;
           } else {
             state.gameBestScores[gameKey] = Math.max(state.gameBestScores[gameKey] || 0, val);
           }
@@ -4491,20 +7475,20 @@ function renderHome(container) {
           <h3>스포츠 톡</h3>
           <p class="muted-text mt-xs">줄임말·오타까지 찾아주는 체육 질의응답 (${state.qaList.length}건)</p>
         </div>
-        <div class="feature-card interactive-card" data-goto="quiz">
-          <div class="num-badge mb-sm">${ICONS.checkCircle}</div>
-          <h3>체육 퀴즈</h3>
-          <p class="muted-text mt-xs">주제별 OX·객관식 문제 풀이와 오답 복습 (${state.quizList.length}문항)</p>
-        </div>
-        <div class="feature-card interactive-card" data-goto="lab">
-          <div class="num-badge mb-sm">${ICONS.activity}</div>
-          <h3>교과 · PAPS</h3>
-          <p class="muted-text mt-xs">체력 운동 원리, 응급처치, 심박수·BMI 계산 (${state.completedLabIds.length}/${state.labList.length})</p>
+        <div class="feature-card interactive-card" data-goto="media">
+          <div class="num-badge mb-sm">${ICONS.video}</div>
+          <h3>수업 영상 · 모션</h3>
+          <p class="muted-text mt-xs">준비운동·셔틀런·CPR 모션 시범기와 종목별 수업 영상관</p>
         </div>
         <div class="feature-card interactive-card" data-goto="game">
           <div class="num-badge mb-sm">${ICONS.gamepad}</div>
-          <h3>체육 게임</h3>
-          <p class="muted-text mt-xs">심판 판정, 경기장 구역, 포지션 전술, 스피드 퀴즈 9종</p>
+          <h3>체육 게임 (14종)</h3>
+          <p class="muted-text mt-xs">슬라임 배구·승부차기·양궁 등 플래시형 실기 게임과 심판 판정</p>
+        </div>
+        <div class="feature-card interactive-card" data-goto="quiz">
+          <div class="num-badge mb-sm">${ICONS.checkCircle}</div>
+          <h3>체육 퀴즈 · PAPS</h3>
+          <p class="muted-text mt-xs">주제별 OX·객관식 ${state.quizList.length}문항과 오답 복습</p>
         </div>
       </div>
     </section>
@@ -4932,12 +7916,14 @@ function renderWiki(container) {
 
 function renderWikiDetail(container, s) {
   const relatedQuizCount = state.quizList.filter(q => q.sportId === s.id).length;
+  const sportVideos = getVideosForSport(s.id, state.customVideos);
 
   container.innerHTML = `
     <div class="flex-between mb-sm no-print">
       <button class="btn btn-outline btn-sm" id="backWikiListBtn">← 종목 목록</button>
       <div class="btn-row">
         <button class="btn btn-primary btn-sm" id="playSportQuizBtn">${escapeHtml(s.name)} 퀴즈 (${relatedQuizCount}문항)</button>
+        <button class="btn btn-secondary btn-sm" id="openSportVideoBtn">${ICONS.video} <span>수업 영상</span></button>
         <button class="btn btn-outline btn-sm" id="askSportChatBtn">질문하기</button>
         <button class="btn btn-outline btn-sm" id="printWikiBtn">${ICONS.printer} <span>인쇄</span></button>
       </div>
@@ -5040,6 +8026,33 @@ function renderWikiDetail(container, s) {
         </div>
       </div>
 
+      ${(sportVideos.custom.length > 0 || sportVideos.curated.length > 0) ? `
+        <div class="mt-md no-print">
+          <h3>수업 추천 영상 · 시청 발문</h3>
+          <div class="card-grid cols-2 mt-xs">
+            ${sportVideos.custom.map(v => `
+              <div class="rule-box">
+                <span class="pill-badge accent">교사 등록 영상</span>
+                <strong style="display:block;margin-top:0.3rem;">${escapeHtml(v.title)}</strong>
+                ${v.note ? `<p class="muted-text mt-xs" style="font-size:0.86rem;">관찰: ${escapeHtml(v.note)}</p>` : ''}
+                <button type="button" class="btn btn-primary btn-sm mt-xs" data-wiki-play-tv="${escapeHtml(v.id)}">${ICONS.play} <span>칠판 극장 재생</span></button>
+              </div>
+            `).join('')}
+            ${sportVideos.curated.map(cv => `
+              <div class="rule-box">
+                <span class="pill-badge">공식 가이드 · 권장 ${escapeHtml(cv.duration)}</span>
+                <strong style="display:block;margin-top:0.3rem;">${escapeHtml(cv.title)}</strong>
+                <p class="muted-text mt-xs" style="font-size:0.86rem;">· ${escapeHtml(cv.points[0] || '')}</p>
+                <div class="btn-row mt-xs">
+                  <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(cv.ytQuery)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${ICONS.video} <span>영상 검색</span></a>
+                  <a href="${escapeHtml(cv.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><span>${escapeHtml(cv.officialName)}</span> ${ICONS.external}</a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
+
       <div class="mt-md">
         <h3>자주 묻는 질문</h3>
         <div class="form-grid mt-xs">
@@ -5059,6 +8072,18 @@ function renderWikiDetail(container, s) {
     renderWiki(container);
   };
   container.querySelector('#playSportQuizBtn').onclick = () => startCustomSportQuiz(s.id);
+  container.querySelector('#openSportVideoBtn').onclick = () => {
+    state.mediaFilterSportId = 'all';
+    const presetMap = { volleyball: 'tactics:volleyball', pickleball: 'tactics:pickleball', soccer: 'tactics:offside', basketball: 'tactics:picknroll' };
+    state.mediaPreset = presetMap[s.id] || 'warmup';
+    navigateTo('media');
+  };
+  container.querySelectorAll('[data-wiki-play-tv]').forEach(btn => {
+    btn.onclick = () => {
+      const v = state.customVideos.find(x => x.id === btn.dataset.wikiPlayTv);
+      if (v) openYoutubeTheaterModal(v);
+    };
+  });
   container.querySelector('#askSportChatBtn').onclick = () => askChatbotAndOpen(`${s.name}의 공식 경기 규칙과 학교 체육 수업 변형 규칙은 어떻게 달라?`);
   container.querySelector('#printWikiBtn').onclick = () => window.print();
 }
@@ -5545,7 +8570,10 @@ function renderLab(container) {
         <h2>체육 교과 및 PAPS 학습</h2>
         <p class="muted-text">2022 개정 체육과 교육과정의 체력·운동 원리·응급처치·스포츠 윤리와 PAPS 평가 기준을 다룹니다.</p>
       </div>
-      <span class="pill-badge accent">학습 진도 ${state.completedLabIds.length} / ${state.labList.length} (${progressPct}%)</span>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary btn-sm" id="openLabSimBtn">${ICONS.video} <span>준비운동 · 셔틀런 · CPR 시범기</span></button>
+        <span class="pill-badge accent">학습 진도 ${state.completedLabIds.length} / ${state.labList.length} (${progressPct}%)</span>
+      </div>
     </div>
 
     <!-- 실용 계산 도구: 목표 심박수 & BMI 즉석 계산기 (저장 없음) -->
@@ -5656,6 +8684,15 @@ function renderLab(container) {
       renderLab(container);
     };
   });
+
+  const labSimBtn = container.querySelector('#openLabSimBtn');
+  if (labSimBtn) {
+    labSimBtn.onclick = () => {
+      state.mediaPreset = 'shuttlerun';
+      state.mediaFilterSportId = 'lab';
+      navigateTo('media');
+    };
+  }
 
   container.querySelectorAll('[data-toggle-lab]').forEach(btn => {
     btn.onclick = () => {
@@ -6345,7 +9382,8 @@ function renderTeacherQuizTab(body, refresh) {
       exportedAt: new Date().toISOString(),
       teacherSettings: state.teacherSettings,
       customQA: state.customQA,
-      customQuiz: state.customQuiz
+      customQuiz: state.customQuiz,
+      customVideos: state.customVideos
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
     triggerDownload(blob, 'SPORTS_TALK_교사용백업.json');
@@ -6362,14 +9400,18 @@ function renderTeacherQuizTab(body, refresh) {
         if (!parsed || typeof parsed !== 'object') throw new Error('JSON 백업 형식이 아닙니다.');
         const qaIn = sanitizeList(parsed.customQA, sanitizeQA);
         const quizIn = sanitizeList(parsed.customQuiz, sanitizeQuiz);
+        const videoIn = sanitizeList(parsed.customVideos, sanitizeTeacherVideo);
         const skipped = (Array.isArray(parsed.customQA) ? parsed.customQA.length - qaIn.length : 0) +
-          (Array.isArray(parsed.customQuiz) ? parsed.customQuiz.length - quizIn.length : 0);
-        if (!confirm(`백업 파일을 불러오면 이 기기의 교사 추가 자료가 백업 내용으로 바뀝니다.\n질문·답변 ${qaIn.length}건, 퀴즈 ${quizIn.length}문항${skipped ? ` (형식 오류 ${skipped}건 제외)` : ''}\n계속할까요?`)) return;
+          (Array.isArray(parsed.customQuiz) ? parsed.customQuiz.length - quizIn.length : 0) +
+          (Array.isArray(parsed.customVideos) ? parsed.customVideos.length - videoIn.length : 0);
+        if (!confirm(`백업 파일을 불러오면 이 기기의 교사 추가 자료가 백업 내용으로 바뀝니다.\n질문·답변 ${qaIn.length}건, 퀴즈 ${quizIn.length}문항, 수업 영상 ${videoIn.length}개${skipped ? ` (형식 오류 ${skipped}건 제외)` : ''}\n계속할까요?`)) return;
         state.customQA = qaIn;
         state.customQuiz = quizIn;
+        state.customVideos = videoIn;
         if (parsed.teacherSettings) state.teacherSettings = sanitizeTeacherSettings(parsed.teacherSettings);
         storeSet(TEACHER_CONFIG.storageKeys.teacherCustomQA, JSON.stringify(state.customQA));
         storeSet(TEACHER_CONFIG.storageKeys.teacherCustomQuiz, JSON.stringify(state.customQuiz));
+        storeSet(TEACHER_CONFIG.storageKeys.teacherCustomVideos, JSON.stringify(state.customVideos));
         storeSet(TEACHER_CONFIG.storageKeys.teacherSettings, JSON.stringify(state.teacherSettings));
         rebuildMergedDatabases();
         alert('JSON 백업 파일을 불러왔습니다.');

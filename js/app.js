@@ -4,6 +4,13 @@ import { SportsSearchEngine } from './korean-search.js';
 import { renderCourtSVG, renderLabSVG } from './svg-diagrams.js';
 import { generateQRCodeSVG } from './qr-svg.js';
 import { renderGamesHub, stopActiveGame } from './games.js';
+import {
+  renderClassroomMedia,
+  stopActiveMedia,
+  sanitizeTeacherVideo,
+  getVideosForSport,
+  openYoutubeTheaterModal
+} from './classroom-media.js';
 
 const state = {
   route: 'home',
@@ -42,6 +49,9 @@ const state = {
 
   customQA: [],
   customQuiz: [],
+  customVideos: [],
+  mediaPreset: 'warmup',
+  mediaFilterSportId: 'all',
   teacherSettings: null,
   wrongQuizIds: [],
   completedLabIds: [],
@@ -189,6 +199,7 @@ function loadLocalData() {
   state.chatMessages = Array.isArray(chat) ? chat.filter(m => m && typeof m === 'object').slice(-40) : [];
   state.customQA = sanitizeList(storeGetJSON(keys.teacherCustomQA, []), sanitizeQA);
   state.customQuiz = sanitizeList(storeGetJSON(keys.teacherCustomQuiz, []), sanitizeQuiz);
+  state.customVideos = sanitizeList(storeGetJSON(keys.teacherCustomVideos, []), sanitizeTeacherVideo);
   state.teacherSettings = sanitizeTeacherSettings(storeGetJSON(keys.teacherSettings, null));
   const wrong = storeGetJSON(keys.wrongNote, []);
   state.wrongQuizIds = Array.isArray(wrong) ? wrong.filter(id => typeof id === 'string') : [];
@@ -436,8 +447,9 @@ function navigateTo(route) {
     clearInterval(state.quizSession.timerId);
     state.quizSession.timerId = null;
   }
-  // 게임 타이머는 메뉴를 떠나면 정리 (전광판 타이머는 수업 중 다른 메뉴를 봐도 계속 진행)
+  // 게임·모션 시범기 타이머는 메뉴를 떠나면 정리 (전광판 타이머는 수업 중 다른 메뉴를 봐도 계속 진행)
   stopActiveGame();
+  stopActiveMedia();
   state.route = route;
 
   document.querySelectorAll('[data-route]').forEach(btn => {
@@ -454,6 +466,22 @@ function navigateTo(route) {
     case 'event': renderEvents(main); break;
     case 'quiz': renderQuiz(main); break;
     case 'lab': renderLab(main); break;
+    case 'media':
+      renderClassroomMedia(main, {
+        wikiList: state.wikiList,
+        customVideos: state.customVideos,
+        initialPreset: state.mediaPreset || 'warmup',
+        filterSportId: state.mediaFilterSportId || 'all',
+        onAddVideo: (vid) => {
+          state.customVideos.unshift(vid);
+          storeSet(TEACHER_CONFIG.storageKeys.teacherCustomVideos, JSON.stringify(state.customVideos));
+        },
+        onDeleteVideo: (vidId) => {
+          state.customVideos = state.customVideos.filter(v => v.id !== vidId);
+          storeSet(TEACHER_CONFIG.storageKeys.teacherCustomVideos, JSON.stringify(state.customVideos));
+        }
+      });
+      break;
     case 'game':
       renderGamesHub(main, {
         quizList: state.quizList,
@@ -461,9 +489,9 @@ function navigateTo(route) {
         onRecordScore: (gameKey, val) => {
           if (typeof val === 'string') {
             state.gameBestScores[gameKey] = val;
-          } else if (gameKey === 'matching') {
-            const prev = state.gameBestScores.matching;
-            if (!prev || val < prev) state.gameBestScores.matching = val;
+          } else if (gameKey === 'matching' || gameKey === 'hurdlesprint') {
+            const prev = state.gameBestScores[gameKey];
+            if (!prev || val < prev) state.gameBestScores[gameKey] = val;
           } else {
             state.gameBestScores[gameKey] = Math.max(state.gameBestScores[gameKey] || 0, val);
           }
@@ -589,20 +617,20 @@ function renderHome(container) {
           <h3>스포츠 톡</h3>
           <p class="muted-text mt-xs">줄임말·오타까지 찾아주는 체육 질의응답 (${state.qaList.length}건)</p>
         </div>
-        <div class="feature-card interactive-card" data-goto="quiz">
-          <div class="num-badge mb-sm">${ICONS.checkCircle}</div>
-          <h3>체육 퀴즈</h3>
-          <p class="muted-text mt-xs">주제별 OX·객관식 문제 풀이와 오답 복습 (${state.quizList.length}문항)</p>
-        </div>
-        <div class="feature-card interactive-card" data-goto="lab">
-          <div class="num-badge mb-sm">${ICONS.activity}</div>
-          <h3>교과 · PAPS</h3>
-          <p class="muted-text mt-xs">체력 운동 원리, 응급처치, 심박수·BMI 계산 (${state.completedLabIds.length}/${state.labList.length})</p>
+        <div class="feature-card interactive-card" data-goto="media">
+          <div class="num-badge mb-sm">${ICONS.video}</div>
+          <h3>수업 영상 · 모션</h3>
+          <p class="muted-text mt-xs">준비운동·셔틀런·CPR 모션 시범기와 종목별 수업 영상관</p>
         </div>
         <div class="feature-card interactive-card" data-goto="game">
           <div class="num-badge mb-sm">${ICONS.gamepad}</div>
-          <h3>체육 게임</h3>
-          <p class="muted-text mt-xs">심판 판정, 경기장 구역, 포지션 전술, 스피드 퀴즈 9종</p>
+          <h3>체육 게임 (14종)</h3>
+          <p class="muted-text mt-xs">슬라임 배구·승부차기·양궁 등 플래시형 실기 게임과 심판 판정</p>
+        </div>
+        <div class="feature-card interactive-card" data-goto="quiz">
+          <div class="num-badge mb-sm">${ICONS.checkCircle}</div>
+          <h3>체육 퀴즈 · PAPS</h3>
+          <p class="muted-text mt-xs">주제별 OX·객관식 ${state.quizList.length}문항과 오답 복습</p>
         </div>
       </div>
     </section>
@@ -1030,12 +1058,14 @@ function renderWiki(container) {
 
 function renderWikiDetail(container, s) {
   const relatedQuizCount = state.quizList.filter(q => q.sportId === s.id).length;
+  const sportVideos = getVideosForSport(s.id, state.customVideos);
 
   container.innerHTML = `
     <div class="flex-between mb-sm no-print">
       <button class="btn btn-outline btn-sm" id="backWikiListBtn">← 종목 목록</button>
       <div class="btn-row">
         <button class="btn btn-primary btn-sm" id="playSportQuizBtn">${escapeHtml(s.name)} 퀴즈 (${relatedQuizCount}문항)</button>
+        <button class="btn btn-secondary btn-sm" id="openSportVideoBtn">${ICONS.video} <span>수업 영상</span></button>
         <button class="btn btn-outline btn-sm" id="askSportChatBtn">질문하기</button>
         <button class="btn btn-outline btn-sm" id="printWikiBtn">${ICONS.printer} <span>인쇄</span></button>
       </div>
@@ -1138,6 +1168,33 @@ function renderWikiDetail(container, s) {
         </div>
       </div>
 
+      ${(sportVideos.custom.length > 0 || sportVideos.curated.length > 0) ? `
+        <div class="mt-md no-print">
+          <h3>수업 추천 영상 · 시청 발문</h3>
+          <div class="card-grid cols-2 mt-xs">
+            ${sportVideos.custom.map(v => `
+              <div class="rule-box">
+                <span class="pill-badge accent">교사 등록 영상</span>
+                <strong style="display:block;margin-top:0.3rem;">${escapeHtml(v.title)}</strong>
+                ${v.note ? `<p class="muted-text mt-xs" style="font-size:0.86rem;">관찰: ${escapeHtml(v.note)}</p>` : ''}
+                <button type="button" class="btn btn-primary btn-sm mt-xs" data-wiki-play-tv="${escapeHtml(v.id)}">${ICONS.play} <span>칠판 극장 재생</span></button>
+              </div>
+            `).join('')}
+            ${sportVideos.curated.map(cv => `
+              <div class="rule-box">
+                <span class="pill-badge">공식 가이드 · 권장 ${escapeHtml(cv.duration)}</span>
+                <strong style="display:block;margin-top:0.3rem;">${escapeHtml(cv.title)}</strong>
+                <p class="muted-text mt-xs" style="font-size:0.86rem;">· ${escapeHtml(cv.points[0] || '')}</p>
+                <div class="btn-row mt-xs">
+                  <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(cv.ytQuery)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${ICONS.video} <span>영상 검색</span></a>
+                  <a href="${escapeHtml(cv.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><span>${escapeHtml(cv.officialName)}</span> ${ICONS.external}</a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
+
       <div class="mt-md">
         <h3>자주 묻는 질문</h3>
         <div class="form-grid mt-xs">
@@ -1157,6 +1214,18 @@ function renderWikiDetail(container, s) {
     renderWiki(container);
   };
   container.querySelector('#playSportQuizBtn').onclick = () => startCustomSportQuiz(s.id);
+  container.querySelector('#openSportVideoBtn').onclick = () => {
+    state.mediaFilterSportId = 'all';
+    const presetMap = { volleyball: 'tactics:volleyball', pickleball: 'tactics:pickleball', soccer: 'tactics:offside', basketball: 'tactics:picknroll' };
+    state.mediaPreset = presetMap[s.id] || 'warmup';
+    navigateTo('media');
+  };
+  container.querySelectorAll('[data-wiki-play-tv]').forEach(btn => {
+    btn.onclick = () => {
+      const v = state.customVideos.find(x => x.id === btn.dataset.wikiPlayTv);
+      if (v) openYoutubeTheaterModal(v);
+    };
+  });
   container.querySelector('#askSportChatBtn').onclick = () => askChatbotAndOpen(`${s.name}의 공식 경기 규칙과 학교 체육 수업 변형 규칙은 어떻게 달라?`);
   container.querySelector('#printWikiBtn').onclick = () => window.print();
 }
@@ -1643,7 +1712,10 @@ function renderLab(container) {
         <h2>체육 교과 및 PAPS 학습</h2>
         <p class="muted-text">2022 개정 체육과 교육과정의 체력·운동 원리·응급처치·스포츠 윤리와 PAPS 평가 기준을 다룹니다.</p>
       </div>
-      <span class="pill-badge accent">학습 진도 ${state.completedLabIds.length} / ${state.labList.length} (${progressPct}%)</span>
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary btn-sm" id="openLabSimBtn">${ICONS.video} <span>준비운동 · 셔틀런 · CPR 시범기</span></button>
+        <span class="pill-badge accent">학습 진도 ${state.completedLabIds.length} / ${state.labList.length} (${progressPct}%)</span>
+      </div>
     </div>
 
     <!-- 실용 계산 도구: 목표 심박수 & BMI 즉석 계산기 (저장 없음) -->
@@ -1754,6 +1826,15 @@ function renderLab(container) {
       renderLab(container);
     };
   });
+
+  const labSimBtn = container.querySelector('#openLabSimBtn');
+  if (labSimBtn) {
+    labSimBtn.onclick = () => {
+      state.mediaPreset = 'shuttlerun';
+      state.mediaFilterSportId = 'lab';
+      navigateTo('media');
+    };
+  }
 
   container.querySelectorAll('[data-toggle-lab]').forEach(btn => {
     btn.onclick = () => {
@@ -2443,7 +2524,8 @@ function renderTeacherQuizTab(body, refresh) {
       exportedAt: new Date().toISOString(),
       teacherSettings: state.teacherSettings,
       customQA: state.customQA,
-      customQuiz: state.customQuiz
+      customQuiz: state.customQuiz,
+      customVideos: state.customVideos
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
     triggerDownload(blob, 'SPORTS_TALK_교사용백업.json');
@@ -2460,14 +2542,18 @@ function renderTeacherQuizTab(body, refresh) {
         if (!parsed || typeof parsed !== 'object') throw new Error('JSON 백업 형식이 아닙니다.');
         const qaIn = sanitizeList(parsed.customQA, sanitizeQA);
         const quizIn = sanitizeList(parsed.customQuiz, sanitizeQuiz);
+        const videoIn = sanitizeList(parsed.customVideos, sanitizeTeacherVideo);
         const skipped = (Array.isArray(parsed.customQA) ? parsed.customQA.length - qaIn.length : 0) +
-          (Array.isArray(parsed.customQuiz) ? parsed.customQuiz.length - quizIn.length : 0);
-        if (!confirm(`백업 파일을 불러오면 이 기기의 교사 추가 자료가 백업 내용으로 바뀝니다.\n질문·답변 ${qaIn.length}건, 퀴즈 ${quizIn.length}문항${skipped ? ` (형식 오류 ${skipped}건 제외)` : ''}\n계속할까요?`)) return;
+          (Array.isArray(parsed.customQuiz) ? parsed.customQuiz.length - quizIn.length : 0) +
+          (Array.isArray(parsed.customVideos) ? parsed.customVideos.length - videoIn.length : 0);
+        if (!confirm(`백업 파일을 불러오면 이 기기의 교사 추가 자료가 백업 내용으로 바뀝니다.\n질문·답변 ${qaIn.length}건, 퀴즈 ${quizIn.length}문항, 수업 영상 ${videoIn.length}개${skipped ? ` (형식 오류 ${skipped}건 제외)` : ''}\n계속할까요?`)) return;
         state.customQA = qaIn;
         state.customQuiz = quizIn;
+        state.customVideos = videoIn;
         if (parsed.teacherSettings) state.teacherSettings = sanitizeTeacherSettings(parsed.teacherSettings);
         storeSet(TEACHER_CONFIG.storageKeys.teacherCustomQA, JSON.stringify(state.customQA));
         storeSet(TEACHER_CONFIG.storageKeys.teacherCustomQuiz, JSON.stringify(state.customQuiz));
+        storeSet(TEACHER_CONFIG.storageKeys.teacherCustomVideos, JSON.stringify(state.customVideos));
         storeSet(TEACHER_CONFIG.storageKeys.teacherSettings, JSON.stringify(state.teacherSettings));
         rebuildMergedDatabases();
         alert('JSON 백업 파일을 불러왔습니다.');

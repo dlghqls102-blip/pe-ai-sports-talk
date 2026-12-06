@@ -13,7 +13,7 @@ export const TEACHER_CONFIG = {
   projectName: 'PE AI',
   serviceName: 'SPORTS TALK',
   slogan: '스포츠를 배우고 즐기는 새로운 방법',
-  version: '1.3.1',
+  version: '1.4.0',
   lastVerifiedDate: '2026-12-06',
 
   // 2. 이번 학기 중점 수업 종목 ID (홈 화면 상단 '이번 주 체육 수업 종목'에 우선 노출)
@@ -50,6 +50,7 @@ export const TEACHER_CONFIG = {
     studyProgress: 'pe_ai_sportstalk_v1_study_progress',
     teacherCustomQA: 'pe_ai_sportstalk_v1_teacher_qa',
     teacherCustomQuiz: 'pe_ai_sportstalk_v1_teacher_quiz',
+    teacherCustomVideos: 'pe_ai_sportstalk_v1_teacher_videos',
     teacherSettings: 'pe_ai_sportstalk_v1_teacher_settings'
   }
 };

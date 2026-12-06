@@ -3,6 +3,8 @@ import { TEACHER_CONFIG } from '../js/config.js';
 import { SportsSearchEngine } from '../js/korean-search.js';
 import { renderCourtSVG, renderLabSVG } from '../js/svg-diagrams.js';
 import { generateQRCodeSVG } from '../js/qr-svg.js';
+import { extractYoutubeId, sanitizeTeacherVideo, CURATED_CLASSROOM_VIDEOS } from '../js/classroom-media.js';
+import { ARCADE_CATALOG } from '../js/arcade-games.js';
 
 function httpGet(urlPath) {
   return new Promise((resolve, reject) => {
@@ -32,6 +34,8 @@ const ASSETS = [
   '/js/korean-search.js',
   '/js/svg-diagrams.js',
   '/js/qr-svg.js',
+  '/js/classroom-media.js',
+  '/js/arcade-games.js',
   '/js/games.js',
   '/js/app.js',
   '/data/sports-wiki.json',
@@ -82,6 +86,17 @@ if (!qrKoreanSvg.includes('<svg') || !qrKoreanSvg.includes('<path')) throw new E
 const qrOverflowFallback = generateQRCodeSVG('https://pe-ai.github.io/' + 'a'.repeat(120), 210);
 if (qrOverflowFallback.includes('<svg') || !qrOverflowFallback.includes('106바이트')) {
   throw new Error('Expected graceful fallback message when QR byte limit (>106B) is exceeded');
+}
+
+// 수업 영상 파서 및 아케이드 카탈로그 검증
+if (extractYoutubeId('https://youtu.be/dQw4w9WgXcQ?t=12') !== 'dQw4w9WgXcQ') throw new Error('youtu.be parse failed');
+if (extractYoutubeId('https://www.youtube.com/watch?v=abcdefghijk&feature=share') !== 'abcdefghijk') throw new Error('watch?v= parse failed');
+if (extractYoutubeId('https://www.youtube.com/shorts/1234567890A') !== '1234567890A') throw new Error('shorts parse failed');
+if (extractYoutubeId('https://evil.example.com/watch?v=abcdefghijk') !== null) throw new Error('Non-YouTube domain should be rejected');
+const sampleTv = sanitizeTeacherVideo({ title: '피클볼 서브 시범', url: 'https://youtu.be/abcdefghijk', sportId: 'pickleball', startSec: '15' });
+if (!sampleTv || sampleTv.videoId !== 'abcdefghijk' || sampleTv.startSec !== 15) throw new Error('sanitizeTeacherVideo failed');
+if (CURATED_CLASSROOM_VIDEOS.length < 18 || ARCADE_CATALOG.length !== 5) {
+  throw new Error('Classroom media or arcade catalog count mismatch');
 }
 
 // 퀴즈 점수·스트릭·정답률 시뮬레이션 검증
