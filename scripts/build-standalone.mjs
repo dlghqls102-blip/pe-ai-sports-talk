@@ -33,6 +33,9 @@ const jsModules = [
   'js/app.js'
 ].map(rel => `// --- ${rel} ---\n` + stripModuleSyntax(fs.readFileSync(path.join(ROOT, rel), 'utf8'))).join('\n\n');
 
+// 단일 스크립트 병합 시 구문 오류 및 최상위 식별자 충돌 사전 검증
+new Function(jsModules);
+
 const safeJsonStr = JSON.stringify(preloadedData).replace(/<\/script/gi, '<\\/script');
 
 let standaloneHtml = htmlTemplate

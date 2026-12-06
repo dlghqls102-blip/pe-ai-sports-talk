@@ -77,6 +77,12 @@ for (const l of labList) {
 }
 const qrSvg = generateQRCodeSVG('https://pe-ai.github.io/sports-talk/', 210);
 if (!qrSvg.includes('<svg') || !qrSvg.includes('<path')) throw new Error('Invalid QR SVG');
+const qrKoreanSvg = generateQRCodeSVG('https://school.example.kr/체육수업', 210);
+if (!qrKoreanSvg.includes('<svg') || !qrKoreanSvg.includes('<path')) throw new Error('Invalid QR SVG for Korean URL');
+const qrOverflowFallback = generateQRCodeSVG('https://pe-ai.github.io/' + 'a'.repeat(120), 210);
+if (qrOverflowFallback.includes('<svg') || !qrOverflowFallback.includes('106바이트')) {
+  throw new Error('Expected graceful fallback message when QR byte limit (>106B) is exceeded');
+}
 
 // 퀴즈 점수·스트릭·정답률 시뮬레이션 검증
 const sc = TEACHER_CONFIG.quizScoring;
@@ -109,7 +115,7 @@ if (simScore !== 64 || simAccuracy !== 80) {
 console.log('====================================================');
 console.log('PE AI — SPORTS TALK 통합 E2E·HTTP·렌더링 검증 완료');
 console.log('====================================================');
-console.log(`1. HTTP 전체 정적 자산 로드 (16개 파일): 모두 200 OK (오류 ${failedHttp.length}건)`);
+console.log(`1. HTTP 전체 정적 자산 로드 (${ASSETS.length}개 파일): 모두 200 OK (오류 ${failedHttp.length}건)`);
 console.log(`2. 전체 번들+지식DB 용량: ${(totalBytes / 1024).toFixed(1)} KB (무압축 기준)`);
 console.log(`3. 로컬 HTTP 전체 자산 전송 시간: ${totalHttpMs}ms`);
 console.log(`4. 검색 인덱스 초기 구축 시간 (${qaList.length}문서): ${engineInitMs}ms`);

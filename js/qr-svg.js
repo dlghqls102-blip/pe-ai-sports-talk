@@ -49,10 +49,17 @@ function reedSolomonRemainder(data, ecCount) {
 }
 
 export function generateQRCodeSVG(text, size = 200) {
-  const bytes = new TextEncoder().encode((text || 'https://example.com').slice(0, 100));
+  let normalized = String(text || 'https://example.com').trim();
+  // 한글 도메인·경로가 포함된 웹 주소는 카메라 호환을 위해 표준 URI 인코딩 적용
+  if (/^https?:\/\//i.test(normalized) && /[^\x00-\x7F]/.test(normalized)) {
+    try { normalized = encodeURI(normalized); } catch (_) { /* 원본 유지 */ }
+  }
+  const bytes = new TextEncoder().encode(normalized);
+  if (bytes.length > CAPACITIES_L[5]) {
+    return `<div class="rule-box" style="max-width:260px;margin:0 auto;font-size:0.84rem;">입력한 주소가 너무 깁니다(${bytes.length}바이트 / 최대 ${CAPACITIES_L[5]}바이트). 짧은 기본 도메인 주소를 입력해 주세요.</div>`;
+  }
   let version = 1;
   while (version <= 5 && bytes.length > CAPACITIES_L[version]) version++;
-  if (version > 5) version = 5;
 
   const totalDataBytes = CAPACITIES_L[version] + 2; // 모드+길이 오버헤드 포함 총 데이터 코드워드: V1=19, V2=34, V3=55, V4=80, V5=108
   const dataCodewordsByVer = [0, 19, 34, 55, 80, 108];

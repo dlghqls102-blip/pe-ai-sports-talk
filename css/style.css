@@ -1019,3 +1019,56 @@ body {
     break-inside: avoid;
   }
 }
+
+/* ==========================================================================
+   v1.3 현장 사용성 보정 (스마트폰 터치·iOS 확대·주소창·전자칠판 가독성)
+   ========================================================================== */
+
+/* iOS 사파리는 16px 미만 입력창을 누르면 화면을 자동 확대함 → 입력 요소는 최소 16px */
+input, select, textarea, .search-input {
+  font-size: max(16px, 0.93rem);
+}
+
+/* 주소창·키보드 높이를 반영하는 동적 뷰포트 단위 (지원 브라우저만 적용) */
+@supports (height: 100dvh) {
+  .chat-container { height: calc(100dvh - 155px); }
+  @media (max-width: 920px) {
+    .chat-container { height: calc(100dvh - 185px); }
+  }
+}
+
+/* 터치 기기: 손가락으로 누르기 쉬운 최소 크기(약 44px) 확보 */
+@media (pointer: coarse) {
+  .btn, .btn-sm, .prompt-chip, .quiz-option-btn, .autocomplete-item, .nav-btn {
+    min-height: 44px;
+  }
+  .prompt-chip { padding: 0.5rem 0.8rem; }
+  .mob-nav-btn { min-height: 52px; font-size: 0.76rem; }
+}
+
+/* 전자칠판 모드: 흐린 회색 글자 대비를 높이고 버튼을 키움 */
+[data-whiteboard="true"] {
+  --text-muted: #374151;
+}
+[data-theme="dark"][data-whiteboard="true"] {
+  --text-muted: #d1d5db;
+}
+[data-whiteboard="true"] .btn-sm { padding: 0.55rem 0.9rem; }
+
+/* 전광판 시간 종료 표시 */
+.timer-num.is-finished {
+  color: #f87171;
+  animation: sbBlink 0.8s ease-in-out 4;
+}
+@keyframes sbBlink { 50% { opacity: 0.25; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .timer-num.is-finished { animation: none; }
+}
+
+/* 좁은 스마트폰: 상단 버튼은 아이콘만 표시해 검색창 폭 확보, 버튼 글자 세로 줄바꿈 방지 */
+.chat-input-bar .btn, .header-search-wrap .btn { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 520px) {
+  .header-actions .btn span { display: none; }
+  .header-actions .btn { padding: 0.4rem 0.55rem; }
+}

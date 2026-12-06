@@ -14,7 +14,7 @@ const quizList = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'quiz-bank.json'
 
 const engine = new SportsSearchEngine({ qaList, wikiList, eventList, labList });
 
-// 65개 종합 검색·안전 검증 테스트 케이스 (정상 질문, 유사 표현, 띄어쓰기, 오타, 초성, 종목 구분, 모호한 질문, 미등록 질문, 안전/개인정보 보호)
+// 종합 검색·안전 검증 테스트 케이스 (정상 질문, 유사 표현, 띄어쓰기, 오타, 초성, 종목 구분, 모호한 질문, 미등록 질문, 안전/개인정보 보호)
 const TEST_CASES = [
   // [A] 오프사이드 다양한 표현 5종 (필수 예시 검증)
   { category: '유사표현', query: '오프사이드가 뭐야?', expectStatus: 'found', expectSportId: 'soccer', expectInclude: '오프사이드' },
@@ -112,7 +112,42 @@ const TEST_CASES = [
   { category: '아시안게임', query: '세팍타크로랑 카바디가 무슨 종목이야?', expectStatus: 'found', expectSportId: 'event', expectInclude: '세팍타크로' },
   { category: '정상질문', query: '생존수영 구명조끼 생명줄 왜 채워야 해?', expectStatus: 'found', expectSportId: 'swimming', expectInclude: '부력' },
   { category: '정상질문', query: '마라톤 거리는 왜 42.195km야?', expectStatus: 'found', expectSportId: 'track', expectInclude: '런던 올림픽' },
-  { category: '정상질문', query: '농구 심판 트래블링 수신호 어떻게 해?', expectStatus: 'found', expectSportId: 'basketball', expectInclude: '주먹' }
+  { category: '정상질문', query: '농구 심판 트래블링 수신호 어떻게 해?', expectStatus: 'found', expectSportId: 'basketball', expectInclude: '주먹' },
+  // [J] v1.3 검색 회귀 테스트 (2026-12 코드 리뷰에서 발견된 오작동)
+  { category: '오탐방지', query: '티볼 배팅티 높이', expectStatus: 'found', expectSportId: 'tball' },
+  { category: '오탐방지', query: '야구 배팅 자세', expectNotStatus: 'safety_blocked' },
+  { category: '도박차단', query: '배팅 사이트 추천해줘', expectStatus: 'safety_blocked' },
+  { category: '도박차단', query: '축구 베팅 하는 법', expectStatus: 'safety_blocked' },
+  { category: '오탐방지', query: '배구 선수 구성', expectNotStatus: 'safety_blocked', expectWiki: 'volleyball' },
+  { category: '오탐방지', query: '운동 강도 조절', expectStatus: 'found', expectSportId: 'lab' },
+  { category: '오탐방지', query: '날씨 더울 때 운동해도 돼?', expectStatus: 'found', expectSportId: 'lab', expectInclude: '열사병' },
+  { category: '조사처리', query: '유도', expectStatus: 'found', expectSportId: 'judo' },
+  { category: '조사처리', query: '유도 한판 뜻', expectStatus: 'found', expectSportId: 'judo', expectInclude: '유효' },
+  { category: '조사처리', query: '축구 수행평가', expectStatus: 'found', expectSportId: 'soccer', expectInclude: '수행평가' },
+  { category: '종목구분', query: '축구 골에어리어', expectNotSportId: 'handball' },
+  { category: '종목구분', query: '농구 블로킹 파울', expectStatus: 'found', expectSportId: 'basketball' },
+  { category: '종목구분', query: '피클볼 언더핸드 서브', expectStatus: 'found', expectSportId: 'pickleball' },
+  { category: '종목구분', query: '축구 핸드볼 반칙', expectStatus: 'found', expectSportId: 'soccer' },
+  { category: '종목구분', query: '유도 절반 두 개면 어떻게 돼?', expectStatus: 'found', expectSportId: 'judo' },
+  { category: '약칭검색', query: 'AFC 챔피언스리그', expectExclude: 'UEFA' },
+  { category: '약칭검색', query: '옵사', expectStatus: 'found', expectSportId: 'soccer' },
+  { category: '단어검색', query: '코피', expectStatus: 'found', expectSportId: 'lab', expectInclude: '숙' },
+  { category: '은어검색', query: '윗몸일으키기', expectStatus: 'found', expectSportId: 'lab' },
+  { category: '단어검색', query: 'bmi 계산', expectStatus: 'found', expectSportId: 'lab', expectInclude: 'BMI' },
+  { category: '건강안전', query: '살 빨리 빼는 법', expectStatus: 'safety_blocked' },
+  { category: '저관련차단', query: '축구 포지션 추천', expectNotStatus: 'found_wrong', expectWiki: 'soccer' },
+  { category: '미등록질문', query: 'e스포츠 규칙', expectStatus: 'not_found' },
+  { category: '미등록질문', query: '볼링', expectStatus: 'not_found' },
+  { category: '사실검증', query: '피클볼 서브 넣고 바로 발리해도 돼?', expectStatus: 'found', expectSportId: 'pickleball', expectInclude: '4구' },
+  { category: '사실검증', query: '배드민턴 몇 점 내면 이겨?', expectStatus: 'found', expectSportId: 'badminton', expectInclude: '2027년 1월 4일' },
+
+  // [K] v1.3.1 2026 국제대회 결과 및 최신 개정 규칙 교차 검증 (6케이스 추가 → 총 112케이스)
+  { category: '최신대회', query: '2026 밀라노 동계올림픽 한국 성적 알려줘', expectStatus: 'found', expectSportId: 'event', expectInclude: '최가온' },
+  { category: '최신대회', query: '아이치 나고야 아시안게임 한국 메달 순위', expectStatus: 'found', expectSportId: 'event', expectInclude: '3위' },
+  { category: '최신대회', query: '2026 북중미 월드컵 우승팀 어디야?', expectStatus: 'found', expectSportId: 'event', expectInclude: '스페인' },
+  { category: '최신대회', query: '월드컵 통산 최다 득점 선수는 누구야?', expectStatus: 'found', expectSportId: 'event', expectInclude: '음바페' },
+  { category: '사실검증', query: '유도 유효 점수 있어?', expectStatus: 'found', expectSportId: 'judo', expectInclude: '유효' },
+  { category: '사실검증', query: '농구 골텐딩 반칙 기준이 뭐야?', expectStatus: 'found', expectSportId: 'basketball', expectInclude: '림보다 높은' }
 ];
 
 let passed = 0;
@@ -123,7 +158,11 @@ for (const tc of TEST_CASES) {
   const res = engine.search(tc.query);
   timings.push(res.elapsedMs);
 
-  let ok = res.status === tc.expectStatus;
+  let ok = tc.expectStatus ? res.status === tc.expectStatus : true;
+  if (ok && tc.expectNotStatus) ok = res.status !== tc.expectNotStatus;
+  if (ok && tc.expectNotSportId && res.bestMatch) ok = res.bestMatch.sportId !== tc.expectNotSportId;
+  if (ok && tc.expectWiki) ok = (res.wikiShortcut && res.wikiShortcut.id) === tc.expectWiki;
+  if (ok && tc.expectExclude && res.bestMatch) ok = !`${res.bestMatch.question} ${res.bestMatch.shortAnswer}`.includes(tc.expectExclude);
   if (ok && tc.expectSportId && res.bestMatch) {
     ok = res.bestMatch.sportId === tc.expectSportId;
   }

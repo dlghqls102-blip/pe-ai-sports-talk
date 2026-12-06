@@ -1,4 +1,5 @@
-const CACHE_NAME = 'pe-ai-sports-talk-v1.3';
+// 앱 데이터·코드를 고치면 이 이름의 버전을 올려 주세요 (예전 캐시 자동 삭제)
+const CACHE_NAME = 'pe-ai-sports-talk-v1.3.1';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -33,20 +34,19 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// 네트워크 우선: 온라인이면 항상 최신 자료(규칙 수정 등)를 받고, 오프라인일 때만 저장본 사용
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const req = event.request;
+  if (req.method !== 'GET' || !req.url.startsWith(self.location.origin)) return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const fetchPromise = fetch(event.request)
-        .then((networkRes) => {
-          if (networkRes && networkRes.status === 200 && event.request.url.startsWith(self.location.origin)) {
-            const clone = networkRes.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
-          return networkRes;
-        })
-        .catch(() => cached);
-      return cached || fetchPromise;
-    })
+    fetch(req)
+      .then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req, { ignoreSearch: true }).then((cached) => cached || caches.match('./index.html')))
   );
 });

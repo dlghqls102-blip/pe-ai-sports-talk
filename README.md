@@ -40,7 +40,7 @@ Node.js(v18 이상)가 설치된 환경에서 별도의 외부 패키지(`npm in
 # 1. 로컬 개발 서버 실행 (http://localhost:4173)
 npm start
 
-# 2. 80개 한국어 검색 정확도·안전 필터 테스트 실행
+# 2. 112개 한국어 검색 정확도·안전 필터 테스트 실행
 npm test
 
 # 3. 데이터 스키마 및 보안(API 키 미포함) 무결성 검증
@@ -55,26 +55,29 @@ npm run build-standalone
 ```text
 pe-ai-sports-talk/
 ├── index.html                 # 반응형 앱 메인 셸 (PC 사이드바 + 모바일 하단 탭)
+├── PE_AI_SPORTS_TALK_단독실행용.html # 무서버 USB·전자칠판 오프라인 단일 실행 파일
 ├── manifest.webmanifest       # 스마트폰 홈 화면 추가용 PWA 매니페스트
 ├── sw.js                      # 오프라인 학습·검색 지원 서비스 워커
 ├── css/
 │   └── style.css              # 스포츠 테마 디자인 시스템 (라이트·다크·전자칠판·인쇄)
 ├── js/
 │   ├── config.js              # [교사용 상단 설정] 수업 종목, 배점, 공지 문구 설정
+│   ├── icons.js               # 자체 내장 선형 벡터 아이콘 모음
 │   ├── korean-search.js       # 한국어 스포츠 검색 엔진 및 학생 안전·개인정보 필터
 │   ├── svg-diagrams.js        # 종목별 경기장 규격·전술 및 체육교과 SVG 도식
 │   ├── qr-svg.js              # 외부 API 전송 없는 자체 QR 코드 SVG 생성기
-│   ├── games.js               # 교육용 인터랙티브 체육 게임 4종
+│   ├── games.js               # 교육용 인터랙티브 체육 게임 9종
 │   └── app.js                 # 8대 핵심 메뉴 상태 관리 및 UI 컨트롤러
 ├── data/
 │   ├── sports-wiki.json       # 29개 스포츠 종목 백과사전 데이터
 │   ├── sports-events.json     # 17개 국내외 스포츠 이벤트 데이터
 │   ├── sports-lab.json        # 18개 체육 교과·PAPS 학습 데이터
-│   ├── qa-database.json       # 389개 검증된 핵심 질문·답변 데이터
-│   └── quiz-bank.json         # 218개 체육 퀴즈 은행 데이터
+│   ├── qa-database.json       # 504개 핵심 질문·답변 데이터
+│   └── quiz-bank.json         # 303개 체육 퀴즈 은행 데이터
 └── scripts/
     ├── dev-server.mjs         # 로컬 정적 웹 서버
-    ├── run-tests.mjs          # 65케이스 검색 정확도·응답 속도 테스트
+    ├── build-standalone.mjs   # 오프라인 단독 실행 HTML 번들 생성기
+    ├── run-tests.mjs          # 112케이스 검색 정확도·응답 속도 테스트
     ├── validate-data.mjs      # 데이터 스키마 및 보안 점검 스크립트
     └── e2e-integration-test.mjs # HTTP·SVG·QR·퀴즈 통합 검증 스크립트
 ```

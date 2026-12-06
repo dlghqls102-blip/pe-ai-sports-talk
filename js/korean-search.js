@@ -11,7 +11,12 @@ const JONGSUNG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ'
 
 // 1. 한국어 스포츠 동의어·약칭·오타 표준화 사전
 export const SYNONYM_MAP = [
-  [/옵사이드|오프사이트|업사이드|오프싸이드|옵싸이드|\b옵사\b|옵사걸리|옵사반칙/gi, '오프사이드'],
+  // 주의: JS의 \b는 ASCII 기준이라 한글 앞뒤에서는 동작하지 않음 → 한글 단어는 \b 없이 작성
+  [/옵사이드|오프사이트|업사이드|오프싸이드|옵싸이드|옵사/gi, '오프사이드'],
+  [/윗몸\s*일으키기/gi, '윗몸말아올리기'],
+  [/제멀(?=\s|$|[은는이가을를도])/gi, '제자리멀리뛰기'],
+  [/핸볼/gi, '핸드볼'],
+  [/(축구|풋살)([^가-힣]*|\s*에서\s*)핸드볼\s*(반칙|파울|선언|이야|이에요|인가)/gi, '$1 핸들링 반칙'],
   [/트레블링|트래블링|트레블링반칙|워킹반칙|워킹룰/gi, '트래블링'],
   [/더블드리블|더블드리볼|두손드리블|양손드리블/gi, '더블 드리블'],
   [/베드민턴|배드민턴|배드민튼|민턴/gi, '배드민턴'],
@@ -26,7 +31,8 @@ export const SYNONYM_MAP = [
   [/워밍업|몸풀기|준비체조/gi, '준비운동'],
   [/쿨다운|마무리운동|정리체조/gi, '정리운동'],
   [/쌩쌩이|이중뛰기|더블언더/gi, '2단뛰기'],
-  [/챔스|유챔|챔피언스리그/gi, 'UEFA 챔피언스리그'],
+  // AFC(아시아) 챔피언스리그는 UEFA로 바꾸지 않음
+  [/(?<!(?:afc|아시아|acl)\s*)(챔스|유챔|챔피언스리그)/gi, 'UEFA 챔피언스리그'],
   [/이피엘|프리미어리그|\bepl\b/gi, 'epl 잉글랜드프리미어리그'],
   [/크보|한국프로야구|\bkbo\b/gi, 'kbo리그 프로야구'],
   [/크블|한국프로농구|\bkbl\b/gi, 'kbl 프로농구'],
@@ -55,35 +61,35 @@ export const SYNONYM_MAP = [
 
 // 2. 종목 감지 사전 (종목 간 규칙 혼동 방지용)
 const SPORT_DETECTORS = [
-  { id: 'futsal', terms: ['풋살', '킥인', '픽소', '피보'] },
-  { id: 'soccer', terms: ['축구', '오프사이드', '스로인', '코너킥', '승부차기', '페널티킥', '옐로카드', '레드카드', '골키퍼백패스'] },
-  { id: 'netball', terms: ['넷볼', '골슈터', '골어택', '옵스트럭션', '오버서드'] },
-  { id: 'basketball', terms: ['농구', '트래블링', '더블드리블', '자유투', '레이업', '리바운드', '3점슛', '샷클락', '24초', '골텐딩', '픽앤롤', '박스아웃'] },
-  { id: 'volleyball', terms: ['배구', '리베로', '스파이크', '블로킹', '로테이션', '언더핸드', '오버네트'] },
-  { id: 'badminton', terms: ['배드민턴', '셔틀콕', '하이클리어', '헤어핀', '드롭샷'] },
-  { id: 'tabletennis', terms: ['탁구', '탁구대', '셰이크핸드', '펜홀더', '오픈서비스'] },
-  { id: 'jokgu', terms: ['족구', '안축차기'] },
-  { id: 'tball', terms: ['티볼', '배팅티', '더블베이스'] },
-  { id: 'platebaseball', terms: ['플레이트야구', '전원타격제'] },
-  { id: 'baseball', terms: ['야구', '스트라이크', '볼넷', '삼진', '인필드플라이', '유격수', '희생번트', '보크', '태그업', '포스아웃', '태그아웃'] },
-  { id: 'tchoukball', terms: ['츄크볼', '리바운드프레임'] },
-  { id: 'handball', terms: ['핸드볼', '7m스로', '골에어리어', '스카이슛'] },
-  { id: 'pickleball', terms: ['피클볼', '논발리존', '키친', '딩크샷', '투바운드룰', '패들'] },
-  { id: 'kinball', terms: ['킨볼', '옴니킨'] },
-  { id: 'floorball', terms: ['플로어볼', '하이스틱', '페이스오프'] },
-  { id: 'flyingdisc', terms: ['플라잉디스크', '얼티밋', '스톨카운트', '팬케이크캐치', '스피릿오브더게임'] },
-  { id: 'attackball', terms: ['어택볼'] },
-  { id: 'track', terms: ['육상', '100m', '이어달리기', '계주', '배턴', '테이크오버존', '크라우칭스타트', '토르소', '높이뛰기', '멀리뛰기', '포환'] },
-  { id: 'gymnastics', terms: ['체조', '매트운동', '앞구르기', '뒤구르기', '뜀틀', '옆돌기', '물구나무서기'] },
-  { id: 'musicjumprope', terms: ['음악줄넘기'] },
-  { id: 'jumprope', terms: ['줄넘기', '2단뛰기', '8자마라톤'] },
-  { id: 'swimming', terms: ['수영', '자유형', '배영', '평영', '접영', '개인혼영', '혼계영', '생존수영', '잎새뜨기', '잠영'] },
-  { id: 'tennis', terms: ['테니스', '그랜드슬램', '윔블던', '타이브레이크', '더블폴트'] },
-  { id: 'archery', terms: ['양궁', '리커브', '컴파운드', '엑스텐', '슛오프', '화살'] },
-  { id: 'taekwondo', terms: ['태권도', '품새', '겨루기', '전자호구', '돌려차기'] },
-  { id: 'judo', terms: ['유도', '업어치기', '낙법', '한판', '절반', '지도반칙'] },
-  { id: 'climbing', terms: ['스포츠클라이밍', '클라이밍', '볼더링', '홀드', '삼지점'] },
-  { id: 'wintersports', terms: ['동계스포츠', '쇼트트랙', '컬링', '피겨', '스피드스케이팅', '스키', '스노보드', '스위핑'] }
+  { id: 'futsal', names: ['풋살'], terms: ['풋살', '킥인', '픽소', '피보'] },
+  { id: 'soccer', names: ['축구'], terms: ['축구', '오프사이드', '스로인', '코너킥', '승부차기', '페널티킥', '옐로카드', '레드카드', '골키퍼백패스'] },
+  { id: 'netball', names: ['넷볼'], terms: ['넷볼', '골슈터', '골어택', '옵스트럭션', '오버서드'] },
+  { id: 'basketball', names: ['농구'], terms: ['농구', '트래블링', '더블드리블', '자유투', '레이업', '리바운드', '3점슛', '샷클락', '24초', '골텐딩', '픽앤롤', '박스아웃'] },
+  { id: 'volleyball', names: ['배구'], terms: ['배구', '리베로', '스파이크', '블로킹', '로테이션', '언더핸드', '오버네트'] },
+  { id: 'badminton', names: ['배드민턴'], terms: ['배드민턴', '셔틀콕', '하이클리어', '헤어핀', '드롭샷'] },
+  { id: 'tabletennis', names: ['탁구'], terms: ['탁구', '탁구대', '셰이크핸드', '펜홀더', '오픈서비스'] },
+  { id: 'jokgu', names: ['족구'], terms: ['족구', '안축차기'] },
+  { id: 'tball', names: ['티볼'], terms: ['티볼', '배팅티', '더블베이스'] },
+  { id: 'platebaseball', names: ['플레이트야구', '발야구'], terms: ['플레이트야구', '전원타격제'] },
+  { id: 'baseball', names: ['야구'], terms: ['야구', '스트라이크', '볼넷', '삼진', '인필드플라이', '유격수', '희생번트', '보크', '태그업', '포스아웃', '태그아웃'] },
+  { id: 'tchoukball', names: ['츄크볼'], terms: ['츄크볼', '리바운드프레임'] },
+  { id: 'handball', names: ['핸드볼'], terms: ['핸드볼', '7m스로', '골에어리어', '스카이슛'] },
+  { id: 'pickleball', names: ['피클볼'], terms: ['피클볼', '논발리존', '키친', '딩크샷', '투바운드룰', '패들'] },
+  { id: 'kinball', names: ['킨볼'], terms: ['킨볼', '옴니킨'] },
+  { id: 'floorball', names: ['플로어볼'], terms: ['플로어볼', '하이스틱', '페이스오프'] },
+  { id: 'flyingdisc', names: ['플라잉디스크', '얼티밋'], terms: ['플라잉디스크', '얼티밋', '스톨카운트', '팬케이크캐치', '스피릿오브더게임'] },
+  { id: 'attackball', names: ['어택볼'], terms: ['어택볼'] },
+  { id: 'track', names: ['육상', '이어달리기', '계주', '허들', '높이뛰기', '마라톤'], terms: ['육상', '100m', '이어달리기', '계주', '배턴', '테이크오버존', '크라우칭스타트', '토르소', '높이뛰기', '멀리뛰기', '포환'] },
+  { id: 'gymnastics', names: ['체조', '매트운동', '뜀틀'], terms: ['체조', '매트운동', '앞구르기', '뒤구르기', '뜀틀', '옆돌기', '물구나무서기'] },
+  { id: 'musicjumprope', names: ['음악줄넘기'], terms: ['음악줄넘기'] },
+  { id: 'jumprope', names: ['줄넘기'], terms: ['줄넘기', '2단뛰기', '8자마라톤'] },
+  { id: 'swimming', names: ['수영', '생존수영'], terms: ['수영', '자유형', '배영', '평영', '접영', '개인혼영', '혼계영', '생존수영', '잎새뜨기', '잠영'] },
+  { id: 'tennis', names: ['테니스'], terms: ['테니스', '그랜드슬램', '윔블던', '타이브레이크', '더블폴트'] },
+  { id: 'archery', names: ['양궁'], terms: ['양궁', '리커브', '컴파운드', '엑스텐', '슛오프', '화살'] },
+  { id: 'taekwondo', names: ['태권도'], terms: ['태권도', '품새', '겨루기', '전자호구', '돌려차기'] },
+  { id: 'judo', names: ['유도'], terms: ['유도', '업어치기', '낙법', '지도반칙'] },
+  { id: 'climbing', names: ['스포츠클라이밍', '클라이밍', '볼더링'], terms: ['스포츠클라이밍', '클라이밍', '볼더링', '홀드', '삼지점'] },
+  { id: 'wintersports', names: ['동계스포츠', '쇼트트랙', '컬링', '피겨', '스피드스케이팅', '스키', '스노보드'], terms: ['동계스포츠', '쇼트트랙', '컬링', '피겨', '스피드스케이팅', '스키', '스노보드', '스위핑'] }
 ];
 
 // 질문 종결어·불용어 (검색 핵심어가 아닌 일반 의문 표현)
@@ -94,16 +100,47 @@ const STOPWORDS = new Set([
   '정말', '진짜', '제일', '가장', '우리', '학교', '체육', '시간', '시간에', '수업', '스포츠', '운동', '경기'
 ]);
 
-// 미등록 종목/도메인 외 주제 명시적 감지기 (억지 유사 매칭 원천 차단!)
+// 미등록 종목/도메인 외 주제 명시적 감지기 (억지 유사 매칭 원천 차단)
+// - 짧은 단어(수구·조정·카누 등)는 다른 낱말 속에 섞여 들어가기 쉬워("선수 구성" → 수구) 토큰이 정확히 같을 때만 차단
+// - 4자 이상 복합어는 띄어쓰기 없이 입력해도 잡히도록 부분 일치 허용
+// - '날씨'는 폭염·미세먼지 등 체육 안전 질문과 겹치므로 목록에서 제외
 const KNOWN_UNREGISTERED_TOPICS = [
   '크리켓', '수구', '럭비', '미식축구', '아이스하키오프사이드',
-  '골프핸디캡', '당구', '볼링스트라이크점수', '복싱', '레슬링', '펜싱에페', '조정', '카누',
-  '승마', '근대5종', '트라이애슬론', '스쿼시', '라크로스', '비트코인', '주식', '급식', '날씨',
+  '골프핸디캡', '당구', '볼링스트라이크점수', '복싱', '킥복싱', '레슬링', '펜싱에페', '조정경기', '카누',
+  '승마', '근대5종', '트라이애슬론', '스쿼시', '라크로스', '골프', '볼링', 'e스포츠', '이스포츠', '비트코인', '주식', '급식',
   '수학공식', '영어단어', '코딩숙제', '게임추천', '롤티어', '발로란트'
 ];
 
+function matchesUnregisteredTopic(q) {
+  const tokenSet = new Set([...q.tokens, ...q.normalizedText.split(' ')]);
+  return KNOWN_UNREGISTERED_TOPICS.some(topic => {
+    if (topic.length >= 4) return q.noSpace.includes(topic);
+    for (const tok of tokenSet) {
+      if (tok === topic) return true;
+      // "럭비는", "스쿼시 코트" 처럼 조사가 붙은 경우: 토큰이 주제어로 시작하고 남는 부분이 조사(1~2자)일 때
+      if (tok.startsWith(topic) && tok.length - topic.length <= 2 && JOSA_SUFFIX_RE.test(tok)) return true;
+    }
+    return false;
+  });
+}
+
+// 답을 고르는 근거로 삼기엔 너무 일반적인 낱말 (점수에는 반영하되 '확실한 적중'으로는 보지 않음)
+const WEAK_TOKENS = new Set([
+  '방법', '연습', '규칙', '기준', '뜻', '차이', '이유', '순서', '선수', '구성', '설명', '정리', '종류', '알려줘',
+  '하는법', '잘하는법', '잘하는', '언제', '어디', '누가', '몇', '명', '개', '번', '해야', '되나요', '돼', '해', '뭐', '봐',
+  '점', '몇점', '몇점제', '점수', '내면', '이겨', '이기면', '이김', '이기는', '되면', '하면', '돼요'
+]);
+const SPORT_NAME_SET = new Set(SPORT_DETECTORS.flatMap(sd => sd.names || []));
+
+// 조사를 떼면 의미가 망가지는 단어 (유도→유, 강도→강, 높이→높, 수행평가→수행평 등)
+const PROTECTED_WORDS = new Set([
+  '유도', '태권도', '강도', '빈도', '속도', '각도', '정도', '온도', '습도', '난이도', '태도', '보도', '포도',
+  '높이', '길이', '넓이', '깊이', '놀이', '줄다리기', '효과', '결과', '수행평가', '평가', '요가', '리베로', '프로',
+  '세트피스', '하이', '스파이', '레이', '파울라인', '아이', '키', '코', '이마', '허리', '다리', '가슴'
+]);
+
 // 한글 조사/어미 제거
-const JOSA_SUFFIX_RE = /(으로부터|로부터|이라서|이라는|이란게|이라는게|에서는|에게는|이라도|인가요|인지요|일까요|할까요|하나요|되나요| 뭔가요|가뭐야|이뭐야|은뭐야|는뭐야|란뭐야|이란|에서|에게|으로|까지|부터|보다|처럼|만큼|이랑|하고|이나|거나|은|는|이|가|을|를|의|에|로|와|과|도|만|란)$/u;
+const JOSA_SUFFIX_RE = /(으로부터|로부터|이라서|이라는|이란게|이라는게|에서는|에게는|이라도|인가요|인지요|일까요|할까요|하나요|되나요| 뭔가요|가뭐야|이뭐야|은뭐야|는뭐야|란뭐야|이란|에서|에게|으로|까지|부터|보다|처럼|만큼|이랑|랑|하고|이나|거나|은|는|이|가|을|를|의|에|로|와|과|도|만|란)$/u;
 
 export function decomposeHangul(str) {
   let out = '';
@@ -189,7 +226,9 @@ export function checkSafetyAndPrivacy(rawInput) {
   }
 
   // (2) 스포츠 도박·베팅 차단
-  if (/스포츠\s*토토|사설\s*토토|배팅|베팅|배당률|픽스터|불법\s*도박|승부\s*예측\s*돈|정배|역배/i.test(text)) {
+  const gamblingCore = /스포츠\s*토토|사설\s*토토|베팅|배당률|배당금|픽스터|불법\s*도박|승부\s*예측\s*돈|정배|역배/i;
+  const battingAsGambling = /배팅/.test(text) && /(돈|사이트|배당|토토|수익|충전|환전|픽|따는\s*법|도박|먹튀)/.test(text);
+  if (gamblingCore.test(text) || battingAsGambling) {
     return {
       type: 'gambling_block',
       title: '이용 제한 안내',
@@ -198,7 +237,7 @@ export function checkSafetyAndPrivacy(rawInput) {
   }
 
   // (3) 비속어·욕설 감지 시 차분한 교육적 안내
-  if (/시발|씨발|병신|개새끼|존나|지랄|꺼져|닥쳐|ㅅㅂ|ㅂㅅ|ㅈㄴ/.test(text)) {
+  if (/시발|씨발|씨빨|병신|개새끼|존나|좆|지랄|닥쳐|ㅅㅂ|ㅆㅂ|ㅂㅅ|ㅈㄴ/.test(text)) {
     return {
       type: 'etiquette_notice',
       title: '바른 언어 사용 안내',
@@ -207,7 +246,7 @@ export function checkSafetyAndPrivacy(rawInput) {
   }
 
   // (4) 극단적인 체중 감량·위험한 운동 방법 차단
-  if (/굶어서|단식\s*다이어트|살\s*빼는\s*약|식욕\s*억제제|구토\s*다이어트|하루\s*만에\s*\d+kg|탈수\s*감량|이뇨제|사우나\s*감량/i.test(text)) {
+  if (/살\s*(을|좀)?\s*(빨리|급하게|단기간에?|일주일\s*만에|한\s*달\s*만에)\s*(만|에)?\s*(빼|뺄)|굶어서|단식\s*다이어트|살\s*빼는\s*약|식욕\s*억제제|구토\s*다이어트|하루\s*만에\s*\d+kg|탈수\s*감량|이뇨제|사우나\s*감량/i.test(text)) {
     return {
       type: 'health_safety',
       title: '청소년 체중 관리 주의 안내',
@@ -227,8 +266,31 @@ export function checkSafetyAndPrivacy(rawInput) {
   return null;
 }
 
+// 종목 감지: 질문에 종목명이 직접 있으면 그 종목만 사용 (블로킹·언더핸드·스로인처럼 여러 종목 공용 용어로 인한 혼동 방지)
+// 긴 이름부터 소거해 "플레이트야구"가 "야구"로, "음악줄넘기"가 "줄넘기"로 중복 감지되지 않게 함
+const NAME_INDEX = SPORT_DETECTORS
+  .flatMap(sd => (sd.names || []).map(name => ({ id: sd.id, name })))
+  .sort((a, b) => b.name.length - a.name.length);
+
+export function detectSports(noSpace) {
+  let rest = noSpace;
+  const named = [];
+  for (const { id, name } of NAME_INDEX) {
+    if (rest.includes(name)) {
+      if (!named.includes(id)) named.push(id);
+      rest = rest.split(name).join(' ');
+    }
+  }
+  if (named.length) return named;
+  const byTerm = [];
+  for (const sd of SPORT_DETECTORS) {
+    if (sd.terms.some(t => noSpace.includes(t.toLowerCase()))) byTerm.push(sd.id);
+  }
+  return byTerm;
+}
+
 // 4. 질문 정규화 및 핵심 키워드 추출
-export function normalizeQuery(rawInput) {
+export function normalizeQuery(rawInput, knownWords = null) {
   let text = (rawInput || '').trim();
 
   // 동의어·오타 사전 치환 후 소문자 통일 (EPL, PAPS, KBO, V-리그 보존!)
@@ -255,18 +317,18 @@ export function normalizeQuery(rawInput) {
 
   // 공백 제거 버전에서 종목 컨텍스트 추출
   const noSpace = text.replace(/\s+/g, '');
-  const detectedSports = [];
-  for (const sd of SPORT_DETECTORS) {
-    if (sd.terms.some(t => noSpace.includes(t.toLowerCase()))) {
-      detectedSports.push(sd.id);
-    }
-  }
+  const detectedSports = detectSports(noSpace);
 
   // 토큰화 및 한국어 조사/어미 제거
   const rawTokens = text.split(' ').filter(Boolean);
   const tokens = [];
   for (const tok of rawTokens) {
-    const stripped = tok.replace(JOSA_SUFFIX_RE, '') || tok;
+    let stripped = tok;
+    if (!PROTECTED_WORDS.has(tok) && !(knownWords && knownWords.has(tok))) {
+      const cut = tok.replace(JOSA_SUFFIX_RE, '');
+      // 조사를 떼고 1글자만 남으면(강도→강, 높이→높) 원형 유지
+      if (cut.length >= 2 || tok.length <= 1) stripped = cut || tok;
+    }
     if (stripped.length >= 1 && !STOPWORDS.has(stripped) && !STOPWORDS.has(tok)) {
       tokens.push(stripped);
     }
@@ -341,7 +403,7 @@ export class SportsSearchEngine {
     }
     // 부분 문자열로 이미 코퍼스 핵심어에 포함되는 경우
     for (const v of this.vocabArray) {
-      if (v.length >= 3 && (v.includes(token) || token.includes(v)) && Math.abs(v.length - token.length) <= 2) {
+      if (v.length >= 3 && !STOPWORDS.has(v) && (v.includes(token) || token.includes(v)) && Math.abs(v.length - token.length) <= 2) {
         return { corrected: v, similarity: 0.92, wasCorrected: v !== token };
       }
     }
@@ -378,7 +440,7 @@ export class SportsSearchEngine {
       };
     }
 
-    const q = normalizeQuery(rawInput);
+    const q = normalizeQuery(rawInput, this.vocabulary);
     if (!q.noSpace && !q.isChosungQuery) {
       return {
         status: 'empty',
@@ -391,19 +453,15 @@ export class SportsSearchEngine {
     }
 
     // Step 2: 명백한 미등록 타 도메인·미지원 종목 감지 (아시안게임 고유종목 소개 질문인 카바디/세팍타크로는 예외 확인)
-    for (const unreg of KNOWN_UNREGISTERED_TOPICS) {
-      if (q.noSpace.includes(unreg)) {
-        // 단, 아시안게임 문맥에서 세팍타크로·카바디를 묻는 경우는 허용하되 단독 세부규칙 질문이면 미등록 안내
-        const elapsedMs = +(performance.now() - startTime).toFixed(2);
-        return {
-          status: 'not_found',
-          elapsedMs,
-          queryInfo: { ...q, correctedTokens: q.tokens },
-          bestMatch: null,
-          relatedMatches: this.getFallbackSuggestions(q),
-          wikiShortcut: null
-        };
-      }
+    if (matchesUnregisteredTopic(q)) {
+      return {
+        status: 'not_found',
+        elapsedMs: +(performance.now() - startTime).toFixed(2),
+        queryInfo: { ...q, correctedTokens: q.tokens },
+        bestMatch: null,
+        relatedMatches: this.getFallbackSuggestions(q),
+        wikiShortcut: null
+      };
     }
 
     // Step 3: 토큰 오타 보정 + 무띄어쓰기 복합문 분해(Decompounding)
@@ -427,8 +485,8 @@ export class SportsSearchEngine {
     const effectiveTokens = tokenAnalysis.map(t => t.corrected);
     const correctedNoSpace = effectiveTokens.join('');
 
-    // 오타 보정 후 종목 재감지 보강
-    for (const sd of SPORT_DETECTORS) {
+    // 오타 보정 후 종목 재감지 보강 (질문에서 종목을 이미 찾았으면 공용 용어로 다른 종목을 덧붙이지 않음)
+    if (q.detectedSports.length === 0) for (const sd of SPORT_DETECTORS) {
       if (!q.detectedSports.includes(sd.id) && sd.terms.some(t => correctedNoSpace.includes(t.toLowerCase()))) {
         q.detectedSports.push(sd.id);
       }
@@ -477,10 +535,15 @@ export class SportsSearchEngine {
 
       // (C) 토큰별 가중치 매칭 (키워드 > 제목/유사질문 > 본문)
       let matchedTokenCount = 0;
+      let strongHits = 0;
+      let contentHits = 0;
+      let contentBodyHits = 0;
+      let countableTokens = 0;
       for (let i = 0; i < effectiveTokens.length; i++) {
         const tok = effectiveTokens[i];
         const typoPenalty = tokenAnalysis[i].wasCorrected ? 0.88 : 1.0;
         if (tok.length < 2 && !/^\d+$/.test(tok)) continue;
+        countableTokens++;
 
         let tokScore = 0;
         if (item.kwSet.has(tok)) {
@@ -493,9 +556,18 @@ export class SportsSearchEngine {
 
         if (tokScore > 0) {
           matchedTokenCount++;
+          const reliable = !tokenAnalysis[i].wasCorrected || tokenAnalysis[i].similarity >= 0.8;
+          if (tokScore >= 20 && reliable) strongHits++;
+          if (reliable && !WEAK_TOKENS.has(tok) && !SPORT_NAME_SET.has(tok)) {
+            if (tokScore >= 20) contentHits++;
+            else contentBodyHits++;
+          }
           score += tokScore * typoPenalty;
         }
       }
+
+      // 의미 있는 토큰이 모두 키워드·제목에 있으면 가산 (예: "코피", "리베로" 같은 한 단어 질문)
+      if (countableTokens > 0 && strongHits === countableTokens) score += 12;
 
       // 다중 키워드 동시 적중 시 시너지 보너스
       if (matchedTokenCount >= 2) {
@@ -533,8 +605,15 @@ export class SportsSearchEngine {
         if (q.intents.safety && /안전수칙|부상/.test(doc.question)) score += 20;
       }
 
+      const exactish = q.noSpace.length >= 3 && (item.qNoSpace.includes(q.noSpace) || item.altNoSpaceList.some(a => a.includes(q.noSpace)));
+      const chosungHit = q.isChosungQuery && item.chosungTitle.includes(q.chosung);
       if (score > 0) {
-        scored.push({ doc, rawScore: score, score: Math.min(100, Math.round(score)) });
+        const hasContentToken = effectiveTokens.some(t => t.length >= 2 && !WEAK_TOKENS.has(t) && !SPORT_NAME_SET.has(t));
+        // 핵심어가 키워드·제목에 있거나, 질문한 종목의 문서 본문에 있을 때만 '확실한 적중'으로 인정
+        const sportMatched = q.detectedSports.includes(doc.sportId);
+        const strong = exactish || chosungHit ||
+          (hasContentToken ? (contentHits > 0 || (contentBodyHits > 0 && sportMatched)) : strongHits > 0);
+        scored.push({ doc, rawScore: score, score: Math.min(100, Math.round(score)), strong });
       }
     }
 
@@ -543,13 +622,14 @@ export class SportsSearchEngine {
     const elapsedMs = +(performance.now() - startTime).toFixed(2);
     const top = scored[0];
 
-    if (!top || top.score < this.minScore) {
+    // 본문 어딘가에 단어가 스쳐 지나간 것만으로는 답하지 않음 (키워드·제목 적중이 하나도 없으면 미등록 처리)
+    if (!top || top.score < this.minScore || !top.strong) {
       return {
         status: 'not_found',
         elapsedMs,
         queryInfo: { ...q, correctedTokens: effectiveTokens, tokenAnalysis },
         bestMatch: null,
-        relatedMatches: scored.slice(0, 3).map(s => s.doc).concat(this.getFallbackSuggestions(q)).slice(0, 4),
+        relatedMatches: scored.filter(s => s.strong).slice(0, 3).map(s => s.doc).concat(this.getFallbackSuggestions(q)).filter((d, i, arr) => arr.indexOf(d) === i).slice(0, 4),
         wikiShortcut: this.findWikiShortcut(q.detectedSports[0])
       };
     }
@@ -610,6 +690,7 @@ export class SportsSearchEngine {
       const spMatches = this.qaList.filter(item => item.sportId === q.detectedSports[0]).slice(0, 4);
       if (spMatches.length > 0) return spMatches;
     }
-    return this.qaList.slice(0, 4);
+    // 종목을 알 수 없으면 엉뚱한 고정 문항(오프사이드 등)을 추천하지 않음 → 화면에서 기본 예시 질문 표시
+    return [];
   }
 }

@@ -1,3 +1,28 @@
+// ---------------------------------------------------------------------------
+// 공통 유틸: HTML 이스케이프(교사·CSV 등록 문항 안전 표시), 고른 섞기, 실행 중 게임 타이머 정리
+// ---------------------------------------------------------------------------
+const esc = (v) => String(v ?? '')
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// 무작위 키 정렬 방식의 고른 섞기 (sort(() => Math.random() - 0.5)는 순서가 한쪽으로 치우침)
+const randomOrder = (x) => [Math.random(), x];
+const byKey = (a, b) => a[0] - b[0];
+const unwrap = (p) => p[1];
+
+// 객관식 보기 순서를 섞고 정답 번호를 다시 계산 (OX는 순서 유지)
+function withShuffledOptions(q) {
+  if (q.type === 'ox' || !Array.isArray(q.options)) return q;
+  const order = q.options.map((_, i) => i).map(randomOrder).sort(byKey).map(unwrap);
+  return { ...q, options: order.map(i => q.options[i]), answerIndex: order.indexOf(q.answerIndex) };
+}
+
+const activeTimers = new Set();
+// 다른 메뉴로 이동하거나 다른 게임을 시작할 때 남아 있는 타이머를 모두 정리
+export function stopActiveGame() {
+  for (const t of activeTimers) clearInterval(t);
+  activeTimers.clear();
+}
+
 /**
  * PE AI — SPORTS TALK 체육 학습 게임(SPORTS GAME) 인터랙티브 모듈
  * 1. 스포츠 종목 단서 맞히기
@@ -12,7 +37,7 @@ const GUESS_SPORT_RIDDLES = [
     options: ['핸드볼', '츄크볼', '피클볼', '넷볼'],
     clues: [
       '단서 1: 스위스의 생물학자 헤르만 브란트 박사가 부상 없는 평화의 스포츠로 고안했습니다.',
-      '단서 2: 상대 팀의 패스를 가로채거나 몸으로 진로를 막는 수비가 100% 금지됩니다!',
+      '단서 2: 상대 팀의 패스를 가로채거나 몸으로 진로를 막는 수비가 100% 금지됩니다.',
       '단서 3: 양쪽 끝에 놓인 경사 바운드 네트 어디에든 공을 던져 튕겨 나온 공이 바닥에 닿으면 득점합니다.'
     ],
     tip: '공이 네트에 맞을 때 나는 "축(Tchouk)" 소리에서 이름이 유래한 비접촉 뉴스포츠입니다.'
@@ -22,8 +47,8 @@ const GUESS_SPORT_RIDDLES = [
     options: ['킨볼', '배구', '어택볼', '족구'],
     clues: [
       '단서 1: 지름 1.22m, 무게 약 1kg의 초대형 공을 사용합니다.',
-      '단서 2: 코트에 두 팀이 아니라 핑크·그레이·블랙 세 팀(총 12명)이 동시에 들어갑니다!',
-      '단서 3: 팀원 4명 전원이 공에 손을 댄 채 "옴니킨 + 상대 색상!"을 외치고 타격합니다.'
+      '단서 2: 코트에 두 팀이 아니라 핑크·그레이·블랙 세 팀(총 12명)이 동시에 들어갑니다.',
+      '단서 3: 팀원 4명 전원이 공에 손을 댄 채 "옴니킨 + 상대 색상"을 외치고 타격합니다.'
     ],
     tip: '호명된 수비 팀이 실수하면 나머지 두 팀에게 동시에 1점씩 올라가는 협동 뉴스포츠입니다.'
   },
@@ -31,11 +56,11 @@ const GUESS_SPORT_RIDDLES = [
     answer: '피클볼',
     options: ['배드민턴', '탁구', '피클볼', '테니스'],
     clues: [
-      '단서 1: 배드민턴 복식 코트와 똑같은 크기에서 낮은 네트를 두고 경기합니다.',
-      '단서 2: 구멍이 송송 뚫린 플라스틱 공과 단단한 패들을 사용하며 언더핸드 대각선 서브를 넣습니다.',
-      '단서 3: 네트 앞 2.13m 구역을 키친(논발리존)이라 부르며 이 안에서는 노바운드 발리 공격이 금지됩니다!'
+      '단서 1: 배드민턴 복식 코트와 같은 크기에서 낮은 네트를 두고 경기합니다.',
+      '단서 2: 구멍이 뚫린 플라스틱 공과 단단한 패들을 사용하며 대각선 서비스 코트로 서브합니다.',
+      '단서 3: 네트 앞 양쪽 각 2.13m 구역을 키친(논발리존)이라 부르며 이 안에서는 노바운드 발리 공격이 금지됩니다.'
     ],
-    tip: '서브와 리시브가 각각 한 번씩 바운드된 뒤부터 발리가 가능한 투 바운드 룰이 핵심입니다.'
+    tip: '서브 리턴(2구)과 세 번째 타구(3구)는 바운드 후 쳐야 하고 4구부터 발리가 가능한 투 바운드 룰이 핵심입니다.'
   },
   {
     answer: '플라잉디스크 (얼티밋)',
@@ -52,7 +77,7 @@ const GUESS_SPORT_RIDDLES = [
     options: ['배드민턴', '테니스', '탁구', '스쿼시'],
     clues: [
       '단서 1: 인도의 전통 놀이 푸나(Poona)에서 유래해 영국 장원 이름을 따 발전했습니다.',
-      '단서 2: 21점 랠리 포인트 3전 2선승제이며 내 점수가 짝수면 오른쪽, 홀수면 왼쪽에서 서브합니다.',
+      '단서 2: 3게임 2선승 랠리 포인트제(2027년 1월 4일부터 BWF 공식 15점제 시행)이며 내 점수가 짝수면 오른쪽, 홀수면 왼쪽에서 서브합니다.',
       '단서 3: 16개의 깃털이 달린 셔틀콕을 사용하며 하이클리어·드롭샷·헤어핀 기술을 구사합니다.'
     ],
     tip: '임팩트 순간 셔틀콕 전체가 바닥에서 1.15m 이하여야 서비스 폴트에 걸리지 않습니다.'
@@ -85,7 +110,7 @@ const GUESS_SPORT_RIDDLES = [
       '단서 2: 대련을 배우기 전 턱을 당기고 팔로 매트를 강하게 쳐 충격을 분산하는 낙법을 가장 먼저 배웁니다.',
       '단서 3: 등 전체가 닿도록 메치거나 20초 누르기를 성공하면 한판승, 절반 2개를 모으면 합산 한판승이 됩니다.'
     ],
-    tip: '반칙 경고인 지도(Shido)가 3회 누적되면 반칙패 처리됩니다.'
+    tip: '2025년 IJF 규칙부터 절반 아래 점수인 유효가 다시 도입되었으며, 지도(Shido) 3회 누적 시 반칙패 처리됩니다.'
   }
 ];
 
@@ -98,7 +123,7 @@ const OFFSIDE_SCENARIOS = [
     gkX: 382, gkY: 120,
     lastDefX: 300, lastDefY: 145,
     isOffside: true,
-    reason: '패스하는 순간 상대 진영에서 공격수(338m 지점)가 공(215)과 두 번째 마지막 수비수(파란 수비수, 300 지점)보다 골라인에 더 앞서 있으므로 명백한 오프사이드 반칙입니다!'
+    reason: '오프사이드입니다. 패스하는 순간 공격수가 상대 진영에서 공과 두 번째 마지막 수비수(파란 수비수)보다 상대 골라인에 더 가까이 있었고, 그 패스를 받아 플레이에 관여했습니다.'
   },
   {
     title: '상황 2: 최종 수비수와 동일선상 뒤에서 출발!',
@@ -108,7 +133,7 @@ const OFFSIDE_SCENARIOS = [
     gkX: 382, gkY: 120,
     lastDefX: 305, lastDefY: 135,
     isOffside: false,
-    reason: '온사이드(정상 플레이)! 패스가 발을 떠나는 순간 공격수(288)가 최종 수비수(305)보다 뒤쪽에 위치해 있다가 패스 출발 후 뛰어 들어가는 완벽한 침투 타이밍입니다.'
+    reason: '온사이드입니다. 패스가 발을 떠나는 순간 공격수는 최종 수비수보다 뒤쪽에 있었고, 패스가 나간 뒤에 뛰어 들어갔습니다. 판정 기준은 받는 순간이 아니라 패스 순간입니다.'
   },
   {
     title: '상황 3: 터치라인 스로인(Throw-in) 직접 수령!',
@@ -118,7 +143,7 @@ const OFFSIDE_SCENARIOS = [
     gkX: 382, gkY: 120,
     lastDefX: 312, lastDefY: 105,
     isOffside: false,
-    reason: '온사이드(예외 규칙)! 공격수가 수비수보다 앞에 서 있지만, [골킥 · 스로인 · 코너킥]에서 공을 직접 받을 때는 오프사이드 반칙이 적용되지 않습니다!'
+    reason: '온사이드입니다(예외 규칙). 공격수가 수비수보다 앞에 있어도 골킥·스로인·코너킥에서 공을 직접 받을 때는 오프사이드가 적용되지 않습니다.'
   },
   {
     title: '상황 4: 우리 팀 진영(하프라인 전)에서 출발!',
@@ -128,7 +153,7 @@ const OFFSIDE_SCENARIOS = [
     gkX: 382, gkY: 120,
     lastDefX: 165, lastDefY: 125,
     isOffside: false,
-    reason: '온사이드! 상대 수비 라인이 하프라인 위로 다 올라와 있더라도, 패스 순간 공격수(188)가 중앙선(200) 왼쪽인 [자기 진영] 안에 있으므로 오프사이드가 성립하지 않습니다!'
+    reason: '온사이드입니다. 상대 수비 라인이 하프라인 가까이 올라와 있어도, 패스 순간 공격수가 자기 진영 안에 있었으므로 오프사이드가 아닙니다.'
   },
   {
     title: '상황 5: 공보다 뒤쪽에 있는 동료에게 옆·뒤 패스(컷백)!',
@@ -138,7 +163,7 @@ const OFFSIDE_SCENARIOS = [
     gkX: 384, gkY: 120,
     lastDefX: 310, lastDefY: 155,
     isOffside: false,
-    reason: '온사이드! 받는 공격수(338)가 수비수(310)보다는 앞에 있지만, **공을 가진 패서(355)보다 뒤쪽**에 위치해 있으므로 오프사이드가 아닙니다! (공과 수비수 둘 다보다 앞서야 오프사이드)'
+    reason: '온사이드입니다. 받는 공격수가 수비수보다는 앞에 있지만 **공을 가진 패서보다 뒤쪽**에 있으므로 오프사이드가 아닙니다. 공과 두 번째 마지막 수비수 둘 다보다 앞서야 오프사이드입니다.'
   }
 ];
 
@@ -225,7 +250,7 @@ export function renderGamesHub(container, { quizList, onRecordScore, bestScores 
       <article class="feature-card interactive-card" data-game="worldcup">
         <div class="card-top-row">
           <span class="num-badge">08</span>
-          <span class="pill-badge">${bestScores.worldcupChamp ? '선호: ' + bestScores.worldcupChamp : '16강'}</span>
+          <span class="pill-badge">${bestScores.worldcupChamp ? '선호: ' + esc(bestScores.worldcupChamp) : '16강'}</span>
         </div>
         <h3>체육 종목 16강 토너먼트</h3>
         <p class="muted-text mt-xs">16개 수업 종목 중 가장 관심 있는 종목을 고르고 특징을 살펴봅니다.</p>
@@ -250,6 +275,7 @@ export function renderGamesHub(container, { quizList, onRecordScore, bestScores 
   const grid = container.querySelector('#gameSelectorGrid');
 
   const backToHub = () => {
+    stopActiveGame();
     stage.classList.add('hidden');
     grid.classList.remove('hidden');
   };
@@ -257,6 +283,7 @@ export function renderGamesHub(container, { quizList, onRecordScore, bestScores 
   grid.querySelectorAll('[data-game]').forEach(card => {
     card.addEventListener('click', () => {
       const gameType = card.dataset.game;
+      stopActiveGame();
       grid.classList.add('hidden');
       stage.classList.remove('hidden');
       if (gameType === 'guess') startGuessSportGame(stage, { onBack: backToHub, onRecordScore });
@@ -273,7 +300,10 @@ export function renderGamesHub(container, { quizList, onRecordScore, bestScores 
 }
 
 function startGuessSportGame(stage, { onBack, onRecordScore }) {
-  const pool = [...GUESS_SPORT_RIDDLES].sort(() => Math.random() - 0.5).slice(0, 5);
+  const pool = [...GUESS_SPORT_RIDDLES]
+    .map(randomOrder).sort(byKey).map(unwrap)
+    .slice(0, 5)
+    .map(r => ({ ...r, options: r.options.map(randomOrder).sort(byKey).map(unwrap) }));
   let idx = 0;
   let score = 0;
   let clueLevel = 1;
@@ -348,9 +378,9 @@ function startGuessSportGame(stage, { onBack, onRecordScore }) {
         const fb = stage.querySelector('#roundFeedback');
         fb.innerHTML = `
           <div class="feedback-banner ${correct ? 'is-correct' : 'is-wrong'}">
-            <strong>${correct ? `정답입니다! (+${possiblePts}점)` : `아쉬워요! 정답은 [${cur.answer}] 입니다.`}</strong>
-            <p>${cur.tip}</p>
-            <button class="btn btn-primary btn-sm mt-xs" id="nextRoundBtn">${idx + 1 < pool.length ? '다음 종목 문제 →' : '결과 확인하기 →'}</button>
+            <strong>${correct ? `정답입니다 (+${possiblePts}점)` : `오답입니다 — 정답: ${esc(cur.answer)}`}</strong>
+            <p>${esc(cur.tip)}</p>
+            <button class="btn btn-primary btn-sm mt-xs" id="nextRoundBtn">${idx + 1 < pool.length ? '다음 문제' : '결과 확인'}</button>
           </div>
         `;
         stage.querySelector('#nextRoundBtn').onclick = () => {
@@ -367,7 +397,7 @@ function startGuessSportGame(stage, { onBack, onRecordScore }) {
 }
 
 function startOxSurvivalGame(stage, { quizList, onBack, onRecordScore }) {
-  const oxPool = quizList.filter(q => q.type === 'ox').sort(() => Math.random() - 0.5);
+  const oxPool = quizList.filter(q => q.type === 'ox').map(randomOrder).sort(byKey).map(unwrap);
   let idx = 0;
   let lives = 3;
   let streak = 0;
@@ -402,8 +432,8 @@ function startOxSurvivalGame(stage, { quizList, onBack, onRecordScore }) {
             <span class="pill-badge accent">${streak}연속 정답</span>
           </div>
         </div>
-        <span class="tag-chip">${q.sport}</span>
-        <h3 class="mt-xs">${q.question}</h3>
+        <span class="tag-chip">${esc(q.sport)}</span>
+        <h3 class="mt-xs">${esc(q.question)}</h3>
         <div class="option-grid cols-2 mt-md">
           <button class="quiz-option-btn ox-big-btn" data-idx="0">O (맞다)</button>
           <button class="quiz-option-btn ox-big-btn" data-idx="1">X (틀리다)</button>
@@ -429,9 +459,9 @@ function startOxSurvivalGame(stage, { quizList, onBack, onRecordScore }) {
         }
         stage.querySelector('#oxFeedback').innerHTML = `
           <div class="feedback-banner ${isCorrect ? 'is-correct' : 'is-wrong'}">
-            <strong>${isCorrect ? '정답! 생존 성공!' : '오답! 하트 1개 감소'}</strong>
-            <p>${q.explanation}</p>
-            <button class="btn btn-primary btn-sm mt-xs" id="nextOxBtn">${lives > 0 ? '다음 문제 →' : '최종 기록 보기'}</button>
+            <strong>${isCorrect ? '정답입니다' : '오답입니다 (남은 기회 -1)'}</strong>
+            <p>${esc(q.explanation)}</p>
+            <button class="btn btn-primary btn-sm mt-xs" id="nextOxBtn">${lives > 0 ? '다음 문제' : '최종 기록 보기'}</button>
           </div>
         `;
         stage.querySelector('#nextOxBtn').onclick = () => {
@@ -455,28 +485,29 @@ function startTermMatchingGame(stage, { onBack, onRecordScore }) {
     { id: 'p6', term: 'R.I.C.E. (안전)', def: '안정·냉찜질·압박·거상 초기 응급처치' },
     { id: 'p7', term: '낙법 (유도)', def: '턱을 당기고 팔로 매트를 쳐 충격 분산' },
     { id: 'p8', term: '해머 (컬링)', def: '엔드 마지막 8번째 스톤을 던지는 후공 권리' }
-  ].sort(() => Math.random() - 0.5).slice(0, 6);
+  ].map(randomOrder).sort(byKey).map(unwrap).slice(0, 6);
 
   const cards = [
     ...pairs.map(p => ({ uid: `${p.id}-t`, pairId: p.id, kind: '용어', text: p.term })),
     ...pairs.map(p => ({ uid: `${p.id}-d`, pairId: p.id, kind: '뜻풀이', text: p.def }))
-  ].sort(() => Math.random() - 0.5);
+  ].map(randomOrder).sort(byKey).map(unwrap);
 
   let selected = null;
   const matched = new Set();
   let attempts = 0;
+  let locked = false;
 
   const renderBoard = () => {
     if (matched.size === pairs.length) {
       onRecordScore('matching', attempts);
       stage.innerHTML = `
         <div class="panel-card center-box">
-          <div class="big-emoji">🎉</div>
-          <h3>스포츠 핵심 용어 6쌍 매칭 완료!</h3>
+          <span class="pill-badge accent">카드 매칭 완료</span>
+          <h3 class="mt-xs">스포츠 용어 6쌍 매칭 완료</h3>
           <p class="score-highlight">총 시도 횟수: <strong>${attempts}회</strong> (최소 6회)</p>
           <div class="btn-row justify-center mt-md">
-            <button class="btn btn-primary" id="retryMatchBtn">새로운 용어로 다시 하기</button>
-            <button class="btn btn-outline" id="backMatchBtn">게임 목록으로</button>
+            <button class="btn btn-primary" id="retryMatchBtn">다시 하기</button>
+            <button class="btn btn-outline" id="backMatchBtn">게임 목록</button>
           </div>
         </div>
       `;
@@ -510,6 +541,7 @@ function startTermMatchingGame(stage, { onBack, onRecordScore }) {
     stage.querySelector('#quitMatchBtn').onclick = onBack;
     stage.querySelectorAll('.match-card').forEach(btn => {
       btn.onclick = () => {
+        if (locked) return;
         const card = cards.find(c => c.uid === btn.dataset.uid);
         if (!card || matched.has(card.pairId)) return;
         if (!selected) {
@@ -529,9 +561,11 @@ function startTermMatchingGame(stage, { onBack, onRecordScore }) {
           renderBoard();
         } else {
           btn.classList.add('is-mismatch');
+          locked = true;
           setTimeout(() => {
+            locked = false;
             selected = null;
-            renderBoard();
+            if (stage.isConnected) renderBoard();
           }, 480);
         }
       };
@@ -551,13 +585,12 @@ function startOffsideJudgeGame(stage, { onBack, onRecordScore }) {
       onRecordScore('offside', score);
       stage.innerHTML = `
         <div class="panel-card center-box">
-          <div class="big-emoji">🚩</div>
-          <h3>오프사이드 부심 판정 훈련 완료!</h3>
-          <p class="score-highlight">최종 판정 점수: <strong>${score}점</strong> / 100점</p>
-          <p class="muted-text">일반 패스, 스로인 예외, 하프라인 전 출발, 컷백 뒤패스까지 핵심 원리를 마스터했어요!</p>
+          <span class="pill-badge accent">오프사이드 판정 완료</span>
+          <h3 class="mt-xs">최종 점수 ${score}점 / 100점</h3>
+          <p class="muted-text">일반 패스, 스로인 예외, 자기 진영 위치, 컷백 패스 기준을 모두 확인했습니다.</p>
           <div class="btn-row justify-center mt-md">
-            <button class="btn btn-primary" id="retryOffBtn">다시 판정하기</button>
-            <button class="btn btn-outline" id="backOffBtn">게임 목록으로</button>
+            <button class="btn btn-primary" id="retryOffBtn">다시 하기</button>
+            <button class="btn btn-outline" id="backOffBtn">게임 목록</button>
           </div>
         </div>
       `;
@@ -618,9 +651,9 @@ function startOffsideJudgeGame(stage, { onBack, onRecordScore }) {
         const fb = stage.querySelector('#offsideFeedback');
         fb.innerHTML = `
           <div class="feedback-banner ${correct ? 'is-correct' : 'is-wrong'}">
-            <strong>${correct ? '정확한 명판정입니다! (+20점)' : `오심 주의! 정답은 [${sc.isOffside ? '오프사이드 반칙' : '온사이드(정상 진행)'}] 입니다.`}</strong>
-            <p>${sc.reason}</p>
-            <button class="btn btn-primary btn-sm mt-xs" id="nextSceneBtn">${idx + 1 < OFFSIDE_SCENARIOS.length ? '다음 장면 판정 →' : '최종 점수 보기'}</button>
+            <strong>${correct ? '정답입니다 (+20점)' : `오답입니다 — 정답: ${sc.isOffside ? '오프사이드 반칙' : '온사이드(정상 진행)'}`}</strong>
+            <p>${esc(sc.reason).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>
+            <button class="btn btn-primary btn-sm mt-xs" id="nextSceneBtn">${idx + 1 < OFFSIDE_SCENARIOS.length ? '다음 장면' : '최종 점수 보기'}</button>
           </div>
         `;
         stage.querySelector('#nextSceneBtn').onclick = () => {
@@ -642,35 +675,35 @@ function startBasketballJudgeGame(stage, { onBack, onRecordScore }) {
   const cases = [
     {
       situation: '공격수 A가 드리블을 멈추고 두 손으로 공을 잡았습니다. 수비수가 바짝 붙자 왼발(축발)은 바닥에 붙인 채 오른발만 앞뒤로 세 번 옮기며 패스할 곳을 찾은 뒤 패스했습니다.',
-      options: ['트래블링 바이올레이션', '더블 드리블 바이올레이션', '정상 플레이 (정당한 피벗!)', '수비자 파울'],
+      options: ['트래블링 바이올레이션', '더블 드리블 바이올레이션', '정상 플레이 (정당한 피벗)', '수비자 파울'],
       answerIndex: 2,
-      exp: '축발(중심발)인 왼발이 바닥에서 떨어지거나 끌리지 않았다면 다른 발을 여러 번 회전해 옮기는 것은 완벽히 합법적인 피벗(Pivot) 동작입니다!'
+      exp: '축발(중심발)인 왼발이 바닥에서 떨어지거나 끌리지 않았다면 다른 발을 여러 번 회전해 옮기는 것은 합법적인 피벗(Pivot) 동작입니다.'
     },
     {
-      situation: '수비수 B가 골밑 밖에서 두 발을 바닥에 먼저 고정하고 정당한 수비 자세로 서 있었습니다. 드리블하던 공격수 A가 방향을 바꾸지 않고 B의 가슴 정면을 그대로 들이받으며 넘어뜨렸습니다.',
-      options: ['공격자 파울 (오펜스 차징!)', '수비자 블로킹 파울', '3초 바이올레이션', '정상 플레이'],
+      situation: '수비수 B가 골밑 노차징 반원 밖에서 두 발을 바닥에 먼저 고정하고 정당한 수비 자세로 서 있었습니다. 드리블하던 공격수 A가 방향을 바꾸지 않고 B의 가슴 정면을 그대로 들이받았습니다.',
+      options: ['공격자 파울 (오펜스 차징)', '수비자 블로킹 파울', '3초 바이올레이션', '정상 플레이'],
       answerIndex: 0,
-      exp: '수비수가 미리 두 발로 적법한 수비 위치를 선점한 상태에서 공격수가 몸통으로 밀고 들어가면 공격자 반칙(차징)이 선언됩니다!'
+      exp: '수비수가 미리 두 발로 적법한 수비 위치를 선점한 상태에서 공격수가 몸통으로 밀고 들어가면 공격자 반칙(차징)이 선언됩니다.'
     },
     {
-      situation: '공격수가 던진 중거리 슛이 포물선 가장 높은 정점을 지나 림을 향해 내려오고 있는 순간, 장신 센터가 높이 점프해 공을 손바닥으로 쳐냈습니다.',
-      options: ['멋진 블록슛 (인플레이 속행)', '골텐딩 바이올레이션 (득점 인정!)', '공격자 파울', '24초 바이올레이션'],
+      situation: '공격수가 던진 중거리 슛이 포물선 정점을 지나 아직 림보다 높은 곳에서 림을 향해 내려오고 있는 순간, 장신 센터가 점프해 공을 손바닥으로 쳐냈습니다.',
+      options: ['정상 블록슛 (인플레이 속행)', '골텐딩 바이올레이션 (득점 인정)', '공격자 파울', '24초 바이올레이션'],
       answerIndex: 1,
-      exp: '최고점을 지나 하강하는 슛이나 백보드에 먼저 맞은 공을 건드리면 골텐딩 반칙으로 슛이 들어간 것과 똑같이 득점이 인정됩니다!'
+      exp: '공 전체가 림보다 높은 위치에서 최고점을 지나 하강하는 슛이나 백보드에 먼저 맞은 공을 건드리면 골텐딩 반칙으로 득점이 인정됩니다.'
     },
     {
       situation: '우리 팀이 하프라인을 넘어 상대 코트(프런트코트)에서 패스를 돌리다가 압박이 심해지자 하프라인 뒤쪽(백코트)에 있던 우리 팀 가드에게 백패스를 넘겼고 가드가 공을 잡았습니다.',
-      options: ['정상 빌드업 플레이', '하프코트(백코트) 바이올레이션!', '8초 바이올레이션', '테크니컬 파울'],
+      options: ['정상 빌드업 플레이', '하프코트(백코트) 바이올레이션', '8초 바이올레이션', '테크니컬 파울'],
       answerIndex: 1,
-      exp: '한 번 프런트코트로 넘어간 공을 같은 팀이 다시 백코트로 보내 잡으면 하프코트(백코트) 바이올레이션으로 공격권이 넘어갑니다!'
+      exp: '프런트코트로 넘어간 공을 같은 팀이 다시 백코트로 보내 잡으면 하프코트(백코트) 바이올레이션으로 상대에게 공격권이 넘어갑니다.'
     },
     {
       situation: '공격수 센터가 공을 받지 않은 상태로 상대 골밑 직사각형 페인트존 안에 계속 서서 패스가 오기를 5초째 기다리고 있습니다.',
-      options: ['3초 바이올레이션!', '5초 스로인 반칙', '수비자 3초 파울', '정상 자리싸움'],
+      options: ['3초 바이올레이션', '5초 스로인 반칙', '수비자 파울', '정상 자리싸움'],
       answerIndex: 0,
-      exp: '공격 팀 선수는 공 소유 여부와 상관없이 상대 페인트존(제한구역) 안에 연속으로 3초를 초과해 머무를 수 없습니다!'
+      exp: '공격 팀 선수는 공 소유 여부와 상관없이 상대 페인트존(제한구역) 안에 연속으로 3초를 초과해 머무를 수 없습니다.'
     }
-  ];
+  ].map(withShuffledOptions);
 
   let idx = 0;
   let score = 0;
@@ -679,12 +712,11 @@ function startBasketballJudgeGame(stage, { onBack, onRecordScore }) {
       onRecordScore('bballjudge', score);
       stage.innerHTML = `
         <div class="panel-card center-box">
-          <div class="big-emoji">🏀</div>
-          <h3>농구 심판 판정 훈련 완료!</h3>
-          <p class="score-highlight">최종 판정 점수: <strong>${score}점</strong> / 100점</p>
+          <span class="pill-badge accent">농구 판정 완료</span>
+          <h3 class="mt-xs">최종 점수 ${score}점 / 100점</h3>
           <div class="btn-row justify-center mt-md">
-            <button class="btn btn-primary" id="retryBbBtn">다시 판정하기</button>
-            <button class="btn btn-outline" id="backBbBtn">게임 목록으로</button>
+            <button class="btn btn-primary" id="retryBbBtn">다시 하기</button>
+            <button class="btn btn-outline" id="backBbBtn">게임 목록</button>
           </div>
         </div>
       `;
@@ -700,10 +732,10 @@ function startBasketballJudgeGame(stage, { onBack, onRecordScore }) {
           <button class="btn btn-sm btn-outline" id="quitBbBtn">← 게임 목록</button>
           <span class="pill-badge">판정 ${idx + 1} / ${cases.length} · 점수 ${score}점</span>
         </div>
-        <h3>🏀 심판 호각 판정 상황 #${idx + 1}</h3>
-        <div class="rule-box official mt-sm" style="font-size:1.02rem;">${c.situation}</div>
+        <h3>심판 판정 상황 #${idx + 1}</h3>
+        <div class="rule-box official mt-sm" style="font-size:1.01rem;">${esc(c.situation)}</div>
         <div class="option-grid cols-2 mt-md">
-          ${c.options.map((o, oi) => `<button class="quiz-option-btn" data-oi="${oi}">${oi + 1}. ${o}</button>`).join('')}
+          ${c.options.map((o, oi) => `<button class="quiz-option-btn" data-oi="${oi}">${oi + 1}. ${esc(o)}</button>`).join('')}
         </div>
         <div id="bbJudgeFb" class="mt-md"></div>
       </div>
@@ -720,9 +752,9 @@ function startBasketballJudgeGame(stage, { onBack, onRecordScore }) {
         if (!ok) stage.querySelector(`[data-oi="${c.answerIndex}"]`).classList.add('correct');
         stage.querySelector('#bbJudgeFb').innerHTML = `
           <div class="feedback-banner ${ok ? 'is-correct' : 'is-wrong'}">
-            <strong>${ok ? '정확한 휘슬 판정! (+20점)' : '판정 교정 노트를 확인하세요!'}</strong>
-            <p>${c.exp}</p>
-            <button class="btn btn-primary btn-sm mt-xs" id="nextBbBtn">${idx + 1 < cases.length ? '다음 경기 장면 →' : '결과 확인'}</button>
+            <strong>${ok ? '정답입니다 (+20점)' : '오답입니다 — 판정 기준을 확인하세요'}</strong>
+            <p>${esc(c.exp)}</p>
+            <button class="btn btn-primary btn-sm mt-xs" id="nextBbBtn">${idx + 1 < cases.length ? '다음 장면' : '결과 확인'}</button>
           </div>
         `;
         stage.querySelector('#nextBbBtn').onclick = () => { idx++; renderCase(); };
@@ -742,37 +774,37 @@ function startCourtSpotGame(stage, { onBack, onRecordScore }) {
       svg: `<svg viewBox="0 0 380 180" class="diagram-svg"><rect x="20" y="15" width="340" height="150" fill="#1d4ed8" stroke="#fff" stroke-width="2"/><rect x="135" y="15" width="110" height="150" fill="#f97316" stroke="#fde047" stroke-width="3"/><line x1="190" y1="10" x2="190" y2="170" stroke="#fff" stroke-width="4"/><text x="190" y="96" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">★ 이 주황색 구역은?</text></svg>`,
       options: ['페인트존 (3초 구역)', '논발리존 (키친 Kitchen)', '테이크오버 존', '엔드존'],
       answerIndex: 1,
-      exp: '피클볼 네트 양옆 2.13m 구역은 논발리존(별칭: 키친)으로, 이 안을 밟고 공중 노바운드 발리 공격을 하면 반칙입니다!'
+      exp: '피클볼 네트 앞 양쪽 각 2.13m 구역은 논발리존(별칭: 키친)으로, 이 안을 밟고 공중 노바운드 발리 공격을 하면 반칙입니다.'
     },
     {
       sport: '배구',
       svg: `<svg viewBox="0 0 380 180" class="diagram-svg"><rect x="30" y="15" width="320" height="150" fill="#2563eb" stroke="#fff" stroke-width="2"/><line x1="190" y1="10" x2="190" y2="170" stroke="#fde047" stroke-width="4"/><line x1="136" y1="15" x2="136" y2="165" stroke="#fb7185" stroke-width="4"/><line x1="244" y1="15" x2="244" y2="165" stroke="#fb7185" stroke-width="4"/><text x="136" y="95" text-anchor="middle" fill="#fef08a" font-size="14" font-weight="900">★ 센터라인 앞 3m 선</text></svg>`,
       options: ['어택라인 (Attack Line, 3m 라인)', '호그라인 (Hog Line)', '3점슛 라인', '오프사이드 라인'],
       answerIndex: 0,
-      exp: '배구 네트 중앙선에서 3m 떨어진 전위·후위 경계선은 어택라인입니다! 후위 선수는 이 선을 밟지 않고 뒤에서 점프해야만 백어택 스파이크를 할 수 있습니다.'
+      exp: '배구 네트 중앙선에서 3m 떨어진 전위·후위 경계선은 어택라인입니다. 후위 선수는 이 선을 밟지 않고 뒤에서 점프해야 백어택 스파이크를 할 수 있습니다.'
     },
     {
       sport: '핸드볼',
       svg: `<svg viewBox="0 0 380 180" class="diagram-svg"><rect x="20" y="15" width="340" height="150" fill="#0284c7" stroke="#fff" stroke-width="2"/><path d="M20 42 A50 50 0 0 1 78 90 A50 50 0 0 1 20 138 Z" fill="#f43f5e" stroke="#fde047" stroke-width="3"/><text x="52" y="95" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">★ 6m 구역</text></svg>`,
       options: ['슈팅 서클', '6m 골 에어리어 (골키퍼 전용 구역)', '더블 베이스', '서비스 박스'],
       answerIndex: 1,
-      exp: '핸드볼 골문 앞 반경 6m 골 에어리어 바닥은 오직 골키퍼만 밟을 수 있습니다(필드 선수는 6m 밖 도약 후 공중 슛만 가능)!'
+      exp: '핸드볼 골문 앞 반경 6m 골 에어리어 바닥은 오직 골키퍼만 밟을 수 있습니다(필드 선수는 6m 밖 도약 후 공중 슛만 가능).'
     },
     {
       sport: '육상 계주',
       svg: `<svg viewBox="0 0 380 180" class="diagram-svg"><rect x="20" y="35" width="340" height="110" rx="10" fill="#c2410c" stroke="#fff" stroke-width="2"/><rect x="110" y="55" width="160" height="70" fill="rgba(250,204,21,0.35)" stroke="#fde047" stroke-width="3" stroke-dasharray="6 3"/><text x="190" y="95" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">★ 배턴 전달 30m 구간</text></svg>`,
       options: ['페널티 에어리어', '테이크오버 존 (배턴 터치 존)', '크래시 패드 구역', '키친 구역'],
       answerIndex: 1,
-      exp: '육상 4×100m 이어달리기에서 반드시 배턴이 전달되어야 하는 30m 구간을 테이크오버 존이라 하며, 이 밖에서 전달하면 오버존 실격입니다!'
+      exp: '육상 4×100m 이어달리기에서 배턴이 전달되어야 하는 30m 구간을 테이크오버 존이라 하며, 이 밖에서 전달하면 실격입니다.'
     },
     {
       sport: '컬링',
       svg: `<svg viewBox="0 0 380 180" class="diagram-svg"><rect x="20" y="15" width="340" height="150" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><circle cx="240" cy="90" r="56" fill="#2563eb"/><circle cx="240" cy="90" r="38" fill="#fff"/><circle cx="240" cy="90" r="20" fill="#ef4444"/><circle cx="240" cy="90" r="8" fill="#facc15"/><text x="110" y="95" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="900">★ 동심원 정중앙 지점 →</text></svg>`,
       options: ['피벗(Pivot)', '하우스 정중앙 버튼(Button / 티)', '엑스텐(X-10)', '홈플레이트'],
       answerIndex: 1,
-      exp: '컬링의 동심원 표적 전체는 하우스(House), 그 정가운데 중심점은 버튼(Button / Tee)이라 부릅니다!'
+      exp: '컬링의 동심원 표적 전체는 하우스(House), 그 정가운데 중심점은 버튼(Button / Tee)이라 부릅니다.'
     }
-  ];
+  ].map(withShuffledOptions);
 
   let idx = 0;
   let score = 0;
@@ -781,12 +813,11 @@ function startCourtSpotGame(stage, { onBack, onRecordScore }) {
       onRecordScore('courtspot', score);
       stage.innerHTML = `
         <div class="panel-card center-box">
-          <div class="big-emoji">🏟️</div>
-          <h3>스포츠 경기장 구역 마스터 완료!</h3>
-          <p class="score-highlight">최종 점수: <strong>${score}점</strong> / 100점</p>
+          <span class="pill-badge accent">구역 맞히기 완료</span>
+          <h3 class="mt-xs">최종 점수 ${score}점 / 100점</h3>
           <div class="btn-row justify-center mt-md">
             <button class="btn btn-primary" id="retrySpotBtn">다시 하기</button>
-            <button class="btn btn-outline" id="backSpotBtn">게임 목록으로</button>
+            <button class="btn btn-outline" id="backSpotBtn">게임 목록</button>
           </div>
         </div>
       `;
@@ -800,12 +831,12 @@ function startCourtSpotGame(stage, { onBack, onRecordScore }) {
       <div class="panel-card">
         <div class="flex-between mb-sm">
           <button class="btn btn-sm btn-outline" id="quitSpotBtn">← 게임 목록</button>
-          <span class="pill-badge">${s.sport} · ${idx + 1} / ${spots.length} · ${score}점</span>
+          <span class="pill-badge">${esc(s.sport)} · ${idx + 1} / ${spots.length} · ${score}점</span>
         </div>
-        <h3>🏟️ 도식에 표시된 [★] 구역의 공식 명칭은 무엇일까요?</h3>
+        <h3>도식에 표시된 [★] 구역의 공식 명칭은 무엇일까요?</h3>
         <div class="mt-sm">${s.svg}</div>
         <div class="option-grid cols-2 mt-md">
-          ${s.options.map((o, oi) => `<button class="quiz-option-btn" data-si="${oi}">${o}</button>`).join('')}
+          ${s.options.map((o, oi) => `<button class="quiz-option-btn" data-si="${oi}">${esc(o)}</button>`).join('')}
         </div>
         <div id="spotFb" class="mt-md"></div>
       </div>
@@ -822,9 +853,9 @@ function startCourtSpotGame(stage, { onBack, onRecordScore }) {
         if (!ok) stage.querySelector(`[data-si="${s.answerIndex}"]`).classList.add('correct');
         stage.querySelector('#spotFb').innerHTML = `
           <div class="feedback-banner ${ok ? 'is-correct' : 'is-wrong'}">
-            <strong>${ok ? '정답입니다! (+20점)' : '구역 명칭과 규칙을 꼭 기억하세요!'}</strong>
-            <p>${s.exp}</p>
-            <button class="btn btn-primary btn-sm mt-xs" id="nextSpotBtn">${idx + 1 < spots.length ? '다음 경기장 →' : '결과 보기'}</button>
+            <strong>${ok ? '정답입니다 (+20점)' : '오답입니다 — 구역 명칭과 규칙을 확인하세요'}</strong>
+            <p>${esc(s.exp)}</p>
+            <button class="btn btn-primary btn-sm mt-xs" id="nextSpotBtn">${idx + 1 < spots.length ? '다음 경기장' : '결과 보기'}</button>
           </div>
         `;
         stage.querySelector('#nextSpotBtn').onclick = () => { idx++; renderSpot(); };
@@ -883,7 +914,12 @@ function startTacticsSimulator(stage, { onBack, onRecordScore }) {
   let fIdx = 0;
   let score = 0;
   let solvedSet = new Set();
-  let activeRoleInfo = '포지션 원(●)을 클릭하면 각 자리의 전술 역할이 여기에 표시됩니다! [★?] 포지션을 해결해 점수를 획득하세요.';
+  let activeRoleInfo = '포지션 원(●)을 눌러 각 자리의 역할을 확인하고 [★?] 포지션 과제를 해결하세요.';
+
+  formations.forEach(f => {
+    const qn = f.nodes.find(n => n.isQuiz);
+    if (qn) qn.options = qn.options.map(randomOrder).sort(byKey).map(unwrap);
+  });
 
   const renderTactic = () => {
     const cur = formations[fIdx];
@@ -894,12 +930,12 @@ function startTacticsSimulator(stage, { onBack, onRecordScore }) {
       <div class="panel-card">
         <div class="flex-between mb-sm">
           <button class="btn btn-sm btn-outline" id="quitTacBtn">← 게임 목록</button>
-          <span class="pill-badge accent">전술 완성 점수: ${score}점 (${solvedSet.size}/${formations.length} 완료)</span>
+          <span class="pill-badge accent">전술 점수 ${score}점 (${solvedSet.size}/${formations.length} 완료)</span>
         </div>
 
         <div class="chip-row mb-sm" style="margin-top:0;">
           ${formations.map((f, i) => `
-            <button class="prompt-chip surface ${i === fIdx ? 'active' : ''}" data-fidx="${i}">${f.name} ${solvedSet.has(i) ? '✅' : ''}</button>
+            <button class="prompt-chip surface ${i === fIdx ? 'active' : ''}" data-fidx="${i}">${f.name}${solvedSet.has(i) ? ' · 완료' : ''}</button>
           `).join('')}
         </div>
 
@@ -916,17 +952,17 @@ function startTacticsSimulator(stage, { onBack, onRecordScore }) {
         </svg>
 
         <div class="rule-box school mt-sm" id="roleDescBox">
-          <strong>📌 포지션 전술 해설:</strong> ${activeRoleInfo}
+          <strong>포지션 역할:</strong> ${esc(activeRoleInfo)}
         </div>
 
         ${!isSolved ? `
           <div class="rule-box mt-sm">
-            <strong>🎯 전술 배치 미션: 노란색 [★?] 자리에 들어갈 핵심 포지션과 역할은 무엇일까요?</strong>
+            <strong>전술 배치 과제: 노란색 [★?] 자리에 들어갈 핵심 포지션은?</strong>
             <div class="option-grid cols-2 mt-xs">
-              ${quizNode.options.map(opt => `<button class="quiz-option-btn btn-sm" data-tac-opt="${opt}">${opt}</button>`).join('')}
+              ${quizNode.options.map(opt => `<button class="quiz-option-btn btn-sm" data-tac-opt="${esc(opt)}">${esc(opt)}</button>`).join('')}
             </div>
           </div>
-        ` : `<div class="feedback-banner is-correct mt-sm"><strong>✅ ${quizNode.answer} 배치 완료!</strong><p>${quizNode.role}</p></div>`}
+        ` : `<div class="feedback-banner is-correct mt-sm"><strong>${esc(quizNode.answer)} 배치 완료</strong><p>${esc(quizNode.role.replace(/!$/, '.'))}</p></div>`}
       </div>
     `;
 
@@ -934,7 +970,7 @@ function startTacticsSimulator(stage, { onBack, onRecordScore }) {
     stage.querySelectorAll('[data-fidx]').forEach(b => {
       b.onclick = () => {
         fIdx = Number(b.dataset.fidx);
-        activeRoleInfo = '포지션 원(●)을 클릭해 역할을 확인하고 [★?] 미션을 해결하세요!';
+        activeRoleInfo = '포지션 원(●)을 눌러 역할을 확인하고 [★?] 과제를 해결하세요.';
         renderTactic();
       };
     });
@@ -986,7 +1022,7 @@ function startSportsWorldCup(stage, { onBack, onRecordScore }) {
     { name: '스포츠클라이밍', icon: '🧗', desc: '삼지점 균형과 두뇌 루트 파인딩으로 정상 홀드를 완등하는 도전' },
     { name: '쇼트트랙·컬링', icon: '⛷️', desc: '짜릿한 코너 추월 레이스와 빙판 위의 체스 두뇌 전략' },
     { name: '음악줄넘기', icon: '🎵', desc: '신나는 비트 위 모둠원 전원이 호흡을 맞추는 리듬 체육' }
-  ].sort(() => Math.random() - 0.5);
+  ].map(randomOrder).sort(byKey).map(unwrap);
 
   let nextRound = [];
   let matchIdx = 0;
@@ -998,13 +1034,13 @@ function startSportsWorldCup(stage, { onBack, onRecordScore }) {
       stage.innerHTML = `
         <div class="panel-card center-box">
           <div class="big-emoji">${champ.icon}</div>
-          <span class="pill-badge accent">🏆 나의 최애 체육 종목 월드컵 최종 우승!</span>
-          <h2 class="mt-xs">${champ.name}</h2>
-          <p class="mt-xs">${champ.desc}</p>
-          <p class="muted-text mt-sm">이제 [스포츠 백과]와 [체육 퀴즈]에서 ${champ.name}의 공식 규칙과 학교 수업 변형 규칙을 마스터해 보세요!</p>
+          <span class="pill-badge accent">체육 종목 16강 토너먼트 최종 선택</span>
+          <h2 class="mt-xs">${esc(champ.name)}</h2>
+          <p class="mt-xs">${esc(champ.desc.replace(/!/g, ' ·'))}</p>
+          <p class="muted-text mt-sm">[종목 백과]와 [체육 퀴즈]에서 ${esc(champ.name)}의 공식 규칙과 학교 수업 변형 규칙을 확인해 보세요.</p>
           <div class="btn-row justify-center mt-md">
-            <button class="btn btn-primary" id="retryWcBtn">다시 토너먼트 하기</button>
-            <button class="btn btn-outline" id="backWcBtn">게임 목록으로</button>
+            <button class="btn btn-primary" id="retryWcBtn">다시 하기</button>
+            <button class="btn btn-outline" id="backWcBtn">게임 목록</button>
           </div>
         </div>
       `;
@@ -1013,7 +1049,7 @@ function startSportsWorldCup(stage, { onBack, onRecordScore }) {
       return;
     }
 
-    const roundTitle = roundPool.length === 16 ? '16강' : roundPool.length === 8 ? '8강' : roundPool.length === 4 ? '준결승 (4강)' : '결승전!';
+    const roundTitle = roundPool.length === 16 ? '16강' : roundPool.length === 8 ? '8강' : roundPool.length === 4 ? '준결승 (4강)' : '결승전';
     const left = roundPool[matchIdx * 2];
     const right = roundPool[matchIdx * 2 + 1];
 
@@ -1021,19 +1057,19 @@ function startSportsWorldCup(stage, { onBack, onRecordScore }) {
       <div class="panel-card">
         <div class="flex-between mb-sm">
           <button class="btn btn-sm btn-outline" id="quitWcBtn">← 게임 목록</button>
-          <span class="pill-badge accent">🏆 ${roundTitle} (${matchIdx + 1} / ${roundPool.length / 2} 매치)</span>
+          <span class="pill-badge accent">${roundTitle} (${matchIdx + 1} / ${roundPool.length / 2})</span>
         </div>
-        <h3 style="text-align:center;">체육 시간에 더 배우고 싶거나 재미있는 종목을 선택하세요!</h3>
+        <h3 style="text-align:center;">체육 시간에 더 배우고 싶은 종목을 선택하세요</h3>
         <div class="card-grid cols-2 mt-md">
           <button class="feature-card interactive-card center-box" id="pickLeftBtn" style="border:2px solid var(--border-color);">
             <div class="big-emoji">${left.icon}</div>
-            <h3>${left.name}</h3>
-            <p class="muted-text mt-xs">${left.desc}</p>
+            <h3>${esc(left.name)}</h3>
+            <p class="muted-text mt-xs">${esc(left.desc.replace(/!/g, ' ·'))}</p>
           </button>
           <button class="feature-card interactive-card center-box" id="pickRightBtn" style="border:2px solid var(--border-color);">
             <div class="big-emoji">${right.icon}</div>
-            <h3>${right.name}</h3>
-            <p class="muted-text mt-xs">${right.desc}</p>
+            <h3>${esc(right.name)}</h3>
+            <p class="muted-text mt-xs">${esc(right.desc.replace(/!/g, ' ·'))}</p>
           </button>
         </div>
       </div>
@@ -1060,7 +1096,7 @@ function startSportsWorldCup(stage, { onBack, onRecordScore }) {
 // 9. 스포츠 상식 60초 스피드 퀴즈 (타임어택)
 // ============================================================================
 function startSpeedQuizGame(stage, { quizList, onBack, onRecordScore }) {
-  const pool = [...quizList].sort(() => Math.random() - 0.5);
+  const pool = [...quizList].map(randomOrder).sort(byKey).map(unwrap).map(withShuffledOptions);
   let idx = 0;
   let score = 0;
   let correctCnt = 0;
@@ -1068,7 +1104,7 @@ function startSpeedQuizGame(stage, { quizList, onBack, onRecordScore }) {
   let timer = null;
 
   const stopTimer = () => {
-    if (timer) { clearInterval(timer); timer = null; }
+    if (timer) { clearInterval(timer); activeTimers.delete(timer); timer = null; }
   };
 
   const finishSpeed = () => {
@@ -1076,12 +1112,11 @@ function startSpeedQuizGame(stage, { quizList, onBack, onRecordScore }) {
     onRecordScore('speedquiz', score);
     stage.innerHTML = `
       <div class="panel-card center-box">
-        <div class="big-emoji">⚡</div>
-        <h3>60초 스피드 타임어택 종료!</h3>
-        <p class="score-highlight">최종 획득 점수: <strong>${score}점</strong> (총 ${correctCnt}문제 정답 돌파!)</p>
+        <span class="pill-badge accent">60초 스피드 퀴즈 종료</span>
+        <h3 class="mt-xs">최종 점수 ${score}점 (정답 ${correctCnt}문항)</h3>
         <div class="btn-row justify-center mt-md">
-          <button class="btn btn-primary" id="retrySpdBtn">60초 재도전</button>
-          <button class="btn btn-outline" id="backSpdBtn">게임 목록으로</button>
+          <button class="btn btn-primary" id="retrySpdBtn">다시 하기</button>
+          <button class="btn btn-outline" id="backSpdBtn">게임 목록</button>
         </div>
       </div>
     `;
@@ -1096,14 +1131,14 @@ function startSpeedQuizGame(stage, { quizList, onBack, onRecordScore }) {
         <div class="flex-between mb-sm">
           <button class="btn btn-sm btn-outline" id="quitSpdBtn">← 중단</button>
           <div>
-            <span class="pill-badge" id="spdTimeBadge">⏱️ 남은 시간 ${timeLeft}초</span>
-            <span class="pill-badge accent">⚡ ${score}점 (${correctCnt}정답)</span>
+            <span class="pill-badge" id="spdTimeBadge">남은 시간 ${timeLeft}초</span>
+            <span class="pill-badge accent">${score}점 (${correctCnt}정답)</span>
           </div>
         </div>
-        <span class="tag-chip">${q.sport}</span>
-        <h3 class="mt-xs">${q.question}</h3>
+        <span class="tag-chip">${esc(q.sport)}</span>
+        <h3 class="mt-xs">${esc(q.question)}</h3>
         <div class="option-grid ${q.type === 'ox' ? 'cols-2' : ''} mt-md">
-          ${q.options.map((o, oi) => `<button class="quiz-option-btn" data-spdoi="${oi}">${o}</button>`).join('')}
+          ${q.options.map((o, oi) => `<button class="quiz-option-btn" data-spdoi="${oi}">${esc(o)}</button>`).join('')}
         </div>
       </div>
     `;
@@ -1125,11 +1160,15 @@ function startSpeedQuizGame(stage, { quizList, onBack, onRecordScore }) {
   };
 
   renderFastQ();
+  // 탭 전환·화면 꺼짐으로 setInterval이 늦어져도 실제 경과 시간 기준으로 계산
+  const endAt = Date.now() + timeLeft * 1000;
   timer = setInterval(() => {
-    timeLeft--;
+    if (!stage.isConnected) { stopTimer(); return; }
+    timeLeft = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
     const badge = stage.querySelector('#spdTimeBadge');
-    if (badge) badge.textContent = `⏱️ 남은 시간 ${timeLeft}초`;
+    if (badge) badge.textContent = `남은 시간 ${timeLeft}초`;
     if (timeLeft <= 0) finishSpeed();
-  }, 1000);
+  }, 250);
+  activeTimers.add(timer);
 }
 

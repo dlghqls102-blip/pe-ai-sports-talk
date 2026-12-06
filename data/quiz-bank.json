@@ -13,7 +13,7 @@
     ],
     "answerIndex": 1,
     "explanation": "골킥, 스로인, 코너킥에서 공을 직접 받을 때는 오프사이드가 적용되지 않습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -31,7 +31,7 @@
     ],
     "answerIndex": 0,
     "explanation": "축구는 공 전체가 지면이나 공중에서 라인 바깥으로 완전히 넘어가야 아웃입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -49,7 +49,7 @@
     ],
     "answerIndex": 1,
     "explanation": "발로 의도적 백패스한 공을 골키퍼가 손으로 잡으면 상대에게 간접프리킥이 주어집니다(헤딩·가슴 백패스는 손 사용 가능).",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -67,7 +67,7 @@
     ],
     "answerIndex": 0,
     "explanation": "동료 선수가 공을 차거나 건드리는 바로 그 순간의 위치를 기준으로 오프사이드를 판정합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -85,7 +85,7 @@
     ],
     "answerIndex": 0,
     "explanation": "한 경기 경고 2회 누적 시 퇴장되며 다른 선수로 교체 투입할 수 없습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -103,7 +103,7 @@
     ],
     "answerIndex": 1,
     "explanation": "풋살에는 오프사이드 규칙이 없습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "FIFA Futsal Laws of the Game, 대한축구협회 풋살 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -121,7 +121,7 @@
     ],
     "answerIndex": 0,
     "explanation": "풋살은 터치라인 위 정지된 공을 4초 이내에 발로 차서 경기를 재개합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "FIFA Futsal Laws of the Game, 대한축구협회 풋살 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -139,7 +139,7 @@
     ],
     "answerIndex": 1,
     "explanation": "3점 라인 자체는 3점 구역 밖(안쪽 코트 소속)이므로 선을 밟으면 2점슛으로 인정됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -157,7 +157,7 @@
     ],
     "answerIndex": 0,
     "explanation": "드리블 종료 후 재드리블하거나 양손 동시 드리블을 하면 더블 드리블 바이올레이션입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -175,7 +175,7 @@
     ],
     "answerIndex": 0,
     "explanation": "8초 이내에 프런트코트로 넘기지 못하면 8초 바이올레이션이 선언됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -193,7 +193,7 @@
     ],
     "answerIndex": 1,
     "explanation": "하프코트(백코트) 바이올레이션 반칙으로 상대 팀에게 공격권이 넘어갑니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -204,14 +204,14 @@
     "sportId": "basketball",
     "sport": "농구",
     "difficulty": "어려움",
-    "question": "농구에서 포물선 정점을 지나 내려오는 상대의 슛을 수비수가 쳐내면 골텐딩으로 상대 득점이 인정된다.",
+    "question": "농구에서 림보다 높은 곳에서 포물선 정점을 지나 내려오는 상대의 슛을 수비수가 쳐내면 골텐딩으로 상대 득점이 인정된다.",
     "options": [
       "O (맞다)",
       "X (틀리다)"
     ],
     "answerIndex": 0,
-    "explanation": "하강 궤적에 접어든 슛이나 백보드에 먼저 맞은 슛을 건드리면 골텐딩이 선언되어 득점으로 인정됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "explanation": "공이 림보다 높은 곳에서 내려오는 중이거나 백보드에 맞은 뒤 림 위에 있을 때 건드리면 골텐딩이 선언되어 득점으로 인정됩니다.",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -229,7 +229,7 @@
     ],
     "answerIndex": 0,
     "explanation": "FIBA와 KBL은 5반칙 퇴장제(NBA는 6반칙 퇴장)를 운영합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -247,7 +247,7 @@
     ],
     "answerIndex": 1,
     "explanation": "현대 배구 공식 규칙에서는 발을 포함해 신체 어느 부위에 닿아도 단일 접촉이면 정당한 플레이로 인정됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제배구연맹(FIVB) 공식 배구 규칙, 대한배구협회(KVA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -265,7 +265,7 @@
     ],
     "answerIndex": 0,
     "explanation": "블로킹 접촉 이후에도 그 팀은 최대 3번 더 공을 터치해 넘길 수 있습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제배구연맹(FIVB) 공식 배구 규칙, 대한배구협회(KVA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -283,7 +283,7 @@
     ],
     "answerIndex": 0,
     "explanation": "배구·배드민턴·테니스는 공이 라인에 걸치면 모두 인(In)입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제배구연맹(FIVB) 공식 배구 규칙, 대한배구협회(KVA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -301,7 +301,7 @@
     ],
     "answerIndex": 1,
     "explanation": "리베로는 후위 수비 전담 선수로 서브, 블로킹, 네트 상단 위 공격이 모두 금지됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제배구연맹(FIVB) 공식 배구 규칙, 대한배구협회(KVA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -319,7 +319,7 @@
     ],
     "answerIndex": 0,
     "explanation": "사이드아웃으로 서브권을 가져올 때마다 시계 방향으로 한 자리씩 이동합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제배구연맹(FIVB) 공식 배구 규칙, 대한배구협회(KVA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -337,7 +337,7 @@
     ],
     "answerIndex": 1,
     "explanation": "0점과 짝수 점수일 때는 오른쪽 서비스 코트, 홀수 점수일 때는 왼쪽에서 대각선으로 서브합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계배드민턴연맹(BWF) Laws of Badminton, 대한배드민턴협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -355,7 +355,7 @@
     ],
     "answerIndex": 0,
     "explanation": "BWF 고정 높이 서브 규정에 따라 1.15m 이하에서 전방 스윙으로 타구해야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계배드민턴연맹(BWF) Laws of Badminton, 대한배드민턴협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -373,7 +373,7 @@
     ],
     "answerIndex": 0,
     "explanation": "타구 지점은 반드시 우리 쪽 코트 공간이어야 합니다(친 뒤 팔로스루로 라켓만 자연스럽게 넘어가는 것은 예외).",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계배드민턴연맹(BWF) Laws of Badminton, 대한배드민턴협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -391,7 +391,7 @@
     ],
     "answerIndex": 0,
     "explanation": "탁구 서브에서 렛은 횟수 제한 없이 다시 서브합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제탁구연맹(ITTF) 탁구 규정집, 대한탁구협회(KTTA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -409,7 +409,7 @@
     ],
     "answerIndex": 1,
     "explanation": "탁구는 반드시 내 코트에 1번 바운드된 뒤에 쳐야 하며 노바운드 발리로 치면 실점합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제탁구연맹(ITTF) 탁구 규정집, 대한탁구협회(KTTA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -427,7 +427,7 @@
     ],
     "answerIndex": 1,
     "explanation": "탁구 복식은 네 명의 선수가 정해진 순서대로 반드시 한 번씩 번갈아 타구해야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제탁구연맹(ITTF) 탁구 규정집, 대한탁구협회(KTTA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -445,7 +445,7 @@
     ],
     "answerIndex": 1,
     "explanation": "테니스는 세컨드 서브 기회가 한 번 더 주어지며, 연속 2회 실패(더블 폴트)해야 실점합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제테니스연맹(ITF) Rules of Tennis, 대한테니스협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -463,7 +463,7 @@
     ],
     "answerIndex": 0,
     "explanation": "일반 타격 파울과 달리 2스트라이크 이후 번트 파울은 즉시 삼진 아웃입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "KBO 공식 야구규칙, 대한야구소프트볼협회(KBSA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -481,7 +481,7 @@
     ],
     "answerIndex": 0,
     "explanation": "이를 태그업(리터치) 플레이를 통한 희생플라이 득점이라고 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "KBO 공식 야구규칙, 대한야구소프트볼협회(KBSA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -499,7 +499,7 @@
     ],
     "answerIndex": 0,
     "explanation": "안전과 경기 특성상 티볼은 리드오프, 도루, 슬라이딩, 번트가 모두 금지됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "한국티볼연맹 공식 티볼 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -517,7 +517,7 @@
     ],
     "answerIndex": 1,
     "explanation": "족구는 무릎 아래 다리(발·정강이)와 머리(턱 제외)만 허용되며 허벅지·가슴에 닿으면 실점입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "대한민국족구협회 공식 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -535,7 +535,7 @@
     ],
     "answerIndex": 0,
     "explanation": "핸드볼의 대표적인 3보·3초 규칙입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제핸드볼연맹(IHF) 경기규칙, 대한핸드볼협회(KHF)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -553,7 +553,7 @@
     ],
     "answerIndex": 1,
     "explanation": "라인 밖 도약 후 착지 전 공이 손에서 떠나면 정당한 점프슛 득점으로 인정됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제핸드볼연맹(IHF) 경기규칙, 대한핸드볼협회(KHF)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -571,7 +571,7 @@
     ],
     "answerIndex": 1,
     "explanation": "공중 노바운드 타구(발리)만 금지될 뿐, 내 코트에 먼저 바운드된 공을 치기 위해 키친 안에 들어가는 것은 합법입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "USA Pickleball / 세계피클볼연맹 공식 규칙, 대한피클볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -587,9 +587,9 @@
       "O (맞다)",
       "X (틀리다)"
     ],
-    "answerIndex": 0,
-    "explanation": "피클볼 공식 서브는 언더핸드 대각선 서브입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "answerIndex": 1,
+    "explanation": "현행 USA Pickleball 규칙은 서브를 두 가지로 허용합니다. 공중에서 바로 치는 발리 서브는 허리 아래 언더핸드 동작이어야 하지만, 공을 떨어뜨려 한 번 튄 뒤 치는 드롭 서브는 스윙 방향 제한이 없습니다. 어느 서브든 대각선 서비스 코트에 넣어야 합니다.",
+    "source": "USA Pickleball / 세계피클볼연맹 공식 규칙, 대한피클볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -607,7 +607,7 @@
     ],
     "answerIndex": 1,
     "explanation": "츄크볼은 상대 패스 차단과 진로 방해가 100% 금지되는 비접촉 스포츠입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제츄크볼연맹(FITB) 공식 규칙, 한국츄크볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -625,7 +625,7 @@
     ],
     "answerIndex": 0,
     "explanation": "양방향 네트 모두 공격 가능하며(단 한쪽 연속 3회 제한), 튀어나온 공이 바닥에 닿으면 득점합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제츄크볼연맹(FITB) 공식 규칙, 한국츄크볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -643,7 +643,7 @@
     ],
     "answerIndex": 0,
     "explanation": "핑크·그레이·블랙 3개 팀 각 4명씩 12명이 동시에 경기하는 독창적인 협동 스포츠입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제킨볼연맹(FIKB) 공식 규칙, 한국킨볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -661,7 +661,7 @@
     ],
     "answerIndex": 1,
     "explanation": "실수한 수비 팀을 제외한 나머지 두 팀이 동시에 각각 1점씩 얻습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제킨볼연맹(FIKB) 공식 규칙, 한국킨볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -679,7 +679,7 @@
     ],
     "answerIndex": 1,
     "explanation": "넷볼은 드리블이 전면 금지되며 오직 패스로만 공을 이동시켜야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계넷볼연맹(World Netball) 공식 규칙, 대한민국넷볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -697,7 +697,7 @@
     ],
     "answerIndex": 0,
     "explanation": "안전을 위해 스틱 날을 허리 높이 이상 드는 행위와 무릎 위 공 타격은 엄격히 금지됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제플로어볼연맹(IFF) 경기규칙, 대한플로어볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -715,7 +715,7 @@
     ],
     "answerIndex": 0,
     "explanation": "스피릿 오브 더 게임(SOTG)에 따른 자율 심판제(Self-Officiating)로 운영됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계플라잉디스크연맹(WFDF) 얼티밋 규칙, 대한민국플라잉디스크연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -733,7 +733,7 @@
     ],
     "answerIndex": 1,
     "explanation": "손·팔·머리가 아니라 몸통(토르소: 가슴·어깨 부위)이 결승선 수직면에 도달한 순서로 판정합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계육상연맹(World Athletics) 경기규칙, 대한육상연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -751,7 +751,7 @@
     ],
     "answerIndex": 1,
     "explanation": "반드시 배턴을 떨어뜨린 당사자 주자가 직접 주워야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계육상연맹(World Athletics) 경기규칙, 대한육상연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -769,7 +769,7 @@
     ],
     "answerIndex": 0,
     "explanation": "배영은 물속에서 출발 손잡이를 잡고 시작하므로 4인 혼계영에서도 항상 1번 주자로 나섭니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계수영연맹(World Aquatics) 경영 규칙, 대한수영연맹 및 교육부 생존수영 매뉴얼",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -786,8 +786,8 @@
       "X (틀리다)"
     ],
     "answerIndex": 1,
-    "explanation": "평영과 접영은 반드시 두 손이 동시에 같은 높이가 아니더라도 떨어진 상태에서 벽에 동시에 닿아야(투핸드 터치) 실격되지 않습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "explanation": "평영과 접영은 턴과 결승 때 두 손이 동시에(높이는 달라도 됨) 벽에 닿아야 합니다(투핸드 터치). 한 손만 닿으면 실격입니다.",
+    "source": "세계수영연맹(World Aquatics) 경영 규칙, 대한수영연맹 및 교육부 생존수영 매뉴얼",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -805,7 +805,7 @@
     ],
     "answerIndex": 0,
     "explanation": "양궁은 물림선 규정에 따라 상위 점수로 인정됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계양궁연맹(World Archery) 규정집, 대한양궁협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -823,7 +823,7 @@
     ],
     "answerIndex": 1,
     "explanation": "태권도 겨루기에서 주먹 안면 공격은 반칙(감점)이며 주먹은 몸통 호구만 공격할 수 있습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계태권도연맹(WT) 경기규칙, 대한태권도협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -841,7 +841,7 @@
     ],
     "answerIndex": 0,
     "explanation": "절반 2회는 한판으로 합산되어 즉시 경기가 종료됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제유도연맹(IJF) 심판규정, 대한유도회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -859,7 +859,7 @@
     ],
     "answerIndex": 0,
     "explanation": "빙상 스케이팅은 스케이트 날(블레이드) 끝부분 도달로 판정합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제빙상경기연맹(ISU), 세계컬링연맹(World Curling), 국제스키연맹(FIS)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -877,7 +877,7 @@
     ],
     "answerIndex": 1,
     "explanation": "반대입니다. 스위핑은 미세한 수막을 만들어 마찰을 줄임으로써 스톤이 더 멀리, 더 직선으로 나아가게 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제빙상경기연맹(ISU), 세계컬링연맹(World Curling), 국제스키연맹(FIS)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -895,7 +895,7 @@
     ],
     "answerIndex": 0,
     "explanation": "피에르 드 쿠베르탱의 제창으로 고대 올림픽 발상지인 그리스 아테네에서 열렸습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -913,7 +913,7 @@
     ],
     "answerIndex": 0,
     "explanation": "1988 서울 하계올림픽 이후 30년 만에 한국에서 열린 올림픽이 2018 평창 동계올림픽입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -931,7 +931,7 @@
     ],
     "answerIndex": 0,
     "explanation": "보치아는 중증 장애 선수들이 표적구(흰 공)에 공을 가깝게 굴려 보내는 패럴림픽 대표 종목입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -949,7 +949,7 @@
     ],
     "answerIndex": 0,
     "explanation": "캐나다·멕시코·미국 공동 개최 대회부터 48개국 체제로 진행됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -967,7 +967,7 @@
     ],
     "answerIndex": 0,
     "explanation": "미국 스프링필드 YMCA 체육교사였던 제임스 네이스미스가 창안했습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -985,7 +985,7 @@
     ],
     "answerIndex": 1,
     "explanation": "3:2 경기에서는 승리 팀이 승점 2점, 끝까지 접전을 펼친 패배 팀도 승점 1점을 받습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1003,7 +1003,7 @@
     ],
     "answerIndex": 0,
     "explanation": "공격적이고 골이 많이 나오는 축구를 장려하기 위해 다득점 우선 원칙을 적용합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1021,7 +1021,7 @@
     ],
     "answerIndex": 1,
     "explanation": "반대입니다. 유연성은 건강체력이고 민첩성은 운동체력입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1039,7 +1039,7 @@
     ],
     "answerIndex": 0,
     "explanation": "과도한 고중량 부하는 성장판과 관절에 무리를 줄 수 있어 체중 부하 맨몸 운동이 권장됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1057,7 +1057,7 @@
     ],
     "answerIndex": 0,
     "explanation": "일상 수준을 넘는 적절한 부하를 주어야 신체가 초과 회복하며 발달합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1075,7 +1075,7 @@
     ],
     "answerIndex": 0,
     "explanation": "BMI = 체중(kg) ÷ [신장(m) × 신장(m)] 공식으로 산출합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1093,7 +1093,7 @@
     ],
     "answerIndex": 1,
     "explanation": "윗몸말아올리기는 복부 근지구력 측정 종목이며, 순발력은 제자리멀리뛰기나 50m 달리기로 측정합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1111,7 +1111,7 @@
     ],
     "answerIndex": 1,
     "explanation": "반동을 주면 근육 손상 위험이 크므로 호흡을 내쉬며 통증 직전까지만 부드럽게 유지해야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1129,7 +1129,7 @@
     ],
     "answerIndex": 1,
     "explanation": "급성 염좌 초기에는 출혈과 부종을 줄이기 위해 반드시 냉찜질(Ice)을 해야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1147,7 +1147,7 @@
     ],
     "answerIndex": 0,
     "explanation": "중력을 이용해 손상 부위로 혈액이 과도하게 쏠리는 것을 완화합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1165,7 +1165,7 @@
     ],
     "answerIndex": 1,
     "explanation": "갈증을 느낄 때는 이미 탈수가 진행된 상태이므로 운동 전·중·후 조금씩 자주 수분을 섭취해야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1183,7 +1183,7 @@
     ],
     "answerIndex": 0,
     "explanation": "직접 입수 구조는 동반 익사 위험이 매우 높으므로 소리쳐 알리고 부력 도구를 활용한 간접 구조를 해야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계수영연맹(World Aquatics) 경영 규칙, 대한수영연맹 및 교육부 생존수영 매뉴얼",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1201,7 +1201,7 @@
     ],
     "answerIndex": 1,
     "explanation": "정수리가 찍히면 목뼈 부상 위험이 크므로 반드시 턱을 가슴 쪽으로 당겨 뒷목·등 순으로 둥글게 굴러야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제체조연맹(FIG) 채점규칙, 대한체조협회 및 중학교 체육 교과서",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1219,7 +1219,7 @@
     ],
     "answerIndex": 1,
     "explanation": "절대 금지입니다. 전원이 사격을 마치고 교사의 수거 신호가 있을 때만 다 함께 화살을 뽑으러 가야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계양궁연맹(World Archery) 규정집, 대한양궁협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1237,7 +1237,7 @@
     ],
     "answerIndex": 1,
     "explanation": "갑자기 멈춰 앉으면 하체에 피가 몰려 현기증이 날 수 있으므로 천천히 걸으며 정리운동을 해야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1255,7 +1255,7 @@
     ],
     "answerIndex": 0,
     "explanation": "고도의 집중력과 청각 정보가 필요한 종목은 플레이 중 정숙, 종료 후 박수가 기본 매너입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1273,7 +1273,7 @@
     ],
     "answerIndex": 0,
     "explanation": "도핑은 스포츠 윤리와 규정에 의해 엄격히 금지됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1291,7 +1291,7 @@
     ],
     "answerIndex": 0,
     "explanation": "이동식 골대 전도 사고는 중대 안전사고의 주요 원인이므로 절대 매달리면 안 됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1309,7 +1309,7 @@
     ],
     "answerIndex": 0,
     "explanation": "수축된 근육 반대 방향으로 부드럽게 스트레칭하고 수분·전해질을 보충합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1327,7 +1327,7 @@
     ],
     "answerIndex": 0,
     "explanation": "안정적인 균형 유지와 추락 방지를 위한 등반의 기본 원칙입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제스포츠클라이밍연맹(IFSC) 규정, 대한산악연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1345,7 +1345,7 @@
     ],
     "answerIndex": 1,
     "explanation": "몸에 힘을 빼고 폐에 공기를 채운 채 귀까지 물에 담그고 시선을 하늘로 두면 체력 소모 없이 누워 뜰 수 있습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계수영연맹(World Aquatics) 경영 규칙, 대한수영연맹 및 교육부 생존수영 매뉴얼",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1365,7 +1365,7 @@
     ],
     "answerIndex": 2,
     "explanation": "축구는 골키퍼 1명을 포함해 한 팀 11명이 출전합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1385,7 +1385,7 @@
     ],
     "answerIndex": 2,
     "explanation": "수비 측 페널티 구역 내 직접프리킥 반칙은 페널티 마크(11m)에서 차는 페널티킥이 선언됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1405,7 +1405,7 @@
     ],
     "answerIndex": 1,
     "explanation": "IFAB 규칙 제3조에 따라 어느 한 팀이라도 7명 미만이 되면 경기를 개시하거나 속행할 수 없습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1425,7 +1425,7 @@
     ],
     "answerIndex": 1,
     "explanation": "축구·하키 등에서 한 선수가 한 경기 3득점을 올리는 것을 해트트릭이라 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1445,7 +1445,7 @@
     ],
     "answerIndex": 0,
     "explanation": "풋살은 골키퍼 포함 5대5 경기이며 오프사이드 규칙이 없습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "FIFA Futsal Laws of the Game, 대한축구협회 풋살 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1465,7 +1465,7 @@
     ],
     "answerIndex": 2,
     "explanation": "팀 파울 5개 누적 후 6번째 파울부터 10m 제2페널티 마크 슈팅이 부여됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "FIFA Futsal Laws of the Game, 대한축구협회 풋살 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1485,7 +1485,7 @@
     ],
     "answerIndex": 0,
     "explanation": "FIBA 국제 규칙 및 KBL은 5명 출전, 10분×4쿼터(총 40분)로 진행됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1505,7 +1505,7 @@
     ],
     "answerIndex": 0,
     "explanation": "자유투는 1개당 1점, 3점 라인 안쪽 야투는 2점, 3점 라인 바깥 야투는 3점입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1525,7 +1525,7 @@
     ],
     "answerIndex": 0,
     "explanation": "공격 선수가 페인트존에 3초를 초과해 머무르면 3초 바이올레이션이 선언됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1545,7 +1545,7 @@
     ],
     "answerIndex": 2,
     "explanation": "24초 이내에 슛한 공이 림에 닿아야 하며, 공격 리바운드를 잡으면 14초로 리셋됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1565,7 +1565,7 @@
     ],
     "answerIndex": 1,
     "explanation": "스크린(Pick)을 걸어준 뒤 골밑으로 회전 침투(Roll)하는 농구 대표 전술입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1585,7 +1585,7 @@
     ],
     "answerIndex": 1,
     "explanation": "박스아웃(스크린아웃)은 리바운드 제압의 가장 중요한 기초 동작입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1605,7 +1605,7 @@
     ],
     "answerIndex": 2,
     "explanation": "리시브-세트(토스)-스파이크 등 최대 3회 이내에 상대 코트로 넘겨야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제배구연맹(FIVB) 공식 배구 규칙, 대한배구협회(KVA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1625,7 +1625,7 @@
     ],
     "answerIndex": 1,
     "explanation": "1~4세트는 25점 선취, 파이널 5세트는 15점 선취(모두 최소 2점 차 필요)로 진행됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제배구연맹(FIVB) 공식 배구 규칙, 대한배구협회(KVA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1645,7 +1645,7 @@
     ],
     "answerIndex": 2,
     "explanation": "배구 듀스(24:24, 5세트는 14:14)에서는 점수 상한 없이 2점 차가 날 때까지 진행됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제배구연맹(FIVB) 공식 배구 규칙, 대한배구협회(KVA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1665,7 +1665,7 @@
     ],
     "answerIndex": 1,
     "explanation": "마지막에 수비 팀(블로커) 몸에 맞고 아웃되었으므로 공격 팀이 득점합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제배구연맹(FIVB) 공식 배구 규칙, 대한배구협회(KVA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1676,16 +1676,16 @@
     "sportId": "badminton",
     "sport": "배드민턴",
     "difficulty": "쉬움",
-    "question": "배드민턴 정식 경기의 한 게임 기본 승리 점수와 세트 방식은?",
+    "question": "BWF(세계배드민턴연맹)가 2027년 1월 4일부터 공식 경기에 적용하는 새 점수 방식은?",
     "options": [
-      "11점 5전 3선승제",
-      "15점 3전 2선승제",
-      "21점 3전 2선승제",
-      "25점 5전 3선승제"
+      "11점 5게임 3선승제",
+      "15점 3게임 2선승제",
+      "21점 3게임 2선승제",
+      "25점 5게임 3선승제"
     ],
-    "answerIndex": 2,
-    "explanation": "BWF 공식 경기는 21점 랠리 포인트제, 3게임 2선승제로 치러집니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "answerIndex": 1,
+    "explanation": "2026년 4월 BWF 총회에서 15점 3게임 2선승제가 채택되어 2027년 1월 4일부터 적용됩니다. 그 전까지 쓰던 방식은 21점 3게임 2선승제입니다.",
+    "source": "세계배드민턴연맹(BWF) Laws of Badminton, 대한배드민턴협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1696,16 +1696,16 @@
     "sportId": "badminton",
     "sport": "배드민턴",
     "difficulty": "어려움",
-    "question": "배드민턴에서 20:20 듀스가 계속 이어져 29:29가 되었을 때 승자 결정 방식은?",
+    "question": "2027년부터 적용되는 배드민턴 15점제에서 14:14 이후 동점이 계속되어 20:20이 되면 승자는 어떻게 정해지는가?",
     "options": [
-      "31:29가 될 때까지 계속 진행",
-      "30점을 먼저 따는 쪽이 30:29로 즉시 승리",
-      "서브권 가진 쪽이 승리",
-      "새 게임을 처음부터 재시작"
+      "22:20처럼 2점 차가 날 때까지 계속 진행",
+      "21점을 먼저 따는 쪽이 21:20으로 승리",
+      "서브권을 가진 쪽이 승리",
+      "새 게임을 처음부터 다시 시작"
     ],
     "answerIndex": 1,
-    "explanation": "배드민턴은 선수 체력 보호를 위해 최대 상한이 30점이므로 29:29에서는 1점만 먼저 내면 30:29로 승리합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "explanation": "15점제도 14:14부터는 2점 차를 내야 이기지만 최대 상한이 21점이라, 20:20에서는 21점을 먼저 낸 쪽이 이깁니다(기존 21점제의 30점 상한과 같은 원리).",
+    "source": "세계배드민턴연맹(BWF) Laws of Badminton, 대한배드민턴협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1725,7 +1725,7 @@
     ],
     "answerIndex": 2,
     "explanation": "하이클리어는 상대를 코트 뒤로 밀어내고 내 수비 위치를 정돈하는 핵심 기본 기술입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계배드민턴연맹(BWF) Laws of Badminton, 대한배드민턴협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1745,7 +1745,7 @@
     ],
     "answerIndex": 1,
     "explanation": "공격 시에는 후위 선수가 스매시를 때리고 전위 선수가 네트 앞 찬스볼을 끊는 앞뒤(Top & Back) 대형을 취합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계배드민턴연맹(BWF) Laws of Badminton, 대한배드민턴협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1765,7 +1765,7 @@
     ],
     "answerIndex": 0,
     "explanation": "11점 선취제이며 양 선수 점수 합 2점마다 서브권이 교대됩니다(듀스 후에는 1점마다).",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제탁구연맹(ITTF) 탁구 규정집, 대한탁구협회(KTTA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1784,8 +1784,8 @@
       "50cm 이상"
     ],
     "answerIndex": 2,
-    "explanation": "손가락으로 감추거나 스핀을 넣는 부정 서브를 막기 위해 손바닥을 편 채 16cm(네트 높이 15.25cm보다 살짝 높음) 이상 띄워야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "explanation": "손바닥을 편 채 공을 거의 수직으로 16cm 이상 띄운 뒤 떨어질 때 쳐야 합니다. 공을 감추거나 손가락으로 회전을 거는 부정 서브를 막기 위한 규정입니다.",
+    "source": "국제탁구연맹(ITTF) 탁구 규정집, 대한탁구협회(KTTA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1805,7 +1805,7 @@
     ],
     "answerIndex": 0,
     "explanation": "족구는 4인제(우수비·좌수비·세터·공격수)로 코트 내 최대 3바운드, 최대 3터치 이내에 넘깁니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "대한민국족구협회 공식 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1825,7 +1825,7 @@
     ],
     "answerIndex": 1,
     "explanation": "3스트라이크 삼진 아웃, 4볼 볼넷(베이스 온 볼스)입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "KBO 공식 야구규칙, 대한야구소프트볼협회(KBSA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1845,7 +1845,7 @@
     ],
     "answerIndex": 2,
     "explanation": "수비수의 고의 낙구로 인한 병살타 불이익으로부터 공격 팀을 보호하기 위해 무사/1사 주자 1·2루 또는 만루에서만 선언됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "KBO 공식 야구규칙, 대한야구소프트볼협회(KBSA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1865,7 +1865,7 @@
     ],
     "answerIndex": 1,
     "explanation": "수비수는 안쪽 흰색 베이스를, 타자 주자는 바깥쪽 주황색 안전 베이스를 밟도록 분리해 충돌을 막습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "한국티볼연맹 공식 티볼 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1885,7 +1885,7 @@
     ],
     "answerIndex": 2,
     "explanation": "골키퍼 1명 + 필드 플레이어 6명(총 7명)이 출전하며 골 에어리어 라인은 골문으로부터 6m입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제핸드볼연맹(IHF) 경기규칙, 대한핸드볼협회(KHF)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1896,7 +1896,7 @@
     "sportId": "pickleball",
     "sport": "피클볼",
     "difficulty": "쉬움",
-    "question": "피클볼에서 네트 양옆 2.13m 구역으로 공중 노바운드 타구(발리)가 금지되는 구역의 별칭은?",
+    "question": "피클볼에서 네트 앞 양쪽 각 2.13m 구역으로 공중 노바운드 타구(발리)가 금지되는 구역의 별칭은?",
     "options": [
       "거실(Living Room)",
       "키친(Kitchen / 논발리존)",
@@ -1905,7 +1905,7 @@
     ],
     "answerIndex": 1,
     "explanation": "네트 바로 앞 무차별 강스매시를 막기 위한 논발리존을 흔히 키친(Kitchen)이라고 부릅니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "USA Pickleball / 세계피클볼연맹 공식 규칙, 대한피클볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1919,13 +1919,13 @@
     "question": "피클볼의 투 바운드 룰(Two-Bounce Rule)에 대한 설명으로 옳은 것은?",
     "options": [
       "한 선수가 내 코트에서 두 번 연속 튀긴 뒤 쳐야 한다",
-      "서브된 공(2구)과 서브 팀의 첫 리턴 공(3구)까지 양쪽 코트에 각각 1번씩 총 2번 바운드된 후부터 발리가 가능하다",
+      "서브를 받는 리턴(2구)과 서브 팀의 세 번째 타구(3구)는 모두 한 번 바운드된 뒤 쳐야 하고, 4구부터 발리가 가능하다",
       "공이 두 번 바운드되어도 아웃이 아니다",
       "라켓으로 공을 두 번 통통 튕기고 넘겨야 한다"
     ],
     "answerIndex": 1,
-    "explanation": "서브 직후 네트 대시 우위를 상쇄하기 위해 리시브와 그 다음 타구까지는 반드시 원바운드 후 쳐야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "explanation": "서브 팀이 곧바로 네트 앞으로 달려들어 유리해지는 것을 막기 위해, 리턴(2구)과 3구는 반드시 한 번 튄 뒤에 쳐야 합니다.",
+    "source": "USA Pickleball / 세계피클볼연맹 공식 규칙, 대한피클볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1945,7 +1945,7 @@
     ],
     "answerIndex": 2,
     "explanation": "츄크볼은 상대 플레이 방해가 일절 금지되며 오직 네트 바운드 후 낙하 전 포구만 수비로 인정됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제츄크볼연맹(FITB) 공식 규칙, 한국츄크볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1965,7 +1965,7 @@
     ],
     "answerIndex": 3,
     "explanation": "3초 보유, 3보 이동, 3회 패스(및 한쪽 네트 연속 3회 공격 제한)가 츄크볼의 핵심 3규칙입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제츄크볼연맹(FITB) 공식 규칙, 한국츄크볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -1985,7 +1985,7 @@
     ],
     "answerIndex": 1,
     "explanation": "예: \"옴니킨 핑크!\"처럼 옴니킨과 지목할 수비 팀 색상을 명확히 콜해야 유효한 공격이 됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제킨볼연맹(FIKB) 공식 규칙, 한국킨볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2005,7 +2005,7 @@
     ],
     "answerIndex": 3,
     "explanation": "받치는 3명과 치는 1명까지 4명 전원의 손·몸이 공에 닿아 있어야만 반칙이 아닙니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제킨볼연맹(FIKB) 공식 규칙, 한국킨볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2025,7 +2025,7 @@
     ],
     "answerIndex": 1,
     "explanation": "넷볼에서는 오직 GS(Goal Shooter)와 GA(Goal Attack) 두 포지션만 슈팅 서클 안에서 슛을 쏠 수 있습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계넷볼연맹(World Netball) 공식 규칙, 대한민국넷볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2045,7 +2045,7 @@
     ],
     "answerIndex": 2,
     "explanation": "공을 든 선수의 착지 축발로부터 최소 90cm(약 3피트) 거리를 두고 수비해야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계넷볼연맹(World Netball) 공식 규칙, 대한민국넷볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2065,7 +2065,7 @@
     ],
     "answerIndex": 1,
     "explanation": "플로어볼 정식 골리는 스틱 없이 보호 헬멧을 착용하고 온몸과 손으로 공을 막아냅니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제플로어볼연맹(IFF) 경기규칙, 대한플로어볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2085,7 +2085,7 @@
     ],
     "answerIndex": 2,
     "explanation": "마킹 수비수가 \"스톨 원~텐\"까지 10초를 세기 전에 패스해야 하며, 10초가 되면 스톨 아웃으로 공격권이 넘어갑니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계플라잉디스크연맹(WFDF) 얼티밋 규칙, 대한민국플라잉디스크연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2105,7 +2105,7 @@
     ],
     "answerIndex": 0,
     "explanation": "손가락 부상을 막고 회전하는 디스크를 가장 확실히 제압하는 기본 포구법이 팬케이크 캐치입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계플라잉디스크연맹(WFDF) 얼티밋 규칙, 대한민국플라잉디스크연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2125,7 +2125,7 @@
     ],
     "answerIndex": 1,
     "explanation": "단거리 크라우칭 스타트는 제자리에 → 차려(엉덩이를 들어 정지) → 출발 신호(총성) 순으로 진행됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계육상연맹(World Athletics) 경기규칙, 대한육상연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2145,7 +2145,7 @@
     ],
     "answerIndex": 2,
     "explanation": "국제육상연맹 규정 개정으로 가속 구간이 통합되어 총 30m의 테이크오버 존 안에서 배턴이 전달되어야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계육상연맹(World Athletics) 경기규칙, 대한육상연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2165,7 +2165,7 @@
     ],
     "answerIndex": 1,
     "explanation": "혼자 뛰는 개인혼영은 [접-배-평-자], 4명이 이어 뛰는 단체 혼계영은 물속 출발 때문에 [배-평-접-자] 순서입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계수영연맹(World Aquatics) 경영 규칙, 대한수영연맹 및 교육부 생존수영 매뉴얼",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2185,7 +2185,7 @@
     ],
     "answerIndex": 2,
     "explanation": "머리가 15m 표시선을 넘기 전에 반드시 수면 위로 올라와야 실격되지 않습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계수영연맹(World Aquatics) 경영 규칙, 대한수영연맹 및 교육부 생존수영 매뉴얼",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2205,7 +2205,7 @@
     ],
     "answerIndex": 2,
     "explanation": "올림픽 양궁은 70m 거리에서 쏘며 안쪽부터 노란색(10·9점)-빨간색-파란색-검은색-흰색 순입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계양궁연맹(World Archery) 규정집, 대한양궁협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2225,7 +2225,7 @@
     ],
     "answerIndex": 3,
     "explanation": "몸통 주먹 1점, 몸통 발차기 2점, 머리 발차기 3점, 몸통 회전 발차기 4점, 머리 회전 발차기 5점이 부여됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계태권도연맹(WT) 경기규칙, 대한태권도협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2245,7 +2245,7 @@
     ],
     "answerIndex": 1,
     "explanation": "턱을 당기고 팔로 매트를 강하게 쳐 충격을 분산하는 낙법은 유도 안전의 핵심입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제유도연맹(IJF) 심판규정, 대한유도회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2265,7 +2265,7 @@
     ],
     "answerIndex": 1,
     "explanation": "볼더링은 로프 없이 크래시 패드 위에서 짧은 고난도 루트의 문제 해결 능력을 겨루는 종목입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제스포츠클라이밍연맹(IFSC) 규정, 대한산악연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2285,7 +2285,7 @@
     ],
     "answerIndex": 1,
     "explanation": "쇼트트랙은 아이스하키 링크 규격 안에 세팅되어 1바퀴가 111.12m입니다(롱트랙 스피드스케이팅은 400m).",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제빙상경기연맹(ISU), 세계컬링연맹(World Curling), 국제스키연맹(FIS)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2304,8 +2304,8 @@
       "에이스"
     ],
     "answerIndex": 0,
-    "explanation": "마지막 8번째 스톤 투구권(후공)을 망치 모양 아이콘에서 따와 해머(Hammer)라고 부릅니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "explanation": "각 엔드의 마지막 스톤을 던지는 후공 팀의 권리를 해머(Hammer)라고 하며, 마지막에 상대 스톤을 정리할 수 있어 득점에 유리합니다.",
+    "source": "국제빙상경기연맹(ISU), 세계컬링연맹(World Curling), 국제스키연맹(FIS)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2325,7 +2325,7 @@
     ],
     "answerIndex": 1,
     "explanation": "배드민턴처럼 네트 위로 공을 넘긴다는 뜻에서 민토네트라 불리다 공을 땅에 떨어뜨리지 않고 발리(Volley)한다는 특징으로 발리볼이 되었습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제배구연맹(FIVB) 공식 배구 규칙, 대한배구협회(KVA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2345,7 +2345,7 @@
     ],
     "answerIndex": 2,
     "explanation": "1988 서울·1992 바르셀로나 시범종목을 거쳐 2000년 시드니 올림픽부터 정식 종목이 되었습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계태권도연맹(WT) 경기규칙, 대한태권도협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2365,7 +2365,7 @@
     ],
     "answerIndex": 0,
     "explanation": "선수 간 접촉과 가로채기로 인한 부상을 없애기 위해 고안된 뉴스포츠가 츄크볼입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제츄크볼연맹(FITB) 공식 규칙, 한국츄크볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2385,7 +2385,7 @@
     ],
     "answerIndex": 1,
     "explanation": "족구는 대한민국에서 탄생하고 규칙이 체계화된 대표적인 민족 스포츠입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "대한민국족구협회 공식 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2405,7 +2405,7 @@
     ],
     "answerIndex": 1,
     "explanation": "올림픽 공식 모토는 \"더 빠르게, 더 높이, 더 힘차게 — 다 함께(Faster, Higher, Stronger – Together)\"입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2425,7 +2425,7 @@
     ],
     "answerIndex": 0,
     "explanation": "2028 하계올림픽은 미국 로스앤젤레스, 2032 하계올림픽은 호주 브리즈번에서 열립니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2445,7 +2445,7 @@
     ],
     "answerIndex": 2,
     "explanation": "브라질은 1958·1962·1970·1994·2002년 총 5회 우승 및 전 대회 본선 진출 기록을 갖고 있습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2465,7 +2465,7 @@
     ],
     "answerIndex": 2,
     "explanation": "2002 한·일 월드컵은 아시아 최초 개최 월드컵이자 대한민국이 4위에 오른 역사적인 대회입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2485,7 +2485,7 @@
     ],
     "answerIndex": 1,
     "explanation": "패럴림픽 심벌은 아지토스(Agitos)로 불가능에 도전하며 세상을 움직이는 장애인 선수들의 역동성을 상징합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2505,7 +2505,7 @@
     ],
     "answerIndex": 0,
     "explanation": "\"발로 하는 배구\"라 불리는 세팍타크로는 아시안게임의 대표적인 인기 종목입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2525,7 +2525,7 @@
     ],
     "answerIndex": 1,
     "explanation": "ABS(Automatic Ball-Strike System)는 트래킹 카메라로 스트라이크 존 통과 여부를 자동 판정합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2545,7 +2545,7 @@
     ],
     "answerIndex": 2,
     "explanation": "분데스리가는 18개 구단이 참가해 팀당 34경기를 치릅니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2565,7 +2565,7 @@
     ],
     "answerIndex": 3,
     "explanation": "테니스 4대 그랜드슬램은 호주오픈·프랑스오픈(클레이)·윔블던(잔디)·US오픈입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2585,7 +2585,7 @@
     ],
     "answerIndex": 1,
     "explanation": "NBA는 쿼터당 12분씩 총 48분 경기를 치르며 6반칙 퇴장 규정을 적용합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2605,7 +2605,7 @@
     ],
     "answerIndex": 0,
     "explanation": "심폐지구력, 근력·근지구력, 유연성, 신체구성이 건강체력이고 나머지는 운동체력입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2625,7 +2625,7 @@
     ],
     "answerIndex": 2,
     "explanation": "순간적으로 큰 파워를 발휘하는 능력은 순발력입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2645,7 +2645,7 @@
     ],
     "answerIndex": 2,
     "explanation": "220 - 14 = 206회/분이며, 이 중 60~80% 수준이 중강도 유산소 운동에 적합합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2665,7 +2665,7 @@
     ],
     "answerIndex": 0,
     "explanation": "부상을 예방하면서 꾸준히 체력을 올리기 위해 부하를 서서히 높이는 것이 점진성의 원리입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2685,7 +2685,7 @@
     ],
     "answerIndex": 0,
     "explanation": "운동 목적과 발달시키려는 부위·체력 요인에 알맞은 형태의 운동을 해야 효과를 얻는다는 특이성의 원리입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2705,7 +2705,7 @@
     ],
     "answerIndex": 0,
     "explanation": "FITT는 Frequency(빈도), Intensity(강도), Time(시간), Type(운동 종류)입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2725,7 +2725,7 @@
     ],
     "answerIndex": 2,
     "explanation": "PAPS 필수 5대 요인은 심폐지구력, 유연성, 근력·근지구력, 순발력, 체지방(BMI)입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2745,7 +2745,7 @@
     ],
     "answerIndex": 1,
     "explanation": "45 ÷ (1.5 × 1.5) = 45 ÷ 2.25 = 20.0 kg/m²입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2765,7 +2765,7 @@
     ],
     "answerIndex": 0,
     "explanation": "본운동 전에는 관절과 체온을 깨우는 동적 스트레칭, 본운동 후에는 긴장된 근육을 이완하는 정적 스트레칭이 가장 효과적입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2785,7 +2785,7 @@
     ],
     "answerIndex": 1,
     "explanation": "안정(Rest), 냉찜질(Ice), 압박(Compression), 거상(Elevation)에 보호(Protection)를 더해 PRICE라고도 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2805,7 +2805,7 @@
     ],
     "answerIndex": 2,
     "explanation": "두부 충격 후 어지럼증·두통·구역감은 뇌진탕 경고 신호이므로 즉시 활동을 멈추고 전문가 진료를 받아야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2825,7 +2825,7 @@
     ],
     "answerIndex": 2,
     "explanation": "심장에서 먼 말단 부위부터 서서히 수온에 적응시켜야 급격한 혈관 수축을 막을 수 있습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계수영연맹(World Aquatics) 경영 규칙, 대한수영연맹 및 교육부 생존수영 매뉴얼",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2845,7 +2845,7 @@
     ],
     "answerIndex": 1,
     "explanation": "결과보다 과정의 정직함과 상호 존중을 실천하는 태도가 스포츠맨십입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -2865,7 +2865,7 @@
     ],
     "answerIndex": 1,
     "explanation": "고농도 미세먼지 시 격렬한 야외 호흡은 호흡기에 해로우므로 실내 저·중강도 수업으로 안전하게 전환합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3245,7 +3245,7 @@
     ],
     "answerIndex": 1,
     "explanation": "정지된(Set) 상태에서 재개하는 공격 전술을 세트피스라고 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3265,7 +3265,7 @@
     ],
     "answerIndex": 2,
     "explanation": "풋살 포지션은 골레이로(GK), 픽소(최후방 조율), 알라(측면), 피보(최전방 타깃)로 불립니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "FIFA Futsal Laws of the Game, 대한축구협회 풋살 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3285,7 +3285,7 @@
     ],
     "answerIndex": 0,
     "explanation": "축발이 끌리거나 떨어지지 않게 지킨 채 회전하는 동작이 피벗입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3305,7 +3305,7 @@
     ],
     "answerIndex": 1,
     "explanation": "손목 위 평평한 전완부 부위를 모아 공을 받치는 언더핸드 패스가 수비 리시브의 기본입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제배구연맹(FIVB) 공식 배구 규칙, 대한배구협회(KVA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3325,7 +3325,7 @@
     ],
     "answerIndex": 2,
     "explanation": "네트 앞에서 셔틀콕을 솟구쳤다가 바로 뚝 떨어지게 넘기는 정교한 기술이 헤어핀입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계배드민턴연맹(BWF) Laws of Badminton, 대한배드민턴협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3345,7 +3345,7 @@
     ],
     "answerIndex": 1,
     "explanation": "윗면 모서리에 맞은 엣지는 인(In)이며, 탁구대 옆면(사이드)에 맞은 공은 아웃입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제탁구연맹(ITTF) 탁구 규정집, 대한탁구협회(KTTA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3365,7 +3365,7 @@
     ],
     "answerIndex": 1,
     "explanation": "배구와 마찬가지로 공격수에게 공을 알맞게 세팅해 주는 선수를 세터(토서)라고 부릅니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "대한민국족구협회 공식 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3385,7 +3385,7 @@
     ],
     "answerIndex": 1,
     "explanation": "타구가 가장 많이 향하는 2·3루 사이를 지키는 내야의 사령관이 유격수입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "KBO 공식 야구규칙, 대한야구소프트볼협회(KBSA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3405,7 +3405,7 @@
     ],
     "answerIndex": 1,
     "explanation": "3아웃 교대 대신 공격 팀 전원이 한 번씩 타격한 뒤 교대하는 전원 타격제가 교육적 핵심입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서 필드형 경쟁 활동 지도서",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3425,7 +3425,7 @@
     ],
     "answerIndex": 1,
     "explanation": "골문 앞 7m 라인에서 골키퍼와 1대1로 던지는 7m 스로가 선언됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제핸드볼연맹(IHF) 경기규칙, 대한핸드볼협회(KHF)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3445,7 +3445,7 @@
     ],
     "answerIndex": 0,
     "explanation": "상대가 강하게 공격하지 못하도록 발밑 키친 안으로 낮고 짧게 넘기는 기술이 딩크샷입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "USA Pickleball / 세계피클볼연맹 공식 규칙, 대한피클볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3465,7 +3465,7 @@
     ],
     "answerIndex": 1,
     "explanation": "츄크볼에서는 배드 슛(네트 미스, 코트 아웃, 금지구역 내 낙하, 슈터 본인 재접촉) 시 상대 팀에게 1점이 주어집니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제츄크볼연맹(FITB) 공식 규칙, 한국츄크볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3485,7 +3485,7 @@
     ],
     "answerIndex": 1,
     "explanation": "킨볼 공격 타구는 반드시 수평이거나 상승하는 궤적을 그려야 하며 아래로 찍어 치는 다운워드 히트는 반칙입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제킨볼연맹(FIKB) 공식 규칙, 한국킨볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3505,7 +3505,7 @@
     ],
     "answerIndex": 0,
     "explanation": "모든 구역 포지션의 고른 참여를 위해 한 구역을 통째로 건너뛰는 패스는 오버 서드 반칙이 됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계넷볼연맹(World Netball) 공식 규칙, 대한민국넷볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3525,7 +3525,7 @@
     ],
     "answerIndex": 1,
     "explanation": "아이스하키·플로어볼의 경기 시작 및 득점 후 재개 방법을 페이스오프라고 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제플로어볼연맹(IFF) 경기규칙, 대한플로어볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3545,7 +3545,7 @@
     ],
     "answerIndex": 2,
     "explanation": "배트가 공에 직접 맞지 않고 티 기둥만 가격해 떨어진 공은 파울로 처리됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "한국티볼연맹 공식 티볼 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3565,7 +3565,7 @@
     ],
     "answerIndex": 0,
     "explanation": "미식축구의 킥오프와 같은 역할을 하는 얼티밋의 시작 스로를 풀(Pull)이라고 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계플라잉디스크연맹(WFDF) 얼티밋 규칙, 대한민국플라잉디스크연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3585,7 +3585,7 @@
     ],
     "answerIndex": 1,
     "explanation": "사람 대신 표적을 맞히므로 안전하고 끝까지 전원 참여가 보장됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "한국뉴스포츠협회 및 중등 체육 영역·표적형 뉴스포츠 지도자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3605,7 +3605,7 @@
     ],
     "answerIndex": 1,
     "explanation": "구름판은 반드시 한 발이 아닌 양발로 동시에 강하게 발구름해야 탄력을 얻습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제체조연맹(FIG) 채점규칙, 대한체조협회 및 중학교 체육 교과서",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3625,7 +3625,7 @@
     ],
     "answerIndex": 1,
     "explanation": "발로 중앙을 밟아 손잡이가 가슴(명치~겨드랑이) 높이에 오면 가장 회전하기 좋습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제줄넘기연맹(IJRU), 대한민국줄넘기협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3645,7 +3645,7 @@
     ],
     "answerIndex": 2,
     "explanation": "대부분의 음악줄넘기 곡은 8카운트(하나~여덟) 주기로 스텝과 대형을 자연스럽게 전환합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "대한민국줄넘기협회 음악줄넘기 규정 및 중등 표현활동 지도자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3665,7 +3665,7 @@
     ],
     "answerIndex": 1,
     "explanation": "단 한 발로 정중앙 근접도를 겨루는 양궁의 연장 단발 승부를 슛오프라고 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계양궁연맹(World Archery) 규정집, 대한양궁협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3685,7 +3685,7 @@
     ],
     "answerIndex": 2,
     "explanation": "지도 3회 누적 시 즉시 반칙패 처리됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제유도연맹(IJF) 심판규정, 대한유도회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3705,7 +3705,7 @@
     ],
     "answerIndex": 2,
     "explanation": "2020 도쿄 올림픽에서 콤바인 종목으로 첫선을 보였고 2024 파리 대회부터 스피드 종목 메달이 분리·확대되었습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제스포츠클라이밍연맹(IFSC) 규정, 대한산악연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3725,7 +3725,7 @@
     ],
     "answerIndex": 0,
     "explanation": "제1회 동계올림픽은 1924년 프랑스 알프스 기슭의 샤모니에서 열렸습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3745,7 +3745,7 @@
     ],
     "answerIndex": 1,
     "explanation": "K리그는 1983년 출범한 아시아 최고(最古) 역사의 프로축구 리그입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3765,7 +3765,7 @@
     ],
     "answerIndex": 0,
     "explanation": "양쪽 손잡이가 커다란 귀 모양을 닮아 빅이어(Big Ears)라고 불립니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3785,7 +3785,7 @@
     ],
     "answerIndex": 1,
     "explanation": "오륜기는 유럽·아시아·아프리카·오세아니아·아메리카 5대륙의 연대를 뜻합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3805,7 +3805,7 @@
     ],
     "answerIndex": 2,
     "explanation": "1988 서울 하계올림픽은 제24회 대회로 동서 냉전을 넘어 화합을 이룬 대회였습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3825,7 +3825,7 @@
     ],
     "answerIndex": 2,
     "explanation": "FIFA 여자 월드컵은 4년마다 열리며 32개국이 본선 조별리그와 16강 토너먼트를 치릅니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3845,7 +3845,7 @@
     ],
     "answerIndex": 0,
     "explanation": "골볼은 시각장애 선수 전용 패럴림픽 종목으로 관중석의 완전한 정숙 예절이 필수입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3865,7 +3865,7 @@
     ],
     "answerIndex": 1,
     "explanation": "제1회 월드컵은 1930년 우루과이 몬테비데오에서 열렸으며 개최국 우루과이가 우승했습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3885,7 +3885,7 @@
     ],
     "answerIndex": 1,
     "explanation": "1863년 영국 런던에서 잉글랜드 축구협회(FA)가 설립되며 럭비와 분리된 근대 축구 규칙이 탄생했습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3905,7 +3905,7 @@
     ],
     "answerIndex": 0,
     "explanation": "가족 모두가 뒷마당에서 쉽게 즐길 수 있도록 고안된 라켓형 뉴스포츠가 피클볼입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "USA Pickleball / 세계피클볼연맹 공식 규칙, 대한피클볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3925,7 +3925,7 @@
     ],
     "answerIndex": 0,
     "explanation": "혼자서는 공격조차 할 수 없도록 4인 동시 접촉 규칙을 만든 캐나다 발상 뉴스포츠입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제킨볼연맹(FIKB) 공식 규칙, 한국킨볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3945,7 +3945,7 @@
     ],
     "answerIndex": 2,
     "explanation": "강도관 유도를 설립한 가노 지고로는 아시아인 최초의 IOC 위원이기도 했습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제유도연맹(IJF) 심판규정, 대한유도회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3965,7 +3965,7 @@
     ],
     "answerIndex": 2,
     "explanation": "손흥민 선수는 페널티킥 득점 없이 순수 필드골만으로 23골을 기록해 아시아 최초 EPL 득점왕에 올랐습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -3976,7 +3976,7 @@
     "sportId": "track",
     "sport": "육상",
     "difficulty": "쉬움",
-    "question": "1936년 베를린 올림픽 마라톤에서 세계신기록으로 금메달을 획득하며 우리 민족에게 큰 자긍심을 안겨준 선수는?",
+    "question": "1936년 베를린 올림픽 마라톤에서 올림픽 최고기록(2시간 29분 19초)으로 금메달을 획득하며 우리 민족에게 큰 자긍심을 안겨준 선수는?",
     "options": [
       "손기정",
       "황영조",
@@ -3985,7 +3985,7 @@
     ],
     "answerIndex": 0,
     "explanation": "손기정 선수는 1936 베를린 올림픽 마라톤 우승자이며, 이후 1992 바르셀로나 올림픽에서는 황영조 선수가 금메달을 땄습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계육상연맹(World Athletics) 경기규칙, 대한육상연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4005,7 +4005,7 @@
     ],
     "answerIndex": 1,
     "explanation": "\"고전(클래식) 명승부\"라는 뜻의 엘 클라시코는 세계에서 가장 유명한 축구 라이벌전 중 하나입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4025,7 +4025,7 @@
     ],
     "answerIndex": 1,
     "explanation": "MLB의 최종 챔피언 결정전은 1903년부터 이어져 온 월드시리즈입니다(한국 KBO는 한국시리즈).",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4045,7 +4045,7 @@
     ],
     "answerIndex": 0,
     "explanation": "스키 안쪽 날(인엣지)에 저항을 주어 안전하게 감속·정지하는 스키의 가장 중요한 첫걸음입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제빙상경기연맹(ISU), 세계컬링연맹(World Curling), 국제스키연맹(FIS)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4065,7 +4065,7 @@
     ],
     "answerIndex": 1,
     "explanation": "손목 스냅 속도와 수직 체공 시간 확보가 2단뛰기 성공의 핵심입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제줄넘기연맹(IJRU), 대한민국줄넘기협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4085,7 +4085,7 @@
     ],
     "answerIndex": 1,
     "explanation": "1968 멕시코시티 올림픽 금메달리스트 딕 포스베리가 선보인 배면뛰기가 현대 높이뛰기의 표준입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계육상연맹(World Athletics) 경기규칙, 대한육상연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4105,7 +4105,7 @@
     ],
     "answerIndex": 0,
     "explanation": "정지 자세 균형은 정적 평형성, 이동·회전 중 균형 유지는 동적 평형성입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4125,7 +4125,7 @@
     ],
     "answerIndex": 2,
     "explanation": "성장기 단식이나 탈수 감량은 성장 저해와 건강 손상을 초래하므로 영양·운동·수면의 균형이 필수입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4145,7 +4145,7 @@
     ],
     "answerIndex": 0,
     "explanation": "개인의 체력·연령·성별·숙련도에 맞추어 처방하는 것이 개별성의 원리입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4165,7 +4165,7 @@
     ],
     "answerIndex": 1,
     "explanation": "일반 안경테 파손은 눈과 안면 열상의 원인이 되므로 충격에 강한 스포츠 고글 착용이 안전합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4185,7 +4185,7 @@
     ],
     "answerIndex": 1,
     "explanation": "위에서 등반자가 불시에 떨어질 때 아래에 사람이 있으면 양쪽 모두 중상을 입으므로 매트 위 대기는 절대 금지입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제스포츠클라이밍연맹(IFSC) 규정, 대한산악연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4205,7 +4205,7 @@
     ],
     "answerIndex": 1,
     "explanation": "배트 회전 반경 내 접근 금지와 배트 내려놓기 습관이 타격 수업 안전의 제1원칙입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "KBO 공식 야구규칙, 대한야구소프트볼협회(KBSA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4223,7 +4223,7 @@
     ],
     "answerIndex": 0,
     "explanation": "코너킥 직접 득점(올림피코)은 정식 득점으로 인정됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4241,7 +4241,7 @@
     ],
     "answerIndex": 1,
     "explanation": "VAR은 득점, 페널티킥, 직접 퇴장, 선수 오인 등 4가지 결정적 상황에서만 개입합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4259,7 +4259,7 @@
     ],
     "answerIndex": 1,
     "explanation": "풋살 킥인은 직접 득점이 인정되지 않으며 다른 선수에게 닿고 들어가야 골입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "FIFA Futsal Laws of the Game, 대한축구협회 풋살 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4277,7 +4277,7 @@
     ],
     "answerIndex": 0,
     "explanation": "오른손 레이업은 오른발-왼발 도약, 왼손 레이업은 왼발-오른발 도약이 기본 스텝입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4295,7 +4295,7 @@
     ],
     "answerIndex": 1,
     "explanation": "3x3 농구는 12초 이내에 슛을 시도해야 하는 빠른 템포로 진행됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4313,7 +4313,7 @@
     ],
     "answerIndex": 1,
     "explanation": "안테나에 닿거나 안테나 바깥 공간으로 넘어간 공은 즉시 아웃(실점)입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제배구연맹(FIVB) 공식 배구 규칙, 대한배구협회(KVA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4331,7 +4331,7 @@
     ],
     "answerIndex": 0,
     "explanation": "도약 시 발이 엔드라인을 밟지 않았다면 타구 후 코트 안 착지는 정당한 점프 서브입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제배구연맹(FIVB) 공식 배구 규칙, 대한배구협회(KVA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4349,7 +4349,7 @@
     ],
     "answerIndex": 0,
     "explanation": "검정 면과 밝은 공인 색상 면으로 구분해 공정한 리시브 판단을 돕습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제탁구연맹(ITTF) 탁구 규정집, 대한탁구협회(KTTA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4367,7 +4367,7 @@
     ],
     "answerIndex": 1,
     "explanation": "피클볼은 발리 동작의 관성(모멘텀)이 완전히 멈추기 전에 키친에 닿으면 반칙입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "USA Pickleball / 세계피클볼연맹 공식 규칙, 대한피클볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4385,7 +4385,7 @@
     ],
     "answerIndex": 1,
     "explanation": "발 패스는 허용되지만 득점은 반드시 스틱으로 타구해 들어가야만 인정됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제플로어볼연맹(IFF) 경기규칙, 대한플로어볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4403,7 +4403,7 @@
     ],
     "answerIndex": 1,
     "explanation": "고의로 손으로 밀거나 옆으로 피해 간 것이 아니라면 허들이 넘어져도 실격되지 않습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계육상연맹(World Athletics) 경기규칙, 대한육상연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4421,7 +4421,7 @@
     ],
     "answerIndex": 0,
     "explanation": "구름판(출발선)에서 가장 가까운 착지 흔적을 재므로 앞으로 중심을 이동해야 유리합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계육상연맹(World Athletics) 경기규칙, 대한육상연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4439,7 +4439,7 @@
     ],
     "answerIndex": 1,
     "explanation": "생명줄을 꼭 채워야 물속 부력으로 구명조끼가 머리 위로 벗겨지는 사고를 막을 수 있습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계수영연맹(World Aquatics) 경영 규칙, 대한수영연맹 및 교육부 생존수영 매뉴얼",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4457,7 +4457,7 @@
     ],
     "answerIndex": 1,
     "explanation": "고개를 뒤로 젖히면 피가 기도로 넘어갈 위험이 크므로 고개를 살짝 앞으로 숙이고 콧방울을 압박해야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4475,7 +4475,7 @@
     ],
     "answerIndex": 0,
     "explanation": "정확한 심전도 분석과 구조자 감전 사고 예방을 위해 반드시 환자와의 접촉을 피해야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4493,7 +4493,7 @@
     ],
     "answerIndex": 1,
     "explanation": "뿌리(치근막 세포)를 만지거나 수돗물에 씻지 말고 차가운 우유나 생리식염수에 담아 가야 살릴 수 있습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4511,7 +4511,7 @@
     ],
     "answerIndex": 0,
     "explanation": "선수들이 눈가리개를 쓰고 오직 소리로 공을 막아내므로 관중은 플레이 중 침묵을 지켜야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4529,7 +4529,7 @@
     ],
     "answerIndex": 1,
     "explanation": "가이드 러너가 선수보다 먼저 결승선을 통과하거나 앞에서 끌어당기면 실격 처리됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4547,7 +4547,7 @@
     ],
     "answerIndex": 0,
     "explanation": "가벼운 스트레칭과 휴식·영양 섭취를 통해 회복되며 근육이 더 튼튼해집니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4565,7 +4565,7 @@
     ],
     "answerIndex": 1,
     "explanation": "단시간에 폭발적인 힘을 내는 100m 전력 질주와 제자리멀리뛰기는 대표적인 무산소 운동입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4583,7 +4583,7 @@
     ],
     "answerIndex": 0,
     "explanation": "단단한 앞이마를 사용하고 목 근육을 고정한 채 공을 끝까지 보고 맞춰야 안전합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4601,7 +4601,7 @@
     ],
     "answerIndex": 0,
     "explanation": "3번째 선수 접촉 순간 공격 지점이 고정되며 걸으면 써드 맨 워킹 반칙입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제킨볼연맹(FIKB) 공식 규칙, 한국킨볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4619,7 +4619,7 @@
     ],
     "answerIndex": 0,
     "explanation": "2분 퇴장 3회 누적 시 레드카드가 선언됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제핸드볼연맹(IHF) 경기규칙, 대한핸드볼협회(KHF)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4637,7 +4637,7 @@
     ],
     "answerIndex": 0,
     "explanation": "아웃코스 진입 선수에게 우선권이 있어 인코스 선수가 양보·주의해야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제빙상경기연맹(ISU), 세계컬링연맹(World Curling), 국제스키연맹(FIS)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4655,7 +4655,7 @@
     ],
     "answerIndex": 1,
     "explanation": "의식이 없거나 혼미한 환자에게 물을 먹이면 기도로 넘어가 질식 위험이 있으므로 즉시 119 신고 및 외부 냉각 처치를 해야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4675,7 +4675,7 @@
     ],
     "answerIndex": 2,
     "explanation": "경기 지연 방지를 위해 득점·페널티킥·직접 퇴장·선수 신원 오인 4가지 중대 상황에만 VAR을 적용합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4695,7 +4695,7 @@
     ],
     "answerIndex": 1,
     "explanation": "반칙을 범한 팀이 오히려 경기 중단의 이득을 보지 못하도록 공격 흐름을 살려주는 규칙입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4715,7 +4715,7 @@
     ],
     "answerIndex": 1,
     "explanation": "디딤발의 발끝이 나침반처럼 패스 방향을 결정하는 핵심 기준이 됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4735,7 +4735,7 @@
     ],
     "answerIndex": 1,
     "explanation": "이미 적법한 수비 실린더 위치를 선점한 수비수의 몸통을 들이받으면 공격자 반칙(차징)입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4755,7 +4755,7 @@
     ],
     "answerIndex": 2,
     "explanation": "패서로부터 약 2/3(받는 사람 앞 1/3) 지점에 강하게 튀겨야 알맞은 높이로 전달됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4775,7 +4775,7 @@
     ],
     "answerIndex": 1,
     "explanation": "3x3 농구는 아크 안쪽 야투·자유투 1점, 아크 바깥 야투 2점으로 계산하며 21점 선취 시 즉시 승리합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4795,7 +4795,7 @@
     ],
     "answerIndex": 2,
     "explanation": "정식 6인제 배구에서는 호각 후 8초 이내에 서브 타구가 이루어져야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제배구연맹(FIVB) 공식 배구 규칙, 대한배구협회(KVA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4815,7 +4815,7 @@
     ],
     "answerIndex": 1,
     "explanation": "전후좌우 모든 코스로 가장 짧게 이동할 수 있는 코트 중앙 홈 포지션 복귀가 풋워크의 기본입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계배드민턴연맹(BWF) Laws of Badminton, 대한배드민턴협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4835,7 +4835,7 @@
     ],
     "answerIndex": 0,
     "explanation": "후위에서 네트 앞 빈 공간으로 부드럽게 떨어뜨려 상대 허를 찌르는 기술이 드롭샷입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계배드민턴연맹(BWF) Laws of Badminton, 대한배드민턴협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4855,7 +4855,7 @@
     ],
     "answerIndex": 1,
     "explanation": "원활한 경기 진행을 위해 양측 합산 6점마다 및 최종 게임 코트 교대 시 수건 사용이 허용됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제탁구연맹(ITTF) 탁구 규정집, 대한탁구협회(KTTA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4875,7 +4875,7 @@
     ],
     "answerIndex": 1,
     "explanation": "하회전 공은 라켓 러버와 마찰하며 아래로 떨어지므로 라켓 면을 열거나 위로 쓸어 올리는 드라이브로 넘겨야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제탁구연맹(ITTF) 탁구 규정집, 대한탁구협회(KTTA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4895,7 +4895,7 @@
     ],
     "answerIndex": 2,
     "explanation": "지명타자(Designated Hitter) 제도는 투수의 체력 보호와 공격력 향상을 위해 운영됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "KBO 공식 야구규칙, 대한야구소프트볼협회(KBSA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4915,7 +4915,7 @@
     ],
     "answerIndex": 1,
     "explanation": "네 종류의 안타를 한 경기에서 모두 달성하는 기록을 사이클링 히트라 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "KBO 공식 야구규칙, 대한야구소프트볼협회(KBSA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4935,7 +4935,7 @@
     ],
     "answerIndex": 1,
     "explanation": "무사 또는 1사에서 1루에 주자가 있을 때는 포수의 고의 낙구 병살을 막기 위해 타자가 즉시 아웃 처리됩니다(2사일 때만 1루 주자가 있어도 주루 가능)!",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "KBO 공식 야구규칙, 대한야구소프트볼협회(KBSA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4955,7 +4955,7 @@
     ],
     "answerIndex": 1,
     "explanation": "첫 서브 팀에만 주어질 선공 유불리를 줄여 첫 서버 1명만 아웃되면 바로 상대에게 넘어가도록 0-0-2로 시작합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "USA Pickleball / 세계피클볼연맹 공식 규칙, 대한피클볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4975,7 +4975,7 @@
     ],
     "answerIndex": 1,
     "explanation": "경사 탄성 네트에 들어가는 각도의 반대편 대칭 각도로 공이 튀어나오므로 이를 예측해 수비 대형을 잡습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제츄크볼연맹(FITB) 공식 규칙, 한국츄크볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -4995,7 +4995,7 @@
     ],
     "answerIndex": 3,
     "explanation": "1908 런던 올림픽 코스를 계승한 42.195km가 세계 표준 마라톤 풀코스 거리입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계육상연맹(World Athletics) 경기규칙, 대한육상연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5015,7 +5015,7 @@
     ],
     "answerIndex": 3,
     "explanation": "리듬체조 5대 수구는 줄·후프·볼·곤봉·리본이며, 배턴은 육상 이어달리기 도구입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제체조연맹(FIG) 채점규칙, 대한체조협회 및 중학교 체육 교과서",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5035,7 +5035,7 @@
     ],
     "answerIndex": 0,
     "explanation": "Heat Escape Lessening Posture(HELP 자세)는 저체온증을 늦추어 생존 시간을 크게 늘려줍니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계수영연맹(World Aquatics) 경영 규칙, 대한수영연맹 및 교육부 생존수영 매뉴얼",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5055,7 +5055,7 @@
     ],
     "answerIndex": 1,
     "explanation": "기계식 도르래 활을 쓰는 종목이 컴파운드, 전통 활시위 장력을 쓰는 70m 올림픽 종목이 리커브입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계양궁연맹(World Archery) 규정집, 대한양궁협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5075,7 +5075,7 @@
     ],
     "answerIndex": 1,
     "explanation": "먼저 상대의 균형을 깨뜨리는 기울이기가 선행되어야 작은 힘으로도 큰 상대를 메칠 수 있습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제유도연맹(IJF) 심판규정, 대한유도회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5095,7 +5095,7 @@
     ],
     "answerIndex": 0,
     "explanation": "\"체육관의 컬링\"이라 불리는 보치아는 대한민국 장애인 스포츠의 대표 효자 종목입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5115,7 +5115,7 @@
     ],
     "answerIndex": 1,
     "explanation": "바퀴를 최대 2회 추진한 뒤에는 반드시 바운드 드리블이나 패스·슛을 해야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5135,7 +5135,7 @@
     ],
     "answerIndex": 1,
     "explanation": "가슴뼈 아래쪽 절반 부위를 분당 100~120회의 일정한 리듬과 약 5cm 깊이로 강하고 빠르게 압박합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5155,7 +5155,7 @@
     ],
     "answerIndex": 1,
     "explanation": "심장을 대각선으로 통과하도록 우측 쇄골 아래와 좌측 유두 바깥 아래에 부착합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5175,7 +5175,7 @@
     ],
     "answerIndex": 1,
     "explanation": "기도 흡인 방지를 위해 고개를 앞으로 숙이고 직접 압박 지혈을 실시합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5195,7 +5195,7 @@
     ],
     "answerIndex": 2,
     "explanation": "줄넘기·조깅·수영·자전거 타기처럼 대근육을 20분 이상 리드미컬하게 움직이는 활동이 유산소 운동입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5215,7 +5215,7 @@
     ],
     "answerIndex": 1,
     "explanation": "적절한 신체 활동은 두뇌 활성화와 정서 안정에 탁월한 효과가 있음이 입증되어 있습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5235,7 +5235,7 @@
     ],
     "answerIndex": 1,
     "explanation": "학교스포츠클럽은 모든 학생의 건강한 체력과 인성 함양을 위한 대표적인 학교 체육 프로그램입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5255,7 +5255,7 @@
     ],
     "answerIndex": 1,
     "explanation": "바닥 타격 소리에 맞춰 줄잡이 옆에서 대각선으로 진입해 1회 점프 후 즉시 빠져나가는 것이 핵심입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제줄넘기연맹(IJRU), 대한민국줄넘기협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5275,7 +5275,7 @@
     ],
     "answerIndex": 1,
     "explanation": "5인 키커 이후 동률이면 승부가 갈릴 때까지 1명씩 서든데스 승부차기를 이어갑니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제축구평의회(IFAB) Laws of the Game, 대한축구협회(KFA) 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5295,7 +5295,7 @@
     ],
     "answerIndex": 1,
     "explanation": "바운드 반발력을 낮춰 발바닥 컨트롤과 정교한 패스 플레이에 최적화되어 있습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "FIFA Futsal Laws of the Game, 대한축구협회 풋살 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5315,7 +5315,7 @@
     ],
     "answerIndex": 1,
     "explanation": "비신사적 언행이나 규칙적 절차 위반에는 테크니컬 파울이 선언됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제농구연맹(FIBA) 공식 농구 규칙, 대한민국농구협회(KBA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5335,7 +5335,7 @@
     ],
     "answerIndex": 1,
     "explanation": "공이 손에 머무르지 않도록 이마 위에서 손가락 탄성과 무릎 반동으로 부드럽게 밀어 올려야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제배구연맹(FIVB) 공식 배구 규칙, 대한배구협회(KVA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5355,7 +5355,7 @@
     ],
     "answerIndex": 0,
     "explanation": "손목 회전과 포핸드·백핸드 전환에 유리한 악수 형태 파지법이 이스턴 기본 그립입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계배드민턴연맹(BWF) Laws of Badminton, 대한배드민턴협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5375,7 +5375,7 @@
     ],
     "answerIndex": 1,
     "explanation": "우리 코트 내 총 3바운드 이내, 3터치 이내에 넘겨야 하며 한 번에 연속 2바운드(투바운드)가 되면 실점합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "대한민국족구협회 공식 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5395,7 +5395,7 @@
     ],
     "answerIndex": 1,
     "explanation": "낮은 중심과 글러브 바닥 밀착(아래→위 포구)이 내야 수비의 기본입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "KBO 공식 야구규칙, 대한야구소프트볼협회(KBSA)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5415,7 +5415,7 @@
     ],
     "answerIndex": 0,
     "explanation": "먼 거리를 무리하게 한 번에 던지지 않고 내야 중계수를 거쳐 연결하는 전술입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서 필드형 경쟁 활동 지도서",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5435,7 +5435,7 @@
     ],
     "answerIndex": 1,
     "explanation": "2분간 팀 전체가 수적 열세(6명) 페널티를 받게 됩니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제핸드볼연맹(IHF) 경기규칙, 대한핸드볼협회(KHF)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5455,7 +5455,7 @@
     ],
     "answerIndex": 1,
     "explanation": "먼저 착지한 첫 번째 발이 축발이 되어 패스 전까지 그 발을 다시 떼어 디딜 수 없습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계넷볼연맹(World Netball) 공식 규칙, 대한민국넷볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5475,7 +5475,7 @@
     ],
     "answerIndex": 1,
     "explanation": "배트 스로잉 반칙과 안전사고를 막기 위해 타격 직후 지정 구역 안에 배트를 내려놓아야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "한국티볼연맹 공식 티볼 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5495,7 +5495,7 @@
     ],
     "answerIndex": 1,
     "explanation": "수평 각도 유지와 손목 스냅에 의한 회전력(자이로 효과)이 비행 안정성을 결정합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계플라잉디스크연맹(WFDF) 얼티밋 규칙, 대한민국플라잉디스크연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5515,7 +5515,7 @@
     ],
     "answerIndex": 1,
     "explanation": "청소년 유품자는 검정과 빨강이 배색된 품띠를 매며 만 15세 이후 단으로 전환할 수 있습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계태권도연맹(WT) 경기규칙, 대한태권도협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5535,7 +5535,7 @@
     ],
     "answerIndex": 1,
     "explanation": "쇼트 프로그램 점수와 프리 스케이팅 점수를 합산해 최종 순위를 가립니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제빙상경기연맹(ISU), 세계컬링연맹(World Curling), 국제스키연맹(FIS)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5555,7 +5555,7 @@
     ],
     "answerIndex": 1,
     "explanation": "열사병은 생명을 위협하는 응급 질환이므로 즉시 119 신고 및 그늘 이동·체온 냉각을 실시해야 합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5575,7 +5575,7 @@
     ],
     "answerIndex": 1,
     "explanation": "가슴압박만 지속적으로 시행해도 뇌와 심장으로 혈류를 유지해 생존율을 크게 높일 수 있습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5595,7 +5595,7 @@
     ],
     "answerIndex": 1,
     "explanation": "36개 클럽이 서로 다른 8팀과 대결해 단일 순위표로 16강 직행 및 플레이오프 진출을 가립니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5615,7 +5615,7 @@
     ],
     "answerIndex": 1,
     "explanation": "라리가는 맞대결 2경기가 모두 끝난 뒤 승점이 같으면 상대 전적(승자승)을 전체 골득실보다 우선 적용합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5635,7 +5635,7 @@
     ],
     "answerIndex": 1,
     "explanation": "정규시즌 상위 순위 가치를 존중해 4위는 최대 2경기 중 1승 또는 1무만 거둬도 진출하며, 5위는 원정 2연승을 해야만 올라갑니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "각 대회 주관 기구 공식 자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5655,7 +5655,7 @@
     ],
     "answerIndex": 1,
     "explanation": "PAPS는 총점에 따라 1등급(80~100점)부터 5등급까지 5단계 등급과 맞춤 운동 처방을 제공합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5675,7 +5675,7 @@
     ],
     "answerIndex": 1,
     "explanation": "초크는 손 땀에 의한 미끄러짐을 막아 안전한 그립력을 유지해 줍니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제스포츠클라이밍연맹(IFSC) 규정, 대한산악연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5695,7 +5695,7 @@
     ],
     "answerIndex": 1,
     "explanation": "실수 후 빠른 박자 복귀와 모둠원 간의 격려가 표현 활동 수행평가의 중요한 채점 요소입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "대한민국줄넘기협회 음악줄넘기 규정 및 중등 표현활동 지도자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5715,7 +5715,7 @@
     ],
     "answerIndex": 1,
     "explanation": "보호원을 두어 무리한 몸싸움 없이 정확한 패스와 조준 슛으로 득점하도록 설계되어 있습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "한국뉴스포츠협회 및 중등 체육 영역·표적형 뉴스포츠 지도자료",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5735,7 +5735,7 @@
     ],
     "answerIndex": 1,
     "explanation": "무한정 길어지는 경기를 방지하기 위해 6:6에서 7포인트 타이브레이크 게임을 실시합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제테니스연맹(ITF) Rules of Tennis, 대한테니스협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5755,7 +5755,7 @@
     ],
     "answerIndex": 1,
     "explanation": "Frisbie Pie 회사의 파이 접시가 공기 역학적으로 잘 날아가는 것에서 착안해 플라스틱 원반으로 발명되었습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "세계플라잉디스크연맹(WFDF) 얼티밋 규칙, 대한민국플라잉디스크연맹",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5775,7 +5775,7 @@
     ],
     "answerIndex": 0,
     "explanation": "스페인어 Fútbol Sala(실내 축구)를 줄여 부른 이름에서 풋살 명칭이 탄생했습니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "FIFA Futsal Laws of the Game, 대한축구협회 풋살 경기규칙",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5795,7 +5795,7 @@
     ],
     "answerIndex": 0,
     "explanation": "가벼운 플라스틱 스틱과 구멍 뚫린 23g 볼을 사용하는 스웨덴 발상 뉴스포츠입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제플로어볼연맹(IFF) 경기규칙, 대한플로어볼협회",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5815,7 +5815,7 @@
     ],
     "answerIndex": 0,
     "explanation": "왼발 앞은 레귤러(Regular), 오른발 앞은 구피(Goofy) 스탠스라고 부릅니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제빙상경기연맹(ISU), 세계컬링연맹(World Curling), 국제스키연맹(FIS)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5835,7 +5835,7 @@
     ],
     "answerIndex": 1,
     "explanation": "눈 감고 외발서기는 시각 정보가 차단된 상태에서 전정기관과 고유수용성 감각으로 균형을 유지하는 정적 평형성 검사입니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "중학교 체육 교과서(체육교과 일반)",
     "verifiedDate": "2026-12-06",
     "verified": true
   },
@@ -5855,7 +5855,7 @@
     ],
     "answerIndex": 1,
     "explanation": "빙상장에서는 헬멧과 두꺼운 안전 장갑 착용, 그리고 넘어졌을 때 손을 얼음판에 길게 뻗어 두지 않고 빨리 주먹을 쥐어 거두는 습관이 매우 중요합니다.",
-    "source": "공인 경기규칙 및 중학교 체육 교과서",
+    "source": "국제빙상경기연맹(ISU), 세계컬링연맹(World Curling), 국제스키연맹(FIS)",
     "verifiedDate": "2026-12-06",
     "verified": true
   }

@@ -2,6 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+if (process.env.FORCE_OVERWRITE_SEED_DATA !== '1') {
+  console.error('[차단됨] v1.3.0 이후 data/*.json을 직접 검수·수정했으므로 초기 시드 스크립트 실행을 차단합니다. (AGENTS.md 참고)');
+  process.exit(1);
+}
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '..', 'data');
 const VERIFIED_DATE = '2026-12-06';

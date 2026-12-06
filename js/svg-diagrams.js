@@ -139,10 +139,10 @@ export function renderCourtSVG(type = 'soccer_pitch') {
         <text x="181" y="116" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">키친</text>
         <text x="181" y="132" text-anchor="middle" fill="#ffedd5" font-size="9">2.13m</text>
         <text x="239" y="116" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">논발리존</text>
-        <text x="239" y="132" text-anchor="middle" fill="#ffedd5" font-size="9">발리 금지!</text>
+        <text x="239" y="132" text-anchor="middle" fill="#ffedd5" font-size="9">발리 금지</text>
         <text x="91" y="75" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">좌측 서비스 코트</text>
-        <text x="329" y="172" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">대각선 언더핸드 서브</text>
-        <text x="210" y="240" text-anchor="middle" fill="#334155" class="svg-caption-bottom" font-size="10.5" font-weight="700">13.41m × 6.10m · 투 바운드 룰(서브·리시브 각 1바운드 후 발리 가능)</text>
+        <text x="329" y="172" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">대각선 서브</text>
+        <text x="210" y="240" text-anchor="middle" fill="#334155" class="svg-caption-bottom" font-size="10.5" font-weight="700">13.41m × 6.10m · 투 바운드 룰(2·3구 바운드 후 4구부터 발리 가능)</text>
       </svg>`;
 
     case 'tchoukball_court':
@@ -383,7 +383,7 @@ export function renderCourtSVG(type = 'soccer_pitch') {
         <line x1="220" y1="120" x2="235" y2="120" stroke="#ffffff" stroke-width="4"/>
         <text x="210" y="95" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">태권도 8m 팔각 매트 / 유도 안전 매트</text>
         <text x="210" y="152" text-anchor="middle" fill="#fef08a" font-size="10">태권도: 몸통주먹1·몸통발2·머리발3·회전4~5점</text>
-        <text x="210" y="170" text-anchor="middle" fill="#dbeafe" font-size="10">유도: 낙법 필수 · 한판 / 절반2회=한판 / 지도3회=반칙패</text>
+        <text x="210" y="170" text-anchor="middle" fill="#dbeafe" font-size="10">유도: 낙법 필수 · 한판 / 절반(2회=한판) · 유효 / 지도3회=반칙패</text>
       </svg>`;
 
     case 'climbing_wall':

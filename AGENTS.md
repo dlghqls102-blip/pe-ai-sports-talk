@@ -13,7 +13,8 @@
 ## 2. 핵심 모듈 수정 가이드
 
 - **교사용 학기 설정 변경**: `js/config.js` 상단의 `TEACHER_CONFIG` 객체만 수정하면 기본 추천 종목, 공지, 퀴즈 배점이 전체 반영됩니다.
-- **동의어·줄임말·종목 판별 추가**: `js/korean-search.js`의 `SYNONYM_MAP` 및 `SPORT_DETECTORS` 배열에 정규식/키워드를 추가한 뒤 반드시 `npm test`를 실행해 기존 65개 케이스 회귀 오류가 없는지 확인하십시오.
+- **동의어·줄임말·종목 판별 추가**: `js/korean-search.js`의 `SYNONYM_MAP` 및 `SPORT_DETECTORS` 배열에 정규식/키워드를 추가한 뒤 반드시 `npm test`를 실행해 기존 112개 케이스 회귀 오류가 없는지 확인하십시오.
+- **데이터 수정 주의**: v1.3.0부터 `data/*.json`을 직접 수정했습니다. `scripts/build-*-data.mjs`·`expand-phase2-data.mjs`·`polish-natural-tone.mjs`에는 덮어쓰기 방지 가드가 걸려 있으니 강제 실행하지 마십시오.
 - **새 종목 경기장 도식 추가**: `js/svg-diagrams.js`의 `renderCourtSVG(type)` 스위치에 `viewBox="0 0 420 250"` 규격의 인라인 SVG를 추가하고 `data/sports-wiki.json`의 `courtDiagramType`에 연결하십시오.
 
 ## 3. 코드 변경 후 필수 검증 명령어
