@@ -1,9 +1,10 @@
-const CACHE_NAME = 'pe-ai-sports-talk-v1.2';
+const CACHE_NAME = 'pe-ai-sports-talk-v1.3';
 const CORE_ASSETS = [
   './',
   './index.html',
   './css/style.css',
   './js/config.js',
+  './js/icons.js',
   './js/korean-search.js',
   './js/svg-diagrams.js',
   './js/qr-svg.js',

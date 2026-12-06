@@ -146,101 +146,100 @@ export function renderGamesHub(container, { quizList, onRecordScore, bestScores 
   container.innerHTML = `
     <div class="section-header">
       <div>
-        <span class="eyebrow-badge">INTERACTIVE PE LEARNING</span>
-        <h2>체육 학습 게임 (SPORTS GAME)</h2>
-        <p class="muted-text">단순 오락이 아니라 실제 경기 규칙과 스포츠 용어, 심판 판정 원리를 체득하는 4가지 교육용 미니게임입니다.</p>
+        <h2>체육 학습 게임</h2>
+        <p class="muted-text">경기 규칙, 심판 판정, 경기장 구역과 포지션 전술을 직접 조작하며 익히는 활동입니다.</p>
       </div>
     </div>
 
-    <div class="card-grid cols-2" id="gameSelectorGrid">
+    <div class="card-grid cols-3" id="gameSelectorGrid">
       <article class="feature-card interactive-card" data-game="guess">
         <div class="card-top-row">
-          <span class="sport-emoji">🕵️</span>
-          <span class="pill-badge accent">최고 기록: ${bestScores.guess || 0}점</span>
+          <span class="num-badge">01</span>
+          <span class="pill-badge">최고 ${bestScores.guess || 0}점</span>
         </div>
-        <h3>1. 스포츠 종목 단서 맞히기</h3>
-        <p>3단계 핵심 규칙 단서를 하나씩 확인하며 어떤 스포츠인지 적은 힌트로 빨리 맞혀 보세요!</p>
-        <button class="btn btn-primary full-width mt-sm">게임 시작하기</button>
+        <h3>종목 단서 맞히기</h3>
+        <p class="muted-text mt-xs">단계별 규칙 단서를 보고 어떤 종목인지 적은 힌트로 맞힙니다.</p>
+        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
       </article>
 
       <article class="feature-card interactive-card" data-game="oxsurvival">
         <div class="card-top-row">
-          <span class="sport-emoji">🔥</span>
-          <span class="pill-badge accent">최다 연속 생존: ${bestScores.oxsurvival || 0}연승</span>
+          <span class="num-badge">02</span>
+          <span class="pill-badge">최다 ${bestScores.oxsurvival || 0}연속</span>
         </div>
-        <h3>2. 경기 규칙 OX 서바이벌</h3>
-        <p>생명 하트 3개! 헷갈리기 쉬운 종목별 규칙 OX 문제를 연속으로 돌파하며 최고 연승에 도전하세요.</p>
-        <button class="btn btn-primary full-width mt-sm">서바이벌 도전</button>
+        <h3>경기 규칙 OX 서바이벌</h3>
+        <p class="muted-text mt-xs">기회 3번 안에 헷갈리는 종목별 규칙 OX를 연속으로 해결합니다.</p>
+        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
       </article>
 
       <article class="feature-card interactive-card" data-game="matching">
         <div class="card-top-row">
-          <span class="sport-emoji">🃏</span>
-          <span class="pill-badge accent">최단 클리어: ${bestScores.matching ? bestScores.matching + '회' : '도전 전'}</span>
+          <span class="num-badge">03</span>
+          <span class="pill-badge">${bestScores.matching ? '최단 ' + bestScores.matching + '회' : '미기록'}</span>
         </div>
-        <h3>3. 스포츠 핵심 용어 카드 매칭</h3>
-        <p>스포츠 용어 카드 6장과 뜻풀이 카드 6장을 짝지어 기억력과 체육 개념을 동시에 완성합니다.</p>
-        <button class="btn btn-primary full-width mt-sm">카드 매칭 시작</button>
+        <h3>스포츠 용어 카드 매칭</h3>
+        <p class="muted-text mt-xs">핵심 스포츠 용어 6개와 뜻풀이 카드를 빠르게 짝지웁니다.</p>
+        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
       </article>
 
       <article class="feature-card interactive-card" data-game="offside">
         <div class="card-top-row">
-          <span class="sport-emoji">🚩</span>
-          <span class="pill-badge accent">최고 판정 점수: ${bestScores.offside || 0}점</span>
+          <span class="num-badge">04</span>
+          <span class="pill-badge">최고 ${bestScores.offside || 0}점</span>
         </div>
-        <h3>4. 축구 오프사이드 심판 판정 게임</h3>
-        <p>내가 직접 부심이 되어 패스 순간의 선수·공 위치를 보고 온사이드 vs 오프사이드를 판정해 보세요!</p>
-        <button class="btn btn-primary full-width mt-sm">심판 판정 시작</button>
+        <h3>축구 오프사이드 판정</h3>
+        <p class="muted-text mt-xs">패스 순간의 선수·공 위치를 보고 온사이드와 오프사이드를 판정합니다.</p>
+        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
       </article>
 
       <article class="feature-card interactive-card" data-game="bballjudge">
         <div class="card-top-row">
-          <span class="sport-emoji">🏀</span>
-          <span class="pill-badge accent">최고 판정 점수: ${bestScores.bballjudge || 0}점</span>
+          <span class="num-badge">05</span>
+          <span class="pill-badge">최고 ${bestScores.bballjudge || 0}점</span>
         </div>
-        <h3>5. 농구 반칙(파울·바이올레이션) 판정 게임</h3>
-        <p>트래블링, 차징, 블로킹, 골텐딩, 정상 플레이 상황을 심판이 되어 정확하게 콜해 보세요!</p>
-        <button class="btn btn-primary full-width mt-sm">농구 심판 시작</button>
+        <h3>농구 반칙 심판 판정</h3>
+        <p class="muted-text mt-xs">피벗, 차징, 골텐딩, 백코트 바이올레이션 상황을 구분합니다.</p>
+        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
       </article>
 
       <article class="feature-card interactive-card" data-game="courtspot">
         <div class="card-top-row">
-          <span class="sport-emoji">🏟️</span>
-          <span class="pill-badge accent">최고 점수: ${bestScores.courtspot || 0}점</span>
+          <span class="num-badge">06</span>
+          <span class="pill-badge">최고 ${bestScores.courtspot || 0}점</span>
         </div>
-        <h3>6. 스포츠 경기장 핵심 구역 맞히기</h3>
-        <p>SVG 경기장 도식 위 강조된 [★] 구역의 정확한 명칭과 핵심 규칙을 맞히는 공간 시각 학습 게임입니다.</p>
-        <button class="btn btn-primary full-width mt-sm">구역 맞히기 시작</button>
+        <h3>경기장 핵심 구역 맞히기</h3>
+        <p class="muted-text mt-xs">경기장 도식에 표시된 주요 구역의 명칭과 규칙을 확인합니다.</p>
+        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
       </article>
 
       <article class="feature-card interactive-card" data-game="tactics">
         <div class="card-top-row">
-          <span class="sport-emoji">📋</span>
-          <span class="pill-badge accent">전술 마스터: ${bestScores.tactics || 0}점</span>
+          <span class="num-badge">07</span>
+          <span class="pill-badge">최고 ${bestScores.tactics || 0}점</span>
         </div>
-        <h3>7. 스포츠 전술 배치 시뮬레이터</h3>
-        <p>축구 4-3-3, 농구 2-3 지역방어, 풋살 다이아몬드, 배구 리시브 대형의 포지션 역할과 빈자리를 배치해 보세요!</p>
-        <button class="btn btn-primary full-width mt-sm">전술 보드 열기</button>
+        <h3>전술 배치 시뮬레이터</h3>
+        <p class="muted-text mt-xs">축구 4-3-3, 풋살 다이아몬드, 농구 2-3 지역방어 역할을 익힙니다.</p>
+        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
       </article>
 
       <article class="feature-card interactive-card" data-game="worldcup">
         <div class="card-top-row">
-          <span class="sport-emoji">🏆</span>
-          <span class="pill-badge accent">${bestScores.worldcupChamp ? '우승: ' + bestScores.worldcupChamp : '16강 토너먼트'}</span>
+          <span class="num-badge">08</span>
+          <span class="pill-badge">${bestScores.worldcupChamp ? '선호: ' + bestScores.worldcupChamp : '16강'}</span>
         </div>
-        <h3>8. 나의 최애 스포츠 월드컵 16강</h3>
-        <p>16개 체육 종목 토너먼트로 나의 최애 종목을 찾고 우승 종목의 핵심 규칙·기술 요약 카드를 확인하세요!</p>
-        <button class="btn btn-primary full-width mt-sm">16강 월드컵 시작</button>
+        <h3>체육 종목 16강 토너먼트</h3>
+        <p class="muted-text mt-xs">16개 수업 종목 중 가장 관심 있는 종목을 고르고 특징을 살펴봅니다.</p>
+        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
       </article>
 
       <article class="feature-card interactive-card" data-game="speedquiz">
         <div class="card-top-row">
-          <span class="sport-emoji">⚡</span>
-          <span class="pill-badge accent">60초 최고 기록: ${bestScores.speedquiz || 0}점</span>
+          <span class="num-badge">09</span>
+          <span class="pill-badge">최고 ${bestScores.speedquiz || 0}점</span>
         </div>
-        <h3>9. 스포츠 상식 60초 스피드 퀴즈</h3>
-        <p>제한시간 60초 동안 최대한 많은 체육 상식 문제를 빠르게 돌파하는 박진감 넘치는 타임어택입니다!</p>
-        <button class="btn btn-primary full-width mt-sm">60초 타임어택 시작</button>
+        <h3>60초 스피드 퀴즈</h3>
+        <p class="muted-text mt-xs">제한 시간 60초 동안 최대한 많은 체육 상식 문항을 풀어봅니다.</p>
+        <button class="btn btn-primary btn-sm full-width mt-sm">시작하기</button>
       </article>
     </div>
 
@@ -285,13 +284,12 @@ function startGuessSportGame(stage, { onBack, onRecordScore }) {
       onRecordScore('guess', score);
       stage.innerHTML = `
         <div class="panel-card center-box">
-          <div class="big-emoji">🏆</div>
-          <h3>종목 단서 맞히기 완료!</h3>
-          <p class="score-highlight">최종 획득 점수: <strong>${score}점</strong> / 150점 만점</p>
-          <p class="muted-text">적은 단서만으로 종목의 본질적 규칙을 정확히 파악했어요!</p>
+          <span class="pill-badge accent">종목 단서 맞히기 완료</span>
+          <h3 class="mt-xs">최종 점수 ${score}점 / 150점</h3>
+          <p class="muted-text">핵심 규칙 단서만으로 종목의 특징을 파악했습니다.</p>
           <div class="btn-row justify-center mt-md">
-            <button class="btn btn-primary" id="retryGuessBtn">다시 도전하기</button>
-            <button class="btn btn-outline" id="backHubBtn">게임 목록으로</button>
+            <button class="btn btn-primary" id="retryGuessBtn">다시 하기</button>
+            <button class="btn btn-outline" id="backHubBtn">게임 목록</button>
           </div>
         </div>
       `;
@@ -309,7 +307,7 @@ function startGuessSportGame(stage, { onBack, onRecordScore }) {
           <button class="btn btn-sm btn-outline" id="quitGameBtn">← 게임 목록</button>
           <span class="pill-badge">라운드 ${idx + 1} / ${pool.length} · 현재 점수 ${score}점</span>
         </div>
-        <h3>🕵️ 이 스포츠 종목은 무엇일까요? <span class="text-accent">(현재 배점 +${possiblePts}점)</span></h3>
+        <h3>이 스포츠 종목은 무엇일까요? <span class="text-accent">(현재 배점 +${possiblePts}점)</span></h3>
         <div class="clue-list mt-sm">
           ${cur.clues.slice(0, clueLevel).map(c => `<div class="clue-item">${c}</div>`).join('')}
         </div>
@@ -380,12 +378,12 @@ function startOxSurvivalGame(stage, { quizList, onBack, onRecordScore }) {
       onRecordScore('oxsurvival', maxStreak);
       stage.innerHTML = `
         <div class="panel-card center-box">
-          <div class="big-emoji">${lives > 0 ? '👑' : '💪'}</div>
-          <h3>${lives > 0 ? '모든 OX 문제 완주 성공!' : 'OX 서바이벌 종료!'}</h3>
-          <p class="score-highlight">최고 연속 정답 기록: <strong>${maxStreak}연승</strong></p>
+          <span class="pill-badge accent">OX 서바이벌 종료</span>
+          <h3 class="mt-xs">${lives > 0 ? '전체 문항 완주' : '기록 종료'}</h3>
+          <p class="score-highlight">최다 연속 정답: <strong>${maxStreak}회</strong></p>
           <div class="btn-row justify-center mt-md">
-            <button class="btn btn-primary" id="retryOxBtn">다시 도전하기</button>
-            <button class="btn btn-outline" id="backOxBtn">게임 목록으로</button>
+            <button class="btn btn-primary" id="retryOxBtn">다시 하기</button>
+            <button class="btn btn-outline" id="backOxBtn">게임 목록</button>
           </div>
         </div>
       `;
@@ -400,15 +398,15 @@ function startOxSurvivalGame(stage, { quizList, onBack, onRecordScore }) {
         <div class="flex-between mb-sm">
           <button class="btn btn-sm btn-outline" id="quitOxBtn">← 게임 목록</button>
           <div>
-            <span class="pill-badge">${'❤️'.repeat(lives)}${'🖤'.repeat(3 - lives)}</span>
-            <span class="pill-badge accent">🔥 ${streak}연승 중</span>
+            <span class="pill-badge">남은 기회 ${lives} / 3</span>
+            <span class="pill-badge accent">${streak}연속 정답</span>
           </div>
         </div>
         <span class="tag-chip">${q.sport}</span>
         <h3 class="mt-xs">${q.question}</h3>
         <div class="option-grid cols-2 mt-md">
-          <button class="quiz-option-btn ox-big-btn" data-idx="0">⭕ O (맞다)</button>
-          <button class="quiz-option-btn ox-big-btn" data-idx="1">❌ X (틀리다)</button>
+          <button class="quiz-option-btn ox-big-btn" data-idx="0">O (맞다)</button>
+          <button class="quiz-option-btn ox-big-btn" data-idx="1">X (틀리다)</button>
         </div>
         <div id="oxFeedback" class="mt-md"></div>
       </div>
@@ -493,7 +491,7 @@ function startTermMatchingGame(stage, { onBack, onRecordScore }) {
           <button class="btn btn-sm btn-outline" id="quitMatchBtn">← 게임 목록</button>
           <span class="pill-badge">성공 ${matched.size} / 6쌍 · 시도 ${attempts}회</span>
         </div>
-        <h3>🃏 알맞은 [스포츠 용어]와 [뜻풀이] 카드를 차례로 클릭해 짝지어 보세요!</h3>
+        <h3>알맞은 [스포츠 용어]와 [뜻풀이] 카드를 차례로 선택해 짝지어 보세요</h3>
         <div class="match-card-grid mt-md">
           ${cards.map(c => {
             const isDone = matched.has(c.pairId);
@@ -575,8 +573,8 @@ function startOffsideJudgeGame(stage, { onBack, onRecordScore }) {
           <button class="btn btn-sm btn-outline" id="quitOffBtn">← 게임 목록</button>
           <span class="pill-badge">판정 ${idx + 1} / ${OFFSIDE_SCENARIOS.length} · 점수 ${score}점</span>
         </div>
-        <h3>🚩 ${sc.title} <span class="tag-chip">${sc.passType}</span></h3>
-        <p class="muted-text mb-sm">빨간 팀이 오른쪽 골문(→)으로 공격합니다. 패서가 공을 차는 바로 이 순간, 별표(★) 공격수에게 패스가 연결되면 오프사이드일까요?</p>
+        <h3>${sc.title} <span class="tag-chip">${sc.passType}</span></h3>
+        <p class="muted-text mb-sm">빨간 팀이 오른쪽 골문(→)으로 공격합니다. 패서가 공을 차는 순간 별표(★) 공격수에게 연결되면 오프사이드일까요?</p>
         <svg viewBox="0 0 400 220" class="diagram-svg" role="img" aria-label="축구 오프사이드 판정 시뮬레이션 화면">
           <rect x="10" y="10" width="380" height="200" rx="6" fill="#15803d" stroke="#ffffff" stroke-width="2"/>
           <line x1="200" y1="10" x2="200" y2="210" stroke="#ffffff" stroke-width="2"/>
@@ -601,8 +599,8 @@ function startOffsideJudgeGame(stage, { onBack, onRecordScore }) {
         </svg>
 
         <div class="option-grid cols-2 mt-md">
-          <button class="quiz-option-btn" data-ans="false" ${judged ? 'disabled' : ''}>🟢 온사이드 (정상 인플레이 진행!)</button>
-          <button class="quiz-option-btn" data-ans="true" ${judged ? 'disabled' : ''}>🚩 오프사이드 반칙 (깃발 들기!)</button>
+          <button class="quiz-option-btn" data-ans="false" ${judged ? 'disabled' : ''}>온사이드 (정상 진행)</button>
+          <button class="quiz-option-btn" data-ans="true" ${judged ? 'disabled' : ''}>오프사이드 반칙</button>
         </div>
         <div id="offsideFeedback" class="mt-md"></div>
       </div>

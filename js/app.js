@@ -1,12 +1,10 @@
 import { TEACHER_CONFIG } from './config.js';
+import { ICONS } from './icons.js';
 import { SportsSearchEngine } from './korean-search.js';
 import { renderCourtSVG, renderLabSVG } from './svg-diagrams.js';
 import { generateQRCodeSVG } from './qr-svg.js';
 import { renderGamesHub } from './games.js';
 
-// ============================================================================
-// 전역 애플리케이션 상태 (외부 서버 전송 없음 · 브라우저 LocalStorage 전용)
-// ============================================================================
 const state = {
   route: 'home',
   wikiList: [],
@@ -18,7 +16,6 @@ const state = {
   quizList: [],
   searchEngine: null,
 
-  // 백과·교과·이벤트 선택 상태
   selectedWikiId: null,
   wikiGroupFilter: '전체',
   wikiSearchKeyword: '',
@@ -26,13 +23,21 @@ const state = {
   selectedEventId: null,
   labDomainFilter: '전체',
 
-  // 챗봇 대화 내역
   chatMessages: [],
-
-  // 퀴즈 진행 상태
   quizSession: null,
 
-  // 로컬 저장 데이터
+  // 교사용 전광판 상태
+  scoreboard: {
+    teamA: '청팀',
+    teamB: '백팀',
+    scoreA: 0,
+    scoreB: 0,
+    period: 1,
+    secondsLeft: 600,
+    running: false,
+    timerId: null
+  },
+
   customQA: [],
   customQuiz: [],
   teacherSettings: null,
@@ -42,7 +47,6 @@ const state = {
   gameBestScores: {}
 };
 
-// 안전한 HTML 이스케이프 및 마크다운 굵은 글씨(**텍스트**) 변환
 function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -55,6 +59,13 @@ function formatRichText(str) {
   return escapeHtml(str)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\n/g, '<br/>');
+}
+
+function injectStaticIcons() {
+  document.querySelectorAll('[data-icon]').forEach(el => {
+    const key = el.dataset.icon;
+    if (ICONS[key]) el.innerHTML = ICONS[key];
+  });
 }
 
 function loadLocalData() {
@@ -79,30 +90,24 @@ function loadLocalData() {
     state.completedLabIds = studyObj.completedLabIds || [];
     state.gameBestScores = studyObj.gameBestScores || {};
   } catch (e) {
-    console.warn('LocalStorage 초기화 중 기본값 사용:', e);
+    console.warn('저장소 초기화 기본값 적용:', e);
   }
 }
 
 function saveProgress() {
-  const keys = TEACHER_CONFIG.storageKeys;
-  localStorage.setItem(keys.studyProgress, JSON.stringify({
+  localStorage.setItem(TEACHER_CONFIG.storageKeys.studyProgress, JSON.stringify({
     completedLabIds: state.completedLabIds,
     gameBestScores: state.gameBestScores
   }));
 }
 
-// 기본 JSON 데이터와 교사용 로컬 추가/수정 데이터를 병합
 function rebuildMergedDatabases() {
   const qaMap = new Map(state.baseQaList.map(item => [item.id, item]));
-  for (const custom of state.customQA) {
-    qaMap.set(custom.id, custom);
-  }
+  for (const custom of state.customQA) qaMap.set(custom.id, custom);
   state.qaList = [...qaMap.values()];
 
   const quizMap = new Map(state.baseQuizList.map(item => [item.id, item]));
-  for (const cq of state.customQuiz) {
-    quizMap.set(cq.id, cq);
-  }
+  for (const cq of state.customQuiz) quizMap.set(cq.id, cq);
   state.quizList = [...quizMap.values()];
 
   state.searchEngine = new SportsSearchEngine({
@@ -115,11 +120,12 @@ function rebuildMergedDatabases() {
 
   const statsEl = document.getElementById('sidebarStatsText');
   if (statsEl) {
-    statsEl.textContent = `지식 ${state.qaList.length}개 · 퀴즈 ${state.quizList.length}문항 · 종목 ${state.wikiList.length}개`;
+    statsEl.textContent = `수록 종목 ${state.wikiList.length}개 · 질의응답 ${state.qaList.length}건 · 퀴즈 ${state.quizList.length}문항`;
   }
 }
 
 async function initApp() {
+  injectStaticIcons();
   loadLocalData();
   updateHeaderToggleLabels();
 
@@ -144,12 +150,11 @@ async function initApp() {
 
   rebuildMergedDatabases();
 
-  // 초기 환영 챗봇 메시지 세팅
   if (state.chatMessages.length === 0) {
     state.chatMessages.push({
       role: 'bot',
       type: 'welcome',
-      text: '안녕하세요! 중학교 체육·스포츠 전문 지식 파트너 **SPORTS TALK**입니다.\n궁금한 종목 규칙, 반칙 기준, 수행평가 꿀팁, PAPS 체력 운동법을 자연스러운 문장으로 질문해 보세요!',
+      text: '종목별 규칙, 반칙 판정 기준, 수행평가 기본기, PAPS 측정 요령을 질문해 보세요.',
       suggestions: [
         '축구에서 오프사이드가 뭐야?',
         '농구에서 트래블링은 어떤 반칙이야?',
@@ -163,7 +168,6 @@ async function initApp() {
   bindGlobalEvents();
   navigateTo('home');
 
-  // PWA 서비스 워커 등록
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
@@ -174,8 +178,75 @@ function updateHeaderToggleLabels() {
   const isWb = document.documentElement.getAttribute('data-whiteboard') === 'true';
   const themeBtn = document.getElementById('themeToggleBtn');
   const wbBtn = document.getElementById('whiteboardToggleBtn');
-  if (themeBtn) themeBtn.textContent = isDark ? '☀️ 라이트' : '🌙 다크';
-  if (wbBtn) wbBtn.textContent = isWb ? '🖥️ 칠판모드 ON' : '🖥️ 칠판모드';
+  if (themeBtn) themeBtn.innerHTML = `${isDark ? ICONS.sun : ICONS.moon} <span>${isDark ? '라이트' : '다크모드'}</span>`;
+  if (wbBtn) wbBtn.innerHTML = `${ICONS.monitor} <span>${isWb ? '전자칠판 켜짐' : '전자칠판'}</span>`;
+}
+
+// 검색 자동완성 연결 유틸리티
+function attachSearchAutocomplete(inputEl, listEl) {
+  if (!inputEl || !listEl) return;
+
+  inputEl.addEventListener('input', () => {
+    const kw = inputEl.value.trim().toLowerCase();
+    if (!kw) {
+      listEl.classList.add('hidden');
+      listEl.innerHTML = '';
+      return;
+    }
+
+    const wikiHits = state.wikiList
+      .filter(w => w.name.toLowerCase().includes(kw) || w.englishName.toLowerCase().includes(kw))
+      .slice(0, 2);
+
+    const qaHits = state.qaList
+      .filter(q => q.question.toLowerCase().includes(kw) || (q.keywords || []).some(k => k.toLowerCase().includes(kw)))
+      .slice(0, 5);
+
+    if (!wikiHits.length && !qaHits.length) {
+      listEl.classList.add('hidden');
+      return;
+    }
+
+    listEl.innerHTML = [
+      ...wikiHits.map(w => `
+        <button type="button" class="autocomplete-item" data-ac-wiki="${w.id}">
+          <span><strong>${escapeHtml(w.name)}</strong> — ${escapeHtml(w.group)} 백과사전</span>
+          <span class="pill-badge">백과</span>
+        </button>
+      `),
+      ...qaHits.map(q => `
+        <button type="button" class="autocomplete-item" data-ac-ask="${escapeHtml(q.question)}">
+          <span>${escapeHtml(q.question)}</span>
+          <span class="tag-chip">${escapeHtml(q.sport)}</span>
+        </button>
+      `)
+    ].join('');
+
+    listEl.classList.remove('hidden');
+
+    listEl.querySelectorAll('[data-ac-wiki]').forEach(btn => {
+      btn.onclick = () => {
+        listEl.classList.add('hidden');
+        inputEl.value = '';
+        state.selectedWikiId = btn.dataset.acWiki;
+        navigateTo('wiki');
+      };
+    });
+
+    listEl.querySelectorAll('[data-ac-ask]').forEach(btn => {
+      btn.onclick = () => {
+        listEl.classList.add('hidden');
+        inputEl.value = '';
+        askChatbotAndOpen(btn.dataset.acAsk);
+      };
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!inputEl.contains(e.target) && !listEl.contains(e.target)) {
+      listEl.classList.add('hidden');
+    }
+  });
 }
 
 function bindGlobalEvents() {
@@ -188,7 +259,6 @@ function bindGlobalEvents() {
     });
   });
 
-  // 모바일 전체 메뉴 드로어
   const drawer = document.getElementById('mobileDrawer');
   document.getElementById('mobileMoreBtn').onclick = () => drawer.classList.remove('hidden');
   document.getElementById('closeDrawerBtn').onclick = () => drawer.classList.add('hidden');
@@ -202,17 +272,19 @@ function bindGlobalEvents() {
     };
   });
 
-  // 상단 통합 검색 → SPORTS TALK 즉시 답변 연결
+  const globalInput = document.getElementById('globalSearchInput');
+  const globalAc = document.getElementById('headerAutocomplete');
+  attachSearchAutocomplete(globalInput, globalAc);
+
   document.getElementById('globalSearchForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    const input = document.getElementById('globalSearchInput');
-    const q = input.value.trim();
+    const q = globalInput.value.trim();
     if (!q) return;
-    input.value = '';
+    globalInput.value = '';
+    globalAc.classList.add('hidden');
     askChatbotAndOpen(q);
   });
 
-  // 테마 토글
   document.getElementById('themeToggleBtn').onclick = () => {
     const cur = document.documentElement.getAttribute('data-theme');
     const next = cur === 'dark' ? 'light' : 'dark';
@@ -221,7 +293,6 @@ function bindGlobalEvents() {
     updateHeaderToggleLabels();
   };
 
-  // 전자칠판 토글
   document.getElementById('whiteboardToggleBtn').onclick = () => {
     const cur = document.documentElement.getAttribute('data-whiteboard') === 'true';
     document.documentElement.setAttribute('data-whiteboard', String(!cur));
@@ -279,7 +350,7 @@ function askChatbotAndOpen(questionText) {
 }
 
 // ============================================================================
-// ① HOME — 메인 화면
+// ① 홈 화면
 // ============================================================================
 function renderHome(container) {
   const daySeed = new Date().getDate();
@@ -287,11 +358,9 @@ function renderHome(container) {
   const dailyQuiz = state.quizList[(daySeed * 11) % state.quizList.length];
 
   const featuredIds = state.teacherSettings?.featuredClassSports || TEACHER_CONFIG.featuredClassSports;
-  const featuredSports = featuredIds
-    .map(id => state.wikiList.find(w => w.id === id))
-    .filter(Boolean);
+  const featuredSports = featuredIds.map(id => state.wikiList.find(w => w.id === id)).filter(Boolean);
   const popularSports = [...state.wikiList].sort((a, b) => a.popularRank - b.popularRank).slice(0, 8);
-  const previewEvents = state.eventList.slice(0, 4);
+  const previewEvents = state.eventList.slice(0, 5);
 
   const recommendedPrompts = [
     '축구에서 오프사이드가 뭐야?',
@@ -299,50 +368,51 @@ function renderHome(container) {
     '배구는 몇 명이서 해?',
     '피클볼은 어떻게 하는 거야?',
     '츄크볼과 핸드볼의 차이는 뭐야?',
-    '올림픽은 왜 4년마다 열려?',
     '운동하기 전에 준비운동을 왜 해야 해?',
     'PAPS 왕복오래달리기 잘 뛰는 요령이 있어?'
   ];
 
   container.innerHTML = `
     <section class="hero-banner">
-      <span class="hero-eyebrow">⚡ PE AI — SPORTS TALK · ${escapeHtml(TEACHER_CONFIG.slogan)}</span>
-      <h1>궁금한 스포츠 규칙과 체육 상식,<br/>기다림 없이 바로 물어보세요!</h1>
+      <span class="hero-eyebrow">${escapeHtml(TEACHER_CONFIG.slogan)}</span>
+      <h1>체육 수업 규칙부터 종목 백과까지 한곳에서 찾아보세요</h1>
       <p>${escapeHtml(state.teacherSettings?.classNotice || TEACHER_CONFIG.classNotice)}</p>
 
       <form class="hero-search-bar" id="heroSearchForm">
-        <input
-          type="text"
-          id="heroSearchInput"
-          placeholder="예: 축구 옵사이드가 뭐임? / 피클볼 키친 규칙 / 배드민턴 서브 위치"
-          aria-label="메인 스포츠 질문 검색"
-          autocomplete="off"
-        />
-        <button type="submit" class="btn btn-primary">바로 질문 →</button>
+        <div class="autocomplete-wrap" style="display:flex;flex:1;">
+          <input
+            type="text"
+            id="heroSearchInput"
+            placeholder="질문 입력 (예: 축구 옵사 걸리는 이유, 배드민턴 서브 위치, 심폐소생술 순서)"
+            aria-label="메인 스포츠 질문 검색"
+            autocomplete="off"
+          />
+          <div id="heroAutocomplete" class="autocomplete-list hidden" style="color:var(--text-primary);"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">질문하기</button>
       </form>
 
-      <div class="chip-row" aria-label="추천 질문">
-        ${recommendedPrompts.map(q => `<button type="button" class="prompt-chip" data-ask="${escapeHtml(q)}">💬 ${escapeHtml(q)}</button>`).join('')}
+      <div class="chip-row" aria-label="자주 찾는 질문">
+        ${recommendedPrompts.map(q => `<button type="button" class="prompt-chip" data-ask="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join('')}
       </div>
     </section>
 
-    <!-- 오늘의 스포츠 상식 & 오늘의 원터치 퀴즈 -->
     <div class="card-grid cols-2 mb-md">
       <section class="panel-card">
         <div class="card-top-row">
-          <span class="pill-badge accent">💡 오늘의 스포츠 상식</span>
+          <span class="pill-badge accent">오늘의 체육 상식</span>
           <span class="tag-chip">${escapeHtml(dailyTipQA.sport)}</span>
         </div>
         <h3>${escapeHtml(dailyTipQA.question)}</h3>
         <p class="mt-xs">${formatRichText(dailyTipQA.shortAnswer)}</p>
         <div class="btn-row mt-sm">
-          <button class="btn btn-sm btn-outline" data-ask="${escapeHtml(dailyTipQA.question)}">상세 해설 &amp; 연관 질문 보기</button>
+          <button class="btn btn-sm btn-outline" data-ask="${escapeHtml(dailyTipQA.question)}">자세히 보기</button>
         </div>
       </section>
 
       <section class="panel-card" id="homeDailyQuizBox">
         <div class="card-top-row">
-          <span class="pill-badge accent">🎯 오늘의 1분 체육 퀴즈</span>
+          <span class="pill-badge accent">오늘의 확인 문제</span>
           <span class="tag-chip">${escapeHtml(dailyQuiz.sport)} · ${escapeHtml(dailyQuiz.difficulty)}</span>
         </div>
         <h3>${escapeHtml(dailyQuiz.question)}</h3>
@@ -355,14 +425,12 @@ function renderHome(container) {
       </section>
     </div>
 
-    <!-- 이번 학기 중점 체육 수업 종목 바로가기 -->
     <section class="mb-md">
       <div class="section-header">
         <div>
-          <span class="eyebrow-badge">CLASS FOCUS SPORTS</span>
-          <h2>이번 학기 중점 수업 종목 바로가기</h2>
+          <h2>이번 학기 수업 종목</h2>
         </div>
-        <button class="btn btn-sm btn-outline" data-goto="wiki">전체 ${state.wikiList.length}개 종목 백과 보기 →</button>
+        <button class="btn btn-sm btn-outline" data-goto="wiki">전체 ${state.wikiList.length}개 종목 보기</button>
       </div>
       <div class="card-grid cols-3">
         ${featuredSports.map(s => `
@@ -372,76 +440,74 @@ function renderHome(container) {
               <span class="pill-badge">${escapeHtml(s.group)}</span>
             </div>
             <h3>${escapeHtml(s.name)}</h3>
-            <p class="muted-text mt-xs">${escapeHtml(s.summary.slice(0, 58))}...</p>
+            <p class="muted-text mt-xs">${escapeHtml(s.summary.slice(0, 62))}...</p>
           </article>
         `).join('')}
       </div>
     </section>
 
-    <!-- 학습 메뉴 바로가기 -->
     <section class="mb-md">
       <div class="section-header">
-        <div>
-          <span class="eyebrow-badge">LEARNING HUB</span>
-          <h2>핵심 학습 메뉴 바로가기</h2>
-        </div>
+        <h2>학습 메뉴</h2>
       </div>
       <div class="card-grid cols-4">
         <div class="feature-card interactive-card" data-goto="talk">
-          <div class="sport-emoji mb-sm">💬</div>
-          <h3>SPORTS TALK</h3>
-          <p class="muted-text">오타·줄임말도 알아듣는 체육 전문 지식 챗봇 (${state.qaList.length}개 답변)</p>
+          <div class="num-badge mb-sm">${ICONS.chat}</div>
+          <h3>스포츠 톡</h3>
+          <p class="muted-text mt-xs">줄임말·오타까지 찾아주는 체육 질의응답 (${state.qaList.length}건)</p>
         </div>
         <div class="feature-card interactive-card" data-goto="quiz">
-          <div class="sport-emoji mb-sm">🎯</div>
-          <h3>SPORTS QUIZ</h3>
-          <p class="muted-text">OX·객관식·타이머·오답노트 (${state.quizList.length}문항 수록)</p>
+          <div class="num-badge mb-sm">${ICONS.checkCircle}</div>
+          <h3>체육 퀴즈</h3>
+          <p class="muted-text mt-xs">주제별 OX·객관식 문제 풀이와 오답 복습 (${state.quizList.length}문항)</p>
         </div>
         <div class="feature-card interactive-card" data-goto="lab">
-          <div class="sport-emoji mb-sm">🧬</div>
-          <h3>SPORTS LAB</h3>
-          <p class="muted-text">2022 개정 교육과정 · PAPS · RICE 안전 (${state.completedLabIds.length}/${state.labList.length} 완료)</p>
+          <div class="num-badge mb-sm">${ICONS.activity}</div>
+          <h3>교과 · PAPS</h3>
+          <p class="muted-text mt-xs">체력 운동 원리, 응급처치, 심박수·BMI 계산 (${state.completedLabIds.length}/${state.labList.length})</p>
         </div>
         <div class="feature-card interactive-card" data-goto="game">
-          <div class="sport-emoji mb-sm">🎮</div>
-          <h3>SPORTS GAME</h3>
-          <p class="muted-text">심판 판정 · 전술 보드 · 월드컵 · 스피드 퀴즈 등 9종 완비</p>
+          <div class="num-badge mb-sm">${ICONS.gamepad}</div>
+          <h3>체육 게임</h3>
+          <p class="muted-text mt-xs">심판 판정, 경기장 구역, 포지션 전술, 스피드 퀴즈 9종</p>
         </div>
       </div>
     </section>
 
-    <!-- 인기 종목 & 주요 스포츠 이벤트 -->
     <div class="card-grid cols-2">
       <section class="panel-card">
         <div class="flex-between mb-sm">
-          <h3>🔥 인기 스포츠 종목</h3>
-          <button class="btn btn-sm btn-outline" data-goto="wiki">더보기</button>
+          <h3>자주 찾는 종목</h3>
+          <button class="btn btn-sm btn-outline" data-goto="wiki">백과사전</button>
         </div>
         <div class="chip-row">
           ${popularSports.map(s => `
-            <button class="prompt-chip surface" data-open-wiki="${s.id}">${s.icon} ${escapeHtml(s.name)}</button>
+            <button class="prompt-chip surface" data-open-wiki="${s.id}">${escapeHtml(s.name)}</button>
           `).join('')}
         </div>
       </section>
 
       <section class="panel-card">
         <div class="flex-between mb-sm">
-          <h3>🏆 주요 국제·프로 스포츠 이벤트</h3>
-          <button class="btn btn-sm btn-outline" data-goto="event">전체 17개 대회</button>
+          <h3>국내외 주요 대회</h3>
+          <button class="btn btn-sm btn-outline" data-goto="event">전체 대회</button>
         </div>
         <div class="chip-row">
           ${previewEvents.map(ev => `
-            <button class="prompt-chip surface" data-open-event="${ev.id}">${ev.icon} ${escapeHtml(ev.name)}</button>
+            <button class="prompt-chip surface" data-open-event="${ev.id}">${escapeHtml(ev.name)}</button>
           `).join('')}
         </div>
       </section>
     </div>
   `;
 
-  // 이벤트 바인딩
+  const heroInput = container.querySelector('#heroSearchInput');
+  const heroAc = container.querySelector('#heroAutocomplete');
+  attachSearchAutocomplete(heroInput, heroAc);
+
   container.querySelector('#heroSearchForm').onsubmit = (e) => {
     e.preventDefault();
-    const val = container.querySelector('#heroSearchInput').value.trim();
+    const val = heroInput.value.trim();
     if (val) askChatbotAndOpen(val);
   };
 
@@ -467,7 +533,6 @@ function renderHome(container) {
     };
   });
 
-  // 오늘의 1분 퀴즈 채점
   container.querySelectorAll('[data-daily-idx]').forEach(btn => {
     btn.onclick = () => {
       container.querySelectorAll('[data-daily-idx]').forEach(b => (b.disabled = true));
@@ -480,7 +545,7 @@ function renderHome(container) {
       }
       container.querySelector('#homeDailyQuizResult').innerHTML = `
         <div class="feedback-banner ${ok ? 'is-correct' : 'is-wrong'} mt-xs">
-          <strong>${ok ? '정답입니다! 👏' : '아쉬워요! 해설을 확인해 보세요.'}</strong>
+          <strong>${ok ? '정답입니다.' : '오답입니다. 해설을 확인해 보세요.'}</strong>
           <p>${escapeHtml(dailyQuiz.explanation)}</p>
         </div>
       `;
@@ -489,7 +554,7 @@ function renderHome(container) {
 }
 
 // ============================================================================
-// ② SPORTS TALK — 자체 스포츠 지식 검색형 체육 전문 챗봇
+// ② 스포츠 톡 — 지식 검색형 챗봇
 // ============================================================================
 function processUserChatQuestion(rawText) {
   const cleanUserText = rawText.trim();
@@ -497,9 +562,8 @@ function processUserChatQuestion(rawText) {
 
   const result = state.searchEngine.search(cleanUserText);
 
-  // 개인정보가 포함된 입력은 로컬 히스토리에도 원문 전화번호 등을 남기지 않도록 마스킹!
   const safeDisplayUserText = result.status === 'safety_blocked' && result.safetyAlert.type === 'privacy_warning'
-    ? '[개인정보 보호를 위해 입력 문구가 자동 마스킹되었습니다]'
+    ? '[개인정보 보호를 위해 입력 내용이 가려졌습니다]'
     : cleanUserText;
 
   state.chatMessages.push({ role: 'user', text: safeDisplayUserText });
@@ -508,7 +572,6 @@ function processUserChatQuestion(rawText) {
     state.chatMessages.push({
       role: 'bot',
       type: 'safety',
-      elapsedMs: result.elapsedMs,
       title: result.safetyAlert.title,
       text: result.safetyAlert.message
     });
@@ -516,19 +579,14 @@ function processUserChatQuestion(rawText) {
     state.chatMessages.push({
       role: 'bot',
       type: 'not_found',
-      elapsedMs: result.elapsedMs,
-      keywords: result.queryInfo.correctedTokens || [],
-      text: '현재 PE AI의 검증된 스포츠 지식 데이터베이스에서 질문하신 내용과 충분히 일치하는 공식 답변을 찾지 못했습니다.\n(확인되지 않은 추측성 답변을 생성하지 않는 안전 원칙을 지키고 있습니다.)',
-      related: (result.relatedMatches || []).map(r => r.question),
-      wikiId: result.wikiShortcut?.id || null,
-      wikiName: result.wikiShortcut?.name || null
+      text: '현재 등록된 체육 지식 자료에서 일치하는 내용을 찾지 못했습니다. 아래 관련 질문을 선택하거나 다른 키워드로 검색해 보세요.',
+      related: (result.relatedMatches || []).map(r => r.question)
     });
   } else if (result.status === 'ambiguous_sport') {
     state.chatMessages.push({
       role: 'bot',
       type: 'ambiguous',
-      elapsedMs: result.elapsedMs,
-      text: '종목마다 경기 인원과 코트 규격이 서로 달라요! 아래에서 궁금한 **종목을 선택**하시면 정확한 규칙을 바로 알려드릴게요.',
+      text: '종목마다 경기 인원과 코트 규격이 다릅니다. 확인하려는 종목을 선택해 주세요.',
       sportChoices: [
         '축구는 한 팀에 몇 명이 뛰어?',
         '풋살은 몇 명이서 경기해?',
@@ -543,8 +601,6 @@ function processUserChatQuestion(rawText) {
     state.chatMessages.push({
       role: 'bot',
       type: 'answer',
-      elapsedMs: result.elapsedMs,
-      confidence: result.confidence,
       wasTypoCorrected: result.queryInfo.wasTypoCorrected,
       keywords: result.queryInfo.correctedTokens || [],
       qaId: doc.id,
@@ -560,7 +616,6 @@ function processUserChatQuestion(rawText) {
     });
   }
 
-  // 최근 40개 메시지만 로컬 저장
   state.chatMessages = state.chatMessages.slice(-40);
   localStorage.setItem(TEACHER_CONFIG.storageKeys.chatHistory, JSON.stringify(state.chatMessages));
 }
@@ -569,8 +624,8 @@ function renderTalk(container) {
   container.innerHTML = `
     <div class="chat-container">
       <div class="chat-notice-bar">
-        <span>🛡️ <strong>투명성 안내:</strong> 외부 생성형 AI가 아닌 <strong>공식 경기규칙 기반 자체 검증 지식 검색 서비스</strong>입니다 (유료 API 0원 · 개인정보 입력 금지)</span>
-        <button class="btn btn-sm btn-outline" id="clearChatBtn">대화 초기화</button>
+        <span>공인 경기규칙과 체육 교과 자료 기반 검색 서비스입니다. (이름·연락처 등 개인정보는 입력하지 마세요)</span>
+        <button class="btn btn-sm btn-outline" id="clearChatBtn">대화 비우기</button>
       </div>
 
       <div class="chat-messages" id="chatMessagesBox" aria-live="polite">
@@ -582,11 +637,11 @@ function renderTalk(container) {
           type="text"
           id="chatInputField"
           class="search-input"
-          placeholder="체육 질문 입력 (예: 축구 옵사 걸리는 이유 / 배드민턴 단식 복식 라인 차이 / 준비운동 이유)"
-          aria-label="챗봇 질문 입력창"
+          placeholder="궁금한 체육 규칙이나 운동 방법을 입력하세요"
+          aria-label="질문 입력창"
           autocomplete="off"
         />
-        <button type="submit" class="btn btn-primary">전송</button>
+        <button type="submit" class="btn btn-primary">질문</button>
       </form>
     </div>
   `;
@@ -610,7 +665,7 @@ function renderTalk(container) {
     state.chatMessages = [{
       role: 'bot',
       type: 'welcome',
-      text: '대화 내역을 초기화했습니다! 다시 궁금한 스포츠 질문을 입력하거나 아래 예시를 눌러보세요.',
+      text: '대화 내역을 비웠습니다. 궁금한 내용을 입력하거나 예시 질문을 눌러보세요.',
       suggestions: [
         '축구에서 오프사이드가 뭐야?',
         '배구는 몇 명이서 해?',
@@ -638,9 +693,7 @@ function renderTalk(container) {
   });
 
   container.querySelectorAll('[data-chat-quiz]').forEach(btn => {
-    btn.onclick = () => {
-      startCustomSportQuiz(btn.dataset.chatQuiz);
-    };
+    btn.onclick = () => startCustomSportQuiz(btn.dataset.chatQuiz);
   });
 }
 
@@ -648,7 +701,7 @@ function renderChatMessageHTML(msg) {
   if (msg.role === 'user') {
     return `
       <div class="msg-row user">
-        <div class="msg-avatar">나</div>
+        <div class="msg-avatar">질문</div>
         <div class="msg-bubble">${escapeHtml(msg.text)}</div>
       </div>
     `;
@@ -657,7 +710,7 @@ function renderChatMessageHTML(msg) {
   if (msg.type === 'welcome') {
     return `
       <div class="msg-row bot">
-        <div class="msg-avatar">PE</div>
+        <div class="msg-avatar">ST</div>
         <div class="msg-bubble">
           <div>${formatRichText(msg.text)}</div>
           <div class="chip-row mt-sm">
@@ -671,7 +724,7 @@ function renderChatMessageHTML(msg) {
   if (msg.type === 'safety') {
     return `
       <div class="msg-row bot">
-        <div class="msg-avatar">🛡️</div>
+        <div class="msg-avatar">안내</div>
         <div class="msg-bubble">
           <strong class="text-accent">${escapeHtml(msg.title)}</strong>
           <div class="mt-xs">${formatRichText(msg.text)}</div>
@@ -683,7 +736,7 @@ function renderChatMessageHTML(msg) {
   if (msg.type === 'ambiguous') {
     return `
       <div class="msg-row bot">
-        <div class="msg-avatar">PE</div>
+        <div class="msg-avatar">ST</div>
         <div class="msg-bubble">
           <div>${formatRichText(msg.text)}</div>
           <div class="chip-row mt-sm">
@@ -697,16 +750,15 @@ function renderChatMessageHTML(msg) {
   if (msg.type === 'not_found') {
     return `
       <div class="msg-row bot">
-        <div class="msg-avatar">🔎</div>
+        <div class="msg-avatar">ST</div>
         <div class="msg-bubble">
           <div>${formatRichText(msg.text)}</div>
           <div class="source-meta-bar">
-            <span>⚡ 검색 응답 ${msg.elapsedMs}ms</span>
-            <span>• 공식 확인처: 대한체육회(sports.or.kr) · 종목별 협회 규정집</span>
+            <span>참고: 대한체육회(sports.or.kr) 및 종목별 경기단체 규정집</span>
           </div>
           ${msg.related?.length ? `
             <div class="mt-sm">
-              <strong style="font-size:0.84rem;">추천 검증 질문:</strong>
+              <strong style="font-size:0.83rem;">연관 질문</strong>
               <div class="chip-row mt-xs">
                 ${msg.related.map(r => `<button class="prompt-chip surface" data-chat-ask="${escapeHtml(r)}">${escapeHtml(r)}</button>`).join('')}
               </div>
@@ -717,34 +769,32 @@ function renderChatMessageHTML(msg) {
     `;
   }
 
-  // 정상 지식 검색 답변
   return `
     <div class="msg-row bot">
-      <div class="msg-avatar">PE</div>
+      <div class="msg-avatar">ST</div>
       <div class="msg-bubble">
         <div class="flex-between mb-sm">
           <span class="tag-chip">${escapeHtml(msg.sport)} · ${escapeHtml(msg.matchedQuestion)}</span>
-          <span class="pill-badge">⚡ ${msg.elapsedMs}ms ${msg.wasTypoCorrected ? '· 오타 자동보정' : ''}</span>
+          ${msg.wasTypoCorrected ? `<span class="pill-badge">오타 자동 보정</span>` : ''}
         </div>
         <div>${formatRichText(msg.shortAnswer)}</div>
         ${msg.detailAnswer ? `<div class="answer-detail-box">${formatRichText(msg.detailAnswer)}</div>` : ''}
 
         <div class="source-meta-bar">
-          <span>📌 출처: ${escapeHtml(msg.source)}</span>
-          <span>• 확인일: ${escapeHtml(msg.verifiedDate)}</span>
-          ${msg.keywords?.length ? `<span>• 키워드: #${msg.keywords.slice(0, 4).map(escapeHtml).join(' #')}</span>` : ''}
+          <span>출처: ${escapeHtml(msg.source)}</span>
+          <span>· 확인일: ${escapeHtml(msg.verifiedDate)}</span>
         </div>
 
         <div class="btn-row mt-sm">
-          ${msg.wikiName ? `<button class="btn btn-sm btn-outline" data-chat-wiki="${escapeHtml(msg.sportId)}">📘 ${escapeHtml(msg.wikiName)} 백과사전 보기</button>` : ''}
-          ${msg.sportId && msg.sportId !== 'event' ? `<button class="btn btn-sm btn-outline" data-chat-quiz="${escapeHtml(msg.sportId)}">🎯 관련 퀴즈 풀기</button>` : ''}
+          ${msg.wikiName ? `<button class="btn btn-sm btn-outline" data-chat-wiki="${escapeHtml(msg.sportId)}">${escapeHtml(msg.wikiName)} 백과 보기</button>` : ''}
+          ${msg.sportId && msg.sportId !== 'event' ? `<button class="btn btn-sm btn-outline" data-chat-quiz="${escapeHtml(msg.sportId)}">관련 퀴즈 풀기</button>` : ''}
         </div>
 
         ${msg.related?.length ? `
           <div class="mt-sm">
-            <span class="muted-text" style="font-size:0.8rem;font-weight:700;">이어서 많이 묻는 연관 질문:</span>
+            <span class="muted-text" style="font-size:0.79rem;font-weight:700;">함께 보면 좋은 질문</span>
             <div class="chip-row mt-xs">
-              ${msg.related.map(r => `<button class="prompt-chip surface" data-chat-ask="${escapeHtml(r)}">↪ ${escapeHtml(r)}</button>`).join('')}
+              ${msg.related.map(r => `<button class="prompt-chip surface" data-chat-ask="${escapeHtml(r)}">${escapeHtml(r)}</button>`).join('')}
             </div>
           </div>
         ` : ''}
@@ -754,7 +804,7 @@ function renderChatMessageHTML(msg) {
 }
 
 // ============================================================================
-// ③ SPORTS WIKI — 스포츠 백과사전 (29개 전 종목 + 공식 vs 학교 변형 규칙 + SVG 도식)
+// ③ 종목 백과 (29종목)
 // ============================================================================
 function renderWiki(container) {
   if (state.selectedWikiId) {
@@ -776,9 +826,8 @@ function renderWiki(container) {
   container.innerHTML = `
     <div class="section-header">
       <div>
-        <span class="eyebrow-badge">VERIFIED SPORTS ENCYCLOPEDIA</span>
-        <h2>스포츠 백과사전 (SPORTS WIKI · 총 ${state.wikiList.length}종목)</h2>
-        <p class="muted-text">공식 경기 규칙과 학교 체육 수업 변형 규칙, 경기장 SVG 규격 도식, 핵심 기술과 안전수칙을 한눈에 학습하세요.</p>
+        <h2>스포츠 백과사전</h2>
+        <p class="muted-text">총 ${state.wikiList.length}개 종목의 공인 경기 규칙, 학교 수업 변형 규칙, 경기장 규격과 기본기를 정리했습니다.</p>
       </div>
     </div>
 
@@ -793,8 +842,8 @@ function renderWiki(container) {
           type="search"
           id="wikiFilterInput"
           class="search-input"
-          style="max-width:260px;"
-          placeholder="종목명 빠른 찾기..."
+          style="max-width:250px;"
+          placeholder="종목명 검색"
           value="${escapeHtml(state.wikiSearchKeyword)}"
         />
       </div>
@@ -809,8 +858,8 @@ function renderWiki(container) {
           </div>
           <h3>${escapeHtml(s.name)} <small class="muted-text" style="font-weight:500;">${escapeHtml(s.englishName)}</small></h3>
           <p class="muted-text mt-xs">${escapeHtml(s.summary)}</p>
-          <div class="mt-sm" style="font-size:0.82rem;color:var(--brand-primary);font-weight:700;">
-            👥 ${escapeHtml(s.players.split(',')[0])} → 상세 학습
+          <div class="mt-sm" style="font-size:0.81rem;color:var(--brand-primary);font-weight:700;">
+            ${escapeHtml(s.players.split(',')[0])} · 상세 보기
           </div>
         </article>
       `).join('')}
@@ -846,11 +895,11 @@ function renderWikiDetail(container, s) {
 
   container.innerHTML = `
     <div class="flex-between mb-sm no-print">
-      <button class="btn btn-outline btn-sm" id="backWikiListBtn">← 전체 종목 목록으로</button>
+      <button class="btn btn-outline btn-sm" id="backWikiListBtn">← 종목 목록</button>
       <div class="btn-row">
-        <button class="btn btn-primary btn-sm" id="playSportQuizBtn">🎯 ${escapeHtml(s.name)} 퀴즈 풀기 (${relatedQuizCount}문항)</button>
-        <button class="btn btn-outline btn-sm" id="askSportChatBtn">💬 챗봇에 질문하기</button>
-        <button class="btn btn-outline btn-sm" id="printWikiBtn">🖨️ 학습자료 인쇄</button>
+        <button class="btn btn-primary btn-sm" id="playSportQuizBtn">${escapeHtml(s.name)} 퀴즈 (${relatedQuizCount}문항)</button>
+        <button class="btn btn-outline btn-sm" id="askSportChatBtn">질문하기</button>
+        <button class="btn btn-outline btn-sm" id="printWikiBtn">${ICONS.printer} <span>인쇄</span></button>
       </div>
     </div>
 
@@ -858,42 +907,39 @@ function renderWikiDetail(container, s) {
       <div class="flex-between">
         <div>
           <span class="pill-badge accent">${escapeHtml(s.group)}</span>
-          <h2 class="mt-xs">${s.icon} ${escapeHtml(s.name)} (${escapeHtml(s.englishName)})</h2>
+          <h2 class="mt-xs">${escapeHtml(s.name)} (${escapeHtml(s.englishName)})</h2>
         </div>
-        <span class="muted-text" style="font-size:0.8rem;">출처: ${escapeHtml(s.source)} · 확인일: ${escapeHtml(s.verifiedDate)}</span>
+        <span class="muted-text" style="font-size:0.79rem;">출처: ${escapeHtml(s.source)} · 확인일: ${escapeHtml(s.verifiedDate)}</span>
       </div>
-      <p class="mt-sm" style="font-size:1.03rem;">${escapeHtml(s.summary)}</p>
+      <p class="mt-sm" style="font-size:1.01rem;">${escapeHtml(s.summary)}</p>
 
       <div class="card-grid cols-3 mt-md">
-        <div class="rule-box"><strong>👥 경기 인원</strong><p class="mt-xs" style="font-size:0.92rem;">${escapeHtml(s.players)}</p></div>
-        <div class="rule-box"><strong>📏 경기장 규격</strong><p class="mt-xs" style="font-size:0.92rem;">${escapeHtml(s.courtSize)}</p></div>
-        <div class="rule-box"><strong>⏱️ 경기 시간·세트</strong><p class="mt-xs" style="font-size:0.92rem;">${escapeHtml(s.duration)}</p></div>
+        <div class="rule-box"><strong>경기 인원</strong><p class="mt-xs" style="font-size:0.91rem;">${escapeHtml(s.players)}</p></div>
+        <div class="rule-box"><strong>경기장 규격</strong><p class="mt-xs" style="font-size:0.91rem;">${escapeHtml(s.courtSize)}</p></div>
+        <div class="rule-box"><strong>경기 시간 · 세트</strong><p class="mt-xs" style="font-size:0.91rem;">${escapeHtml(s.duration)}</p></div>
       </div>
 
-      <!-- 자체 제작 SVG 경기장 규격 및 전술 도식 -->
       <div class="mt-md">
-        <h3>📐 경기장 규격 및 전술 핵심 도식 (SVG)</h3>
+        <h3>경기장 규격 및 전술 도식</h3>
         <div class="mt-xs">${renderCourtSVG(s.courtDiagramType)}</div>
       </div>
 
-      <!-- 스포츠의 역사 -->
       <div class="mt-md">
-        <h3>📜 스포츠의 역사와 유래</h3>
+        <h3>유래와 역사</h3>
         <p class="mt-xs">${escapeHtml(s.history)}</p>
       </div>
 
-      <!-- 공식 규칙 vs 학교 체육 변형 규칙 명확 구분 -->
       <div class="mt-md">
-        <h3>⚖️ 공식 경기 규칙 vs 학교 체육 수업 변형 규칙</h3>
+        <h3>공식 경기 규칙과 학교 수업 변형 규칙</h3>
         <div class="rules-compare-grid">
           <div class="rule-box official">
-            <strong>🏅 공인 국제·협회 경기 규칙</strong>
+            <strong>공인 경기 규칙</strong>
             <ul class="bullet-list">
               ${s.officialRules.map(r => `<li>${escapeHtml(r)}</li>`).join('')}
             </ul>
           </div>
           <div class="rule-box school">
-            <strong>🏫 학교 체육 수업 변형 규칙 (안전·전원참여)</strong>
+            <strong>학교 체육 변형 규칙</strong>
             <ul class="bullet-list">
               ${s.schoolRules.map(r => `<li>${escapeHtml(r)}</li>`).join('')}
             </ul>
@@ -901,66 +947,61 @@ function renderWikiDetail(container, s) {
         </div>
       </div>
 
-      <!-- 주요 반칙 & 안전수칙 -->
       <div class="card-grid cols-2 mt-md">
         <div class="rule-box">
-          <h3>🚫 주요 반칙 (파울·바이올레이션)</h3>
+          <h3>주요 반칙</h3>
           <ul class="bullet-list">
             ${s.fouls.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
           </ul>
         </div>
         <div class="rule-box">
-          <h3>🛡️ 수업 안전수칙</h3>
+          <h3>수업 안전수칙</h3>
           <ul class="bullet-list">
             ${s.safety.map(sf => `<li>${escapeHtml(sf)}</li>`).join('')}
           </ul>
         </div>
       </div>
 
-      <!-- 기본 기술 & 주요 전술 -->
       <div class="card-grid cols-2 mt-md">
         <div class="rule-box">
-          <h3>⚡ 기본 기술</h3>
+          <h3>기본 기술</h3>
           <ul class="bullet-list">
             ${s.skills.map(sk => `<li>${escapeHtml(sk)}</li>`).join('')}
           </ul>
         </div>
         <div class="rule-box">
-          <h3>🧭 주요 전술</h3>
+          <h3>주요 전술</h3>
           <ul class="bullet-list">
             ${s.tactics.map(tc => `<li>${escapeHtml(tc)}</li>`).join('')}
           </ul>
         </div>
       </div>
 
-      <!-- 필요 장비 & 대표 국제대회 -->
       <div class="card-grid cols-2 mt-md">
         <div class="rule-box">
-          <h3>🎒 필요 장비 및 용구</h3>
-          <p class="mt-xs">${s.equipment.map(e => `<span class="pill-badge" style="margin:0.18rem;">${escapeHtml(e)}</span>`).join('')}</p>
+          <h3>필요 장비</h3>
+          <p class="mt-xs">${s.equipment.map(e => `<span class="pill-badge" style="margin:0.16rem;">${escapeHtml(e)}</span>`).join('')}</p>
         </div>
         <div class="rule-box">
-          <h3>🏆 대표적인 국내외 대회</h3>
-          <p class="mt-xs">${s.competitions.map(c => `<span class="pill-badge accent" style="margin:0.18rem;">${escapeHtml(c)}</span>`).join('')}</p>
+          <h3>대표 대회</h3>
+          <p class="mt-xs">${s.competitions.map(c => `<span class="pill-badge accent" style="margin:0.16rem;">${escapeHtml(c)}</span>`).join('')}</p>
         </div>
       </div>
 
-      <!-- 주요 스포츠 용어 -->
       <div class="mt-md">
-        <h3>📖 주요 스포츠 용어 사전</h3>
+        <h3>주요 용어</h3>
         <div class="card-grid cols-3 mt-xs">
           ${s.terms.map(t => `
             <div class="rule-box">
               <strong class="text-accent">${escapeHtml(t.term)}</strong>
-              <p class="mt-xs" style="font-size:0.9rem;">${escapeHtml(t.desc)}</p>
+              <p class="mt-xs" style="font-size:0.89rem;">${escapeHtml(t.desc)}</p>
             </div>
           `).join('')}
         </div>
       </div>
 
-      <!-- 자주 묻는 질문 -->
       <div class="mt-md">
-        <h3>❓ 학생들이 자주 묻는 핵심 질문 (FAQ)</h3>
+        <h3>자주 묻는 질문</h3>
         <div class="form-grid mt-xs">
           ${s.faqs.map(fq => `
             <div class="rule-box">
@@ -983,7 +1024,7 @@ function renderWikiDetail(container, s) {
 }
 
 // ============================================================================
-// ④ SPORTS EVENT — 국내외 주요 스포츠 이벤트 (17개 대회·리그)
+// ④ 주요 대회
 // ============================================================================
 function renderEvents(container) {
   const categories = ['전체', ...new Set(state.eventList.map(e => e.category))];
@@ -993,9 +1034,8 @@ function renderEvents(container) {
   container.innerHTML = `
     <div class="section-header">
       <div>
-        <span class="eyebrow-badge">GLOBAL &amp; KOREAN SPORTS EVENTS</span>
-        <h2>주요 스포츠 이벤트 (SPORTS EVENT · 총 ${state.eventList.length}개)</h2>
-        <p class="muted-text">올림픽·패럴림픽·월드컵부터 국내외 프로리그까지 개최 주기, 진행 방식, 검증된 기록과 공식 사이트를 안내합니다.</p>
+        <h2>국내외 주요 스포츠 대회</h2>
+        <p class="muted-text">올림픽, 패럴림픽, 월드컵과 주요 프로리그의 개최 방식·역사·기록을 안내합니다.</p>
       </div>
     </div>
 
@@ -1008,26 +1048,28 @@ function renderEvents(container) {
     </div>
 
     ${activeEvent ? `
-      <article class="panel-card mb-md" style="border:2px solid var(--brand-primary);">
+      <article class="panel-card mb-md" style="border:1.5px solid var(--brand-primary);">
         <div class="flex-between">
           <div>
             <span class="pill-badge accent">${escapeHtml(activeEvent.category)}</span>
-            <h3 class="mt-xs" style="font-size:1.35rem;">${activeEvent.icon} ${escapeHtml(activeEvent.name)} (${escapeHtml(activeEvent.englishName)})</h3>
+            <h3 class="mt-xs" style="font-size:1.3rem;">${escapeHtml(activeEvent.name)} (${escapeHtml(activeEvent.englishName)})</h3>
           </div>
-          <button class="btn btn-sm btn-outline" id="closeEventDetailBtn">닫기 ✕</button>
+          <button class="btn btn-sm btn-outline" id="closeEventDetailBtn">닫기</button>
         </div>
         <p class="mt-sm">${escapeHtml(activeEvent.history)}</p>
         <div class="card-grid cols-2 mt-md">
-          <div class="rule-box"><strong>🔄 개최 주기 &amp; 주관</strong><p class="mt-xs">${escapeHtml(activeEvent.cycle)} / ${escapeHtml(activeEvent.organizer)}</p></div>
-          <div class="rule-box"><strong>🌍 개최 국가·도시 흐름</strong><p class="mt-xs">${escapeHtml(activeEvent.hosts)}</p></div>
-          <div class="rule-box"><strong>⚙️ 대회 진행 방식</strong><p class="mt-xs">${formatRichText(activeEvent.format)}</p></div>
-          <div class="rule-box"><strong>👥 참가 국가 및 팀 규모</strong><p class="mt-xs">${escapeHtml(activeEvent.teams)}</p></div>
-          <div class="rule-box"><strong>🏅 대회 결과 &amp; 주요 기록</strong><p class="mt-xs">${formatRichText(activeEvent.recentResults)}<br/>• ${escapeHtml(activeEvent.records)}</p></div>
-          <div class="rule-box"><strong>📅 주요 일정 &amp; 다음 대회</strong><p class="mt-xs">${escapeHtml(activeEvent.scheduleInfo)}<br/>• 차기 안내: <strong>${escapeHtml(activeEvent.nextEvent)}</strong></p></div>
+          <div class="rule-box"><strong>개최 주기 · 주관</strong><p class="mt-xs">${escapeHtml(activeEvent.cycle)} / ${escapeHtml(activeEvent.organizer)}</p></div>
+          <div class="rule-box"><strong>개최지 흐름</strong><p class="mt-xs">${escapeHtml(activeEvent.hosts)}</p></div>
+          <div class="rule-box"><strong>진행 방식</strong><p class="mt-xs">${formatRichText(activeEvent.format)}</p></div>
+          <div class="rule-box"><strong>참가 규모</strong><p class="mt-xs">${escapeHtml(activeEvent.teams)}</p></div>
+          <div class="rule-box"><strong>주요 결과 및 기록</strong><p class="mt-xs">${formatRichText(activeEvent.recentResults)}<br/>· ${escapeHtml(activeEvent.records)}</p></div>
+          <div class="rule-box"><strong>일정 및 차기 대회</strong><p class="mt-xs">${escapeHtml(activeEvent.scheduleInfo)}<br/>· 다음 대회: <strong>${escapeHtml(activeEvent.nextEvent)}</strong></p></div>
         </div>
         <div class="flex-between mt-md">
-          <span class="muted-text" style="font-size:0.8rem;">📌 출처: ${escapeHtml(activeEvent.source)} · 마지막 업데이트 확인일: ${escapeHtml(activeEvent.lastUpdated)} (미확인 경기 일정·결과 임의 생성 금지 준수)</span>
-          <a href="${escapeHtml(activeEvent.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">🌐 공식 사이트에서 실시간 일정 확인 ↗</a>
+          <span class="muted-text" style="font-size:0.79rem;">출처: ${escapeHtml(activeEvent.source)} · 기준일: ${escapeHtml(activeEvent.lastUpdated)}</span>
+          <a href="${escapeHtml(activeEvent.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+            <span>공식 홈페이지</span> ${ICONS.external}
+          </a>
         </div>
       </article>
     ` : ''}
@@ -1036,13 +1078,13 @@ function renderEvents(container) {
       ${filtered.map(ev => `
         <article class="feature-card interactive-card" data-pick-ev="${ev.id}">
           <div class="card-top-row">
-            <span class="sport-emoji">${ev.icon}</span>
-            <span class="pill-badge">${escapeHtml(ev.cycle.split('(')[0].trim())}</span>
+            <span class="pill-badge accent">${escapeHtml(ev.category)}</span>
+            <span class="muted-text" style="font-size:0.78rem;">${escapeHtml(ev.cycle.split('(')[0].trim())}</span>
           </div>
           <h3>${escapeHtml(ev.name)}</h3>
           <p class="muted-text mt-xs">${escapeHtml(ev.format.replace(/\*\*/g, '').slice(0, 68))}...</p>
           <div class="mt-sm" style="font-size:0.8rem;color:var(--brand-primary);font-weight:700;">
-            다음 대회·상세 방식 보기 → (확인일: ${escapeHtml(ev.lastUpdated)})
+            상세 정보 보기
           </div>
         </article>
       `).join('')}
@@ -1074,13 +1116,13 @@ function renderEvents(container) {
 }
 
 // ============================================================================
-// ⑤ SPORTS QUIZ — 체육 퀴즈 (8개 카테고리 · 난이도 · 타이머 · 연속보너스 · 오답노트)
+// ⑤ 체육 퀴즈
 // ============================================================================
 function startCustomSportQuiz(sportId) {
   const pool = state.quizList.filter(q => q.sportId === sportId);
   const questions = (pool.length >= 5 ? pool : state.quizList).sort(() => Math.random() - 0.5).slice(0, Math.min(5, pool.length || 5));
   state.quizSession = {
-    title: `${pool[0]?.sport || '스포츠'} 집중 퀴즈`,
+    title: `${pool[0]?.sport || '스포츠'} 퀴즈`,
     questions,
     currentIndex: 0,
     score: 0,
@@ -1117,59 +1159,58 @@ function renderQuiz(container) {
   container.innerHTML = `
     <div class="section-header">
       <div>
-        <span class="eyebrow-badge">GAMIFIED PE ASSESSMENT</span>
-        <h2>체육 퀴즈 (SPORTS QUIZ · 총 ${state.quizList.length}문항)</h2>
-        <p class="muted-text">원하는 주제와 문항 수, 난이도, 시간 제한을 선택해 도전하세요. 개인 기록은 내 브라우저에만 안전하게 저장됩니다.</p>
+        <h2>체육 퀴즈</h2>
+        <p class="muted-text">총 ${state.quizList.length}문항 중에서 주제와 문항 수를 골라 점검해 보세요. 풀이 기록은 현재 브라우저에만 남습니다.</p>
       </div>
     </div>
 
     <div class="card-grid cols-2 mb-md">
       <section class="panel-card">
-        <h3>⚙️ 새 퀴즈 게임 설정</h3>
+        <h3>퀴즈 설정</h3>
         <div class="form-grid mt-sm">
           <div class="form-field">
-            <label for="quizModeSelect">퀴즈 종류 선택</label>
+            <label for="quizModeSelect">주제 선택</label>
             <select id="quizModeSelect">
               ${quizModes.map(m => `<option value="${m}">${m}</option>`).join('')}
             </select>
           </div>
           <div class="card-grid cols-2">
             <div class="form-field">
-              <label for="quizCountSelect">출제 문제 수</label>
+              <label for="quizCountSelect">문항 수</label>
               <select id="quizCountSelect">
-                <option value="5">5문제 (빠른 학습)</option>
-                <option value="10" selected>10문제 (표준 도전)</option>
-                <option value="20">20문제 (마스터 도전)</option>
+                <option value="5">5문항</option>
+                <option value="10" selected>10문항</option>
+                <option value="20">20문항</option>
               </select>
             </div>
             <div class="form-field">
               <label for="quizDiffSelect">난이도</label>
               <select id="quizDiffSelect">
-                <option value="전체" selected>전체 난이도 혼합</option>
-                <option value="쉬움">쉬움 (기초 탄탄)</option>
-                <option value="보통">보통 (수행·필기 대비)</option>
-                <option value="어려움">어려움 (심화 규칙)</option>
+                <option value="전체" selected>전체 혼합</option>
+                <option value="쉬움">쉬움</option>
+                <option value="보통">보통</option>
+                <option value="어려움">어려움</option>
               </select>
             </div>
           </div>
-          <label style="display:flex;align-items:center;gap:0.5rem;font-weight:700;cursor:pointer;">
+          <label style="display:flex;align-items:center;gap:0.5rem;font-weight:600;cursor:pointer;font-size:0.92rem;">
             <input type="checkbox" id="quizTimedCheck" />
-            ⏱️ 시간 제한 모드 켜기 (문항당 ${TEACHER_CONFIG.quizScoring.timeLimitSeconds}초 스릴 모드!)
+            제한 시간 적용 (문항당 ${TEACHER_CONFIG.quizScoring.timeLimitSeconds}초)
           </label>
-          <button class="btn btn-primary btn-lg full-width mt-xs" id="startQuizBtn">🚀 퀴즈 시작하기</button>
+          <button class="btn btn-primary btn-lg full-width mt-xs" id="startQuizBtn">퀴즈 시작</button>
         </div>
       </section>
 
       <section class="panel-card">
-        <h3>📊 나의 최근 학습 기록 &amp; 오답 복습</h3>
-        <p class="muted-text mt-xs">저장된 오답 노트 문항: <strong>${state.wrongQuizIds.length}문항</strong></p>
+        <h3>오답 복습 및 최근 기록</h3>
+        <p class="muted-text mt-xs">보관된 오답 문항: <strong>${state.wrongQuizIds.length}문항</strong></p>
         ${state.wrongQuizIds.length > 0 ? `
-          <button class="btn btn-secondary full-width mt-sm" id="retryWrongNoteBtn">📝 틀렸던 문제만 다시 풀기 (${state.wrongQuizIds.length}문항)</button>
-        ` : `<div class="rule-box mt-sm">아직 누적된 오답 문제가 없거나 모두 복습 완료했어요!</div>`}
+          <button class="btn btn-secondary full-width mt-sm" id="retryWrongNoteBtn">틀린 문제 다시 풀기 (${state.wrongQuizIds.length}문항)</button>
+        ` : `<div class="rule-box mt-sm">현재 보관된 오답 문항이 없습니다.</div>`}
 
         <div class="mt-md">
-          <strong style="font-size:0.9rem;">최근 완료 기록 (최대 5회)</strong>
-          ${state.quizHistory.length === 0 ? `<p class="muted-text mt-xs">첫 퀴즈에 도전해 보세요!</p>` : `
+          <strong style="font-size:0.88rem;">최근 풀이 기록</strong>
+          ${state.quizHistory.length === 0 ? `<p class="muted-text mt-xs">아직 완료한 기록이 없습니다.</p>` : `
             <ul class="bullet-list mt-xs">
               ${state.quizHistory.slice(0, 5).map(h => `
                 <li>${escapeHtml(h.date)} · <strong>${escapeHtml(h.mode)}</strong> — ${h.score}점 (정답률 ${h.accuracy}%)</li>
@@ -1221,7 +1262,7 @@ function renderQuiz(container) {
       const wrongPool = state.quizList.filter(q => state.wrongQuizIds.includes(q.id));
       if (!wrongPool.length) return;
       state.quizSession = {
-        title: '오답노트 집중 복습',
+        title: '오답 복습',
         questions: wrongPool.slice(0, 20),
         currentIndex: 0,
         score: 0,
@@ -1246,12 +1287,10 @@ function renderActiveQuizSession(container) {
     qs.timerId = null;
   }
 
-  // 종료 화면
   if (qs.currentIndex >= qs.questions.length) {
     const total = qs.questions.length;
     const accuracy = Math.round((qs.correctCount / total) * 100);
 
-    // 기록 저장 (중복 방지 플래그)
     if (!qs.savedHistory) {
       qs.savedHistory = true;
       state.quizHistory.unshift({
@@ -1265,32 +1304,30 @@ function renderActiveQuizSession(container) {
       localStorage.setItem(TEACHER_CONFIG.storageKeys.wrongNote, JSON.stringify(state.wrongQuizIds));
     }
 
-    // 틀린 문제 종목 기반 복습 추천
     const reviewSportIds = [...new Set(qs.wrongItems.map(w => w.sportId).filter(id => id && id !== 'general' && id !== 'lab' && id !== 'event'))];
 
     container.innerHTML = `
       <div class="panel-card center-box">
-        <div class="big-emoji">${accuracy >= 80 ? '🏆' : accuracy >= 50 ? '👍' : '🌱'}</div>
-        <span class="pill-badge accent">${escapeHtml(qs.title)} 결과 리포트</span>
-        <h2 class="mt-xs">최종 점수 ${qs.score}점 · 정답률 ${accuracy}%</h2>
-        <p class="muted-text">총 ${total}문항 중 <strong>${qs.correctCount}문항 정답</strong> · 최대 연속 정답 <strong>🔥 ${qs.maxStreak}콤보</strong></p>
+        <span class="pill-badge accent">${escapeHtml(qs.title)} 완료</span>
+        <h2 class="mt-xs">점수 ${qs.score}점 · 정답률 ${accuracy}%</h2>
+        <p class="muted-text">총 ${total}문항 중 <strong>${qs.correctCount}문항 정답</strong> · 최대 연속 정답 <strong>${qs.maxStreak}회</strong></p>
 
         <div class="btn-row justify-center mt-md">
-          ${qs.wrongItems.length > 0 ? `<button class="btn btn-secondary" id="retrySessionWrongBtn">틀린 ${qs.wrongItems.length}문제 바로 다시 풀기</button>` : ''}
-          <button class="btn btn-primary" id="newQuizSetupBtn">다른 퀴즈 설정하기</button>
+          ${qs.wrongItems.length > 0 ? `<button class="btn btn-secondary" id="retrySessionWrongBtn">틀린 ${qs.wrongItems.length}문항 다시 풀기</button>` : ''}
+          <button class="btn btn-primary" id="newQuizSetupBtn">퀴즈 목록으로</button>
         </div>
 
         ${reviewSportIds.length > 0 ? `
           <div class="mt-md">
-            <strong>📘 추천 복습 스포츠 백과사전:</strong>
+            <strong style="font-size:0.9rem;">복습 추천 종목</strong>
             <div class="chip-row justify-center mt-xs">
               ${reviewSportIds.map(sid => {
                 const w = state.wikiList.find(x => x.id === sid);
-                return w ? `<button class="prompt-chip surface" data-review-wiki="${w.id}">${w.icon} ${escapeHtml(w.name)} 규칙 복습하기</button>` : '';
+                return w ? `<button class="prompt-chip surface" data-review-wiki="${w.id}">${escapeHtml(w.name)} 백과 보기</button>` : '';
               }).join('')}
             </div>
           </div>
-        ` : `<p class="mt-md text-accent"><strong>완벽해요! 체육 교과 학습(SPORTS LAB)에서 심화 원리도 확인해 보세요.</strong></p>`}
+        ` : ''}
       </div>
     `;
 
@@ -1303,7 +1340,7 @@ function renderActiveQuizSession(container) {
     if (retryBtn) {
       retryBtn.onclick = () => {
         state.quizSession = {
-          title: '방금 틀린 문제 복습',
+          title: '틀린 문항 복습',
           questions: [...qs.wrongItems],
           currentIndex: 0,
           score: 0,
@@ -1337,11 +1374,11 @@ function renderActiveQuizSession(container) {
   container.innerHTML = `
     <div class="panel-card">
       <div class="flex-between mb-sm">
-        <button class="btn btn-sm btn-outline" id="exitQuizBtn">✕ 종료</button>
+        <button class="btn btn-sm btn-outline" id="exitQuizBtn">나가기</button>
         <div class="btn-row">
-          <span class="pill-badge">문항 ${qs.currentIndex + 1} / ${qs.questions.length}</span>
-          <span class="pill-badge accent">점수 ${qs.score}점 (🔥 ${qs.streak}연속)</span>
-          ${qs.timedMode ? `<span class="pill-badge" id="quizTimerBadge">⏱️ ${qs.timeLeft}초</span>` : ''}
+          <span class="pill-badge">${qs.currentIndex + 1} / ${qs.questions.length}</span>
+          <span class="pill-badge accent">${qs.score}점 (${qs.streak}연속)</span>
+          ${qs.timedMode ? `<span class="pill-badge" id="quizTimerBadge">${qs.timeLeft}초</span>` : ''}
         </div>
       </div>
 
@@ -1352,7 +1389,7 @@ function renderActiveQuizSession(container) {
         <span class="pill-badge">${escapeHtml(curQ.difficulty)} · ${escapeHtml(curQ.quizCategory)}</span>
       </div>
 
-      <h3 style="font-size:1.22rem;">Q${qs.currentIndex + 1}. ${escapeHtml(curQ.question)}</h3>
+      <h3 style="font-size:1.18rem;">Q${qs.currentIndex + 1}. ${escapeHtml(curQ.question)}</h3>
 
       <div class="option-grid ${curQ.type === 'ox' ? 'cols-2' : ''} mt-md">
         ${curQ.options.map((opt, idx) => `
@@ -1384,8 +1421,7 @@ function renderActiveQuizSession(container) {
       qs.streak++;
       qs.maxStreak = Math.max(qs.maxStreak, qs.streak);
       const bonus = Math.min(scCfg.maxStreakBonus, (qs.streak - 1) * scCfg.streakBonusPerHit);
-      const gained = basePts + bonus;
-      qs.score += gained;
+      qs.score += basePts + bonus;
       state.wrongQuizIds = state.wrongQuizIds.filter(id => id !== curQ.id);
 
       const pickedBtn = container.querySelector(`[data-qopt="${pickedIdx}"]`);
@@ -1393,9 +1429,9 @@ function renderActiveQuizSession(container) {
 
       container.querySelector('#quizStepFeedback').innerHTML = `
         <div class="feedback-banner is-correct">
-          <strong>⭕ 정답입니다! (+${basePts}점 ${bonus > 0 ? `+ 연속보너스 ${bonus}점` : ''})</strong>
+          <strong>정답 (+${basePts}점${bonus > 0 ? `, 연속 보너스 +${bonus}점` : ''})</strong>
           <p class="mt-xs">${escapeHtml(curQ.explanation)}</p>
-          <button class="btn btn-primary btn-sm mt-sm" id="nextQuizQBtn">${qs.currentIndex + 1 < qs.questions.length ? '다음 문제 →' : '최종 결과 보기 →'}</button>
+          <button class="btn btn-primary btn-sm mt-sm" id="nextQuizQBtn">${qs.currentIndex + 1 < qs.questions.length ? '다음 문항' : '결과 보기'}</button>
         </div>
       `;
     } else {
@@ -1412,9 +1448,9 @@ function renderActiveQuizSession(container) {
 
       container.querySelector('#quizStepFeedback').innerHTML = `
         <div class="feedback-banner is-wrong">
-          <strong>❌ ${pickedIdx === -1 ? '시간 초과!' : '오답입니다!'} 정답: [${escapeHtml(curQ.options[curQ.answerIndex])}]</strong>
+          <strong>${pickedIdx === -1 ? '시간 초과' : '오답'} — 정답: ${escapeHtml(curQ.options[curQ.answerIndex])}</strong>
           <p class="mt-xs">${escapeHtml(curQ.explanation)}</p>
-          <button class="btn btn-primary btn-sm mt-sm" id="nextQuizQBtn">${qs.currentIndex + 1 < qs.questions.length ? '다음 문제 →' : '최종 결과 보기 →'}</button>
+          <button class="btn btn-primary btn-sm mt-sm" id="nextQuizQBtn">${qs.currentIndex + 1 < qs.questions.length ? '다음 문항' : '결과 보기'}</button>
         </div>
       `;
     }
@@ -1439,17 +1475,15 @@ function renderActiveQuizSession(container) {
     const fill = container.querySelector('#quizTimerFill');
     qs.timerId = setInterval(() => {
       qs.timeLeft--;
-      if (badge) badge.textContent = `⏱️ ${qs.timeLeft}초`;
+      if (badge) badge.textContent = `${qs.timeLeft}초`;
       if (fill) fill.style.width = `${Math.max(0, (qs.timeLeft / TEACHER_CONFIG.quizScoring.timeLimitSeconds) * 100)}%`;
-      if (qs.timeLeft <= 0) {
-        submitAnswer(-1);
-      }
+      if (qs.timeLeft <= 0) submitAnswer(-1);
     }, 1000);
   }
 }
 
 // ============================================================================
-// ⑥ SPORTS LAB — 2022 개정 체육과 교육과정 & PAPS 교과 학습 (18개 영역)
+// ⑥ 교과 · PAPS (심박수 · BMI 즉석 계산기 포함)
 // ============================================================================
 function renderLab(container) {
   const domains = ['전체', ...new Set(state.labList.map(l => l.domain))];
@@ -1459,12 +1493,37 @@ function renderLab(container) {
   container.innerHTML = `
     <div class="section-header">
       <div>
-        <span class="eyebrow-badge">2022 REVISED PE CURRICULUM &amp; PAPS</span>
-        <h2>체육 교과 학습 (SPORTS LAB · 18개 핵심 개념)</h2>
-        <p class="muted-text">중학교 수행평가·필기평가 대비 건강체력, 운동체력, 운동 처방(FITT), RICE 응급처치, 스포츠 윤리, PAPS를 학습합니다.</p>
+        <h2>체육 교과 및 PAPS 학습</h2>
+        <p class="muted-text">2022 개정 체육과 교육과정의 체력·운동 원리·응급처치·스포츠 윤리와 PAPS 평가 기준을 다룹니다.</p>
       </div>
-      <span class="pill-badge accent">학습 완료 진도: ${state.completedLabIds.length} / ${state.labList.length} (${progressPct}%)</span>
+      <span class="pill-badge accent">학습 진도 ${state.completedLabIds.length} / ${state.labList.length} (${progressPct}%)</span>
     </div>
+
+    <!-- 실용 계산 도구: 목표 심박수 & BMI 즉석 계산기 (저장 없음) -->
+    <section class="panel-card mb-md">
+      <div class="flex-between">
+        <h3>유산소 목표 심박수 · 체질량지수(BMI) 계산기</h3>
+        <span class="muted-text" style="font-size:0.78rem;">입력 수치는 계산에만 쓰이며 어디에도 저장되지 않습니다</span>
+      </div>
+      <div class="card-grid cols-4 mt-sm">
+        <div class="form-field">
+          <label for="calcAge">나이 (세)</label>
+          <input type="number" id="calcAge" min="10" max="80" value="14" />
+        </div>
+        <div class="form-field">
+          <label for="calcHeight">신장 (cm)</label>
+          <input type="number" id="calcHeight" min="100" max="220" step="0.1" placeholder="예: 160" />
+        </div>
+        <div class="form-field">
+          <label for="calcWeight">체중 (kg)</label>
+          <input type="number" id="calcWeight" min="20" max="180" step="0.1" placeholder="예: 51.2" />
+        </div>
+        <div class="form-field" style="display:flex;align-items:flex-end;">
+          <button type="button" class="btn btn-primary full-width" id="runFitnessCalcBtn">계산하기</button>
+        </div>
+      </div>
+      <div id="fitnessCalcOutput" class="mt-sm muted-text">나이와 키·몸무게를 입력하면 적정 유산소 운동 심박수 구간과 BMI 수치를 바로 확인할 수 있습니다.</div>
+    </section>
 
     <div class="panel-card mb-md">
       <div class="chip-row" style="margin-top:0;">
@@ -1482,15 +1541,14 @@ function renderLab(container) {
             <div class="flex-between">
               <div>
                 <span class="tag-chip">${escapeHtml(item.domain)} · ${escapeHtml(item.gradeLevel)}</span>
-                <h3 class="mt-xs">${item.icon} ${escapeHtml(item.title)}</h3>
+                <h3 class="mt-xs">${escapeHtml(item.title)}</h3>
               </div>
               <button class="btn btn-sm ${isDone ? 'btn-primary' : 'btn-outline'}" data-toggle-lab="${item.id}">
-                ${isDone ? '✅ 학습 완료됨' : '☐ 학습 완료 체크'}
+                ${isDone ? '학습 완료' : '완료 표시'}
               </button>
             </div>
 
             <p class="mt-sm" style="font-weight:600;">${formatRichText(item.summary)}</p>
-
             <div class="mt-sm">${renderLabSVG(item.visualType)}</div>
 
             <ul class="bullet-list mt-sm">
@@ -1498,12 +1556,11 @@ function renderLab(container) {
             </ul>
 
             <div class="rule-box school mt-sm">
-              <strong>💡 학교 수업·일상 예시:</strong> ${escapeHtml(item.example)}
+              <strong>수업·일상 예시:</strong> ${escapeHtml(item.example)}
             </div>
 
-            <!-- 단원별 즉석 확인 문제 -->
             <div class="rule-box mt-sm" data-lab-quiz-box="${item.id}">
-              <strong>✍️ 개념 확인 문제: ${escapeHtml(item.checkQuestion.q)}</strong>
+              <strong>확인 문제: ${escapeHtml(item.checkQuestion.q)}</strong>
               <div class="option-grid cols-2 mt-xs">
                 ${item.checkQuestion.options.map((opt, idx) => `
                   <button class="quiz-option-btn btn-sm" data-lab-id="${item.id}" data-lab-opt="${idx}">${idx + 1}. ${escapeHtml(opt)}</button>
@@ -1513,13 +1570,36 @@ function renderLab(container) {
             </div>
 
             <div class="source-meta-bar">
-              <span>📌 검증 출처: ${escapeHtml(item.source)} · 확인일: ${escapeHtml(item.verifiedDate)}</span>
+              <span>출처: ${escapeHtml(item.source)} · 확인일: ${escapeHtml(item.verifiedDate)}</span>
             </div>
           </article>
         `;
       }).join('')}
     </div>
   `;
+
+  container.querySelector('#runFitnessCalcBtn').onclick = () => {
+    const age = Number(container.querySelector('#calcAge').value) || 14;
+    const hCm = Number(container.querySelector('#calcHeight').value);
+    const wKg = Number(container.querySelector('#calcWeight').value);
+    const maxHr = 220 - age;
+    const zoneLow = Math.round(maxHr * 0.6);
+    const zoneHigh = Math.round(maxHr * 0.8);
+
+    let bmiText = '신장(cm)과 체중(kg)을 함께 입력하면 BMI가 계산됩니다.';
+    if (hCm >= 100 && wKg >= 20) {
+      const hM = hCm / 100;
+      const bmi = (wKg / (hM * hM)).toFixed(1);
+      bmiText = `산출 BMI: <strong>${bmi} kg/m²</strong> (공식: ${wKg} ÷ ${hM.toFixed(2)}²)`;
+    }
+
+    container.querySelector('#fitnessCalcOutput').innerHTML = `
+      <div class="rule-box official" style="color:var(--text-primary);">
+        · 추정 최대심박수(220 - ${age}): <strong>분당 ${maxHr}회</strong> / 권장 유산소 운동 강도(60~80%): <strong>분당 ${zoneLow}~${zoneHigh}회</strong><br/>
+        · ${bmiText}
+      </div>
+    `;
+  };
 
   container.querySelectorAll('[data-lab-dom]').forEach(btn => {
     btn.onclick = () => {
@@ -1560,7 +1640,7 @@ function renderLab(container) {
       }
       box.querySelector('.lab-q-feedback').innerHTML = `
         <div class="feedback-banner ${ok ? 'is-correct' : 'is-wrong'}">
-          <strong>${ok ? '정답입니다! 자동으로 단원 학습 완료 체크되었습니다.' : '오답입니다! 핵심 개념을 다시 확인해 보세요.'}</strong>
+          <strong>${ok ? '정답입니다.' : '오답입니다.'}</strong>
           <p>${escapeHtml(labObj.checkQuestion.explanation)}</p>
         </div>
       `;
@@ -1569,28 +1649,32 @@ function renderLab(container) {
 }
 
 // ============================================================================
-// ⑧ TEACHER MODE — 교사용 수업 관리 · 콘텐츠 편집 · 전자칠판 퀴즈쇼 · QR · 인쇄 · CSV/JSON
+// ⑧ 교사 도구 (수업 전광판·타이머 + 전자칠판 퀴즈쇼 + Q&A/퀴즈 관리 + QR/인쇄)
 // ============================================================================
 function renderTeacherMode(container, activeTab = 'class') {
+  if (state.scoreboard.timerId && activeTab !== 'scoreboard') {
+    clearInterval(state.scoreboard.timerId);
+    state.scoreboard.timerId = null;
+    state.scoreboard.running = false;
+  }
+
   container.innerHTML = `
     <div class="section-header no-print">
       <div>
-        <span class="eyebrow-badge">PE TEACHER CLASSROOM CONSOLE</span>
-        <h2>교사용 관리 기능 (TEACHER MODE)</h2>
-        <p class="muted-text">코드 수정 없이 수업 종목 지정, 질문·퀴즈 추가/편집, 전자칠판 전체화면 퀴즈쇼, QR코드 생성, 엑셀(CSV)·JSON 연동을 수행합니다.</p>
+        <h2>교사 수업 도구</h2>
+        <p class="muted-text">수업 종목 설정, 전체화면 퀴즈, 경기 전광판·타이머, 문항 편집 및 엑셀(CSV)·QR 인쇄를 관리합니다.</p>
       </div>
     </div>
 
     <div class="panel-card mb-md no-print">
-      <div class="flex-between">
-        <div class="chip-row" style="margin-top:0;">
-          <button class="prompt-chip surface ${activeTab === 'class' ? 'active' : ''}" data-t-tab="class">🖥️ 수업 설정 &amp; 전자칠판 퀴즈쇼</button>
-          <button class="prompt-chip surface ${activeTab === 'qa' ? 'active' : ''}" data-t-tab="qa">💬 질문·답변 추가/수정 (${state.customQA.length}건 편집됨)</button>
-          <button class="prompt-chip surface ${activeTab === 'quiz' ? 'active' : ''}" data-t-tab="quiz">🎯 퀴즈 등록 &amp; 엑셀/JSON 내보내기</button>
-          <button class="prompt-chip surface ${activeTab === 'qrprint' ? 'active' : ''}" data-t-tab="qrprint">📱 접속 QR코드 &amp; 학습지 인쇄</button>
-        </div>
+      <div class="chip-row" style="margin-top:0;">
+        <button class="prompt-chip surface ${activeTab === 'class' ? 'active' : ''}" data-t-tab="class">수업 설정 · 전체화면 퀴즈</button>
+        <button class="prompt-chip surface ${activeTab === 'scoreboard' ? 'active' : ''}" data-t-tab="scoreboard">경기 전광판 · 타이머</button>
+        <button class="prompt-chip surface ${activeTab === 'qa' ? 'active' : ''}" data-t-tab="qa">질문·답변 편집 (${state.customQA.length}건)</button>
+        <button class="prompt-chip surface ${activeTab === 'quiz' ? 'active' : ''}" data-t-tab="quiz">퀴즈 등록 · CSV/JSON</button>
+        <button class="prompt-chip surface ${activeTab === 'qrprint' ? 'active' : ''}" data-t-tab="qrprint">QR코드 · 학습지 인쇄</button>
       </div>
-      <p class="muted-text mt-xs" style="font-size:0.8rem;">🔒 보안 안내: 비인증 학생이나 외부 사용자가 공용 원본 데이터를 임의로 훼손할 수 없도록, 웹 편집본은 교사 PC 브라우저에 우선 저장되며 [JSON 내보내기]를 통해 검증된 GitHub 저장소에 안전하게 반영하는 구조입니다.</p>
+      <p class="muted-text mt-xs" style="font-size:0.79rem;">편집 내용은 현재 기기 브라우저에 바로 저장되며, 다른 교실 기기로 옮길 때는 JSON 백업 파일을 내보내어 불러오세요.</p>
     </div>
 
     <div id="teacherTabBody"></div>
@@ -1602,9 +1686,114 @@ function renderTeacherMode(container, activeTab = 'class') {
 
   const body = container.querySelector('#teacherTabBody');
   if (activeTab === 'class') renderTeacherClassTab(body);
+  if (activeTab === 'scoreboard') renderTeacherScoreboardTab(body);
   if (activeTab === 'qa') renderTeacherQATab(body, () => renderTeacherMode(container, 'qa'));
   if (activeTab === 'quiz') renderTeacherQuizTab(body, () => renderTeacherMode(container, 'quiz'));
   if (activeTab === 'qrprint') renderTeacherQrPrintTab(body);
+}
+
+function renderTeacherScoreboardTab(body) {
+  const sb = state.scoreboard;
+  const fmtTime = (sec) => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+
+  body.innerHTML = `
+    <div class="scoreboard-panel">
+      <div class="flex-between mb-sm">
+        <span class="pill-badge" style="background:#1f2937;color:#e5e7eb;border-color:#374151;">체육관 · 운동장 수업 전광판</span>
+        <div class="btn-row">
+          <button class="btn btn-sm btn-outline" data-set-min="5">5분</button>
+          <button class="btn btn-sm btn-outline" data-set-min="10">10분</button>
+          <button class="btn btn-sm btn-outline" data-set-min="15">15분</button>
+          <button class="btn btn-sm btn-danger" id="sbResetAllBtn">점수 초기화</button>
+        </div>
+      </div>
+
+      <div class="timer-num" id="sbTimerDisplay">${fmtTime(sb.secondsLeft)}</div>
+      <div class="btn-row justify-center mt-xs mb-md">
+        <button class="btn btn-primary btn-sm" id="sbStartPauseBtn">${sb.running ? '일시정지' : '타이머 시작'}</button>
+        <button class="btn btn-outline btn-sm" id="sbPeriodBtn">${sb.period}세트 / 쿼터 (+1)</button>
+      </div>
+
+      <div class="card-grid cols-2">
+        <div class="panel-card" style="background:#1f2937;border-color:#374151;color:#fff;">
+          <input type="text" id="sbTeamAInput" value="${escapeHtml(sb.teamA)}" style="background:transparent;border:none;color:#93c5fd;font-size:1.25rem;font-weight:800;text-align:center;width:100%;" />
+          <div class="score-num mt-xs mb-sm" id="sbScoreAText">${sb.scoreA}</div>
+          <div class="btn-row justify-center">
+            <button class="btn btn-outline btn-sm" data-delta-a="-1">-1</button>
+            <button class="btn btn-secondary" data-delta-a="1">+1</button>
+            <button class="btn btn-secondary btn-sm" data-delta-a="2">+2</button>
+            <button class="btn btn-secondary btn-sm" data-delta-a="3">+3</button>
+          </div>
+        </div>
+
+        <div class="panel-card" style="background:#1f2937;border-color:#374151;color:#fff;">
+          <input type="text" id="sbTeamBInput" value="${escapeHtml(sb.teamB)}" style="background:transparent;border:none;color:#fca5a5;font-size:1.25rem;font-weight:800;text-align:center;width:100%;" />
+          <div class="score-num mt-xs mb-sm" id="sbScoreBText">${sb.scoreB}</div>
+          <div class="btn-row justify-center">
+            <button class="btn btn-outline btn-sm" data-delta-b="-1">-1</button>
+            <button class="btn btn-primary" data-delta-b="1">+1</button>
+            <button class="btn btn-primary btn-sm" data-delta-b="2">+2</button>
+            <button class="btn btn-primary btn-sm" data-delta-b="3">+3</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  body.querySelector('#sbTeamAInput').onchange = (e) => { sb.teamA = e.target.value || '청팀'; };
+  body.querySelector('#sbTeamBInput').onchange = (e) => { sb.teamB = e.target.value || '백팀'; };
+
+  body.querySelectorAll('[data-delta-a]').forEach(btn => {
+    btn.onclick = () => {
+      sb.scoreA = Math.max(0, sb.scoreA + Number(btn.dataset.deltaA));
+      body.querySelector('#sbScoreAText').textContent = sb.scoreA;
+    };
+  });
+  body.querySelectorAll('[data-delta-b]').forEach(btn => {
+    btn.onclick = () => {
+      sb.scoreB = Math.max(0, sb.scoreB + Number(btn.dataset.deltaB));
+      body.querySelector('#sbScoreBText').textContent = sb.scoreB;
+    };
+  });
+  body.querySelectorAll('[data-set-min]').forEach(btn => {
+    btn.onclick = () => {
+      if (sb.timerId) { clearInterval(sb.timerId); sb.timerId = null; sb.running = false; }
+      sb.secondsLeft = Number(btn.dataset.setMin) * 60;
+      renderTeacherScoreboardTab(body);
+    };
+  });
+  body.querySelector('#sbPeriodBtn').onclick = () => {
+    sb.period = (sb.period % 5) + 1;
+    renderTeacherScoreboardTab(body);
+  };
+  body.querySelector('#sbResetAllBtn').onclick = () => {
+    if (sb.timerId) { clearInterval(sb.timerId); sb.timerId = null; }
+    sb.scoreA = 0; sb.scoreB = 0; sb.period = 1; sb.running = false; sb.secondsLeft = 600;
+    renderTeacherScoreboardTab(body);
+  };
+  body.querySelector('#sbStartPauseBtn').onclick = () => {
+    if (sb.running) {
+      clearInterval(sb.timerId);
+      sb.timerId = null;
+      sb.running = false;
+      renderTeacherScoreboardTab(body);
+    } else {
+      sb.running = true;
+      body.querySelector('#sbStartPauseBtn').textContent = '일시정지';
+      sb.timerId = setInterval(() => {
+        if (sb.secondsLeft > 0) {
+          sb.secondsLeft--;
+          const disp = body.querySelector('#sbTimerDisplay');
+          if (disp) disp.textContent = fmtTime(sb.secondsLeft);
+        } else {
+          clearInterval(sb.timerId);
+          sb.timerId = null;
+          sb.running = false;
+          renderTeacherScoreboardTab(body);
+        }
+      }, 1000);
+    }
+  };
 }
 
 function renderTeacherClassTab(body) {
@@ -1612,47 +1801,47 @@ function renderTeacherClassTab(body) {
   body.innerHTML = `
     <div class="card-grid cols-2">
       <section class="panel-card">
-        <h3>🏫 수업 종목 선택 및 안내 문구 설정</h3>
+        <h3>학기 수업 종목 및 안내 문구 설정</h3>
         <div class="form-field mt-sm">
-          <label for="tNoticeInput">메인 화면 상단 수업 안내 문구</label>
+          <label for="tNoticeInput">메인 배너 안내 문구</label>
           <input type="text" id="tNoticeInput" value="${escapeHtml(state.teacherSettings.classNotice)}" />
         </div>
         <div class="form-field mt-sm">
-          <label>홈 화면 중점 수업 종목 체크 (권장 3~6개)</label>
+          <label>홈 화면 수업 종목 선택 (3~6개 권장)</label>
           <div class="chip-row">
             ${state.wikiList.map(w => `
               <label class="pill-badge" style="cursor:pointer;">
                 <input type="checkbox" value="${w.id}" class="feat-sport-chk" ${featured.has(w.id) ? 'checked' : ''} />
-                ${w.icon} ${escapeHtml(w.name)}
+                ${escapeHtml(w.name)}
               </label>
             `).join('')}
           </div>
         </div>
-        <button class="btn btn-primary mt-md" id="saveClassConfigBtn">수업 설정 즉시 적용</button>
+        <button class="btn btn-primary mt-md" id="saveClassConfigBtn">설정 적용</button>
         <span id="saveClassMsg" class="text-accent" style="margin-left:0.6rem;font-weight:700;"></span>
       </section>
 
       <section class="panel-card">
-        <h3>🎬 교실 전자칠판 전체화면 랜덤 퀴즈쇼</h3>
-        <p class="muted-text mt-xs">체육관이나 교실 TV·전자칠판에 문제를 큼직하게 띄우고 모둠별 거수·화이트보드 대항전을 진행할 수 있습니다.</p>
+        <h3>교실 전자칠판 전체화면 퀴즈</h3>
+        <p class="muted-text mt-xs">교실 TV·전자칠판에 문항을 크게 띄우고 모둠 대항전 형식으로 정답을 공개하며 수업할 수 있습니다.</p>
         <div class="form-grid mt-sm">
           <div class="form-field">
-            <label for="wbSportSelect">출제 범위 종목 선택</label>
+            <label for="wbSportSelect">출제 범위</label>
             <select id="wbSportSelect">
-              <option value="all">전 종목 통합 랜덤 출제</option>
-              ${state.wikiList.map(w => `<option value="${w.id}">${w.icon} ${escapeHtml(w.name)} 전용</option>`).join('')}
-              <option value="lab">🧬 체육교과학습·PAPS·안전 전용</option>
+              <option value="all">전 종목 통합 출제</option>
+              ${state.wikiList.map(w => `<option value="${w.id}">${escapeHtml(w.name)}</option>`).join('')}
+              <option value="lab">체육교과 · PAPS · 안전</option>
             </select>
           </div>
           <div class="form-field">
             <label for="wbCountSelect">문항 수</label>
             <select id="wbCountSelect">
-              <option value="5">5문항 (도입 5분 퀴즈)</option>
-              <option value="10" selected>10문항 (모둠 대항전)</option>
-              <option value="15">15문항 (단원 총정리)</option>
+              <option value="5">5문항</option>
+              <option value="10" selected>10문항</option>
+              <option value="15">15문항</option>
             </select>
           </div>
-          <button class="btn btn-secondary btn-lg full-width" id="launchFullscreenQuizBtn">🖥️ 전체화면 전자칠판 퀴즈쇼 시작</button>
+          <button class="btn btn-secondary btn-lg full-width" id="launchFullscreenQuizBtn">전체화면 퀴즈 열기</button>
         </div>
       </section>
     </div>
@@ -1665,7 +1854,7 @@ function renderTeacherClassTab(body) {
       classNotice: body.querySelector('#tNoticeInput').value.trim() || TEACHER_CONFIG.classNotice
     };
     localStorage.setItem(TEACHER_CONFIG.storageKeys.teacherSettings, JSON.stringify(state.teacherSettings));
-    body.querySelector('#saveClassMsg').textContent = '✓ 저장 완료!';
+    body.querySelector('#saveClassMsg').textContent = '저장됨';
   };
 
   body.querySelector('#launchFullscreenQuizBtn').onclick = () => {
@@ -1693,10 +1882,10 @@ function openFullscreenWhiteboardQuiz(questions) {
     overlay.innerHTML = `
       <div class="flex-between">
         <div>
-          <span class="pill-badge accent" style="font-size:1rem;">🖥️ 전자칠판 수업 퀴즈 모드 · ${idx + 1} / ${questions.length}</span>
+          <span class="pill-badge accent" style="font-size:1rem;">수업 퀴즈 · ${idx + 1} / ${questions.length}</span>
           <span class="pill-badge" style="font-size:1rem;margin-left:0.4rem;">${escapeHtml(q.sport)} · ${escapeHtml(q.difficulty)}</span>
         </div>
-        <button class="btn btn-danger" id="closeWbOverlayBtn">전체화면 종료 ✕</button>
+        <button class="btn btn-danger" id="closeWbOverlayBtn">종료</button>
       </div>
 
       <div style="margin:auto 0;padding:1.5rem 0;">
@@ -1704,23 +1893,23 @@ function openFullscreenWhiteboardQuiz(questions) {
         <div class="option-grid cols-2 mt-md">
           ${q.options.map((opt, oi) => `
             <div class="fullscreen-opt ${revealed && oi === q.answerIndex ? 'reveal-answer' : ''}">
-              <strong>${q.type === 'mcq' ? `${oi + 1}번.` : ''}</strong> ${escapeHtml(opt)}
+              <strong>${q.type === 'mcq' ? `${oi + 1}.` : ''}</strong> ${escapeHtml(opt)}
             </div>
           `).join('')}
         </div>
 
         ${revealed ? `
-          <div class="panel-card mt-md" style="background:#064e3b;color:#ecfdf5;border-color:#10b981;font-size:1.25rem;">
-            <strong>✅ 정답: ${escapeHtml(q.options[q.answerIndex])}</strong>
+          <div class="panel-card mt-md" style="background:#064e3b;color:#ecfdf5;border-color:#22c55e;font-size:1.2rem;">
+            <strong>정답: ${escapeHtml(q.options[q.answerIndex])}</strong>
             <p class="mt-xs">${escapeHtml(q.explanation)}</p>
           </div>
         ` : ''}
       </div>
 
       <div class="flex-between">
-        <button class="btn btn-outline btn-lg" id="prevWbBtn" ${idx === 0 ? 'disabled' : ''}>← 이전 문제</button>
-        <button class="btn btn-primary btn-lg" id="revealWbBtn">${revealed ? '정답 숨기기' : '🔔 정답 및 해설 공개!'}</button>
-        <button class="btn btn-secondary btn-lg" id="nextWbBtn">${idx + 1 < questions.length ? '다음 문제 →' : '퀴즈쇼 마침 🎉'}</button>
+        <button class="btn btn-outline btn-lg" id="prevWbBtn" ${idx === 0 ? 'disabled' : ''}>이전 문항</button>
+        <button class="btn btn-primary btn-lg" id="revealWbBtn">${revealed ? '정답 숨기기' : '정답 및 해설 공개'}</button>
+        <button class="btn btn-secondary btn-lg" id="nextWbBtn">${idx + 1 < questions.length ? '다음 문항' : '마치기'}</button>
       </div>
     `;
 
@@ -1754,12 +1943,12 @@ function renderTeacherQATab(body, refresh) {
   body.innerHTML = `
     <div class="card-grid cols-2">
       <section class="panel-card">
-        <h3>➕ 새 질문·답변(Q&amp;A) 추가 또는 기존 ID 수정</h3>
+        <h3>질문·답변 추가 및 수정</h3>
         <form id="teacherQaForm" class="form-grid mt-sm">
           <input type="hidden" id="editQaId" value="" />
           <div class="card-grid cols-2">
             <div class="form-field">
-              <label for="qaSportSelect">종목 선택</label>
+              <label for="qaSportSelect">종목</label>
               <select id="qaSportSelect">
                 ${state.wikiList.map(w => `<option value="${w.id}" data-sname="${escapeHtml(w.name)}">${escapeHtml(w.name)}</option>`).join('')}
                 <option value="lab" data-sname="체육교과학습">체육교과학습</option>
@@ -1780,36 +1969,36 @@ function renderTeacherQATab(body, refresh) {
           </div>
           <div class="form-field">
             <label for="qaQuestionInput">대표 질문</label>
-            <input type="text" id="qaQuestionInput" required placeholder="예: 우리 학교 체육대회 줄다리기 로컬 규칙은 뭐야?" />
+            <input type="text" id="qaQuestionInput" required placeholder="예: 학교 체육대회 줄다리기 반칙 기준은?" />
           </div>
           <div class="form-field">
             <label for="qaKeywordsInput">검색 키워드 (쉼표로 구분)</label>
-            <input type="text" id="qaKeywordsInput" placeholder="예: 줄다리기, 체육대회, 로컬룰" />
+            <input type="text" id="qaKeywordsInput" placeholder="예: 줄다리기, 체육대회" />
           </div>
           <div class="form-field">
             <label for="qaShortInput">핵심 답변</label>
-            <textarea id="qaShortInput" rows="2" required placeholder="핵심 요약 답변을 입력하세요."></textarea>
+            <textarea id="qaShortInput" rows="2" required placeholder="요약 답변을 입력하세요."></textarea>
           </div>
           <div class="form-field">
             <label for="qaDetailInput">상세 설명</label>
-            <textarea id="qaDetailInput" rows="3" placeholder="추가 설명이나 주의사항을 입력하세요."></textarea>
+            <textarea id="qaDetailInput" rows="3" placeholder="보충 설명이나 유의사항을 입력하세요."></textarea>
           </div>
           <div class="form-field">
-            <label for="qaSourceInput">공식 출처</label>
-            <input type="text" id="qaSourceInput" value="학교 체육과 수업 안내 자료" required />
+            <label for="qaSourceInput">출처</label>
+            <input type="text" id="qaSourceInput" value="체육과 수업 안내 자료" required />
           </div>
-          <button type="submit" class="btn btn-primary">검증 데이터로 저장 및 검색엔진 즉시 반영</button>
+          <button type="submit" class="btn btn-primary">저장하기</button>
         </form>
       </section>
 
       <section class="panel-card">
-        <h3>✏️ 기존 답변 검색 후 불러와 수정하기</h3>
-        <input type="search" id="teacherSearchExistingQa" class="search-input mt-xs" placeholder="수정할 기존 질문 키워드 입력 (예: 오프사이드)" />
+        <h3>기존 답변 불러오기</h3>
+        <input type="search" id="teacherSearchExistingQa" class="search-input mt-xs" placeholder="기존 질문 검색 (예: 오프사이드)" />
         <div id="existingQaResults" class="form-grid mt-sm">
           ${state.qaList.slice(0, 5).map(q => `
             <div class="rule-box flex-between">
-              <span style="font-size:0.88rem;"><strong>[${escapeHtml(q.sport)}]</strong> ${escapeHtml(q.question)}</span>
-              <button class="btn btn-sm btn-outline" data-load-qa="${q.id}">불러오기</button>
+              <span style="font-size:0.87rem;"><strong>[${escapeHtml(q.sport)}]</strong> ${escapeHtml(q.question)}</span>
+              <button class="btn btn-sm btn-outline" data-load-qa="${q.id}">선택</button>
             </div>
           `).join('')}
         </div>
@@ -1840,8 +2029,8 @@ function renderTeacherQATab(body, refresh) {
     const matches = state.qaList.filter(q => !kw || q.question.toLowerCase().includes(kw) || q.sport.toLowerCase().includes(kw)).slice(0, 6);
     body.querySelector('#existingQaResults').innerHTML = matches.map(q => `
       <div class="rule-box flex-between">
-        <span style="font-size:0.88rem;"><strong>[${escapeHtml(q.sport)}]</strong> ${escapeHtml(q.question)}</span>
-        <button class="btn btn-sm btn-outline" data-load-qa="${q.id}">불러오기</button>
+        <span style="font-size:0.87rem;"><strong>[${escapeHtml(q.sport)}]</strong> ${escapeHtml(q.question)}</span>
+        <button class="btn btn-sm btn-outline" data-load-qa="${q.id}">선택</button>
       </div>
     `).join('');
     bindLoadBtns();
@@ -1875,7 +2064,7 @@ function renderTeacherQATab(body, refresh) {
     state.customQA = state.customQA.filter(x => x.id !== id).concat(newItem);
     localStorage.setItem(TEACHER_CONFIG.storageKeys.teacherCustomQA, JSON.stringify(state.customQA));
     rebuildMergedDatabases();
-    alert(`저장 완료! 이제 챗봇과 검색창에서 "${newItem.question}" 질문을 바로 검색할 수 있습니다.`);
+    alert('질문·답변이 저장되었습니다.');
     refresh();
   };
 }
@@ -1884,13 +2073,13 @@ function renderTeacherQuizTab(body, refresh) {
   body.innerHTML = `
     <div class="card-grid cols-2">
       <section class="panel-card">
-        <h3>🎯 새 퀴즈 문항 직접 등록</h3>
+        <h3>퀴즈 문항 등록</h3>
         <form id="teacherQuizForm" class="form-grid mt-sm">
           <div class="card-grid cols-2">
             <div class="form-field">
               <label for="tqType">문항 유형</label>
               <select id="tqType">
-                <option value="ox">OX 퀴즈</option>
+                <option value="ox">OX 문항</option>
                 <option value="mcq">4지선다 객관식</option>
               </select>
             </div>
@@ -1904,7 +2093,7 @@ function renderTeacherQuizTab(body, refresh) {
           </div>
           <div class="form-field">
             <label for="tqQuestion">문제 지문</label>
-            <input type="text" id="tqQuestion" required placeholder="퀴즈 문제를 입력하세요" />
+            <input type="text" id="tqQuestion" required placeholder="출제할 문항을 입력하세요" />
           </div>
           <div id="tqMcqOptionsWrap" class="form-grid hidden">
             <input type="text" id="tqOpt0" placeholder="보기 1번" />
@@ -1913,7 +2102,7 @@ function renderTeacherQuizTab(body, refresh) {
             <input type="text" id="tqOpt3" placeholder="보기 4번" />
           </div>
           <div class="form-field">
-            <label for="tqAnswerIdx">정답 선택 (OX: 0=O, 1=X / 객관식: 0=1번 ~ 3=4번)</label>
+            <label for="tqAnswerIdx">정답 지정</label>
             <select id="tqAnswerIdx">
               <option value="0">O (맞다) / 객관식 1번</option>
               <option value="1">X (틀리다) / 객관식 2번</option>
@@ -1922,22 +2111,22 @@ function renderTeacherQuizTab(body, refresh) {
             </select>
           </div>
           <div class="form-field">
-            <label for="tqExp">정답 및 오답 해설</label>
-            <textarea id="tqExp" rows="2" required placeholder="학생들에게 보여줄 해설을 적어주세요."></textarea>
+            <label for="tqExp">해설</label>
+            <textarea id="tqExp" rows="2" required placeholder="정답 및 오답 해설을 입력하세요."></textarea>
           </div>
-          <button type="submit" class="btn btn-primary">퀴즈 은행에 즉시 추가</button>
+          <button type="submit" class="btn btn-primary">문항 추가</button>
         </form>
       </section>
 
       <section class="panel-card">
-        <h3>📂 엑셀(CSV) 및 JSON 데이터 내보내기 · 가져오기</h3>
-        <p class="muted-text mt-xs">학교 행정 업무 및 학기별 백업을 위해 엑셀에서 바로 열리는 UTF-8 BOM CSV 파일과 전체 JSON 데이터 입출력을 지원합니다.</p>
+        <h3>엑셀(CSV) 및 JSON 파일 관리</h3>
+        <p class="muted-text mt-xs">엑셀·한셀·스프레드시트에서 편집 가능한 CSV 양식과 전체 설정 백업용 JSON 입출력을 지원합니다.</p>
         <div class="form-grid mt-md">
-          <button class="btn btn-outline full-width" id="exportQuizCsvBtn">📊 전체 퀴즈 엑셀(CSV) 파일 다운로드 (${state.quizList.length}문항)</button>
-          <button class="btn btn-outline full-width" id="exportAllJsonBtn">💾 교사용 전체 지식·퀴즈 통합 JSON 백업 다운로드</button>
+          <button class="btn btn-outline full-width" id="exportQuizCsvBtn">퀴즈 전체 엑셀(CSV) 다운로드 (${state.quizList.length}문항)</button>
+          <button class="btn btn-outline full-width" id="exportAllJsonBtn">교사 설정·추가 문항 JSON 백업 저장</button>
 
           <div class="rule-box mt-sm">
-            <label for="importDataFile" style="font-weight:700;display:block;margin-bottom:0.35rem;">📥 퀴즈 CSV 또는 교사용 JSON 파일 가져오기</label>
+            <label for="importDataFile" style="font-weight:700;display:block;margin-bottom:0.35rem;">CSV 또는 JSON 파일 불러오기</label>
             <input type="file" id="importDataFile" accept=".json,.csv" />
           </div>
         </div>
@@ -1968,7 +2157,7 @@ function renderTeacherQuizTab(body, refresh) {
       options,
       answerIndex: Math.min(options.length - 1, Number(body.querySelector('#tqAnswerIdx').value)),
       explanation: body.querySelector('#tqExp').value.trim(),
-      source: '교사 직접 출제 문항',
+      source: '교사 출제 문항',
       verifiedDate: new Date().toISOString().slice(0, 10),
       verified: true
     };
@@ -1976,11 +2165,10 @@ function renderTeacherQuizTab(body, refresh) {
     state.customQuiz.push(newQuiz);
     localStorage.setItem(TEACHER_CONFIG.storageKeys.teacherCustomQuiz, JSON.stringify(state.customQuiz));
     rebuildMergedDatabases();
-    alert('새 퀴즈 문항이 등록되었습니다!');
+    alert('퀴즈 문항이 등록되었습니다.');
     refresh();
   };
 
-  // CSV 내보내기 (엑셀 한글 깨짐 방지 BOM '\uFEFF' 포함)
   body.querySelector('#exportQuizCsvBtn').onclick = () => {
     const header = ['ID', '유형', '카테고리', '종목', '난이도', '문제', '보기1', '보기2', '보기3', '보기4', '정답번호(1부터)', '해설'];
     const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
@@ -1990,10 +2178,9 @@ function renderTeacherQuizTab(body, refresh) {
       q.answerIndex + 1, q.explanation
     ].map(csvEscape).join(','));
     const blob = new Blob(['\uFEFF' + [header.join(','), ...rows].join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-    triggerDownload(blob, `PE_AI_퀴즈은행_${state.quizList.length}문항.csv`);
+    triggerDownload(blob, `SPORTS_TALK_퀴즈목록_${state.quizList.length}문항.csv`);
   };
 
-  // JSON 내보내기
   body.querySelector('#exportAllJsonBtn').onclick = () => {
     const payload = {
       exportedAt: new Date().toISOString(),
@@ -2002,10 +2189,9 @@ function renderTeacherQuizTab(body, refresh) {
       customQuiz: state.customQuiz
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
-    triggerDownload(blob, 'PE_AI_교사용백업데이터.json');
+    triggerDownload(blob, 'SPORTS_TALK_교사용백업.json');
   };
 
-  // JSON / CSV 가져오기
   body.querySelector('#importDataFile').onchange = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -2020,7 +2206,7 @@ function renderTeacherQuizTab(body, refresh) {
         localStorage.setItem(TEACHER_CONFIG.storageKeys.teacherCustomQuiz, JSON.stringify(state.customQuiz));
         localStorage.setItem(TEACHER_CONFIG.storageKeys.teacherSettings, JSON.stringify(state.teacherSettings));
         rebuildMergedDatabases();
-        alert('JSON 데이터 가져오기가 완료되었습니다!');
+        alert('JSON 백업 파일을 불러왔습니다.');
         refresh();
       } else if (file.name.endsWith('.csv')) {
         const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim());
@@ -2050,7 +2236,7 @@ function renderTeacherQuizTab(body, refresh) {
         }
         localStorage.setItem(TEACHER_CONFIG.storageKeys.teacherCustomQuiz, JSON.stringify(state.customQuiz));
         rebuildMergedDatabases();
-        alert(`CSV에서 ${added}개의 퀴즈 문항을 성공적으로 가져왔습니다!`);
+        alert(`CSV 파일에서 ${added}문항을 불러왔습니다.`);
         refresh();
       }
     } catch (err) {
@@ -2064,26 +2250,26 @@ function renderTeacherQrPrintTab(body) {
   body.innerHTML = `
     <div class="card-grid cols-2">
       <section class="panel-card center-box">
-        <h3>📱 수업 접속용 QR코드 즉시 생성 (오프라인 자체 생성)</h3>
-        <p class="muted-text mt-xs">학생 스마트폰·태블릿 카메라로 스캔해 로그인 없이 바로 접속하도록 전자칠판에 띄우거나 인쇄하세요.</p>
+        <h3>학생 접속용 QR코드 생성</h3>
+        <p class="muted-text mt-xs">태블릿·스마트폰 카메라로 스캔해 바로 접속할 수 있도록 전자칠판에 띄우거나 인쇄할 수 있습니다.</p>
         <div class="form-field mt-sm" style="text-align:left;">
-          <label for="qrUrlInput">배포 주소(URL) 입력</label>
+          <label for="qrUrlInput">접속 주소(URL)</label>
           <input type="url" id="qrUrlInput" value="${escapeHtml(defaultUrl)}" />
         </div>
-        <div id="qrPreviewBox" class="mt-md">${generateQRCodeSVG(defaultUrl, 210)}</div>
-        <button class="btn btn-outline btn-sm mt-sm" id="printQrSheetBtn">🖨️ QR 안내문 &amp; 학습지 인쇄</button>
+        <div id="qrPreviewBox" class="mt-md">${generateQRCodeSVG(defaultUrl, 200)}</div>
+        <button class="btn btn-outline btn-sm mt-sm" id="printQrSheetBtn">${ICONS.printer} <span>QR 안내문 인쇄</span></button>
       </section>
 
       <section class="panel-card">
-        <h3>📄 수업용 종목 핵심 요약 학습지 인쇄</h3>
-        <p class="muted-text mt-xs">수행평가 전 체육관 게시판 부착용이나 우천 시 교실 수업 유인물로 바로 인쇄할 수 있습니다.</p>
+        <h3>종목별 수업 유인물 인쇄</h3>
+        <p class="muted-text mt-xs">우천 시 실내 이론 수업이나 수행평가 사전 안내 자료로 A4 인쇄할 수 있습니다.</p>
         <div class="form-field mt-sm">
-          <label for="printSportSelect">인쇄할 종목 선택</label>
+          <label for="printSportSelect">종목 선택</label>
           <select id="printSportSelect">
-            ${state.wikiList.map(w => `<option value="${w.id}">${w.icon} ${escapeHtml(w.name)}</option>`).join('')}
+            ${state.wikiList.map(w => `<option value="${w.id}">${escapeHtml(w.name)}</option>`).join('')}
           </select>
         </div>
-        <button class="btn btn-primary full-width mt-sm" id="goPrintWikiBtn">선택 종목 학습지 열기 및 인쇄</button>
+        <button class="btn btn-primary full-width mt-sm" id="goPrintWikiBtn">종목 학습지 열기 및 인쇄</button>
       </section>
     </div>
   `;
@@ -2091,7 +2277,7 @@ function renderTeacherQrPrintTab(body) {
   const qrInput = body.querySelector('#qrUrlInput');
   const qrBox = body.querySelector('#qrPreviewBox');
   qrInput.oninput = () => {
-    qrBox.innerHTML = generateQRCodeSVG(qrInput.value.trim() || defaultUrl, 210);
+    qrBox.innerHTML = generateQRCodeSVG(qrInput.value.trim() || defaultUrl, 200);
   };
   body.querySelector('#printQrSheetBtn').onclick = () => window.print();
   body.querySelector('#goPrintWikiBtn').onclick = () => {

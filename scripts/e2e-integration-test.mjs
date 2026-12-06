@@ -28,6 +28,7 @@ const ASSETS = [
   '/',
   '/css/style.css',
   '/js/config.js',
+  '/js/icons.js',
   '/js/korean-search.js',
   '/js/svg-diagrams.js',
   '/js/qr-svg.js',
