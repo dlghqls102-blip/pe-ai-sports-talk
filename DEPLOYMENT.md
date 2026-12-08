@@ -38,7 +38,37 @@ git push -u origin main
 
 ---
 
-## 3. 예상 운영 비용 산출
+## 3. 집 ↔ 학교 PC에서 GitHub로 이어서 개발하기
+
+외부 패키지(`npm install`)가 전혀 없는 순수 Node.js + Vanilla JS 구조이므로, 학교 PC에 **Git**과 **Node.js(v18 이상)**만 있으면 1분 안에 똑같은 개발 환경이 복원됩니다.
+
+### ① 학교 PC에서 처음 내려받을 때 (최초 1회)
+```powershell
+git clone https://github.com/<선생님계정>/pe-ai-sports-talk.git
+cd pe-ai-sports-talk
+npm start
+```
+- AI 코딩 도구(Antigravity, Claude Code, Cursor 등)를 열고 **`"AGENTS.md와 NEXT_TASKS.md를 읽고 이어서 진행해줘"`** 라고 입력하면 집에서 검토하던 작업 맥락과 검증된 데이터 목록을 그대로 이어받아 개발합니다.
+
+### ② 작업이 끝날 때 (집 또는 학교에서 퇴근 전)
+```powershell
+npm run build-standalone
+npm run validate-data
+npm test
+git add -A
+git commit -m "작업 요약"
+git push
+```
+
+### ③ 다른 장소에 도착해 작업을 시작할 때
+```powershell
+git pull
+npm start
+```
+
+---
+
+## 4. 예상 운영 비용 산출
 
 | 항목 | 사용 기술 | 월 예상 비용 |
 |---|---|---:|

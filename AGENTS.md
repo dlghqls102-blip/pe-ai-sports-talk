@@ -26,3 +26,7 @@ npm run validate-data
 npm test
 node scripts/e2e-integration-test.mjs
 ```
+
+## 4. 집 ↔ 학교 PC 이어서 개발하기
+
+현재 진행 중인 차기 작업 계획과 사전 검증된 교육용 유튜브 영상 ID 목록은 루트의 **`NEXT_TASKS.md`** 및 **`PROJECT_STATUS.md`**에 기록되어 있습니다. 새 PC에서 저장소를 클론한 뒤 작업을 이어갈 때는 먼저 `NEXT_TASKS.md`를 확인하십시오.
