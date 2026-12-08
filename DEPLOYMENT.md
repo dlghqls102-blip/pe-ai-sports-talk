@@ -27,13 +27,13 @@ npm start
 
 ```powershell
 # 1. GitHub에서 새 빈 저장소(예: pe-ai-sports-talk) 생성 후 원격 주소 연결 및 푸시
-git remote add origin https://github.com/<선생님계정>/pe-ai-sports-talk.git
+git remote add origin https://github.com/dlghqls102-blip/pe-ai-sports-talk.git
 git push -u origin main
 ```
 
 2. GitHub 저장소 상단 **`Settings`** → 좌측 **`Pages`** 메뉴로 이동합니다.
 3. **Build and deployment** → **Source** 를 **`GitHub Actions`** 로 선택합니다.
-4. 이제 코드를 푸시할 때마다 자동으로 데이터·보안 검증(`validate-data` + `80케이스 검색 테스트`)을 거친 뒤 **`https://<선생님계정>.github.io/pe-ai-sports-talk/`** 주소로 무료 배포됩니다!
+4. 이제 코드를 푸시할 때마다 자동으로 데이터·보안 검증(`validate-data` + `112케이스 검색 테스트`)을 거친 뒤 **`https://dlghqls102-blip.github.io/pe-ai-sports-talk/`** 주소로 무료 배포됩니다!
 6. 발급된 주소를 앱 내 **`[TEACHER · 교사모드] → [접속 QR코드 & 학습지 인쇄]`** 에 입력하면 학생들이 스마트폰으로 스캔해 홈 화면에 앱처럼 추가(PWA)할 수 있는 QR코드가 즉시 만들어집니다.
 
 ---
@@ -44,7 +44,7 @@ git push -u origin main
 
 ### ① 학교 PC에서 처음 내려받을 때 (최초 1회)
 ```powershell
-git clone https://github.com/<선생님계정>/pe-ai-sports-talk.git
+git clone https://github.com/dlghqls102-blip/pe-ai-sports-talk.git
 cd pe-ai-sports-talk
 npm start
 ```
