@@ -9,60 +9,69 @@
   <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
   <style>
 /* ============================================================================
- * SPORTS TALK 디자인 시스템 (Clean Athletic Editorial & Classroom Scoreboard)
+ * SPORTS TALK — 정돈된 학교 수업·학습 도구 디자인 시스템
+ * 원칙: 무채색 92% 베이스 · 단일 포인트 컬러(#15803D) · 1px 실선 경계 · 그림자/그라데이션 배제
  * ============================================================================ */
 
 :root {
-  --bg-app: #f4f6f8;
+  --bg-app: #f7f8fa;
   --bg-surface: #ffffff;
-  --bg-elevated: #f8fafc;
-  --bg-accent-soft: #eefbf3;
-  --bg-blue-soft: #f0f5ff;
+  --bg-elevated: #f7f8fa;
+  --bg-subtle: #f1f3f5;
+  --bg-accent-soft: #f0fdf4;
   --text-primary: #111827;
-  --text-secondary: #374151;
+  --text-secondary: #4b5563;
   --text-muted: #6b7280;
   --border-color: #e5e7eb;
   --border-strong: #d1d5db;
-  --brand-primary: #15803d;      /* 정돈된 필드 그린 */
+  --brand-primary: #15803d;
   --brand-primary-hover: #166534;
-  --brand-dark: #111827;         /* 차콜 잉크 */
-  --brand-secondary: #1d4ed8;    /* 코트 블루 */
+  --accent-border: #bbf7d0;
   --danger: #dc2626;
   --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
   --success: #15803d;
   --success-soft: #f0fdf4;
-  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
-  --shadow-md: 0 4px 12px rgba(17, 24, 39, 0.07);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --sidebar-w: 232px;
-  --base-font-size: 16px;
+  --float-shadow: 0 4px 12px rgba(17, 24, 39, 0.08);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --sidebar-w: 216px;
+  --base-font-size: 15.5px;
 }
 
 [data-theme="dark"] {
-  --bg-app: #0d1117;
-  --bg-surface: #161b22;
-  --bg-elevated: #21262d;
+  --bg-app: #0f1115;
+  --bg-surface: #171a21;
+  --bg-elevated: #1c2029;
+  --bg-subtle: #232834;
   --bg-accent-soft: rgba(34, 197, 94, 0.12);
-  --bg-blue-soft: rgba(59, 130, 246, 0.14);
   --text-primary: #f3f4f6;
-  --text-secondary: #d1d5db;
-  --text-muted: #9ca3af;
-  --border-color: #30363d;
-  --border-strong: #484f58;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --border-color: #262b36;
+  --border-strong: #363d4d;
   --brand-primary: #22c55e;
   --brand-primary-hover: #16a34a;
-  --brand-dark: #1f2937;
-  --brand-secondary: #3b82f6;
-  --danger-soft: rgba(239, 68, 68, 0.15);
-  --success-soft: rgba(34, 197, 94, 0.15);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --accent-border: rgba(34, 197, 94, 0.35);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.14);
+  --danger-border: rgba(239, 68, 68, 0.35);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --success: #22c55e;
+  --success-soft: rgba(34, 197, 94, 0.14);
+  --float-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
 }
 
 [data-whiteboard="true"] {
-  --base-font-size: 19.5px;
+  --base-font-size: 19px;
+  --text-muted: #374151;
+}
+
+[data-theme="dark"][data-whiteboard="true"] {
+  --text-muted: #d1d5db;
 }
 
 * {
@@ -73,25 +82,28 @@
 
 html {
   font-size: var(--base-font-size);
-  scroll-behavior: smooth;
 }
 
 body {
   font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
   background-color: var(--bg-app);
   color: var(--text-primary);
-  line-height: 1.6;
+  line-height: 1.55;
   min-height: 100vh;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   font-variant-numeric: tabular-nums;
   -webkit-tap-highlight-color: transparent;
 }
 
+/* ==========================================================================
+   앱 셸 & 좌측 사이드바
+   ========================================================================== */
 .app-shell {
   display: flex;
   min-height: 100vh;
 }
 
-/* 좌측 사이드바 */
 .sidebar {
   width: var(--sidebar-w);
   background: var(--bg-surface);
@@ -103,50 +115,50 @@ body {
   bottom: 0;
   left: 0;
   z-index: 40;
-  padding: 1.15rem 0.8rem;
+  padding: 12px 10px;
 }
 
 .brand-box {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.35rem 0.55rem 1rem;
+  gap: 10px;
+  padding: 6px 8px 12px;
   border-bottom: 1px solid var(--border-color);
   cursor: pointer;
 }
 
 .brand-logo {
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
   background: var(--text-primary);
   color: var(--bg-surface);
   display: grid;
   place-items: center;
-  font-weight: 900;
-  font-size: 0.95rem;
-  letter-spacing: -0.03em;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: -0.02em;
   flex-shrink: 0;
 }
 
 .brand-title {
-  font-size: 1.02rem;
-  font-weight: 900;
+  font-size: 0.92rem;
+  font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
 .brand-sub {
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  margin-top: 0.85rem;
+  gap: 2px;
+  margin-top: 10px;
   flex: 1;
   overflow-y: auto;
 }
@@ -154,19 +166,19 @@ body {
 .nav-btn {
   display: flex;
   align-items: center;
-  gap: 0.68rem;
+  gap: 9px;
   width: 100%;
-  padding: 0.68rem 0.8rem;
-  border: none;
+  padding: 8px 10px;
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.94rem;
-  font-weight: 600;
+  font-size: 0.88rem;
+  font-weight: 500;
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background 0.12s, color 0.12s;
+  transition: background 0.1s, color 0.1s;
 }
 
 .nav-btn:hover {
@@ -175,28 +187,48 @@ body {
 }
 
 .nav-btn.active {
-  background: var(--bg-accent-soft);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-weight: 700;
+  position: relative;
+}
+
+.nav-btn.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--brand-primary);
+}
+
+.nav-btn.active .nav-icon {
   color: var(--brand-primary);
-  font-weight: 800;
 }
 
 .nav-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
+  color: var(--text-muted);
 }
 
 .sidebar-footer {
   border-top: 1px solid var(--border-color);
-  padding: 0.75rem 0.45rem 0.15rem;
-  font-size: 0.76rem;
+  padding: 10px 8px 2px;
+  font-size: 0.73rem;
   color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
-/* 메인 영역 */
+/* ==========================================================================
+   상단 바 & 메인 작업 영역
+   ========================================================================== */
 .main-area {
   flex: 1;
   margin-left: var(--sidebar-w);
@@ -211,18 +243,18 @@ body {
   z-index: 35;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-color);
-  padding: 0.68rem 1.4rem;
+  padding: 8px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.8rem;
+  gap: 12px;
 }
 
 .header-search-wrap {
   flex: 1;
-  max-width: 560px;
+  max-width: 540px;
   display: flex;
-  gap: 0.45rem;
+  gap: 6px;
 }
 
 .autocomplete-wrap {
@@ -232,12 +264,12 @@ body {
 
 .search-input {
   width: 100%;
-  padding: 0.58rem 0.9rem;
-  border: 1px solid var(--border-strong);
+  padding: 7px 12px;
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   background: var(--bg-elevated);
   color: var(--text-primary);
-  font-size: 0.93rem;
+  font-size: max(16px, 0.88rem);
   font-family: inherit;
 }
 
@@ -247,7 +279,6 @@ body {
   background: var(--bg-surface);
 }
 
-/* 실시간 검색 자동완성 드롭다운 */
 .autocomplete-list {
   position: absolute;
   top: calc(100% + 4px);
@@ -256,9 +287,9 @@ body {
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--float-shadow);
   z-index: 55;
-  max-height: 300px;
+  max-height: 280px;
   overflow-y: auto;
 }
 
@@ -266,306 +297,495 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6rem;
+  gap: 8px;
   width: 100%;
-  padding: 0.62rem 0.85rem;
+  padding: 8px 12px;
   border: none;
   border-bottom: 1px solid var(--border-color);
   background: transparent;
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   text-align: left;
   cursor: pointer;
 }
 
-.autocomplete-item:last-child {
-  border-bottom: none;
-}
-
-.autocomplete-item:hover {
-  background: var(--bg-elevated);
-}
+.autocomplete-item:last-child { border-bottom: none; }
+.autocomplete-item:hover { background: var(--bg-elevated); }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 6px;
 }
 
 .page-content {
-  padding: 1.4rem;
-  max-width: 1180px;
+  padding: 20px 24px 64px;
+  max-width: 1220px;
   width: 100%;
   margin: 0 auto;
-  padding-bottom: 5.5rem;
 }
 
-/* 정돈된 다크 차콜 스포츠 배너 (과장된 무지개/파란 그라데이션 배제) */
-.hero-banner {
-  background-color: #111827;
-  background-image:
-    linear-gradient(to right, rgba(22, 163, 74, 0.14), transparent 60%),
-    radial-gradient(circle at 92% 50%, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.05) 18%, transparent 18.5%);
-  border-left: 5px solid #22c55e;
-  color: #f9fafb;
-  border-radius: var(--radius-md);
-  padding: 1.65rem 1.75rem;
-  margin-bottom: 1.35rem;
-}
-
-.hero-eyebrow {
-  display: inline-block;
-  color: #4ade80;
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  margin-bottom: 0.35rem;
-}
-
-.hero-banner h1 {
-  font-size: 1.55rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.32;
-  margin-bottom: 0.4rem;
-}
-
-.hero-banner p {
-  color: #d1d5db;
-  font-size: 0.93rem;
-  margin-bottom: 1.05rem;
-}
-
-.hero-search-bar {
-  display: flex;
-  gap: 0.45rem;
-  background: #ffffff;
-  padding: 0.32rem;
-  border-radius: var(--radius-sm);
-  max-width: 660px;
-  position: relative;
-}
-
-.hero-search-bar input {
-  flex: 1;
-  border: none;
-  padding: 0.52rem 0.8rem;
-  font-size: 0.96rem;
-  color: #111827;
-  background: transparent;
-  font-family: inherit;
-}
-
-.hero-search-bar input:focus {
-  outline: none;
-}
-
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.8rem;
-}
-
-.prompt-chip {
-  background: rgba(255, 255, 255, 0.09);
-  color: #e5e7eb;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 0.32rem 0.7rem;
-  border-radius: 6px;
-  font-size: 0.83rem;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: inherit;
-  transition: background 0.12s, border-color 0.12s;
-}
-
-.prompt-chip:hover {
-  background: rgba(255, 255, 255, 0.18);
-}
-
-.prompt-chip.surface {
-  background: var(--bg-elevated);
-  color: var(--text-secondary);
-  border-color: var(--border-color);
-}
-
-.prompt-chip.surface:hover,
-.prompt-chip.surface.active {
-  background: var(--brand-primary);
-  color: #ffffff;
-  border-color: var(--brand-primary);
-}
-
-/* 버튼·배지·카드 */
+/* ==========================================================================
+   버튼 · 배지 · 필터 칩 (단일 포인트 컬러 체계)
+   ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.38rem;
-  padding: 0.58rem 1.05rem;
+  gap: 6px;
+  padding: 7px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
-  font-size: 0.91rem;
-  font-weight: 700;
+  font-size: 0.86rem;
+  font-weight: 600;
   font-family: inherit;
   cursor: pointer;
-  transition: background 0.12s, border-color 0.12s;
+  white-space: nowrap;
+  transition: background 0.1s, border-color 0.1s, color 0.1s;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .btn-sm {
-  padding: 0.4rem 0.72rem;
-  font-size: 0.82rem;
+  padding: 5px 10px;
+  font-size: 0.8rem;
 }
 
 .btn-lg {
-  padding: 0.8rem 1.35rem;
-  font-size: 1rem;
+  padding: 10px 18px;
+  font-size: 0.94rem;
 }
 
 .btn-primary {
   background: var(--brand-primary);
   color: #ffffff;
+  border-color: var(--brand-primary);
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
 }
 
+/* 블루 보조색 제거 -> 무채색 서브 버튼으로 일원화 */
 .btn-secondary {
-  background: var(--brand-secondary);
-  color: #ffffff;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-elevated);
+  border-color: var(--text-secondary);
 }
 
 .btn-outline {
   background: var(--bg-surface);
   color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--bg-elevated);
   border-color: var(--border-strong);
 }
 
-.btn-outline:hover {
-  border-color: var(--brand-primary);
-  color: var(--brand-primary);
+.btn-danger {
+  background: var(--bg-surface);
+  color: var(--danger);
+  border-color: var(--danger-border);
 }
 
-.btn-danger {
-  background: var(--danger);
-  color: #ffffff;
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-soft);
 }
 
 .full-width { width: 100%; }
 
-.section-header {
+.chip-row {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 0.95rem;
+  gap: 6px;
+  margin-top: 8px;
 }
 
-.section-header h2 {
-  font-size: 1.28rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.eyebrow-badge {
-  display: inline-block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--brand-primary);
-  margin-bottom: 0.15rem;
-}
-
-.pill-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.2rem 0.58rem;
-  border-radius: 6px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  background: var(--bg-elevated);
+.prompt-chip,
+.prompt-chip.surface {
+  background: var(--bg-surface);
   color: var(--text-secondary);
   border: 1px solid var(--border-color);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.81rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.1s, border-color 0.1s, color 0.1s;
+}
+
+.prompt-chip:hover,
+.prompt-chip.surface:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.prompt-chip.active,
+.prompt-chip.surface.active {
+  background: var(--text-primary);
+  color: var(--bg-surface);
+  border-color: var(--text-primary);
+  font-weight: 600;
+}
+
+.pill-badge,
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  font-variant-numeric: tabular-nums;
 }
 
 .pill-badge.accent {
   background: var(--bg-accent-soft);
   color: var(--brand-primary);
-  border-color: transparent;
+  border-color: var(--accent-border);
 }
 
-.tag-chip {
-  display: inline-block;
-  padding: 0.16rem 0.52rem;
-  border-radius: 5px;
-  font-size: 0.75rem;
+.num-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
   font-weight: 700;
-  background: var(--bg-blue-soft);
-  color: var(--brand-secondary);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
 }
 
+/* ==========================================================================
+   실무형 레이아웃 컴포넌트 (공지 스트립 · 2단 분할 · 데이터 테이블 · 행 리스트)
+   ========================================================================== */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.section-header h2 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.notice-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.notice-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  display: inline-block;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+.toolbar-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+}
+
+/* 2단 마스터-디테일 워크스페이스 */
+.split-workspace {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.split-workspace.equal-2 {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.master-pane {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: sticky;
+  top: 62px;
+  max-height: calc(100vh - 86px);
+  display: flex;
+  flex-direction: column;
+}
+
+.master-pane-head {
+  padding: 10px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.master-list {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.master-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.87rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.master-item:last-child { border-bottom: none; }
+.master-item:hover { background: var(--bg-elevated); }
+.master-item.active {
+  background: var(--bg-accent-soft);
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+
+/* 콤팩트 행(Row) 리스트 */
+.row-list {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.row-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-surface);
+}
+
+.row-item:last-child { border-bottom: none; }
+.row-item.clickable { cursor: pointer; }
+.row-item.clickable:hover { background: var(--bg-elevated); }
+
+.row-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.row-title {
+  font-size: 0.91rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.row-sub {
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.row-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 실무형 데이터 테이블 */
+.data-table-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.data-table th {
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr.clickable { cursor: pointer; }
+.data-table tbody tr.clickable:hover { background: var(--bg-elevated); }
+.data-table tbody tr.is-selected { background: var(--bg-accent-soft); }
+.data-table .num-col {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 기본 패널 · 그리드 (그림자 완전 제거, 1px 보더만 사용) */
 .card-grid {
   display: grid;
-  gap: 0.9rem;
+  gap: 12px;
 }
 
-.cols-2 { grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); }
-.cols-3 { grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); }
-.cols-4 { grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); }
+.cols-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.cols-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.cols-4 { grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); }
 
 .panel-card,
 .feature-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 1.15rem;
-  box-shadow: var(--shadow-sm);
+  padding: 16px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.panel-head h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 .interactive-card {
   cursor: pointer;
-  transition: border-color 0.14s, box-shadow 0.14s;
+  transition: border-color 0.1s, background 0.1s;
 }
 
 .interactive-card:hover {
-  border-color: var(--brand-primary);
-  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
 }
 
 .card-top-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.5rem;
+  margin-bottom: 6px;
 }
 
-.sport-emoji {
-  font-size: 1.55rem;
-  line-height: 1;
+/* 스켈레톤 로딩 & 빈 상태(Empty State) */
+.skeleton-wrap {
+  display: grid;
+  gap: 12px;
 }
 
-.num-badge {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  background: var(--bg-accent-soft);
-  color: var(--brand-primary);
-  font-weight: 800;
-  font-size: 0.85rem;
+.skeleton-line {
+  height: 14px;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  animation: skPulse 1.4s ease-in-out infinite;
 }
 
-/* 스포츠 톡 대화창 */
+.skeleton-block {
+  height: 96px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@keyframes skPulse {
+  50% { opacity: 0.5; }
+}
+
+.empty-state {
+  padding: 28px 16px;
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 0.87rem;
+}
+
+/* ==========================================================================
+   스포츠 톡 대화창
+   ========================================================================== */
 .chat-container {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 155px);
-  min-height: 500px;
+  height: calc(100vh - 120px);
+  min-height: 480px;
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
@@ -575,28 +795,28 @@ body {
 .chat-notice-bar {
   background: var(--bg-elevated);
   border-bottom: 1px solid var(--border-color);
-  padding: 0.55rem 1rem;
-  font-size: 0.81rem;
+  padding: 8px 14px;
+  font-size: 0.79rem;
   color: var(--text-muted);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 8px;
 }
 
 .chat-messages {
   flex: 1;
   overflow-y: auto;
-  padding: 1.15rem;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 12px;
 }
 
 .msg-row {
   display: flex;
-  gap: 0.65rem;
+  gap: 10px;
   max-width: 86%;
 }
 
@@ -606,67 +826,72 @@ body {
 }
 
 .msg-avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
   display: grid;
   place-items: center;
-  font-weight: 800;
-  font-size: 0.78rem;
+  font-weight: 700;
+  font-size: 0.72rem;
   flex-shrink: 0;
-  background: var(--text-primary);
-  color: var(--bg-surface);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
 }
 
 .msg-row.user .msg-avatar {
-  background: var(--brand-primary);
-  color: #ffffff;
+  background: var(--text-primary);
+  color: var(--bg-surface);
+  border-color: var(--text-primary);
 }
 
 .msg-bubble {
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 0.9rem 1.05rem;
-  font-size: 0.95rem;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 0.91rem;
 }
 
 .msg-row.user .msg-bubble {
-  background: var(--brand-primary);
-  color: #ffffff;
-  border-color: transparent;
+  background: var(--text-primary);
+  color: var(--bg-surface);
+  border-color: var(--text-primary);
 }
 
 .answer-detail-box {
-  margin-top: 0.65rem;
-  padding-top: 0.65rem;
+  margin-top: 10px;
+  padding-top: 10px;
   border-top: 1px solid var(--border-color);
-  font-size: 0.9rem;
+  font-size: 0.87rem;
   color: var(--text-secondary);
   white-space: pre-line;
 }
 
 .source-meta-bar {
-  margin-top: 0.6rem;
+  margin-top: 8px;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  font-size: 0.76rem;
+  gap: 6px;
+  font-size: 0.75rem;
   color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .chat-input-bar {
   border-top: 1px solid var(--border-color);
-  padding: 0.75rem 0.95rem;
+  padding: 10px 12px;
   display: flex;
-  gap: 0.5rem;
+  gap: 8px;
   background: var(--bg-surface);
 }
 
-/* 도식 및 규칙 비교 */
+/* ==========================================================================
+   백과 도식 · 규칙 비교 · 퀴즈 · 게임 · 전광판
+   ========================================================================== */
 .diagram-svg {
   width: 100%;
-  max-height: 265px;
+  max-height: 255px;
   border-radius: var(--radius-sm);
   display: block;
 }
@@ -678,73 +903,73 @@ body {
 
 .rules-compare-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 0.9rem;
-  margin: 0.8rem 0;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 10px 0;
 }
 
 .rule-box {
-  padding: 0.95rem;
+  padding: 12px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
   background: var(--bg-elevated);
 }
 
 .rule-box.official {
-  background: var(--bg-blue-soft);
-  border-color: rgba(29, 78, 216, 0.25);
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
 }
 
 .rule-box.school {
   background: var(--bg-accent-soft);
-  border-color: rgba(21, 128, 61, 0.25);
+  border-color: var(--accent-border);
 }
 
 .bullet-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  margin-top: 0.45rem;
+  gap: 5px;
+  margin-top: 6px;
 }
 
 .bullet-list li {
-  padding-left: 0.95rem;
+  padding-left: 12px;
   position: relative;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
+  color: var(--text-primary);
 }
 
 .bullet-list li::before {
   content: "·";
   position: absolute;
-  left: 0.1rem;
-  color: var(--brand-primary);
-  font-weight: 900;
+  left: 1px;
+  color: var(--text-muted);
+  font-weight: 700;
 }
 
-/* 퀴즈·게임·전광판 */
 .option-grid {
   display: grid;
-  gap: 0.6rem;
+  gap: 8px;
 }
 
 .quiz-option-btn {
   width: 100%;
   text-align: left;
-  padding: 0.85rem 1rem;
+  padding: 10px 14px;
   border-radius: var(--radius-sm);
-  border: 1.5px solid var(--border-strong);
+  border: 1px solid var(--border-strong);
   background: var(--bg-surface);
   color: var(--text-primary);
-  font-size: 0.96rem;
-  font-weight: 600;
+  font-size: 0.91rem;
+  font-weight: 500;
   font-family: inherit;
   cursor: pointer;
-  transition: border-color 0.12s, background 0.12s;
+  transition: border-color 0.1s, background 0.1s;
 }
 
 .quiz-option-btn:hover:not(:disabled) {
-  border-color: var(--brand-primary);
+  border-color: var(--text-primary);
   background: var(--bg-elevated);
 }
 
@@ -761,34 +986,35 @@ body {
 
 .ox-big-btn {
   text-align: center;
-  font-size: 1.18rem;
-  font-weight: 800;
-  padding: 1.25rem 1rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  padding: 16px 12px;
 }
 
 .feedback-banner {
-  padding: 0.9rem 1.05rem;
+  padding: 10px 12px;
   border-radius: var(--radius-sm);
-  border-left: 4px solid var(--brand-primary);
+  border: 1px solid var(--border-color);
   background: var(--bg-elevated);
+  font-size: 0.88rem;
 }
 
 .feedback-banner.is-correct {
-  border-left-color: var(--success);
+  border-color: var(--accent-border);
   background: var(--success-soft);
 }
 
 .feedback-banner.is-wrong {
-  border-left-color: var(--danger);
+  border-color: var(--danger-border);
   background: var(--danger-soft);
 }
 
 .timer-track {
-  height: 6px;
-  background: var(--bg-elevated);
-  border-radius: 999px;
+  height: 4px;
+  background: var(--bg-subtle);
+  border-radius: 2px;
   overflow: hidden;
-  margin-bottom: 0.8rem;
+  margin-bottom: 12px;
 }
 
 .timer-fill {
@@ -800,28 +1026,28 @@ body {
 .clue-list {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 6px;
 }
 
 .clue-item {
-  padding: 0.72rem 0.9rem;
+  padding: 10px 12px;
   background: var(--bg-elevated);
-  border-left: 3px solid var(--brand-primary);
-  border-radius: 4px;
-  font-weight: 600;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
 }
 
 .match-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 8px;
 }
 
 .match-card {
-  min-height: 88px;
-  padding: 0.7rem;
+  min-height: 82px;
+  padding: 10px;
   border-radius: var(--radius-sm);
-  border: 1.5px solid var(--border-strong);
+  border: 1px solid var(--border-strong);
   background: var(--bg-surface);
   color: var(--text-primary);
   font-family: inherit;
@@ -829,100 +1055,111 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.22rem;
+  gap: 4px;
   text-align: center;
 }
 
 .match-card.is-selected {
-  border-color: var(--brand-secondary);
-  background: var(--bg-blue-soft);
+  border-color: var(--brand-primary);
+  background: var(--bg-accent-soft);
 }
 
 .match-card.is-matched {
-  border-color: var(--success);
+  border-color: var(--accent-border);
   background: var(--success-soft);
-  opacity: 0.65;
+  opacity: 0.6;
 }
 
 .match-card.is-mismatch {
-  border-color: var(--danger);
+  border-color: var(--danger-border);
   background: var(--danger-soft);
 }
 
 .match-kind {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--text-muted);
-  font-weight: 700;
+  font-weight: 600;
 }
 
-/* 수업 전광판 스코어보드 */
+/* 수업 전광판 & 전체화면 퀴즈 (다크 스코어보드 대비 유지) */
 .scoreboard-panel {
-  background: #111827;
-  color: #f9fafb;
+  background: #0f1115;
+  color: #f3f4f6;
+  border: 1px solid #262b36;
   border-radius: var(--radius-md);
-  padding: 1.25rem;
+  padding: 20px;
   text-align: center;
 }
 
 .score-num {
-  font-size: 3.1rem;
-  font-weight: 900;
+  font-size: 3.2rem;
+  font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
 
 .timer-num {
-  font-size: 2.5rem;
-  font-weight: 900;
-  color: #4ade80;
-  letter-spacing: 0.03em;
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #22c55e;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
-/* 전자칠판 전체화면 오버레이 */
+.timer-num.is-finished {
+  color: #ef4444;
+  animation: sbBlink 0.8s ease-in-out 4;
+}
+
+@keyframes sbBlink { 50% { opacity: 0.25; } }
+
 .fullscreen-stage {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: #111827;
+  background: #0f1115;
   color: #f9fafb;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 2rem 2.5rem;
+  padding: 28px 36px;
   overflow-y: auto;
 }
 
 .fullscreen-stage h2 {
-  font-size: clamp(1.55rem, 3vw, 2.55rem);
-  line-height: 1.36;
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  line-height: 1.38;
 }
 
 .fullscreen-opt {
-  font-size: clamp(1.1rem, 2vw, 1.65rem);
-  padding: 1.1rem 1.35rem;
-  border-radius: 10px;
-  border: 2px solid #374151;
-  background: #1f2937;
+  font-size: clamp(1.05rem, 1.9vw, 1.55rem);
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid #363d4d;
+  background: #171a21;
   color: #f9fafb;
 }
 
 .fullscreen-opt.reveal-answer {
   border-color: #22c55e;
-  background: rgba(34, 197, 94, 0.22);
+  background: rgba(34, 197, 94, 0.18);
   color: #f0fdf4;
 }
 
-/* 폼 요소 */
+/* ==========================================================================
+   폼 요소 & 유틸리티
+   ========================================================================== */
 .form-grid {
   display: grid;
-  gap: 0.7rem;
+  gap: 10px;
 }
 
 .form-field label {
   display: block;
-  font-size: 0.84rem;
-  font-weight: 700;
-  margin-bottom: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 4px;
   color: var(--text-secondary);
 }
 
@@ -930,175 +1167,53 @@ body {
 .form-field select,
 .form-field textarea {
   width: 100%;
-  padding: 0.56rem 0.75rem;
+  padding: 8px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
-  background: var(--bg-elevated);
+  background: var(--bg-surface);
   color: var(--text-primary);
-  font-size: 0.93rem;
+  font-size: max(16px, 0.88rem);
   font-family: inherit;
 }
 
-/* 유틸리티 */
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+}
+
 .hidden { display: none !important; }
-.muted-text { color: var(--text-muted); font-size: 0.89rem; }
+.muted-text { color: var(--text-muted); font-size: 0.84rem; }
 .text-accent { color: var(--brand-primary); }
-.flex-between { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
-.btn-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .justify-center { justify-content: center; }
-.center-box { text-align: center; padding: 1.8rem 1.2rem; }
-.big-emoji { font-size: 2.5rem; margin-bottom: 0.35rem; }
-.score-highlight { font-size: 1.2rem; margin: 0.45rem 0; }
-.mt-xs { margin-top: 0.38rem; }
-.mt-sm { margin-top: 0.72rem; }
-.mt-md { margin-top: 1.1rem; }
-.mb-sm { margin-bottom: 0.72rem; }
-.mb-md { margin-bottom: 1.1rem; }
-
-/* 모바일 하단 내비게이션 */
-.mobile-bottom-nav {
-  display: none;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 45;
-  background: var(--bg-surface);
-  border-top: 1px solid var(--border-color);
-  padding: 0.35rem 0.2rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
-  grid-template-columns: repeat(5, 1fr);
-}
-
-.mob-nav-btn {
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.18rem;
-  padding: 0.3rem 0.15rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.mob-nav-btn.active {
-  color: var(--brand-primary);
-}
-
-.mobile-drawer {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  background: rgba(17, 24, 39, 0.55);
-  display: flex;
-  align-items: flex-end;
-}
-
-.mobile-drawer-sheet {
-  width: 100%;
-  background: var(--bg-surface);
-  border-radius: 16px 16px 0 0;
-  padding: 1.2rem;
-}
-
-@media (max-width: 920px) {
-  .sidebar { display: none; }
-  .main-area { margin-left: 0; }
-  .mobile-bottom-nav { display: grid; }
-  .top-header { padding: 0.58rem 0.85rem; }
-  .page-content { padding: 0.95rem 0.9rem 5.4rem; }
-  .hero-banner { padding: 1.25rem 1.15rem; }
-  .hero-banner h1 { font-size: 1.32rem; }
-  .chat-container { height: calc(100vh - 185px); }
-  .msg-row { max-width: 95%; }
-}
-
-@media print {
-  .sidebar, .top-header, .mobile-bottom-nav, .no-print, .btn {
-    display: none !important;
-  }
-  .main-area { margin: 0 !important; }
-  .page-content { padding: 0 !important; max-width: 100% !important; }
-  body { background: #ffffff !important; color: #000000 !important; font-size: 11pt !important; }
-  .panel-card, .feature-card, .rule-box {
-    box-shadow: none !important;
-    border: 1px solid #9ca3af !important;
-    break-inside: avoid;
-  }
-}
+.center-box { text-align: center; padding: 24px 16px; }
+.score-highlight { font-size: 1.15rem; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.mt-xs { margin-top: 6px; }
+.mt-sm { margin-top: 10px; }
+.mt-md { margin-top: 16px; }
+.mb-xs { margin-bottom: 6px; }
+.mb-sm { margin-bottom: 10px; }
+.mb-md { margin-bottom: 16px; }
 
 /* ==========================================================================
-   v1.3 현장 사용성 보정 (스마트폰 터치·iOS 확대·주소창·전자칠판 가독성)
-   ========================================================================== */
-
-/* iOS 사파리는 16px 미만 입력창을 누르면 화면을 자동 확대함 → 입력 요소는 최소 16px */
-input, select, textarea, .search-input {
-  font-size: max(16px, 0.93rem);
-}
-
-/* 주소창·키보드 높이를 반영하는 동적 뷰포트 단위 (지원 브라우저만 적용) */
-@supports (height: 100dvh) {
-  .chat-container { height: calc(100dvh - 155px); }
-  @media (max-width: 920px) {
-    .chat-container { height: calc(100dvh - 185px); }
-  }
-}
-
-/* 터치 기기: 손가락으로 누르기 쉬운 최소 크기(약 44px) 확보 */
-@media (pointer: coarse) {
-  .btn, .btn-sm, .prompt-chip, .quiz-option-btn, .autocomplete-item, .nav-btn {
-    min-height: 44px;
-  }
-  .prompt-chip { padding: 0.5rem 0.8rem; }
-  .mob-nav-btn { min-height: 52px; font-size: 0.76rem; }
-}
-
-/* 전자칠판 모드: 흐린 회색 글자 대비를 높이고 버튼을 키움 */
-[data-whiteboard="true"] {
-  --text-muted: #374151;
-}
-[data-theme="dark"][data-whiteboard="true"] {
-  --text-muted: #d1d5db;
-}
-[data-whiteboard="true"] .btn-sm { padding: 0.55rem 0.9rem; }
-
-/* 전광판 시간 종료 표시 */
-.timer-num.is-finished {
-  color: #f87171;
-  animation: sbBlink 0.8s ease-in-out 4;
-}
-@keyframes sbBlink { 50% { opacity: 0.25; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .timer-num.is-finished { animation: none; }
-}
-
-/* 좁은 스마트폰: 상단 버튼은 아이콘만 표시해 검색창 폭 확보, 버튼 글자 세로 줄바꿈 방지 */
-.chat-input-bar .btn, .header-search-wrap .btn { white-space: nowrap; flex-shrink: 0; }
-@media (max-width: 520px) {
-  .header-actions .btn span { display: none; }
-  .header-actions .btn { padding: 0.4rem 0.55rem; }
-}
-
-/* ==========================================================================
-   v1.4 교실 수업 영상 · 모션 시범기 및 HTML5 캔버스 스포츠 아케이드
+   수업 영상 모션 시범기 & HTML5 캔버스 아케이드
    ========================================================================== */
 .motion-sim-grid {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
-  gap: 1rem;
+  gap: 16px;
   align-items: center;
 }
 
 .motion-canvas-box,
 .arcade-canvas-wrap {
   width: 100%;
-  background: #0f172a;
+  background: #0f1115;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-color);
   overflow: hidden;
   line-height: 0;
 }
@@ -1111,23 +1226,24 @@ input, select, textarea, .search-input {
 }
 
 .motion-big-timer {
-  font-size: 1.65rem;
+  font-size: 1.55rem;
   font-weight: 800;
-  color: var(--brand-primary);
+  color: var(--text-primary);
   letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 .theater-frame-wrap {
   position: relative;
   width: 100%;
   flex: 1;
-  min-height: 320px;
-  max-height: calc(100vh - 170px);
+  min-height: 300px;
+  max-height: calc(100vh - 165px);
   aspect-ratio: 16 / 9;
   background: #000000;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid #334155;
+  border: 1px solid #262b36;
 }
 
 .theater-frame-wrap iframe {
@@ -1136,36 +1252,136 @@ input, select, textarea, .search-input {
   border: 0;
 }
 
-.arcade-highlight-card {
-  border-color: var(--border-strong);
-}
-
 .arcade-touch-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6rem;
+  gap: 8px;
 }
 
 .arcade-pad-group {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 4px;
 }
 
 .arcade-pad-btn {
-  min-width: 58px;
-  min-height: 48px;
-  font-weight: 800;
+  min-width: 56px;
+  min-height: 44px;
+  font-weight: 700;
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
 }
 
-@media (max-width: 820px) {
+/* ==========================================================================
+   모바일 하단 내비게이션 · 반응형 · 인쇄
+   ========================================================================== */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.mob-nav-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.mob-nav-btn.active {
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(15, 17, 21, 0.5);
+  display: flex;
+  align-items: flex-end;
+}
+
+.mobile-drawer-sheet {
+  width: 100%;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  border-radius: 12px 12px 0 0;
+  padding: 16px;
+}
+
+@media (max-width: 920px) {
+  .sidebar { display: none; }
+  .main-area { margin-left: 0; }
+  .mobile-bottom-nav { display: grid; }
+  .top-header { padding: 8px 12px; }
+  .page-content { padding: 14px 12px 78px; }
+  .split-workspace,
+  .split-workspace.equal-2,
   .motion-sim-grid {
     grid-template-columns: 1fr;
+  }
+  .master-pane {
+    position: static;
+    max-height: 240px;
+  }
+  .chat-container { height: calc(100vh - 165px); }
+  .msg-row { max-width: 94%; }
+}
+
+@supports (height: 100dvh) {
+  .chat-container { height: calc(100dvh - 120px); }
+  @media (max-width: 920px) {
+    .chat-container { height: calc(100dvh - 165px); }
+  }
+}
+
+@media (pointer: coarse) {
+  .btn, .btn-sm, .prompt-chip, .quiz-option-btn, .autocomplete-item, .nav-btn, .master-item {
+    min-height: 44px;
+  }
+  .mob-nav-btn { min-height: 50px; }
+}
+
+@media (max-width: 520px) {
+  .header-actions .btn span { display: none; }
+  .header-actions .btn { padding: 6px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer-num.is-finished, .skeleton-line { animation: none; }
+}
+
+@media print {
+  .sidebar, .top-header, .mobile-bottom-nav, .no-print, .btn, .master-pane {
+    display: none !important;
+  }
+  .main-area { margin: 0 !important; }
+  .page-content { padding: 0 !important; max-width: 100% !important; }
+  .split-workspace { display: block !important; }
+  body { background: #ffffff !important; color: #000000 !important; font-size: 11pt !important; }
+  .panel-card, .feature-card, .rule-box {
+    border: 1px solid #9ca3af !important;
+    break-inside: avoid;
   }
 }
 
@@ -1227,7 +1443,7 @@ input, select, textarea, .search-input {
               type="search"
               id="globalSearchInput"
               class="search-input"
-              placeholder="종목명, 규칙, 반칙, 체력 용어 검색 (예: 오프사이드, 피클볼, 왕복오래달리기)"
+              placeholder="종목·규칙·반칙·체력 용어 검색 (/ 입력)"
               aria-label="스포츠 통합 검색"
               autocomplete="off"
             />
@@ -1240,15 +1456,30 @@ input, select, textarea, .search-input {
           <button type="button" id="whiteboardToggleBtn" class="btn btn-outline btn-sm" title="교실 전자칠판 큰 글씨 모드" aria-label="전자칠판 큰 글씨 모드">
             전자칠판
           </button>
-          <button type="button" id="themeToggleBtn" class="btn btn-outline btn-sm" title="화면 색상 모드 전환" aria-label="다크 모드 전환">
-            다크모드
+          <button type="button" id="themeToggleBtn" class="btn btn-outline btn-sm" title="화면 색상 전환" aria-label="다크 모드 전환">
+            다크
           </button>
         </div>
       </header>
 
       <main id="appMain" class="page-content" tabindex="-1">
-        <div class="panel-card center-box">
-          <p class="muted-text">스포츠 학습 자료를 불러오는 중입니다.</p>
+        <div class="skeleton-wrap" aria-label="자료 불러오는 중">
+          <div class="skeleton-block" style="height:46px;">
+            <div class="skeleton-line" style="width:45%;"></div>
+          </div>
+          <div class="split-workspace equal-2">
+            <div class="skeleton-block" style="height:220px;">
+              <div class="skeleton-line" style="width:35%;"></div>
+              <div class="skeleton-line" style="width:90%;"></div>
+              <div class="skeleton-line" style="width:82%;"></div>
+              <div class="skeleton-line" style="width:76%;"></div>
+            </div>
+            <div class="skeleton-block" style="height:220px;">
+              <div class="skeleton-line" style="width:40%;"></div>
+              <div class="skeleton-line" style="width:88%;"></div>
+              <div class="skeleton-line" style="width:70%;"></div>
+            </div>
+          </div>
         </div>
       </main>
     </div>
@@ -1301,7 +1532,7 @@ const TEACHER_CONFIG = {
   projectName: 'PE AI',
   serviceName: 'SPORTS TALK',
   slogan: '스포츠를 배우고 즐기는 새로운 방법',
-  version: '1.4.0',
+  version: '1.5.0',
   lastVerifiedDate: '2026-12-06',
 
   // 2. 이번 학기 중점 수업 종목 ID (홈 화면 상단 '이번 주 체육 수업 종목'에 우선 노출)
@@ -1309,7 +1540,7 @@ const TEACHER_CONFIG = {
   featuredClassSports: ['soccer', 'basketball', 'volleyball', 'pickleball', 'badminton', 'tchoukball'],
 
   // 3. 학급/수업 안내 배너 문구 (비워두면 기본 슬로건 표시)
-  classNotice: '수행평가 전 종목별 규칙(공식 vs 학교 변형 규칙)과 안전수칙을 꼭 확인하세요!',
+  classNotice: '수행평가 전 종목별 공인 규칙과 학교 수업 변형 규칙·안전수칙을 확인하세요.',
 
   // 4. 퀴즈 점수 및 게임 배점 설정
   quizScoring: {
@@ -1346,10 +1577,10 @@ const TEACHER_CONFIG = {
 
 // --- js/icons.js ---
 /**
- * 깔끔한 20px 스트로크 라인 아이콘 모듈 (이모지 도배 대신 정돈된 UI 아이콘 사용)
+ * 단일 스타일 16px 라인 아이콘 모듈 (stroke-width: 1.75 통일, 장식용 이모지 배제)
  */
 
-const SVG_ATTR = 'width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+const SVG_ATTR = 'width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
 
 const ICONS = {
   home: `<svg ${SVG_ATTR}><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>`,
@@ -1358,7 +1589,7 @@ const ICONS = {
   trophy: `<svg ${SVG_ATTR}><path d="M6 9H4a2 2 0 0 1-2-2V5h4"/><path d="M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 4h12v6a6 6 0 0 1-12 0V4z"/><path d="M12 16v4"/><path d="M8 20h8"/></svg>`,
   checkCircle: `<svg ${SVG_ATTR}><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>`,
   activity: `<svg ${SVG_ATTR}><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
-  gamepad: `<svg ${SVG_ATTR}><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>`,
+  gamepad: `<svg ${SVG_ATTR}><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="0.9"/><circle cx="18" cy="13" r="0.9"/></svg>`,
   sliders: `<svg ${SVG_ATTR}><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>`,
   search: `<svg ${SVG_ATTR}><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
   monitor: `<svg ${SVG_ATTR}><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
@@ -3302,141 +3533,125 @@ function renderClassroomMedia(container, { wikiList, customVideos, onAddVideo, o
 
     container.innerHTML = `
       <div class="section-header">
-        <div>
-          <h2>교실 수업 영상 · 모션 교본</h2>
-          <p class="muted-text">우천·미세먼지 실내 수업이나 실기 전 규칙 안내에 바로 활용하는 오프라인 모션 시범기와 공식 영상 자료실입니다.</p>
-        </div>
+        <h2>수업 영상 · 모션 교본</h2>
         <button type="button" class="btn btn-outline btn-sm" id="mediaMuteToggleBtn">
-          ${muted ? '신호음 꺼짐 (켜기)' : '신호음 켜짐 (끄기)'}
+          ${muted ? '신호음 꺼짐' : '신호음 켜짐'}
         </button>
       </div>
 
-      <!-- 1. 오프라인 즉시 실행 인터랙티브 모션 시범기 -->
+      <!-- 1. 오프라인 내장 모션 시범기 -->
       <section class="panel-card mb-md">
-        <div class="flex-between mb-sm">
-          <div>
-            <span class="pill-badge accent">오프라인 내장 시범기</span>
-            <h3 class="mt-xs">전자칠판 모션 시범 & 실기 리듬 가이드</h3>
-          </div>
-          <span class="muted-text" style="font-size:0.82rem;">인터넷 연결 없이 즉시 동작</span>
+        <div class="panel-head">
+          <h3>오프라인 모션 시범기</h3>
+          <span class="pill-badge">인터넷 불필요</span>
         </div>
 
-        <div class="chip-row" style="margin-top:0;margin-bottom:0.85rem;">
-          <button type="button" class="prompt-chip surface ${presetBase === 'warmup' ? 'active' : ''}" data-preset="warmup">교실 준비운동 · 서킷 따라하기</button>
-          <button type="button" class="prompt-chip surface ${presetBase === 'shuttlerun' ? 'active' : ''}" data-preset="shuttlerun">PAPS 왕복오래달리기 페이스메이커</button>
-          <button type="button" class="prompt-chip surface ${presetBase === 'cpr' ? 'active' : ''}" data-preset="cpr">심폐소생술 110 BPM 압박 리듬</button>
-          <button type="button" class="prompt-chip surface ${presetBase === 'tactics' ? 'active' : ''}" data-preset="tactics:volleyball">구기 로테이션 · 핵심 규칙 모션</button>
+        <div class="chip-row" style="margin-top:0;margin-bottom:12px;">
+          <button type="button" class="prompt-chip ${presetBase === 'warmup' ? 'active' : ''}" data-preset="warmup">교실 준비운동 루틴</button>
+          <button type="button" class="prompt-chip ${presetBase === 'shuttlerun' ? 'active' : ''}" data-preset="shuttlerun">왕복오래달리기 신호음</button>
+          <button type="button" class="prompt-chip ${presetBase === 'cpr' ? 'active' : ''}" data-preset="cpr">심폐소생술 110 BPM</button>
+          <button type="button" class="prompt-chip ${presetBase === 'tactics' ? 'active' : ''}" data-preset="tactics:volleyball">구기 로테이션 · 규칙</button>
         </div>
 
         <div id="motionSimulatorStage"></div>
       </section>
 
-      <!-- 2. 교사용 수업 영상 플레이리스트 (등록된 유튜브 영상 칠판 극장 재생) -->
+      <!-- 2. 교사 등록 유튜브 영상 (칠판 극장 재생) -->
       <section class="panel-card mb-md">
-        <div class="flex-between">
-          <div>
-            <h3>우리 반 맞춤 수업 영상 (${customVideos.length}개)</h3>
-            <p class="muted-text mt-xs">선생님이 수업에 사용할 유튜브 영상 주소를 등록하면 전자칠판 극장 모드로 깔끔하게 재생됩니다.</p>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="toggleAddVideoFormBtn">+ 수업 영상 등록</button>
+        <div class="panel-head">
+          <h3>교사 등록 영상 (${customVideos.length})</h3>
+          <button type="button" class="btn btn-primary btn-sm" id="toggleAddVideoFormBtn">영상 추가</button>
         </div>
 
-        <form id="addCustomVideoForm" class="rule-box mt-sm hidden">
+        <form id="addCustomVideoForm" class="rule-box mb-sm hidden">
           <div class="card-grid cols-2">
             <div class="form-field">
-              <label for="cvTitleInput">영상 제목</label>
-              <input type="text" id="cvTitleInput" placeholder="예: 배드민턴 하이클리어 타점 슬로모션" required />
+              <label for="cvTitleInput">제목</label>
+              <input type="text" id="cvTitleInput" placeholder="예: 배드민턴 하이클리어 타점" required />
             </div>
             <div class="form-field">
-              <label for="cvUrlInput">유튜브 주소 (URL)</label>
-              <input type="url" id="cvUrlInput" placeholder="https://youtu.be/... 또는 https://www.youtube.com/watch?v=..." required />
+              <label for="cvUrlInput">유튜브 URL</label>
+              <input type="url" id="cvUrlInput" placeholder="https://youtu.be/... 또는 watch?v=..." required />
             </div>
             <div class="form-field">
               <label for="cvSportSelect">연결 단원 · 종목</label>
               <select id="cvSportSelect">
                 <option value="lab">교과 · 안전 · PAPS</option>
                 ${wikiList.map(w => `<option value="${w.id}">${mediaEsc(w.name)}</option>`).join('')}
-                <option value="general">기타 공통</option>
+                <option value="general">공통</option>
               </select>
             </div>
             <div class="form-field">
-              <label for="cvStartInput">시작 위치(초, 선택)</label>
-              <input type="number" id="cvStartInput" min="0" max="36000" value="0" placeholder="0" />
+              <label for="cvStartInput">시작 초 (선택)</label>
+              <input type="number" id="cvStartInput" min="0" max="36000" value="0" />
             </div>
           </div>
           <div class="form-field mt-xs">
-            <label for="cvNoteInput">학생 시청 전 질문 · 관찰 포인트 (선택)</label>
-            <input type="text" id="cvNoteInput" placeholder="예: 라켓을 맞히는 순간 팔꿈치가 펴져 있는지 살펴보세요." />
+            <label for="cvNoteInput">관찰 발문 (선택)</label>
+            <input type="text" id="cvNoteInput" placeholder="시청 전 학생에게 안내할 관찰 포인트" />
           </div>
           <div class="btn-row mt-sm">
-            <button type="submit" class="btn btn-primary btn-sm">저장하기</button>
-            <span id="cvFormError" class="muted-text" style="color:#dc2626;font-size:0.84rem;"></span>
+            <button type="submit" class="btn btn-primary btn-sm">저장</button>
+            <span id="cvFormError" class="muted-text" style="color:var(--danger);"></span>
           </div>
         </form>
 
         ${filteredCustom.length > 0 ? `
-          <div class="card-grid cols-3 mt-sm">
+          <div class="row-list">
             ${filteredCustom.map(v => `
-              <article class="feature-card">
-                <div class="card-top-row">
-                  <span class="tag-chip">${mediaEsc(sportNameOf(v.sportId))}</span>
-                  ${v.startSec > 0 ? `<span class="pill-badge">${v.startSec}초부터</span>` : '<span class="pill-badge">유튜브</span>'}
+              <div class="row-item">
+                <div class="row-main">
+                  <div class="row-title">
+                    <span>${mediaEsc(v.title)}</span>
+                    <span class="pill-badge">${mediaEsc(sportNameOf(v.sportId))}</span>
+                    ${v.startSec > 0 ? `<span class="pill-badge">${v.startSec}초~</span>` : ''}
+                  </div>
+                  ${v.note ? `<div class="row-sub">관찰: ${mediaEsc(v.note)}</div>` : ''}
                 </div>
-                <h4 class="mt-xs">${mediaEsc(v.title)}</h4>
-                ${v.note ? `<p class="muted-text mt-xs" style="font-size:0.85rem;">관찰: ${mediaEsc(v.note)}</p>` : ''}
-                <div class="btn-row mt-sm">
-                  <button type="button" class="btn btn-primary btn-sm" data-play-tv="${mediaEsc(v.id)}">${ICONS.play} <span>칠판 극장 재생</span></button>
-                  <button type="button" class="btn btn-outline btn-sm" data-del-tv="${mediaEsc(v.id)}">삭제</button>
+                <div class="row-right">
+                  <button type="button" class="btn btn-primary btn-sm" data-play-tv="${mediaEsc(v.id)}">재생</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-del-tv="${mediaEsc(v.id)}">삭제</button>
                 </div>
-              </article>
+              </div>
             `).join('')}
           </div>
         ` : `
-          <p class="muted-text mt-sm" style="font-size:0.88rem;">아직 등록된 맞춤 영상이 없습니다. [+ 수업 영상 등록] 버튼을 눌러 수업에 쓸 유튜브 주소를 추가해 두세요.</p>
+          <div class="empty-state" style="padding:18px 12px;">
+            등록된 수업 영상이 없습니다. 상단 [영상 추가] 버튼으로 유튜브 주소를 등록하세요.
+          </div>
         `}
       </section>
 
-      <!-- 3. 단원·종목별 공식 교육 영상 가이드 & 시청 발문 -->
-      <section class="panel-card">
-        <div class="flex-between mb-sm">
-          <div>
-            <h3>단원 · 종목별 추천 교육 영상 가이드</h3>
-            <p class="muted-text mt-xs">시청 전 학생들에게 던질 핵심 관찰 질문과 공식 기관 자료실·교육 영상 검색을 바로 연결합니다.</p>
+      <!-- 3. 단원·종목별 추천 교육 영상 및 관찰 발문 리스트 -->
+      <section>
+        <div class="toolbar-bar">
+          <div class="chip-row" style="margin-top:0;">
+            <button type="button" class="prompt-chip ${currentFilter === 'all' ? 'active' : ''}" data-vfilter="all">전체 (${CURATED_CLASSROOM_VIDEOS.length})</button>
+            <button type="button" class="prompt-chip ${currentFilter === 'lab' ? 'active' : ''}" data-vfilter="lab">안전 · PAPS</button>
+            <button type="button" class="prompt-chip ${currentFilter === 'ball' ? 'active' : ''}" data-vfilter="ball">구기</button>
+            <button type="button" class="prompt-chip ${currentFilter === 'newsports' ? 'active' : ''}" data-vfilter="newsports">뉴스포츠</button>
+            <button type="button" class="prompt-chip ${currentFilter === 'other' ? 'active' : ''}" data-vfilter="other">육상 · 수영 · 투기</button>
           </div>
+          <span class="muted-text" style="font-size:0.78rem;">단원별 관찰 발문 및 공식 자료</span>
         </div>
 
-        <div class="chip-row" style="margin-top:0;margin-bottom:0.9rem;">
-          <button type="button" class="prompt-chip surface ${currentFilter === 'all' ? 'active' : ''}" data-vfilter="all">전체 보기</button>
-          <button type="button" class="prompt-chip surface ${currentFilter === 'lab' ? 'active' : ''}" data-vfilter="lab">안전 · 응급 · PAPS</button>
-          <button type="button" class="prompt-chip surface ${currentFilter === 'ball' ? 'active' : ''}" data-vfilter="ball">구기 스포츠</button>
-          <button type="button" class="prompt-chip surface ${currentFilter === 'newsports' ? 'active' : ''}" data-vfilter="newsports">뉴스포츠</button>
-          <button type="button" class="prompt-chip surface ${currentFilter === 'other' ? 'active' : ''}" data-vfilter="other">육상 · 수영 · 투기 · 기타</button>
-        </div>
-
-        <div class="card-grid cols-2">
+        <div class="row-list">
           ${filteredCurated.map(cv => `
-            <article class="feature-card">
-              <div class="card-top-row">
-                <span class="pill-badge accent">${mediaEsc(cv.category)}</span>
-                <span class="pill-badge">권장 ${mediaEsc(cv.duration)}</span>
+            <div class="row-item">
+              <div class="row-main">
+                <div class="row-title">
+                  <span>${mediaEsc(cv.title)}</span>
+                  <span class="pill-badge">${mediaEsc(cv.category)}</span>
+                  <span class="muted-text" style="font-size:0.75rem;">${mediaEsc(cv.duration)}</span>
+                </div>
+                <div class="row-sub">· ${cv.points.map(pt => mediaEsc(pt)).join(' / ')}</div>
               </div>
-              <h3 class="mt-xs" style="font-size:1.03rem;">${mediaEsc(cv.title)}</h3>
-              <div class="rule-box mt-xs" style="padding:0.65rem 0.8rem;">
-                <strong style="font-size:0.82rem;color:var(--brand-primary);">수업 전 관찰 발문</strong>
-                <ul class="bullet-list mt-xs" style="font-size:0.86rem;">
-                  ${cv.points.map(pt => `<li>${mediaEsc(pt)}</li>`).join('')}
-                </ul>
+              <div class="row-right">
+                ${cv.motionPreset ? `<button type="button" class="btn btn-outline btn-sm" data-jump-preset="${mediaEsc(cv.motionPreset)}">모션 시범</button>` : ''}
+                <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(cv.ytQuery)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">영상 검색</a>
+                <a href="${mediaEsc(cv.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${mediaEsc(cv.officialName)}</a>
               </div>
-              <div class="btn-row mt-sm">
-                <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(cv.ytQuery)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                  ${ICONS.video} <span>교육 영상 검색 열기</span>
-                </a>
-                <a href="${mediaEsc(cv.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                  <span>${mediaEsc(cv.officialName)}</span> ${ICONS.external}
-                </a>
-                ${cv.motionPreset ? `<button type="button" class="btn btn-secondary btn-sm" data-jump-preset="${mediaEsc(cv.motionPreset)}">모션 시범 보기</button>` : ''}
-              </div>
-            </article>
+            </div>
           `).join('')}
         </div>
       </section>
@@ -3444,7 +3659,7 @@ function renderClassroomMedia(container, { wikiList, customVideos, onAddVideo, o
 
     container.querySelector('#mediaMuteToggleBtn').onclick = () => {
       muted = !muted;
-      container.querySelector('#mediaMuteToggleBtn').textContent = muted ? '신호음 꺼짐 (켜기)' : '신호음 켜짐 (끄기)';
+      container.querySelector('#mediaMuteToggleBtn').textContent = muted ? '신호음 꺼짐' : '신호음 켜짐';
     };
 
     container.querySelectorAll('[data-preset]').forEach(btn => {
@@ -5790,147 +6005,88 @@ const OFFSIDE_SCENARIOS = [
 function renderGamesHub(container, { quizList, onRecordScore, bestScores, initialTab = 'all' }) {
   let activeTab = initialTab;
 
+  const BRAIN_GAMES = [
+    { id: 'guess', code: '01', tag: '추리', title: '종목 단서 맞히기', desc: '단계별 규칙 단서 3개로 종목 맞히기', best: bestScores.guess ? `${bestScores.guess}점` : '-' },
+    { id: 'oxsurvival', code: '02', tag: '규칙 OX', title: '경기 규칙 OX 서바이벌', desc: '기회 3회 이내 종목별 규칙 OX 연속 풀이', best: bestScores.oxsurvival ? `${bestScores.oxsurvival}연속` : '-' },
+    { id: 'matching', code: '03', tag: '용어', title: '스포츠 용어 카드 매칭', desc: '핵심 용어 6개와 뜻풀이 짝짓기', best: bestScores.matching ? `${bestScores.matching}회` : '-' },
+    { id: 'offside', code: '04', tag: '판정', title: '축구 오프사이드 판정', desc: '패스 순간 수비선 기준 온·오프사이드 구분', best: bestScores.offside ? `${bestScores.offside}점` : '-' },
+    { id: 'bballjudge', code: '05', tag: '판정', title: '농구 반칙 심판 판정', desc: '피벗·차징·골텐딩·백코트 바이올레이션 판정', best: bestScores.bballjudge ? `${bestScores.bballjudge}점` : '-' },
+    { id: 'courtspot', code: '06', tag: '코트', title: '경기장 핵심 구역 맞히기', desc: '경기장 도식의 구역 명칭과 적용 규칙 확인', best: bestScores.courtspot ? `${bestScores.courtspot}점` : '-' },
+    { id: 'tactics', code: '07', tag: '전술', title: '전술 배치 시뮬레이터', desc: '축구 4-3-3·풋살·농구 지역방어 포지션 배치', best: bestScores.tactics ? `${bestScores.tactics}점` : '-' },
+    { id: 'worldcup', code: '08', tag: '선호도', title: '체육 종목 16강 토너먼트', desc: '16개 수업 종목 중 관심 종목 선택', best: bestScores.worldcupChamp || '-' },
+    { id: 'speedquiz', code: '09', tag: '타임어택', title: '60초 스피드 퀴즈', desc: '제한 시간 60초 체육 상식 연속 풀이', best: bestScores.speedquiz ? `${bestScores.speedquiz}점` : '-' }
+  ];
+
   const renderHubBody = () => {
     const showArcade = activeTab === 'all' || activeTab === 'arcade';
     const showBrain = activeTab === 'all' || activeTab === 'brain';
 
     container.innerHTML = `
       <div class="section-header">
-        <div>
-          <h2>체육 학습 · 아케이드 게임</h2>
-          <p class="muted-text">직접 조작하는 플래시 감성 실기 아케이드 5종과 규칙·심판 판정 게임 9종으로 체육 원리를 익힙니다.</p>
-        </div>
+        <h2>체육 게임</h2>
+        <span class="pill-badge">총 14종</span>
       </div>
 
-      <div class="panel-card mb-md" id="gameTabFilterCard">
+      <div class="toolbar-bar" id="gameTabFilterCard">
         <div class="chip-row" style="margin-top:0;">
-          <button type="button" class="prompt-chip surface ${activeTab === 'all' ? 'active' : ''}" data-gtab="all">전체 게임 (14종)</button>
-          <button type="button" class="prompt-chip surface ${activeTab === 'arcade' ? 'active' : ''}" data-gtab="arcade">플래시형 실기 아케이드 (5종 · 1~2인)</button>
-          <button type="button" class="prompt-chip surface ${activeTab === 'brain' ? 'active' : ''}" data-gtab="brain">규칙 · 심판 · 전술 게임 (9종)</button>
+          <button type="button" class="prompt-chip ${activeTab === 'all' ? 'active' : ''}" data-gtab="all">전체 (14)</button>
+          <button type="button" class="prompt-chip ${activeTab === 'arcade' ? 'active' : ''}" data-gtab="arcade">실기 아케이드 (5)</button>
+          <button type="button" class="prompt-chip ${activeTab === 'brain' ? 'active' : ''}" data-gtab="brain">규칙 · 판정 (9)</button>
         </div>
+        <span class="muted-text" style="font-size:0.78rem;">키보드 · 마우스 · 터치 지원</span>
       </div>
 
-      <div id="gameSelectorGrid">
+      <div id="gameSelectorGrid" class="form-grid">
         ${showArcade ? `
-          <div class="mb-md">
-            <div class="flex-between mb-sm">
-              <h3>플래시형 스포츠 아케이드 (실시간 물리 · 타이밍 조작)</h3>
-              <span class="pill-badge accent">전자칠판 · 태블릿 · 키보드 호환</span>
+          <section>
+            <div class="section-header" style="margin-bottom:8px;">
+              <strong style="font-size:0.9rem;">실기 아케이드 (실시간 조작 · 1~2인)</strong>
             </div>
-            <div class="card-grid cols-3">
+            <div class="row-list">
               ${ARCADE_CATALOG.map((ag, idx) => `
-                <article class="feature-card interactive-card arcade-highlight-card" data-arcade="${ag.id}">
-                  <div class="card-top-row">
-                    <span class="pill-badge accent">${esc(ag.badge)}</span>
-                    <span class="pill-badge">${esc(ag.bestLabel(bestScores))}</span>
+                <div class="row-item clickable" data-arcade="${ag.id}">
+                  <div class="row-main">
+                    <div class="row-title">
+                      <span class="num-badge">A${idx + 1}</span>
+                      <span>${esc(ag.title)}</span>
+                      <span class="pill-badge accent">${esc(ag.badge)}</span>
+                    </div>
+                    <div class="row-sub">${esc(ag.desc)}</div>
                   </div>
-                  <h3>${esc(ag.title)}</h3>
-                  <p class="muted-text mt-xs">${esc(ag.desc)}</p>
-                  <button type="button" class="btn btn-primary btn-sm full-width mt-sm">게임 실행 (A0${idx + 1})</button>
-                </article>
+                  <div class="row-right">
+                    <span class="muted-text" style="font-size:0.79rem;">${esc(ag.bestLabel(bestScores))}</span>
+                    <button type="button" class="btn btn-primary btn-sm">실행</button>
+                  </div>
+                </div>
               `).join('')}
             </div>
-          </div>
+          </section>
         ` : ''}
 
         ${showBrain ? `
-          <div>
-            <div class="flex-between mb-sm">
-              <h3>규칙 · 심판 판정 · 전술 두뇌 게임</h3>
-              <span class="pill-badge">수행평가 · 필기 대비</span>
+          <section>
+            <div class="section-header" style="margin-bottom:8px;">
+              <strong style="font-size:0.9rem;">규칙 · 심판 판정 · 전술</strong>
             </div>
-            <div class="card-grid cols-3">
-              <article class="feature-card interactive-card" data-game="guess">
-                <div class="card-top-row">
-                  <span class="num-badge">01</span>
-                  <span class="pill-badge">최고 ${bestScores.guess || 0}점</span>
+            <div class="row-list">
+              ${BRAIN_GAMES.map(bg => `
+                <div class="row-item clickable" data-game="${bg.id}">
+                  <div class="row-main">
+                    <div class="row-title">
+                      <span class="num-badge">${bg.code}</span>
+                      <span>${esc(bg.title)}</span>
+                      <span class="pill-badge">${esc(bg.tag)}</span>
+                    </div>
+                    <div class="row-sub">${esc(bg.desc)}</div>
+                  </div>
+                  <div class="row-right">
+                    <span class="muted-text" style="font-size:0.79rem;">${esc(bg.best)}</span>
+                    <button type="button" class="btn btn-outline btn-sm">실행</button>
+                  </div>
                 </div>
-                <h3>종목 단서 맞히기</h3>
-                <p class="muted-text mt-xs">단계별 규칙 단서를 보고 어떤 종목인지 적은 힌트로 맞힙니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
-
-              <article class="feature-card interactive-card" data-game="oxsurvival">
-                <div class="card-top-row">
-                  <span class="num-badge">02</span>
-                  <span class="pill-badge">최다 ${bestScores.oxsurvival || 0}연속</span>
-                </div>
-                <h3>경기 규칙 OX 서바이벌</h3>
-                <p class="muted-text mt-xs">기회 3번 안에 헷갈리는 종목별 규칙 OX를 연속으로 해결합니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
-
-              <article class="feature-card interactive-card" data-game="matching">
-                <div class="card-top-row">
-                  <span class="num-badge">03</span>
-                  <span class="pill-badge">${bestScores.matching ? '최단 ' + bestScores.matching + '회' : '미기록'}</span>
-                </div>
-                <h3>스포츠 용어 카드 매칭</h3>
-                <p class="muted-text mt-xs">핵심 스포츠 용어 6개와 뜻풀이 카드를 빠르게 짝지웁니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
-
-              <article class="feature-card interactive-card" data-game="offside">
-                <div class="card-top-row">
-                  <span class="num-badge">04</span>
-                  <span class="pill-badge">최고 ${bestScores.offside || 0}점</span>
-                </div>
-                <h3>축구 오프사이드 판정</h3>
-                <p class="muted-text mt-xs">패스 순간의 선수·공 위치를 보고 온사이드와 오프사이드를 판정합니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
-
-              <article class="feature-card interactive-card" data-game="bballjudge">
-                <div class="card-top-row">
-                  <span class="num-badge">05</span>
-                  <span class="pill-badge">최고 ${bestScores.bballjudge || 0}점</span>
-                </div>
-                <h3>농구 반칙 심판 판정</h3>
-                <p class="muted-text mt-xs">피벗, 차징, 골텐딩, 백코트 바이올레이션 상황을 구분합니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
-
-              <article class="feature-card interactive-card" data-game="courtspot">
-                <div class="card-top-row">
-                  <span class="num-badge">06</span>
-                  <span class="pill-badge">최고 ${bestScores.courtspot || 0}점</span>
-                </div>
-                <h3>경기장 핵심 구역 맞히기</h3>
-                <p class="muted-text mt-xs">경기장 도식에 표시된 주요 구역의 명칭과 규칙을 확인합니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
-
-              <article class="feature-card interactive-card" data-game="tactics">
-                <div class="card-top-row">
-                  <span class="num-badge">07</span>
-                  <span class="pill-badge">최고 ${bestScores.tactics || 0}점</span>
-                </div>
-                <h3>전술 배치 시뮬레이터</h3>
-                <p class="muted-text mt-xs">축구 4-3-3, 풋살 다이아몬드, 농구 2-3 지역방어 역할을 익힙니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
-
-              <article class="feature-card interactive-card" data-game="worldcup">
-                <div class="card-top-row">
-                  <span class="num-badge">08</span>
-                  <span class="pill-badge">${bestScores.worldcupChamp ? '선호: ' + esc(bestScores.worldcupChamp) : '16강'}</span>
-                </div>
-                <h3>체육 종목 16강 토너먼트</h3>
-                <p class="muted-text mt-xs">16개 수업 종목 중 가장 관심 있는 종목을 고르고 특징을 살펴봅니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
-
-              <article class="feature-card interactive-card" data-game="speedquiz">
-                <div class="card-top-row">
-                  <span class="num-badge">09</span>
-                  <span class="pill-badge">최고 ${bestScores.speedquiz || 0}점</span>
-                </div>
-                <h3>60초 스피드 퀴즈</h3>
-                <p class="muted-text mt-xs">제한 시간 60초 동안 최대한 많은 체육 상식 문항을 풀어봅니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
+              `).join('')}
             </div>
-          </div>
+          </section>
         ` : ''}
       </div>
 
@@ -6690,26 +6846,26 @@ function startTacticsSimulator(stage, { onBack, onRecordScore }) {
 }
 
 // ============================================================================
-// 8. 나의 최애 스포츠 월드컵 16강 토너먼트
+// 8. 체육 종목 16강 토너먼트 (장식 이모지·과장 문구 제거)
 // ============================================================================
 function startSportsWorldCup(stage, { onBack, onRecordScore }) {
   let roundPool = [
-    { name: '축구', icon: '⚽', desc: '11대11 전 세계 최고 인기 필드 구기 · 오프사이드와 팀 빌드업의 묘미' },
-    { name: '농구', icon: '🏀', desc: '5대5 코트 위 빠른 공수 전환 · 레이업과 3점슛, 픽앤롤 전술' },
-    { name: '배구', icon: '🏐', desc: '6대6 네트 너머 리시브-토스-스파이크 3단 협동의 정수' },
-    { name: '배드민턴', icon: '🏸', desc: '스매시와 헤어핀! 누구나 쉽게 시작해 깊게 빠져드는 라켓 스포츠' },
-    { name: '피클볼', icon: '🎾', desc: '배드민턴·탁구·테니스의 장점을 모은 키친 전술 뉴스포츠' },
-    { name: '츄크볼', icon: '🎯', desc: '몸싸움·가로채기 제로! 양방향 바운드 네트 평화의 뉴스포츠' },
-    { name: '킨볼', icon: '🟣', desc: '1.22m 초대형 공! 핑크·그레이·블랙 3팀 동시 협동 스포츠' },
-    { name: '플로어볼', icon: '🏑', desc: '체육관 마루 위에서 안전하고 박진감 넘치게 즐기는 실내 하키' },
-    { name: '플라잉디스크', icon: '🥏', desc: '심판 없는 자율 심판(SOTG)! 엔드존을 향한 짜릿한 원반 패스' },
-    { name: '티볼', icon: '🏏', desc: '투수 없이 배팅 티 위 공을 호쾌하게 타격하는 학교 체육 인기 구기' },
-    { name: '풋살', icon: '🥅', desc: '5대5 좁은 코트 위 현란한 발바닥 컨트롤과 쉼 없는 슈팅' },
-    { name: '탁구', icon: '🏓', desc: '0.1초 순발력과 스핀 회전 승부! 11점 랠리의 짜릿함' },
-    { name: '양궁', icon: '🏹', desc: '흔들림 없는 집중력으로 70m 노란 과녁 X10을 꿰뚫는 효자 종목' },
-    { name: '스포츠클라이밍', icon: '🧗', desc: '삼지점 균형과 두뇌 루트 파인딩으로 정상 홀드를 완등하는 도전' },
-    { name: '쇼트트랙·컬링', icon: '⛷️', desc: '짜릿한 코너 추월 레이스와 빙판 위의 체스 두뇌 전략' },
-    { name: '음악줄넘기', icon: '🎵', desc: '신나는 비트 위 모둠원 전원이 호흡을 맞추는 리듬 체육' }
+    { name: '축구', group: '구기', desc: '11대11 필드 구기 · 오프사이드 라인과 공간 패스 전술' },
+    { name: '농구', group: '구기', desc: '5대5 코트 구기 · 드리블, 레이업, 3점슛과 픽앤롤 전술' },
+    { name: '배구', group: '구기', desc: '6대6 네트 구기 · 리시브-토스-스파이크 3회 접촉 공격' },
+    { name: '배드민턴', group: '라켓', desc: '네트 라켓 종목 · 하이클리어, 드롭, 스매시 코스 공략' },
+    { name: '피클볼', group: '뉴스포츠', desc: '패들 라켓 뉴스포츠 · 투 바운드 룰과 키친(논발리존) 규칙' },
+    { name: '츄크볼', group: '뉴스포츠', desc: '비접촉 뉴스포츠 · 패스 가로채기 금지 및 양방향 바운드 네트' },
+    { name: '킨볼', group: '뉴스포츠', desc: '3팀 동시 경기 뉴스포츠 · 1.22m 대형 공과 4인 협동 타격' },
+    { name: '플로어볼', group: '뉴스포츠', desc: '실내 스틱 뉴스포츠 · 하이스틱 금지 안전 규칙과 빠른 패스' },
+    { name: '플라잉디스크', group: '뉴스포츠', desc: '얼티밋 원반 종목 · 자율 심판(SOTG)과 엔드존 터치다운' },
+    { name: '티볼', group: '뉴스포츠', desc: '타격형 뉴스포츠 · 배팅티 타격과 도루·번트 금지 규칙' },
+    { name: '풋살', group: '구기', desc: '5대5 미니 축구 · 발바닥 컨트롤과 4초 킥인 재개 규칙' },
+    { name: '탁구', group: '라켓', desc: '11점제 라켓 구기 · 16cm 오픈 서브와 2점 교대 회전 승부' },
+    { name: '양궁', group: '표적', desc: '표적 종목 · 사법 8단계, 바람 보정과 경계선 상위 점수 판정' },
+    { name: '스포츠클라이밍', group: '도전', desc: '인공 암벽 등반 · 삼지점 자세 유지와 홀드 루트 탐색' },
+    { name: '쇼트트랙 · 컬링', group: '동계', desc: '빙상 레이스 및 표적 전략 · 코너 주행과 하우스 스톤 배치' },
+    { name: '음악줄넘기', group: '표현', desc: '리듬 협동 체육 · 8박자 카운트 대형 전환과 손목 스냅 도약' }
   ].map(randomOrder).sort(byKey).map(unwrap);
 
   let nextRound = [];
@@ -6721,14 +6877,12 @@ function startSportsWorldCup(stage, { onBack, onRecordScore }) {
       onRecordScore('worldcupChamp', champ.name);
       stage.innerHTML = `
         <div class="panel-card center-box">
-          <div class="big-emoji">${champ.icon}</div>
-          <span class="pill-badge accent">체육 종목 16강 토너먼트 최종 선택</span>
+          <span class="pill-badge accent">최종 선택 종목</span>
           <h2 class="mt-xs">${esc(champ.name)}</h2>
-          <p class="mt-xs">${esc(champ.desc.replace(/!/g, ' ·'))}</p>
-          <p class="muted-text mt-sm">[종목 백과]와 [체육 퀴즈]에서 ${esc(champ.name)}의 공식 규칙과 학교 수업 변형 규칙을 확인해 보세요.</p>
+          <p class="mt-xs" style="color:var(--text-secondary);">${esc(champ.desc)}</p>
           <div class="btn-row justify-center mt-md">
-            <button class="btn btn-primary" id="retryWcBtn">다시 하기</button>
-            <button class="btn btn-outline" id="backWcBtn">게임 목록</button>
+            <button type="button" class="btn btn-primary" id="retryWcBtn">다시 선택</button>
+            <button type="button" class="btn btn-outline" id="backWcBtn">게임 목록</button>
           </div>
         </div>
       `;
@@ -6737,27 +6891,27 @@ function startSportsWorldCup(stage, { onBack, onRecordScore }) {
       return;
     }
 
-    const roundTitle = roundPool.length === 16 ? '16강' : roundPool.length === 8 ? '8강' : roundPool.length === 4 ? '준결승 (4강)' : '결승전';
+    const roundTitle = roundPool.length === 16 ? '16강' : roundPool.length === 8 ? '8강' : roundPool.length === 4 ? '4강' : '결승';
     const left = roundPool[matchIdx * 2];
     const right = roundPool[matchIdx * 2 + 1];
 
     stage.innerHTML = `
       <div class="panel-card">
         <div class="flex-between mb-sm">
-          <button class="btn btn-sm btn-outline" id="quitWcBtn">← 게임 목록</button>
-          <span class="pill-badge accent">${roundTitle} (${matchIdx + 1} / ${roundPool.length / 2})</span>
+          <button type="button" class="btn btn-sm btn-outline" id="quitWcBtn">← 목록</button>
+          <span class="pill-badge accent">${roundTitle} (${matchIdx + 1}/${roundPool.length / 2})</span>
         </div>
-        <h3 style="text-align:center;">체육 시간에 더 배우고 싶은 종목을 선택하세요</h3>
+        <h3 style="text-align:center;font-size:1rem;">수업에서 더 배우고 싶은 종목을 선택하세요</h3>
         <div class="card-grid cols-2 mt-md">
-          <button class="feature-card interactive-card center-box" id="pickLeftBtn" style="border:2px solid var(--border-color);">
-            <div class="big-emoji">${left.icon}</div>
-            <h3>${esc(left.name)}</h3>
-            <p class="muted-text mt-xs">${esc(left.desc.replace(/!/g, ' ·'))}</p>
+          <button type="button" class="feature-card interactive-card center-box" id="pickLeftBtn">
+            <span class="pill-badge">${esc(left.group)}</span>
+            <h3 class="mt-xs">${esc(left.name)}</h3>
+            <p class="muted-text mt-xs">${esc(left.desc)}</p>
           </button>
-          <button class="feature-card interactive-card center-box" id="pickRightBtn" style="border:2px solid var(--border-color);">
-            <div class="big-emoji">${right.icon}</div>
-            <h3>${esc(right.name)}</h3>
-            <p class="muted-text mt-xs">${esc(right.desc.replace(/!/g, ' ·'))}</p>
+          <button type="button" class="feature-card interactive-card center-box" id="pickRightBtn">
+            <span class="pill-badge">${esc(right.group)}</span>
+            <h3 class="mt-xs">${esc(right.name)}</h3>
+            <p class="muted-text mt-xs">${esc(right.desc)}</p>
           </button>
         </div>
       </div>
@@ -6887,6 +7041,7 @@ const state = {
   eventCatFilter: '전체',
   selectedEventId: null,
   labDomainFilter: '전체',
+  selectedLabId: null,
 
   chatMessages: [],
   quizSession: null,
@@ -7174,8 +7329,8 @@ function updateHeaderToggleLabels() {
   const isWb = document.documentElement.getAttribute('data-whiteboard') === 'true';
   const themeBtn = document.getElementById('themeToggleBtn');
   const wbBtn = document.getElementById('whiteboardToggleBtn');
-  if (themeBtn) themeBtn.innerHTML = `${isDark ? ICONS.sun : ICONS.moon} <span>${isDark ? '라이트' : '다크모드'}</span>`;
-  if (wbBtn) wbBtn.innerHTML = `${ICONS.monitor} <span>${isWb ? '전자칠판 켜짐' : '전자칠판'}</span>`;
+  if (themeBtn) themeBtn.innerHTML = `${isDark ? ICONS.sun : ICONS.moon} <span>${isDark ? '라이트' : '다크'}</span>`;
+  if (wbBtn) wbBtn.innerHTML = `${ICONS.monitor} <span>${isWb ? '칠판 켜짐' : '전자칠판'}</span>`;
 }
 
 // 검색 자동완성 연결 유틸리티
@@ -7298,6 +7453,14 @@ function bindGlobalEvents() {
     storeSet(TEACHER_CONFIG.storageKeys.whiteboard, String(!cur));
     updateHeaderToggleLabels();
   };
+
+  // '/' 단축키로 상단 통합 검색창 즉시 포커스
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+      e.preventDefault();
+      globalInput?.focus();
+    }
+  });
 }
 
 function navigateTo(route) {
@@ -7368,7 +7531,7 @@ function askChatbotAndOpen(questionText) {
 }
 
 // ============================================================================
-// ① 홈 화면
+// ① 홈 화면 (마케팅 히어로·중복 메뉴 카드 제거 -> 즉시 탐색 가능한 2단 워크스페이스)
 // ============================================================================
 function renderHome(container) {
   const now = new Date();
@@ -7378,156 +7541,120 @@ function renderHome(container) {
 
   const featuredIds = state.teacherSettings?.featuredClassSports || TEACHER_CONFIG.featuredClassSports;
   const featuredSports = featuredIds.map(id => state.wikiList.find(w => w.id === id)).filter(Boolean);
-  const popularSports = [...state.wikiList].sort((a, b) => a.popularRank - b.popularRank).slice(0, 8);
   const previewEvents = state.eventList.slice(0, 5);
 
-  const recommendedPrompts = [
-    '축구에서 오프사이드가 뭐야?',
-    '농구에서 트래블링은 어떤 반칙이야?',
-    '배구는 몇 명이서 해?',
-    '피클볼은 어떻게 하는 거야?',
-    '츄크볼과 핸드볼의 차이는 뭐야?',
-    '운동하기 전에 준비운동을 왜 해야 해?',
-    'PAPS 왕복오래달리기 잘 뛰는 요령이 있어?'
+  const quickQueries = [
+    { label: '축구 오프사이드', q: '축구에서 오프사이드가 뭐야?' },
+    { label: '농구 트래블링', q: '농구에서 트래블링은 어떤 반칙이야?' },
+    { label: '배구 경기 인원', q: '배구는 몇 명이서 해?' },
+    { label: '피클볼 규칙', q: '피클볼은 어떻게 하는 거야?' },
+    { label: '츄크볼·핸드볼 차이', q: '츄크볼과 핸드볼의 차이는 뭐야?' },
+    { label: '준비운동 이유', q: '운동하기 전에 준비운동을 왜 해야 해?' },
+    { label: '왕복오래달리기 요령', q: 'PAPS 왕복오래달리기 잘 뛰는 요령이 있어?' }
   ];
 
   container.innerHTML = `
-    <section class="hero-banner">
-      <span class="hero-eyebrow">${escapeHtml(TEACHER_CONFIG.slogan)}</span>
-      <h1>체육 수업 규칙부터 종목 백과까지 한곳에서 찾아보세요</h1>
-      <p>${escapeHtml(state.teacherSettings?.classNotice || TEACHER_CONFIG.classNotice)}</p>
-
-      <form class="hero-search-bar" id="heroSearchForm">
-        <div class="autocomplete-wrap" style="display:flex;flex:1;">
-          <input
-            type="text"
-            id="heroSearchInput"
-            placeholder="질문 입력 (예: 축구 옵사 걸리는 이유, 배드민턴 서브 위치, 심폐소생술 순서)"
-            aria-label="메인 스포츠 질문 검색"
-            autocomplete="off"
-          />
-          <div id="heroAutocomplete" class="autocomplete-list hidden" style="color:var(--text-primary);"></div>
-        </div>
-        <button type="submit" class="btn btn-primary">질문하기</button>
-      </form>
-
-      <div class="chip-row" aria-label="자주 찾는 질문">
-        ${recommendedPrompts.map(q => `<button type="button" class="prompt-chip" data-ask="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join('')}
+    <div class="notice-strip">
+      <div style="display:flex;align-items:center;">
+        <span class="notice-dot"></span>
+        <span>${escapeHtml(state.teacherSettings?.classNotice || TEACHER_CONFIG.classNotice)}</span>
       </div>
-    </section>
-
-    <div class="card-grid cols-2 mb-md">
-      <section class="panel-card">
-        <div class="card-top-row">
-          <span class="pill-badge accent">오늘의 체육 상식</span>
-          <span class="tag-chip">${escapeHtml(dailyTipQA.sport)}</span>
-        </div>
-        <h3>${escapeHtml(dailyTipQA.question)}</h3>
-        <p class="mt-xs">${formatRichText(dailyTipQA.shortAnswer)}</p>
-        <div class="btn-row mt-sm">
-          <button class="btn btn-sm btn-outline" data-ask="${escapeHtml(dailyTipQA.question)}">자세히 보기</button>
-        </div>
-      </section>
-
-      <section class="panel-card" id="homeDailyQuizBox">
-        <div class="card-top-row">
-          <span class="pill-badge accent">오늘의 확인 문제</span>
-          <span class="tag-chip">${escapeHtml(dailyQuiz.sport)} · ${escapeHtml(dailyQuiz.difficulty)}</span>
-        </div>
-        <h3>${escapeHtml(dailyQuiz.question)}</h3>
-        <div class="option-grid mt-sm">
-          ${dailyQuiz.options.map((opt, idx) => `
-            <button class="quiz-option-btn btn-sm" data-daily-idx="${idx}">${escapeHtml(opt)}</button>
-          `).join('')}
-        </div>
-        <div id="homeDailyQuizResult" class="mt-xs"></div>
-      </section>
+      <div class="btn-row">
+        <button type="button" class="btn btn-outline btn-sm" id="homeOpenScoreboardBtn">경기 전광판</button>
+        <button type="button" class="btn btn-outline btn-sm" data-goto="media">모션 시범기</button>
+      </div>
     </div>
 
-    <section class="mb-md">
-      <div class="section-header">
-        <div>
-          <h2>이번 학기 수업 종목</h2>
-        </div>
-        <button class="btn btn-sm btn-outline" data-goto="wiki">전체 ${state.wikiList.length}개 종목 보기</button>
+    <div class="toolbar-bar">
+      <div class="btn-row" style="flex:1;">
+        <span class="muted-text" style="font-size:0.78rem;font-weight:600;margin-right:4px;">자주 찾는 질문</span>
+        ${quickQueries.map(item => `<button type="button" class="prompt-chip" data-ask="${escapeHtml(item.q)}">${escapeHtml(item.label)}</button>`).join('')}
       </div>
-      <div class="card-grid cols-3">
-        ${featuredSports.map(s => `
-          <article class="feature-card interactive-card" data-open-wiki="${s.id}">
-            <div class="card-top-row">
-              <span class="sport-emoji">${s.icon}</span>
-              <span class="pill-badge">${escapeHtml(s.group)}</span>
-            </div>
-            <h3>${escapeHtml(s.name)}</h3>
-            <p class="muted-text mt-xs">${escapeHtml(s.summary.slice(0, 62))}...</p>
-          </article>
-        `).join('')}
-      </div>
-    </section>
+      <button type="button" class="btn btn-primary btn-sm" data-goto="talk">질문 입력</button>
+    </div>
 
-    <section class="mb-md">
-      <div class="section-header">
-        <h2>학습 메뉴</h2>
-      </div>
-      <div class="card-grid cols-4">
-        <div class="feature-card interactive-card" data-goto="talk">
-          <div class="num-badge mb-sm">${ICONS.chat}</div>
-          <h3>스포츠 톡</h3>
-          <p class="muted-text mt-xs">줄임말·오타까지 찾아주는 체육 질의응답 (${state.qaList.length}건)</p>
-        </div>
-        <div class="feature-card interactive-card" data-goto="media">
-          <div class="num-badge mb-sm">${ICONS.video}</div>
-          <h3>수업 영상 · 모션</h3>
-          <p class="muted-text mt-xs">준비운동·셔틀런·CPR 모션 시범기와 종목별 수업 영상관</p>
-        </div>
-        <div class="feature-card interactive-card" data-goto="game">
-          <div class="num-badge mb-sm">${ICONS.gamepad}</div>
-          <h3>체육 게임 (14종)</h3>
-          <p class="muted-text mt-xs">슬라임 배구·승부차기·양궁 등 플래시형 실기 게임과 심판 판정</p>
-        </div>
-        <div class="feature-card interactive-card" data-goto="quiz">
-          <div class="num-badge mb-sm">${ICONS.checkCircle}</div>
-          <h3>체육 퀴즈 · PAPS</h3>
-          <p class="muted-text mt-xs">주제별 OX·객관식 ${state.quizList.length}문항과 오답 복습</p>
-        </div>
-      </div>
-    </section>
+    <div class="split-workspace equal-2">
+      <!-- 좌측 열: 학기 수업 종목 리스트 & 주요 대회 -->
+      <div class="form-grid">
+        <section>
+          <div class="section-header">
+            <h2>학기 수업 종목</h2>
+            <button type="button" class="btn btn-outline btn-sm" data-goto="wiki">전체 ${state.wikiList.length}종목</button>
+          </div>
+          <div class="row-list">
+            ${featuredSports.map(s => `
+              <div class="row-item clickable" data-open-wiki="${s.id}">
+                <div class="row-main">
+                  <div class="row-title">
+                    <span>${escapeHtml(s.name)}</span>
+                    <span class="pill-badge">${escapeHtml(s.group.replace(' 스포츠', ''))}</span>
+                  </div>
+                  <div class="row-sub">${escapeHtml(s.players.split(',')[0])} · ${escapeHtml(s.duration.split(',')[0])}</div>
+                </div>
+                <div class="row-right">
+                  <button type="button" class="btn btn-outline btn-sm" data-home-sport-quiz="${s.id}">퀴즈</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
 
-    <div class="card-grid cols-2">
-      <section class="panel-card">
-        <div class="flex-between mb-sm">
-          <h3>자주 찾는 종목</h3>
-          <button class="btn btn-sm btn-outline" data-goto="wiki">백과사전</button>
-        </div>
-        <div class="chip-row">
-          ${popularSports.map(s => `
-            <button class="prompt-chip surface" data-open-wiki="${s.id}">${escapeHtml(s.name)}</button>
-          `).join('')}
-        </div>
-      </section>
+        <section>
+          <div class="section-header">
+            <h2>주요 스포츠 대회</h2>
+            <button type="button" class="btn btn-outline btn-sm" data-goto="event">전체 ${state.eventList.length}개</button>
+          </div>
+          <div class="row-list">
+            ${previewEvents.map(ev => `
+              <div class="row-item clickable" data-open-event="${ev.id}">
+                <div class="row-main">
+                  <div class="row-title"><span>${escapeHtml(ev.name)}</span></div>
+                  <div class="row-sub">${escapeHtml(ev.nextEvent)}</div>
+                </div>
+                <div class="row-right">
+                  <span class="pill-badge">${escapeHtml(ev.cycle.split('(')[0].trim())}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      </div>
 
-      <section class="panel-card">
-        <div class="flex-between mb-sm">
-          <h3>국내외 주요 대회</h3>
-          <button class="btn btn-sm btn-outline" data-goto="event">전체 대회</button>
-        </div>
-        <div class="chip-row">
-          ${previewEvents.map(ev => `
-            <button class="prompt-chip surface" data-open-event="${ev.id}">${escapeHtml(ev.name)}</button>
-          `).join('')}
-        </div>
-      </section>
+      <!-- 우측 열: 오늘의 확인 문제 & 오늘의 규칙 요약 -->
+      <div class="form-grid">
+        <section class="panel-card" id="homeDailyQuizBox">
+          <div class="panel-head">
+            <h3>오늘의 확인 문제</h3>
+            <span class="pill-badge">${escapeHtml(dailyQuiz.sport)} · ${escapeHtml(dailyQuiz.difficulty)}</span>
+          </div>
+          <p style="font-weight:600;font-size:0.95rem;">${escapeHtml(dailyQuiz.question)}</p>
+          <div class="option-grid mt-sm">
+            ${dailyQuiz.options.map((opt, idx) => `
+              <button type="button" class="quiz-option-btn" data-daily-idx="${idx}">${escapeHtml(opt)}</button>
+            `).join('')}
+          </div>
+          <div id="homeDailyQuizResult" class="mt-xs"></div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-head">
+            <h3>오늘의 규칙 요약</h3>
+            <span class="pill-badge">${escapeHtml(dailyTipQA.sport)}</span>
+          </div>
+          <strong style="font-size:0.94rem;display:block;">${escapeHtml(dailyTipQA.question)}</strong>
+          <p class="mt-xs" style="font-size:0.89rem;color:var(--text-secondary);">${formatRichText(dailyTipQA.shortAnswer)}</p>
+          <div class="btn-row mt-sm">
+            <button type="button" class="btn btn-outline btn-sm" data-ask="${escapeHtml(dailyTipQA.question)}">상세 설명</button>
+            <button type="button" class="btn btn-outline btn-sm" data-goto="game">실기 · 판정 게임</button>
+          </div>
+        </section>
+      </div>
     </div>
   `;
 
-  const heroInput = container.querySelector('#heroSearchInput');
-  const heroAc = container.querySelector('#heroAutocomplete');
-  attachSearchAutocomplete(heroInput, heroAc);
-
-  container.querySelector('#heroSearchForm').onsubmit = (e) => {
-    e.preventDefault();
-    const val = heroInput.value.trim();
-    if (val) askChatbotAndOpen(val);
+  container.querySelector('#homeOpenScoreboardBtn').onclick = () => {
+    state.teacherTab = 'scoreboard';
+    navigateTo('teacher');
   };
 
   container.querySelectorAll('[data-ask]').forEach(btn => {
@@ -7536,6 +7663,13 @@ function renderHome(container) {
 
   container.querySelectorAll('[data-goto]').forEach(el => {
     el.onclick = () => navigateTo(el.dataset.goto);
+  });
+
+  container.querySelectorAll('[data-home-sport-quiz]').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      startCustomSportQuiz(btn.dataset.homeSportQuiz);
+    };
   });
 
   container.querySelectorAll('[data-open-wiki]').forEach(el => {
@@ -7564,8 +7698,7 @@ function renderHome(container) {
       }
       container.querySelector('#homeDailyQuizResult').innerHTML = `
         <div class="feedback-banner ${ok ? 'is-correct' : 'is-wrong'} mt-xs">
-          <strong>${ok ? '정답입니다.' : '오답입니다. 해설을 확인해 보세요.'}</strong>
-          <p>${escapeHtml(dailyQuiz.explanation)}</p>
+          <strong>${ok ? '정답' : '오답'}</strong> — ${escapeHtml(dailyQuiz.explanation)}
         </div>
       `;
     };
@@ -7828,90 +7961,116 @@ function renderChatMessageHTML(msg) {
 }
 
 // ============================================================================
-// ③ 종목 백과 (29종목)
+// ③ 종목 백과 (29종목 — 좌측 목록 + 우측 상세 2단 워크스페이스, 이모지 배제)
 // ============================================================================
 function renderWiki(container) {
-  if (state.selectedWikiId) {
-    const sport = state.wikiList.find(w => w.id === state.selectedWikiId);
-    if (sport) {
-      renderWikiDetail(container, sport);
-      return;
-    }
-  }
-
   const groups = ['전체', '구기 스포츠', '뉴스포츠', '기타 스포츠'];
-  const filtered = state.wikiList.filter(s => {
+  const getFiltered = () => state.wikiList.filter(s => {
     const matchGroup = state.wikiGroupFilter === '전체' || s.group === state.wikiGroupFilter;
     const kw = state.wikiSearchKeyword.trim().toLowerCase();
     const matchKw = !kw || s.name.toLowerCase().includes(kw) || s.englishName.toLowerCase().includes(kw) || s.summary.toLowerCase().includes(kw);
     return matchGroup && matchKw;
   });
 
+  const initialFiltered = getFiltered();
+  if (!state.selectedWikiId || !state.wikiList.some(w => w.id === state.selectedWikiId)) {
+    state.selectedWikiId = (initialFiltered[0] || state.wikiList[0])?.id || null;
+  }
+
   container.innerHTML = `
-    <div class="section-header">
-      <div>
-        <h2>스포츠 백과사전</h2>
-        <p class="muted-text">총 ${state.wikiList.length}개 종목의 공인 경기 규칙, 학교 수업 변형 규칙, 경기장 규격과 기본기를 정리했습니다.</p>
-      </div>
+    <div class="section-header no-print">
+      <h2>종목 백과</h2>
+      <span class="pill-badge" id="wikiCountBadge">${initialFiltered.length} / ${state.wikiList.length}종목</span>
     </div>
 
-    <div class="panel-card mb-md">
-      <div class="flex-between">
-        <div class="chip-row" style="margin-top:0;">
-          ${groups.map(g => `
-            <button class="prompt-chip surface ${state.wikiGroupFilter === g ? 'active' : ''}" data-wiki-group="${g}">${g}</button>
-          `).join('')}
+    <div class="split-workspace">
+      <aside class="master-pane no-print" aria-label="종목 목록">
+        <div class="master-pane-head">
+          <input
+            type="search"
+            id="wikiFilterInput"
+            class="search-input"
+            placeholder="종목명 · 영문명 검색"
+            value="${escapeHtml(state.wikiSearchKeyword)}"
+          />
+          <div class="chip-row" style="margin-top:0;">
+            ${groups.map(g => `
+              <button type="button" class="prompt-chip ${state.wikiGroupFilter === g ? 'active' : ''}" data-wiki-group="${g}">${g.replace(' 스포츠', '')}</button>
+            `).join('')}
+          </div>
         </div>
-        <input
-          type="search"
-          id="wikiFilterInput"
-          class="search-input"
-          style="max-width:250px;"
-          placeholder="종목명 검색"
-          value="${escapeHtml(state.wikiSearchKeyword)}"
-        />
-      </div>
-    </div>
+        <div class="master-list" id="wikiMasterList"></div>
+      </aside>
 
-    <div class="card-grid cols-3">
-      ${filtered.map(s => `
-        <article class="feature-card interactive-card" data-select-sport="${s.id}">
-          <div class="card-top-row">
-            <span class="sport-emoji">${s.icon}</span>
-            <span class="pill-badge">${escapeHtml(s.group)}</span>
-          </div>
-          <h3>${escapeHtml(s.name)} <small class="muted-text" style="font-weight:500;">${escapeHtml(s.englishName)}</small></h3>
-          <p class="muted-text mt-xs">${escapeHtml(s.summary)}</p>
-          <div class="mt-sm" style="font-size:0.81rem;color:var(--brand-primary);font-weight:700;">
-            ${escapeHtml(s.players.split(',')[0])} · 상세 보기
-          </div>
-        </article>
-      `).join('')}
+      <div id="wikiDetailPane"></div>
     </div>
   `;
+
+  const listEl = container.querySelector('#wikiMasterList');
+  const detailEl = container.querySelector('#wikiDetailPane');
+  const countEl = container.querySelector('#wikiCountBadge');
+
+  const updateListAndDetail = (scrollDetailOnMobile = false) => {
+    const filtered = getFiltered();
+    countEl.textContent = `${filtered.length} / ${state.wikiList.length}종목`;
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-state" style="border:none;border-radius:0;">일치하는 종목이 없습니다.</div>`;
+      detailEl.innerHTML = `
+        <div class="empty-state">
+          <p>검색 조건과 일치하는 종목이 없습니다.</p>
+          <button type="button" class="btn btn-outline btn-sm mt-sm" id="resetWikiFilterBtn">필터 초기화</button>
+        </div>
+      `;
+      detailEl.querySelector('#resetWikiFilterBtn').onclick = () => {
+        state.wikiGroupFilter = '전체';
+        state.wikiSearchKeyword = '';
+        renderWiki(container);
+      };
+      return;
+    }
+
+    if (!filtered.some(w => w.id === state.selectedWikiId)) {
+      state.selectedWikiId = filtered[0].id;
+    }
+
+    listEl.innerHTML = filtered.map(s => `
+      <button type="button" class="master-item ${s.id === state.selectedWikiId ? 'active' : ''}" data-select-sport="${s.id}">
+        <span>${escapeHtml(s.name)}</span>
+        <span class="muted-text" style="font-size:0.74rem;">${escapeHtml(s.group.replace(' 스포츠', ''))}</span>
+      </button>
+    `).join('');
+
+    listEl.querySelectorAll('[data-select-sport]').forEach(btn => {
+      btn.onclick = () => {
+        state.selectedWikiId = btn.dataset.selectSport;
+        updateListAndDetail(true);
+      };
+    });
+
+    const activeSport = state.wikiList.find(w => w.id === state.selectedWikiId) || filtered[0];
+    renderWikiDetail(detailEl, activeSport);
+    if (scrollDetailOnMobile && window.innerWidth <= 920) {
+      detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   container.querySelectorAll('[data-wiki-group]').forEach(btn => {
     btn.onclick = () => {
       state.wikiGroupFilter = btn.dataset.wikiGroup;
-      renderWiki(container);
+      container.querySelectorAll('[data-wiki-group]').forEach(b => b.classList.toggle('active', b.dataset.wikiGroup === state.wikiGroupFilter));
+      updateListAndDetail(false);
     };
   });
 
+  // 한글 자모 조합(IME)이 깨지지 않도록 전체 컨테이너를 다시 그리지 않고 목록만 갱신
   const filterInput = container.querySelector('#wikiFilterInput');
-  filterInput.oninput = (e) => {
+  filterInput.addEventListener('input', (e) => {
     state.wikiSearchKeyword = e.target.value;
-    renderWiki(container);
-    const el = container.querySelector('#wikiFilterInput');
-    el.focus();
-    el.setSelectionRange(el.value.length, el.value.length);
-  };
-
-  container.querySelectorAll('[data-select-sport]').forEach(card => {
-    card.onclick = () => {
-      state.selectedWikiId = card.dataset.selectSport;
-      renderWiki(container);
-    };
+    updateListAndDetail(false);
   });
+
+  updateListAndDetail(false);
 }
 
 function renderWikiDetail(container, s) {
@@ -7919,44 +8078,42 @@ function renderWikiDetail(container, s) {
   const sportVideos = getVideosForSport(s.id, state.customVideos);
 
   container.innerHTML = `
-    <div class="flex-between mb-sm no-print">
-      <button class="btn btn-outline btn-sm" id="backWikiListBtn">← 종목 목록</button>
-      <div class="btn-row">
-        <button class="btn btn-primary btn-sm" id="playSportQuizBtn">${escapeHtml(s.name)} 퀴즈 (${relatedQuizCount}문항)</button>
-        <button class="btn btn-secondary btn-sm" id="openSportVideoBtn">${ICONS.video} <span>수업 영상</span></button>
-        <button class="btn btn-outline btn-sm" id="askSportChatBtn">질문하기</button>
-        <button class="btn btn-outline btn-sm" id="printWikiBtn">${ICONS.printer} <span>인쇄</span></button>
-      </div>
-    </div>
-
-    <article class="panel-card mb-md">
-      <div class="flex-between">
+    <article class="panel-card">
+      <div class="panel-head">
         <div>
-          <span class="pill-badge accent">${escapeHtml(s.group)}</span>
-          <h2 class="mt-xs">${escapeHtml(s.name)} (${escapeHtml(s.englishName)})</h2>
+          <div class="btn-row">
+            <span class="pill-badge">${escapeHtml(s.group)}</span>
+            <span class="muted-text" style="font-size:0.76rem;">출처: ${escapeHtml(s.source)} · 기준일 ${escapeHtml(s.verifiedDate)}</span>
+          </div>
+          <h2 class="mt-xs" style="font-size:1.25rem;">${escapeHtml(s.name)} <span class="muted-text" style="font-weight:500;font-size:0.95rem;">${escapeHtml(s.englishName)}</span></h2>
         </div>
-        <span class="muted-text" style="font-size:0.79rem;">출처: ${escapeHtml(s.source)} · 자료 기준일: ${escapeHtml(s.verifiedDate)}</span>
+        <div class="btn-row no-print">
+          <button type="button" class="btn btn-primary btn-sm" id="playSportQuizBtn">종목 퀴즈 (${relatedQuizCount})</button>
+          <button type="button" class="btn btn-outline btn-sm" id="openSportVideoBtn">${ICONS.video} <span>수업 영상</span></button>
+          <button type="button" class="btn btn-outline btn-sm" id="askSportChatBtn">질문</button>
+          <button type="button" class="btn btn-outline btn-sm" id="printWikiBtn">${ICONS.printer} <span>인쇄</span></button>
+        </div>
       </div>
-      <p class="mt-sm" style="font-size:1.01rem;">${escapeHtml(s.summary)}</p>
 
-      <div class="card-grid cols-3 mt-md">
-        <div class="rule-box"><strong>경기 인원</strong><p class="mt-xs" style="font-size:0.91rem;">${escapeHtml(s.players)}</p></div>
-        <div class="rule-box"><strong>경기장 규격</strong><p class="mt-xs" style="font-size:0.91rem;">${escapeHtml(s.courtSize)}</p></div>
-        <div class="rule-box"><strong>경기 시간 · 세트</strong><p class="mt-xs" style="font-size:0.91rem;">${escapeHtml(s.duration)}</p></div>
+      <p style="font-size:0.93rem;color:var(--text-secondary);">${escapeHtml(s.summary)}</p>
+
+      <div class="data-table-wrap mt-sm">
+        <table class="data-table">
+          <tbody>
+            <tr><th style="width:110px;">경기 인원</th><td>${escapeHtml(s.players)}</td></tr>
+            <tr><th>경기장 규격</th><td>${escapeHtml(s.courtSize)}</td></tr>
+            <tr><th>시간 · 세트</th><td>${escapeHtml(s.duration)}</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="mt-md">
-        <h3>경기장 규격 및 전술 도식</h3>
+        <h3 style="font-size:0.95rem;">경기장 규격 도식</h3>
         <div class="mt-xs">${renderCourtSVG(s.courtDiagramType)}</div>
       </div>
 
       <div class="mt-md">
-        <h3>유래와 역사</h3>
-        <p class="mt-xs">${escapeHtml(s.history)}</p>
-      </div>
-
-      <div class="mt-md">
-        <h3>공식 경기 규칙과 학교 수업 변형 규칙</h3>
+        <h3 style="font-size:0.95rem;">공인 규칙 vs 학교 수업 변형 규칙</h3>
         <div class="rules-compare-grid">
           <div class="rule-box official">
             <strong>공인 경기 규칙</strong>
@@ -7965,7 +8122,7 @@ function renderWikiDetail(container, s) {
             </ul>
           </div>
           <div class="rule-box school">
-            <strong>학교 체육 변형 규칙</strong>
+            <strong>학교 수업 변형 규칙</strong>
             <ul class="bullet-list">
               ${s.schoolRules.map(r => `<li>${escapeHtml(r)}</li>`).join('')}
             </ul>
@@ -7975,13 +8132,13 @@ function renderWikiDetail(container, s) {
 
       <div class="card-grid cols-2 mt-md">
         <div class="rule-box">
-          <h3>주요 반칙</h3>
+          <strong>주요 반칙</strong>
           <ul class="bullet-list">
             ${s.fouls.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
           </ul>
         </div>
         <div class="rule-box">
-          <h3>수업 안전수칙</h3>
+          <strong>안전수칙</strong>
           <ul class="bullet-list">
             ${s.safety.map(sf => `<li>${escapeHtml(sf)}</li>`).join('')}
           </ul>
@@ -7990,62 +8147,71 @@ function renderWikiDetail(container, s) {
 
       <div class="card-grid cols-2 mt-md">
         <div class="rule-box">
-          <h3>기본 기술</h3>
+          <strong>기본 기술</strong>
           <ul class="bullet-list">
             ${s.skills.map(sk => `<li>${escapeHtml(sk)}</li>`).join('')}
           </ul>
         </div>
         <div class="rule-box">
-          <h3>주요 전술</h3>
+          <strong>주요 전술</strong>
           <ul class="bullet-list">
             ${s.tactics.map(tc => `<li>${escapeHtml(tc)}</li>`).join('')}
           </ul>
         </div>
       </div>
 
-      <div class="card-grid cols-2 mt-md">
-        <div class="rule-box">
-          <h3>필요 장비</h3>
-          <p class="mt-xs">${s.equipment.map(e => `<span class="pill-badge" style="margin:0.16rem;">${escapeHtml(e)}</span>`).join('')}</p>
-        </div>
-        <div class="rule-box">
-          <h3>대표 대회</h3>
-          <p class="mt-xs">${s.competitions.map(c => `<span class="pill-badge accent" style="margin:0.16rem;">${escapeHtml(c)}</span>`).join('')}</p>
-        </div>
+      <div class="data-table-wrap mt-md">
+        <table class="data-table">
+          <thead>
+            <tr><th style="width:150px;">용어</th><th>뜻풀이</th></tr>
+          </thead>
+          <tbody>
+            ${s.terms.map(t => `
+              <tr>
+                <td><strong>${escapeHtml(t.term)}</strong></td>
+                <td>${escapeHtml(t.desc)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
       </div>
 
-      <div class="mt-md">
-        <h3>주요 용어</h3>
-        <div class="card-grid cols-3 mt-xs">
-          ${s.terms.map(t => `
-            <div class="rule-box">
-              <strong class="text-accent">${escapeHtml(t.term)}</strong>
-              <p class="mt-xs" style="font-size:0.89rem;">${escapeHtml(t.desc)}</p>
-            </div>
-          `).join('')}
+      <div class="card-grid cols-2 mt-md">
+        <div class="rule-box">
+          <strong>유래 · 역사</strong>
+          <p class="mt-xs" style="font-size:0.86rem;color:var(--text-secondary);">${escapeHtml(s.history)}</p>
+        </div>
+        <div class="rule-box">
+          <strong>필요 장비 및 대표 대회</strong>
+          <div class="chip-row">${s.equipment.map(e => `<span class="pill-badge">${escapeHtml(e)}</span>`).join('')}</div>
+          <div class="chip-row mt-xs">${s.competitions.map(c => `<span class="pill-badge accent">${escapeHtml(c)}</span>`).join('')}</div>
         </div>
       </div>
 
       ${(sportVideos.custom.length > 0 || sportVideos.curated.length > 0) ? `
         <div class="mt-md no-print">
-          <h3>수업 추천 영상 · 시청 발문</h3>
-          <div class="card-grid cols-2 mt-xs">
+          <h3 style="font-size:0.95rem;">수업 영상 · 관찰 포인트</h3>
+          <div class="row-list mt-xs">
             ${sportVideos.custom.map(v => `
-              <div class="rule-box">
-                <span class="pill-badge accent">교사 등록 영상</span>
-                <strong style="display:block;margin-top:0.3rem;">${escapeHtml(v.title)}</strong>
-                ${v.note ? `<p class="muted-text mt-xs" style="font-size:0.86rem;">관찰: ${escapeHtml(v.note)}</p>` : ''}
-                <button type="button" class="btn btn-primary btn-sm mt-xs" data-wiki-play-tv="${escapeHtml(v.id)}">${ICONS.play} <span>칠판 극장 재생</span></button>
+              <div class="row-item">
+                <div class="row-main">
+                  <div class="row-title"><span>${escapeHtml(v.title)}</span><span class="pill-badge accent">교사 등록</span></div>
+                  ${v.note ? `<div class="row-sub">${escapeHtml(v.note)}</div>` : ''}
+                </div>
+                <div class="row-right">
+                  <button type="button" class="btn btn-primary btn-sm" data-wiki-play-tv="${escapeHtml(v.id)}">재생</button>
+                </div>
               </div>
             `).join('')}
             ${sportVideos.curated.map(cv => `
-              <div class="rule-box">
-                <span class="pill-badge">공식 가이드 · 권장 ${escapeHtml(cv.duration)}</span>
-                <strong style="display:block;margin-top:0.3rem;">${escapeHtml(cv.title)}</strong>
-                <p class="muted-text mt-xs" style="font-size:0.86rem;">· ${escapeHtml(cv.points[0] || '')}</p>
-                <div class="btn-row mt-xs">
-                  <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(cv.ytQuery)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${ICONS.video} <span>영상 검색</span></a>
-                  <a href="${escapeHtml(cv.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><span>${escapeHtml(cv.officialName)}</span> ${ICONS.external}</a>
+              <div class="row-item">
+                <div class="row-main">
+                  <div class="row-title"><span>${escapeHtml(cv.title)}</span><span class="pill-badge">${escapeHtml(cv.duration)}</span></div>
+                  <div class="row-sub">${escapeHtml(cv.points[0] || '')}</div>
+                </div>
+                <div class="row-right">
+                  <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(cv.ytQuery)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">영상 검색</a>
+                  <a href="${escapeHtml(cv.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${escapeHtml(cv.officialName)}</a>
                 </div>
               </div>
             `).join('')}
@@ -8054,12 +8220,14 @@ function renderWikiDetail(container, s) {
       ` : ''}
 
       <div class="mt-md">
-        <h3>자주 묻는 질문</h3>
-        <div class="form-grid mt-xs">
+        <h3 style="font-size:0.95rem;">자주 묻는 질문</h3>
+        <div class="row-list mt-xs">
           ${s.faqs.map(fq => `
-            <div class="rule-box">
-              <strong>Q. ${escapeHtml(fq.q)}</strong>
-              <p class="mt-xs">A. ${escapeHtml(fq.a)}</p>
+            <div class="row-item">
+              <div class="row-main">
+                <div class="row-title">Q. ${escapeHtml(fq.q)}</div>
+                <div class="row-sub" style="color:var(--text-secondary);margin-top:4px;">A. ${escapeHtml(fq.a)}</div>
+              </div>
             </div>
           `).join('')}
         </div>
@@ -8067,10 +8235,6 @@ function renderWikiDetail(container, s) {
     </article>
   `;
 
-  container.querySelector('#backWikiListBtn').onclick = () => {
-    state.selectedWikiId = null;
-    renderWiki(container);
-  };
   container.querySelector('#playSportQuizBtn').onclick = () => startCustomSportQuiz(s.id);
   container.querySelector('#openSportVideoBtn').onclick = () => {
     state.mediaFilterSportId = 'all';
@@ -8089,70 +8253,83 @@ function renderWikiDetail(container, s) {
 }
 
 // ============================================================================
-// ④ 주요 대회
+// ④ 주요 대회 (3열 카드 나열 제거 -> 비교 테이블 + 선택 상세 시트)
 // ============================================================================
 function renderEvents(container) {
   const categories = ['전체', ...new Set(state.eventList.map(e => e.category))];
   const filtered = state.eventList.filter(e => state.eventCatFilter === '전체' || e.category === state.eventCatFilter);
-  const activeEvent = state.selectedEventId ? state.eventList.find(e => e.id === state.selectedEventId) : null;
+  const activeEvent = state.selectedEventId
+    ? state.eventList.find(e => e.id === state.selectedEventId)
+    : null;
 
   container.innerHTML = `
     <div class="section-header">
-      <div>
-        <h2>국내외 주요 스포츠 대회</h2>
-        <p class="muted-text">올림픽, 패럴림픽, 월드컵과 주요 프로리그의 개최 방식·역사·기록을 안내합니다.</p>
-      </div>
+      <h2>주요 스포츠 대회</h2>
+      <span class="pill-badge">${filtered.length}개 대회</span>
     </div>
 
-    <div class="panel-card mb-md">
+    <div class="toolbar-bar">
       <div class="chip-row" style="margin-top:0;">
         ${categories.map(c => `
-          <button class="prompt-chip surface ${state.eventCatFilter === c ? 'active' : ''}" data-ev-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>
+          <button type="button" class="prompt-chip ${state.eventCatFilter === c ? 'active' : ''}" data-ev-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>
         `).join('')}
       </div>
+      <span class="muted-text" style="font-size:0.78rem;">행을 누르면 대회 방식과 최근 결과를 확인합니다</span>
     </div>
 
     ${activeEvent ? `
-      <article class="panel-card mb-md" style="border:1.5px solid var(--brand-primary);">
-        <div class="flex-between">
+      <article class="panel-card mb-md">
+        <div class="panel-head">
           <div>
             <span class="pill-badge accent">${escapeHtml(activeEvent.category)}</span>
-            <h3 class="mt-xs" style="font-size:1.3rem;">${escapeHtml(activeEvent.name)} (${escapeHtml(activeEvent.englishName)})</h3>
+            <h3 style="display:inline;margin-left:6px;font-size:1.1rem;">${escapeHtml(activeEvent.name)} <span class="muted-text" style="font-weight:500;">${escapeHtml(activeEvent.englishName)}</span></h3>
           </div>
-          <button class="btn btn-sm btn-outline" id="closeEventDetailBtn">닫기</button>
+          <div class="btn-row">
+            <a href="${escapeHtml(activeEvent.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <span>공식 사이트</span> ${ICONS.external}
+            </a>
+            <button type="button" class="btn btn-outline btn-sm" id="closeEventDetailBtn">닫기</button>
+          </div>
         </div>
-        <p class="mt-sm">${escapeHtml(activeEvent.history)}</p>
-        <div class="card-grid cols-2 mt-md">
-          <div class="rule-box"><strong>개최 주기 · 주관</strong><p class="mt-xs">${escapeHtml(activeEvent.cycle)} / ${escapeHtml(activeEvent.organizer)}</p></div>
-          <div class="rule-box"><strong>개최지 흐름</strong><p class="mt-xs">${escapeHtml(activeEvent.hosts)}</p></div>
-          <div class="rule-box"><strong>진행 방식</strong><p class="mt-xs">${formatRichText(activeEvent.format)}</p></div>
-          <div class="rule-box"><strong>참가 규모</strong><p class="mt-xs">${escapeHtml(activeEvent.teams)}</p></div>
-          <div class="rule-box"><strong>주요 결과 및 기록</strong><p class="mt-xs">${formatRichText(activeEvent.recentResults)}<br/>· ${escapeHtml(activeEvent.records)}</p></div>
-          <div class="rule-box"><strong>일정 및 차기 대회</strong><p class="mt-xs">${escapeHtml(activeEvent.scheduleInfo)}<br/>· 다음 대회: <strong>${escapeHtml(activeEvent.nextEvent)}</strong></p></div>
+        <p style="font-size:0.9rem;color:var(--text-secondary);">${escapeHtml(activeEvent.history)}</p>
+        <div class="data-table-wrap mt-sm">
+          <table class="data-table">
+            <tbody>
+              <tr><th style="width:125px;">주기 · 주관</th><td>${escapeHtml(activeEvent.cycle)} · ${escapeHtml(activeEvent.organizer)}</td></tr>
+              <tr><th>개최지 흐름</th><td>${escapeHtml(activeEvent.hosts)}</td></tr>
+              <tr><th>진행 방식</th><td>${formatRichText(activeEvent.format)} (${escapeHtml(activeEvent.teams)})</td></tr>
+              <tr><th>최근 결과 · 기록</th><td>${formatRichText(activeEvent.recentResults)}<br/><span class="muted-text">· ${escapeHtml(activeEvent.records)}</span></td></tr>
+              <tr><th>일정 · 차기 대회</th><td>${escapeHtml(activeEvent.scheduleInfo)} · <strong>${escapeHtml(activeEvent.nextEvent)}</strong></td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="flex-between mt-md">
-          <span class="muted-text" style="font-size:0.79rem;">출처: ${escapeHtml(activeEvent.source)} · 기준일: ${escapeHtml(activeEvent.lastUpdated)}</span>
-          <a href="${escapeHtml(activeEvent.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
-            <span>공식 홈페이지</span> ${ICONS.external}
-          </a>
+        <div class="source-meta-bar">
+          <span>출처: ${escapeHtml(activeEvent.source)} · 기준일 ${escapeHtml(activeEvent.lastUpdated)}</span>
         </div>
       </article>
     ` : ''}
 
-    <div class="card-grid cols-3">
-      ${filtered.map(ev => `
-        <article class="feature-card interactive-card" data-pick-ev="${ev.id}">
-          <div class="card-top-row">
-            <span class="pill-badge accent">${escapeHtml(ev.category)}</span>
-            <span class="muted-text" style="font-size:0.78rem;">${escapeHtml(ev.cycle.split('(')[0].trim())}</span>
-          </div>
-          <h3>${escapeHtml(ev.name)}</h3>
-          <p class="muted-text mt-xs">${escapeHtml(ev.format.replace(/\*\*/g, '').slice(0, 68))}...</p>
-          <div class="mt-sm" style="font-size:0.8rem;color:var(--brand-primary);font-weight:700;">
-            상세 정보 보기
-          </div>
-        </article>
-      `).join('')}
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>대회명</th>
+            <th>분류</th>
+            <th>개최 주기</th>
+            <th>차기 일정 · 시즌</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${filtered.map(ev => `
+            <tr class="clickable ${activeEvent?.id === ev.id ? 'is-selected' : ''}" data-pick-ev="${ev.id}">
+              <td><strong>${escapeHtml(ev.name)}</strong></td>
+              <td><span class="pill-badge">${escapeHtml(ev.category)}</span></td>
+              <td>${escapeHtml(ev.cycle.split('(')[0].trim())}</td>
+              <td class="muted-text">${escapeHtml(ev.nextEvent)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
     </div>
   `;
 
@@ -8163,11 +8340,10 @@ function renderEvents(container) {
     };
   });
 
-  container.querySelectorAll('[data-pick-ev]').forEach(card => {
-    card.onclick = () => {
-      state.selectedEventId = card.dataset.pickEv;
+  container.querySelectorAll('[data-pick-ev]').forEach(row => {
+    row.onclick = () => {
+      state.selectedEventId = state.selectedEventId === row.dataset.pickEv ? null : row.dataset.pickEv;
       renderEvents(container);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     };
   });
 
@@ -8181,7 +8357,7 @@ function renderEvents(container) {
 }
 
 // ============================================================================
-// ⑤ 체육 퀴즈
+// ⑤ 체육 퀴즈 (단일 Primary CTA + 수치 우측 정렬 기록 테이블)
 // ============================================================================
 function startCustomSportQuiz(sportId) {
   const pool = state.quizList.filter(q => q.sportId === sportId);
@@ -8223,18 +8399,19 @@ function renderQuiz(container) {
 
   container.innerHTML = `
     <div class="section-header">
-      <div>
-        <h2>체육 퀴즈</h2>
-        <p class="muted-text">총 ${state.quizList.length}문항 중에서 주제와 문항 수를 골라 점검해 보세요. 풀이 기록은 현재 브라우저에만 남습니다.</p>
-      </div>
+      <h2>체육 퀴즈</h2>
+      <span class="pill-badge">수록 ${state.quizList.length}문항</span>
     </div>
 
-    <div class="card-grid cols-2 mb-md">
+    <div class="split-workspace equal-2">
       <section class="panel-card">
-        <h3>퀴즈 설정</h3>
-        <div class="form-grid mt-sm">
+        <div class="panel-head">
+          <h3>출제 설정</h3>
+          <span class="muted-text" style="font-size:0.76rem;">기록은 브라우저에만 저장</span>
+        </div>
+        <div class="form-grid">
           <div class="form-field">
-            <label for="quizModeSelect">주제 선택</label>
+            <label for="quizModeSelect">출제 영역</label>
             <select id="quizModeSelect">
               ${quizModes.map(m => `<option value="${m}">${m}</option>`).join('')}
             </select>
@@ -8258,31 +8435,50 @@ function renderQuiz(container) {
               </select>
             </div>
           </div>
-          <label style="display:flex;align-items:center;gap:0.5rem;font-weight:600;cursor:pointer;font-size:0.92rem;">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;font-size:0.88rem;">
             <input type="checkbox" id="quizTimedCheck" />
-            제한 시간 적용 (문항당 ${TEACHER_CONFIG.quizScoring.timeLimitSeconds}초)
+            문항당 ${TEACHER_CONFIG.quizScoring.timeLimitSeconds}초 시간 제한
           </label>
-          <button class="btn btn-primary btn-lg full-width mt-xs" id="startQuizBtn">퀴즈 시작</button>
+          <button type="button" class="btn btn-primary full-width mt-xs" id="startQuizBtn">퀴즈 시작</button>
         </div>
       </section>
 
       <section class="panel-card">
-        <h3>오답 복습 및 최근 기록</h3>
-        <p class="muted-text mt-xs">보관된 오답 문항: <strong>${state.wrongQuizIds.length}문항</strong></p>
-        ${state.wrongQuizIds.length > 0 ? `
-          <button class="btn btn-secondary full-width mt-sm" id="retryWrongNoteBtn">틀린 문제 다시 풀기 (${state.wrongQuizIds.length}문항)</button>
-        ` : `<div class="rule-box mt-sm">현재 보관된 오답 문항이 없습니다.</div>`}
-
-        <div class="mt-md">
-          <strong style="font-size:0.88rem;">최근 풀이 기록</strong>
-          ${state.quizHistory.length === 0 ? `<p class="muted-text mt-xs">아직 완료한 기록이 없습니다.</p>` : `
-            <ul class="bullet-list mt-xs">
-              ${state.quizHistory.slice(0, 5).map(h => `
-                <li>${escapeHtml(h.date)} · <strong>${escapeHtml(h.mode)}</strong> — ${h.score}점 (정답률 ${h.accuracy}%)</li>
-              `).join('')}
-            </ul>
-          `}
+        <div class="panel-head">
+          <h3>오답 노트 · 풀이 기록</h3>
+          ${state.wrongQuizIds.length > 0
+            ? `<button type="button" class="btn btn-outline btn-sm" id="retryWrongNoteBtn">오답 복습 (${state.wrongQuizIds.length})</button>`
+            : `<span class="pill-badge">오답 0건</span>`}
         </div>
+
+        ${state.quizHistory.length === 0 ? `
+          <div class="empty-state" style="padding:20px 12px;">
+            완료한 퀴즈 기록이 없습니다. 좌측에서 영역을 선택해 시작하세요.
+          </div>
+        ` : `
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>날짜</th>
+                  <th>영역</th>
+                  <th class="num-col">점수</th>
+                  <th class="num-col">정답률</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.quizHistory.slice(0, 8).map(h => `
+                  <tr>
+                    <td class="muted-text">${escapeHtml(h.date)}</td>
+                    <td>${escapeHtml(h.mode)}</td>
+                    <td class="num-col"><strong>${h.score}점</strong></td>
+                    <td class="num-col">${h.accuracy}%</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
       </section>
     </div>
   `;
@@ -8557,101 +8753,116 @@ function renderActiveQuizSession(container) {
 }
 
 // ============================================================================
-// ⑥ 교과 · PAPS (심박수 · BMI 즉석 계산기 포함)
+// ⑥ 교과 · PAPS (2단 목차-상세 워크스페이스 + 심박수·BMI 계산기)
 // ============================================================================
 function renderLab(container) {
   const domains = ['전체', ...new Set(state.labList.map(l => l.domain))];
   const filtered = state.labList.filter(l => state.labDomainFilter === '전체' || l.domain === state.labDomainFilter);
+  if (!state.selectedLabId || !filtered.some(l => l.id === state.selectedLabId)) {
+    state.selectedLabId = (filtered[0] || state.labList[0])?.id || null;
+  }
+  const activeItem = filtered.find(l => l.id === state.selectedLabId) || filtered[0];
   const progressPct = Math.round((state.completedLabIds.length / state.labList.length) * 100);
 
   container.innerHTML = `
     <div class="section-header">
-      <div>
-        <h2>체육 교과 및 PAPS 학습</h2>
-        <p class="muted-text">2022 개정 체육과 교육과정의 체력·운동 원리·응급처치·스포츠 윤리와 PAPS 평가 기준을 다룹니다.</p>
-      </div>
+      <h2>교과 · PAPS</h2>
       <div class="btn-row">
-        <button type="button" class="btn btn-secondary btn-sm" id="openLabSimBtn">${ICONS.video} <span>준비운동 · 셔틀런 · CPR 시범기</span></button>
-        <span class="pill-badge accent">학습 진도 ${state.completedLabIds.length} / ${state.labList.length} (${progressPct}%)</span>
+        <button type="button" class="btn btn-outline btn-sm" id="openLabSimBtn">${ICONS.video} <span>모션 시범기</span></button>
+        <span class="pill-badge accent">완료 ${state.completedLabIds.length}/${state.labList.length} (${progressPct}%)</span>
       </div>
     </div>
 
-    <!-- 실용 계산 도구: 목표 심박수 & BMI 즉석 계산기 (저장 없음) -->
     <section class="panel-card mb-md">
       <div class="flex-between">
-        <h3>유산소 목표 심박수 · 체질량지수(BMI) 계산기</h3>
-        <span class="muted-text" style="font-size:0.78rem;">입력 수치는 계산에만 쓰이며 어디에도 저장되지 않습니다</span>
+        <strong style="font-size:0.9rem;">심박수 · BMI 계산</strong>
+        <span class="muted-text" style="font-size:0.75rem;">입력값은 저장되지 않음</span>
       </div>
-      <div class="card-grid cols-4 mt-sm">
+      <div class="card-grid cols-4 mt-xs">
         <div class="form-field">
           <label for="calcAge">나이 (세)</label>
           <input type="number" id="calcAge" min="10" max="80" value="14" />
         </div>
         <div class="form-field">
           <label for="calcHeight">신장 (cm)</label>
-          <input type="number" id="calcHeight" min="100" max="220" step="0.1" placeholder="예: 160" />
+          <input type="number" id="calcHeight" min="100" max="220" step="0.1" placeholder="160" />
         </div>
         <div class="form-field">
           <label for="calcWeight">체중 (kg)</label>
-          <input type="number" id="calcWeight" min="20" max="180" step="0.1" placeholder="예: 51.2" />
+          <input type="number" id="calcWeight" min="20" max="180" step="0.1" placeholder="51.2" />
         </div>
         <div class="form-field" style="display:flex;align-items:flex-end;">
-          <button type="button" class="btn btn-primary full-width" id="runFitnessCalcBtn">계산하기</button>
+          <button type="button" class="btn btn-outline full-width" id="runFitnessCalcBtn">계산</button>
         </div>
       </div>
-      <div id="fitnessCalcOutput" class="mt-sm muted-text">나이와 키·몸무게를 입력하면 적정 유산소 운동 심박수 구간과 BMI 수치를 바로 확인할 수 있습니다.</div>
+      <div id="fitnessCalcOutput" class="mt-xs muted-text" style="font-size:0.82rem;"></div>
     </section>
 
-    <div class="panel-card mb-md">
-      <div class="chip-row" style="margin-top:0;">
-        ${domains.map(d => `
-          <button class="prompt-chip surface ${state.labDomainFilter === d ? 'active' : ''}" data-lab-dom="${escapeHtml(d)}">${escapeHtml(d)}</button>
-        `).join('')}
-      </div>
-    </div>
-
-    <div class="form-grid">
-      ${filtered.map(item => {
-        const isDone = state.completedLabIds.includes(item.id);
-        return `
-          <article class="panel-card">
-            <div class="flex-between">
-              <div>
-                <span class="tag-chip">${escapeHtml(item.domain)} · ${escapeHtml(item.gradeLevel)}</span>
-                <h3 class="mt-xs">${escapeHtml(item.title)}</h3>
-              </div>
-              <button class="btn btn-sm ${isDone ? 'btn-primary' : 'btn-outline'}" data-toggle-lab="${item.id}">
-                ${isDone ? '학습 완료' : '완료 표시'}
+    <div class="split-workspace">
+      <aside class="master-pane" aria-label="교과 단원 목차">
+        <div class="master-pane-head">
+          <div class="chip-row" style="margin-top:0;">
+            ${domains.map(d => `
+              <button type="button" class="prompt-chip ${state.labDomainFilter === d ? 'active' : ''}" data-lab-dom="${escapeHtml(d)}">${escapeHtml(d)}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="master-list">
+          ${filtered.map(item => {
+            const done = state.completedLabIds.includes(item.id);
+            return `
+              <button type="button" class="master-item ${item.id === activeItem?.id ? 'active' : ''}" data-pick-lab="${item.id}">
+                <span>${escapeHtml(item.title)}</span>
+                ${done ? `<span class="pill-badge accent">완료</span>` : `<span class="muted-text" style="font-size:0.72rem;">${escapeHtml(item.domain)}</span>`}
               </button>
-            </div>
+            `;
+          }).join('')}
+        </div>
+      </aside>
 
-            <p class="mt-sm" style="font-weight:600;">${formatRichText(item.summary)}</p>
-            <div class="mt-sm">${renderLabSVG(item.visualType)}</div>
-
-            <ul class="bullet-list mt-sm">
-              ${item.keyPoints.map(kp => `<li>${formatRichText(kp)}</li>`).join('')}
-            </ul>
-
-            <div class="rule-box school mt-sm">
-              <strong>수업·일상 예시:</strong> ${escapeHtml(item.example)}
-            </div>
-
-            <div class="rule-box mt-sm" data-lab-quiz-box="${item.id}">
-              <strong>확인 문제: ${escapeHtml(item.checkQuestion.q)}</strong>
-              <div class="option-grid cols-2 mt-xs">
-                ${item.checkQuestion.options.map((opt, idx) => `
-                  <button class="quiz-option-btn btn-sm" data-lab-id="${item.id}" data-lab-opt="${idx}">${idx + 1}. ${escapeHtml(opt)}</button>
-                `).join('')}
+      <div id="labDetailPane">
+        ${activeItem ? (() => {
+          const isDone = state.completedLabIds.includes(activeItem.id);
+          return `
+            <article class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <span class="pill-badge">${escapeHtml(activeItem.domain)} · ${escapeHtml(activeItem.gradeLevel)}</span>
+                  <h3 class="mt-xs" style="font-size:1.15rem;">${escapeHtml(activeItem.title)}</h3>
+                </div>
+                <button type="button" class="btn btn-sm ${isDone ? 'btn-primary' : 'btn-outline'}" data-toggle-lab="${activeItem.id}">
+                  ${isDone ? '완료됨' : '완료 표시'}
+                </button>
               </div>
-              <div class="lab-q-feedback mt-xs"></div>
-            </div>
 
-            <div class="source-meta-bar">
-              <span>출처: ${escapeHtml(item.source)} · 자료 기준일: ${escapeHtml(item.verifiedDate)}</span>
-            </div>
-          </article>
-        `;
-      }).join('')}
+              <p style="font-weight:600;font-size:0.93rem;">${formatRichText(activeItem.summary)}</p>
+              <div class="mt-sm">${renderLabSVG(activeItem.visualType)}</div>
+
+              <ul class="bullet-list mt-sm">
+                ${activeItem.keyPoints.map(kp => `<li>${formatRichText(kp)}</li>`).join('')}
+              </ul>
+
+              <div class="rule-box school mt-sm">
+                <strong>적용 예시:</strong> ${escapeHtml(activeItem.example)}
+              </div>
+
+              <div class="rule-box mt-sm" data-lab-quiz-box="${activeItem.id}">
+                <strong>확인 문제: ${escapeHtml(activeItem.checkQuestion.q)}</strong>
+                <div class="option-grid cols-2 mt-xs">
+                  ${activeItem.checkQuestion.options.map((opt, idx) => `
+                    <button type="button" class="quiz-option-btn btn-sm" data-lab-id="${activeItem.id}" data-lab-opt="${idx}">${idx + 1}. ${escapeHtml(opt)}</button>
+                  `).join('')}
+                </div>
+                <div class="lab-q-feedback mt-xs"></div>
+              </div>
+
+              <div class="source-meta-bar">
+                <span>출처: ${escapeHtml(activeItem.source)} · 기준일 ${escapeHtml(activeItem.verifiedDate)}</span>
+              </div>
+            </article>
+          `;
+        })() : ''}
+      </div>
     </div>
   `;
 
@@ -8663,17 +8874,16 @@ function renderLab(container) {
     const zoneLow = Math.round(maxHr * 0.6);
     const zoneHigh = Math.round(maxHr * 0.8);
 
-    let bmiText = '신장(cm)과 체중(kg)을 함께 입력하면 BMI가 계산됩니다.';
+    let bmiText = '신장·체중 입력 시 BMI 산출';
     if (hCm >= 100 && wKg >= 20) {
       const hM = hCm / 100;
       const bmi = (wKg / (hM * hM)).toFixed(1);
-      bmiText = `산출 BMI: <strong>${bmi} kg/m²</strong> (공식: ${wKg} ÷ ${hM.toFixed(2)}²)`;
+      bmiText = `BMI <strong>${bmi} kg/m²</strong> (${wKg} ÷ ${hM.toFixed(2)}²)`;
     }
 
     container.querySelector('#fitnessCalcOutput').innerHTML = `
-      <div class="rule-box official" style="color:var(--text-primary);">
-        · 추정 최대심박수(220 - ${age}): <strong>분당 ${maxHr}회</strong> / 권장 유산소 운동 강도(60~80%): <strong>분당 ${zoneLow}~${zoneHigh}회</strong><br/>
-        · ${bmiText}
+      <div class="rule-box official" style="color:var(--text-primary);margin-top:6px;">
+        최대심박수 <strong>${maxHr}회/분</strong> · 유산소 권장(60~80%) <strong>${zoneLow}~${zoneHigh}회/분</strong> · ${bmiText}
       </div>
     `;
   };
@@ -8682,6 +8892,16 @@ function renderLab(container) {
     btn.onclick = () => {
       state.labDomainFilter = btn.dataset.labDom;
       renderLab(container);
+    };
+  });
+
+  container.querySelectorAll('[data-pick-lab]').forEach(btn => {
+    btn.onclick = () => {
+      state.selectedLabId = btn.dataset.pickLab;
+      renderLab(container);
+      if (window.innerWidth <= 920) {
+        container.querySelector('#labDetailPane')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     };
   });
 
@@ -8726,8 +8946,7 @@ function renderLab(container) {
       }
       box.querySelector('.lab-q-feedback').innerHTML = `
         <div class="feedback-banner ${ok ? 'is-correct' : 'is-wrong'}">
-          <strong>${ok ? '정답입니다.' : '오답입니다.'}</strong>
-          <p>${escapeHtml(labObj.checkQuestion.explanation)}</p>
+          <strong>${ok ? '정답' : '오답'}</strong> — ${escapeHtml(labObj.checkQuestion.explanation)}
         </div>
       `;
     };
@@ -8735,29 +8954,25 @@ function renderLab(container) {
 }
 
 // ============================================================================
-// ⑧ 교사 도구 (수업 전광판·타이머 + 전자칠판 퀴즈쇼 + Q&A/퀴즈 관리 + QR/인쇄)
+// ⑧ 교사 도구
 // ============================================================================
 function renderTeacherMode(container, activeTab = state.teacherTab || 'class') {
-  // 마지막에 보던 탭을 기억 (다른 메뉴에 다녀와도 진행 중인 전광판으로 돌아옴)
   state.teacherTab = activeTab;
 
   container.innerHTML = `
     <div class="section-header no-print">
-      <div>
-        <h2>교사 수업 도구</h2>
-        <p class="muted-text">수업 종목 설정, 전체화면 퀴즈, 경기 전광판·타이머, 문항 편집 및 엑셀(CSV)·QR 인쇄를 관리합니다.</p>
-      </div>
+      <h2>교사 도구</h2>
+      <span class="muted-text" style="font-size:0.78rem;">이 기기 브라우저 저장 · JSON 백업 지원</span>
     </div>
 
-    <div class="panel-card mb-md no-print">
+    <div class="toolbar-bar no-print">
       <div class="chip-row" style="margin-top:0;">
-        <button class="prompt-chip surface ${activeTab === 'class' ? 'active' : ''}" data-t-tab="class">수업 설정 · 전체화면 퀴즈</button>
-        <button class="prompt-chip surface ${activeTab === 'scoreboard' ? 'active' : ''}" data-t-tab="scoreboard">경기 전광판 · 타이머</button>
-        <button class="prompt-chip surface ${activeTab === 'qa' ? 'active' : ''}" data-t-tab="qa">질문·답변 편집 (${state.customQA.length}건)</button>
-        <button class="prompt-chip surface ${activeTab === 'quiz' ? 'active' : ''}" data-t-tab="quiz">퀴즈 등록 · CSV/JSON</button>
-        <button class="prompt-chip surface ${activeTab === 'qrprint' ? 'active' : ''}" data-t-tab="qrprint">QR코드 · 학습지 인쇄</button>
+        <button type="button" class="prompt-chip ${activeTab === 'class' ? 'active' : ''}" data-t-tab="class">수업 설정</button>
+        <button type="button" class="prompt-chip ${activeTab === 'scoreboard' ? 'active' : ''}" data-t-tab="scoreboard">전광판 · 타이머</button>
+        <button type="button" class="prompt-chip ${activeTab === 'qa' ? 'active' : ''}" data-t-tab="qa">질문 편집 (${state.customQA.length})</button>
+        <button type="button" class="prompt-chip ${activeTab === 'quiz' ? 'active' : ''}" data-t-tab="quiz">퀴즈 · 파일</button>
+        <button type="button" class="prompt-chip ${activeTab === 'qrprint' ? 'active' : ''}" data-t-tab="qrprint">QR · 인쇄</button>
       </div>
-      <p class="muted-text mt-xs" style="font-size:0.79rem;">편집 내용은 현재 기기 브라우저에 바로 저장되며, 다른 교실 기기로 옮길 때는 JSON 백업 파일을 내보내어 불러오세요.</p>
     </div>
 
     <div id="teacherTabBody"></div>
@@ -8988,7 +9203,7 @@ function renderTeacherClassTab(body) {
             `).join('')}
           </div>
         </div>
-        <button class="btn btn-primary mt-md" id="saveClassConfigBtn">설정 적용</button>
+        <button class="btn btn-primary mt-md" id="saveClassConfigBtn">설정 저장</button>
         <span id="saveClassMsg" class="text-accent" style="margin-left:0.6rem;font-weight:700;"></span>
       </section>
 
@@ -9012,7 +9227,7 @@ function renderTeacherClassTab(body) {
               <option value="15">15문항</option>
             </select>
           </div>
-          <button class="btn btn-secondary btn-lg full-width" id="launchFullscreenQuizBtn">전체화면 퀴즈 열기</button>
+          <button class="btn btn-outline btn-lg full-width" id="launchFullscreenQuizBtn">전체화면 퀴즈</button>
         </div>
       </section>
     </div>
@@ -9179,7 +9394,7 @@ function renderTeacherQATab(body, refresh) {
             <label for="qaSourceInput">출처</label>
             <input type="text" id="qaSourceInput" value="체육과 수업 안내 자료" required />
           </div>
-          <button type="submit" class="btn btn-primary">저장하기</button>
+          <button type="submit" class="btn btn-primary">저장</button>
         </form>
       </section>
 
@@ -9316,8 +9531,8 @@ function renderTeacherQuizTab(body, refresh) {
         <h3>엑셀(CSV) 및 JSON 파일 관리</h3>
         <p class="muted-text mt-xs">엑셀·한셀·스프레드시트에서 편집 가능한 CSV 양식과 전체 설정 백업용 JSON 입출력을 지원합니다.</p>
         <div class="form-grid mt-md">
-          <button class="btn btn-outline full-width" id="exportQuizCsvBtn">퀴즈 전체 엑셀(CSV) 다운로드 (${state.quizList.length}문항)</button>
-          <button class="btn btn-outline full-width" id="exportAllJsonBtn">교사 설정·추가 문항 JSON 백업 저장</button>
+          <button class="btn btn-outline full-width" id="exportQuizCsvBtn">CSV 내보내기 (${state.quizList.length}문항)</button>
+          <button class="btn btn-outline full-width" id="exportAllJsonBtn">백업 저장 (JSON)</button>
 
           <div class="rule-box mt-sm">
             <label for="importDataFile" style="font-weight:700;display:block;margin-bottom:0.35rem;">CSV 또는 JSON 파일 불러오기</label>
@@ -9498,7 +9713,7 @@ function renderTeacherQrPrintTab(body) {
           <input type="url" id="qrUrlInput" value="${escapeHtml(defaultUrl)}" placeholder="https://학교계정.github.io/pe-ai-sports-talk/" />
         </div>
         <div id="qrPreviewBox" class="mt-md">${defaultUrl ? generateQRCodeSVG(defaultUrl, 200) : '<p class="muted-text">파일로 실행 중이라 접속 주소를 알 수 없습니다. 배포한 웹 주소를 위 칸에 입력하면 QR코드가 만들어집니다.</p>'}</div>
-        <button class="btn btn-outline btn-sm mt-sm" id="printQrSheetBtn">${ICONS.printer} <span>QR 안내문 인쇄</span></button>
+        <button class="btn btn-outline btn-sm mt-sm" id="printQrSheetBtn">${ICONS.printer} <span>QR 인쇄</span></button>
       </section>
 
       <section class="panel-card">
@@ -9510,7 +9725,7 @@ function renderTeacherQrPrintTab(body) {
             ${state.wikiList.map(w => `<option value="${w.id}">${escapeHtml(w.name)}</option>`).join('')}
           </select>
         </div>
-        <button class="btn btn-primary full-width mt-sm" id="goPrintWikiBtn">종목 학습지 열기 및 인쇄</button>
+        <button class="btn btn-primary full-width mt-sm" id="goPrintWikiBtn">학습지 인쇄</button>
       </section>
     </div>
   `;

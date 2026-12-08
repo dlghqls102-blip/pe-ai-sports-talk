@@ -99,6 +99,21 @@ if (CURATED_CLASSROOM_VIDEOS.length < 18 || ARCADE_CATALOG.length !== 5) {
   throw new Error('Classroom media or arcade catalog count mismatch');
 }
 
+// UI 디자인 시스템 규칙 검증 (그라데이션·블루 보조색·장식 이모지 미사용, keep-all·tabular-nums 적용)
+const cssBody = results.find(r => r.urlPath === '/css/style.css').body;
+if (!cssBody.includes('word-break: keep-all') || !cssBody.includes('tabular-nums')) {
+  throw new Error('Missing Korean keep-all or tabular-nums typography rules in style.css');
+}
+if (/linear-gradient|radial-gradient|backdrop-filter|--brand-secondary|--bg-blue-soft/.test(cssBody)) {
+  throw new Error('Forbidden gradient/glassmorphism/secondary-accent detected in style.css');
+}
+for (const uiPath of ['/', '/js/app.js', '/js/games.js', '/js/classroom-media.js', '/js/arcade-games.js']) {
+  const txt = results.find(r => r.urlPath === uiPath).body;
+  if (/sport-emoji|big-emoji|hero-banner/.test(txt)) {
+    throw new Error(`Residual template cliché class found in ${uiPath}`);
+  }
+}
+
 // 퀴즈 점수·스트릭·정답률 시뮬레이션 검증
 const sc = TEACHER_CONFIG.quizScoring;
 let simScore = 0;

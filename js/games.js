@@ -173,147 +173,88 @@ const OFFSIDE_SCENARIOS = [
 export function renderGamesHub(container, { quizList, onRecordScore, bestScores, initialTab = 'all' }) {
   let activeTab = initialTab;
 
+  const BRAIN_GAMES = [
+    { id: 'guess', code: '01', tag: '추리', title: '종목 단서 맞히기', desc: '단계별 규칙 단서 3개로 종목 맞히기', best: bestScores.guess ? `${bestScores.guess}점` : '-' },
+    { id: 'oxsurvival', code: '02', tag: '규칙 OX', title: '경기 규칙 OX 서바이벌', desc: '기회 3회 이내 종목별 규칙 OX 연속 풀이', best: bestScores.oxsurvival ? `${bestScores.oxsurvival}연속` : '-' },
+    { id: 'matching', code: '03', tag: '용어', title: '스포츠 용어 카드 매칭', desc: '핵심 용어 6개와 뜻풀이 짝짓기', best: bestScores.matching ? `${bestScores.matching}회` : '-' },
+    { id: 'offside', code: '04', tag: '판정', title: '축구 오프사이드 판정', desc: '패스 순간 수비선 기준 온·오프사이드 구분', best: bestScores.offside ? `${bestScores.offside}점` : '-' },
+    { id: 'bballjudge', code: '05', tag: '판정', title: '농구 반칙 심판 판정', desc: '피벗·차징·골텐딩·백코트 바이올레이션 판정', best: bestScores.bballjudge ? `${bestScores.bballjudge}점` : '-' },
+    { id: 'courtspot', code: '06', tag: '코트', title: '경기장 핵심 구역 맞히기', desc: '경기장 도식의 구역 명칭과 적용 규칙 확인', best: bestScores.courtspot ? `${bestScores.courtspot}점` : '-' },
+    { id: 'tactics', code: '07', tag: '전술', title: '전술 배치 시뮬레이터', desc: '축구 4-3-3·풋살·농구 지역방어 포지션 배치', best: bestScores.tactics ? `${bestScores.tactics}점` : '-' },
+    { id: 'worldcup', code: '08', tag: '선호도', title: '체육 종목 16강 토너먼트', desc: '16개 수업 종목 중 관심 종목 선택', best: bestScores.worldcupChamp || '-' },
+    { id: 'speedquiz', code: '09', tag: '타임어택', title: '60초 스피드 퀴즈', desc: '제한 시간 60초 체육 상식 연속 풀이', best: bestScores.speedquiz ? `${bestScores.speedquiz}점` : '-' }
+  ];
+
   const renderHubBody = () => {
     const showArcade = activeTab === 'all' || activeTab === 'arcade';
     const showBrain = activeTab === 'all' || activeTab === 'brain';
 
     container.innerHTML = `
       <div class="section-header">
-        <div>
-          <h2>체육 학습 · 아케이드 게임</h2>
-          <p class="muted-text">직접 조작하는 플래시 감성 실기 아케이드 5종과 규칙·심판 판정 게임 9종으로 체육 원리를 익힙니다.</p>
-        </div>
+        <h2>체육 게임</h2>
+        <span class="pill-badge">총 14종</span>
       </div>
 
-      <div class="panel-card mb-md" id="gameTabFilterCard">
+      <div class="toolbar-bar" id="gameTabFilterCard">
         <div class="chip-row" style="margin-top:0;">
-          <button type="button" class="prompt-chip surface ${activeTab === 'all' ? 'active' : ''}" data-gtab="all">전체 게임 (14종)</button>
-          <button type="button" class="prompt-chip surface ${activeTab === 'arcade' ? 'active' : ''}" data-gtab="arcade">플래시형 실기 아케이드 (5종 · 1~2인)</button>
-          <button type="button" class="prompt-chip surface ${activeTab === 'brain' ? 'active' : ''}" data-gtab="brain">규칙 · 심판 · 전술 게임 (9종)</button>
+          <button type="button" class="prompt-chip ${activeTab === 'all' ? 'active' : ''}" data-gtab="all">전체 (14)</button>
+          <button type="button" class="prompt-chip ${activeTab === 'arcade' ? 'active' : ''}" data-gtab="arcade">실기 아케이드 (5)</button>
+          <button type="button" class="prompt-chip ${activeTab === 'brain' ? 'active' : ''}" data-gtab="brain">규칙 · 판정 (9)</button>
         </div>
+        <span class="muted-text" style="font-size:0.78rem;">키보드 · 마우스 · 터치 지원</span>
       </div>
 
-      <div id="gameSelectorGrid">
+      <div id="gameSelectorGrid" class="form-grid">
         ${showArcade ? `
-          <div class="mb-md">
-            <div class="flex-between mb-sm">
-              <h3>플래시형 스포츠 아케이드 (실시간 물리 · 타이밍 조작)</h3>
-              <span class="pill-badge accent">전자칠판 · 태블릿 · 키보드 호환</span>
+          <section>
+            <div class="section-header" style="margin-bottom:8px;">
+              <strong style="font-size:0.9rem;">실기 아케이드 (실시간 조작 · 1~2인)</strong>
             </div>
-            <div class="card-grid cols-3">
+            <div class="row-list">
               ${ARCADE_CATALOG.map((ag, idx) => `
-                <article class="feature-card interactive-card arcade-highlight-card" data-arcade="${ag.id}">
-                  <div class="card-top-row">
-                    <span class="pill-badge accent">${esc(ag.badge)}</span>
-                    <span class="pill-badge">${esc(ag.bestLabel(bestScores))}</span>
+                <div class="row-item clickable" data-arcade="${ag.id}">
+                  <div class="row-main">
+                    <div class="row-title">
+                      <span class="num-badge">A${idx + 1}</span>
+                      <span>${esc(ag.title)}</span>
+                      <span class="pill-badge accent">${esc(ag.badge)}</span>
+                    </div>
+                    <div class="row-sub">${esc(ag.desc)}</div>
                   </div>
-                  <h3>${esc(ag.title)}</h3>
-                  <p class="muted-text mt-xs">${esc(ag.desc)}</p>
-                  <button type="button" class="btn btn-primary btn-sm full-width mt-sm">게임 실행 (A0${idx + 1})</button>
-                </article>
+                  <div class="row-right">
+                    <span class="muted-text" style="font-size:0.79rem;">${esc(ag.bestLabel(bestScores))}</span>
+                    <button type="button" class="btn btn-primary btn-sm">실행</button>
+                  </div>
+                </div>
               `).join('')}
             </div>
-          </div>
+          </section>
         ` : ''}
 
         ${showBrain ? `
-          <div>
-            <div class="flex-between mb-sm">
-              <h3>규칙 · 심판 판정 · 전술 두뇌 게임</h3>
-              <span class="pill-badge">수행평가 · 필기 대비</span>
+          <section>
+            <div class="section-header" style="margin-bottom:8px;">
+              <strong style="font-size:0.9rem;">규칙 · 심판 판정 · 전술</strong>
             </div>
-            <div class="card-grid cols-3">
-              <article class="feature-card interactive-card" data-game="guess">
-                <div class="card-top-row">
-                  <span class="num-badge">01</span>
-                  <span class="pill-badge">최고 ${bestScores.guess || 0}점</span>
+            <div class="row-list">
+              ${BRAIN_GAMES.map(bg => `
+                <div class="row-item clickable" data-game="${bg.id}">
+                  <div class="row-main">
+                    <div class="row-title">
+                      <span class="num-badge">${bg.code}</span>
+                      <span>${esc(bg.title)}</span>
+                      <span class="pill-badge">${esc(bg.tag)}</span>
+                    </div>
+                    <div class="row-sub">${esc(bg.desc)}</div>
+                  </div>
+                  <div class="row-right">
+                    <span class="muted-text" style="font-size:0.79rem;">${esc(bg.best)}</span>
+                    <button type="button" class="btn btn-outline btn-sm">실행</button>
+                  </div>
                 </div>
-                <h3>종목 단서 맞히기</h3>
-                <p class="muted-text mt-xs">단계별 규칙 단서를 보고 어떤 종목인지 적은 힌트로 맞힙니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
-
-              <article class="feature-card interactive-card" data-game="oxsurvival">
-                <div class="card-top-row">
-                  <span class="num-badge">02</span>
-                  <span class="pill-badge">최다 ${bestScores.oxsurvival || 0}연속</span>
-                </div>
-                <h3>경기 규칙 OX 서바이벌</h3>
-                <p class="muted-text mt-xs">기회 3번 안에 헷갈리는 종목별 규칙 OX를 연속으로 해결합니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
-
-              <article class="feature-card interactive-card" data-game="matching">
-                <div class="card-top-row">
-                  <span class="num-badge">03</span>
-                  <span class="pill-badge">${bestScores.matching ? '최단 ' + bestScores.matching + '회' : '미기록'}</span>
-                </div>
-                <h3>스포츠 용어 카드 매칭</h3>
-                <p class="muted-text mt-xs">핵심 스포츠 용어 6개와 뜻풀이 카드를 빠르게 짝지웁니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
-
-              <article class="feature-card interactive-card" data-game="offside">
-                <div class="card-top-row">
-                  <span class="num-badge">04</span>
-                  <span class="pill-badge">최고 ${bestScores.offside || 0}점</span>
-                </div>
-                <h3>축구 오프사이드 판정</h3>
-                <p class="muted-text mt-xs">패스 순간의 선수·공 위치를 보고 온사이드와 오프사이드를 판정합니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
-
-              <article class="feature-card interactive-card" data-game="bballjudge">
-                <div class="card-top-row">
-                  <span class="num-badge">05</span>
-                  <span class="pill-badge">최고 ${bestScores.bballjudge || 0}점</span>
-                </div>
-                <h3>농구 반칙 심판 판정</h3>
-                <p class="muted-text mt-xs">피벗, 차징, 골텐딩, 백코트 바이올레이션 상황을 구분합니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
-
-              <article class="feature-card interactive-card" data-game="courtspot">
-                <div class="card-top-row">
-                  <span class="num-badge">06</span>
-                  <span class="pill-badge">최고 ${bestScores.courtspot || 0}점</span>
-                </div>
-                <h3>경기장 핵심 구역 맞히기</h3>
-                <p class="muted-text mt-xs">경기장 도식에 표시된 주요 구역의 명칭과 규칙을 확인합니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
-
-              <article class="feature-card interactive-card" data-game="tactics">
-                <div class="card-top-row">
-                  <span class="num-badge">07</span>
-                  <span class="pill-badge">최고 ${bestScores.tactics || 0}점</span>
-                </div>
-                <h3>전술 배치 시뮬레이터</h3>
-                <p class="muted-text mt-xs">축구 4-3-3, 풋살 다이아몬드, 농구 2-3 지역방어 역할을 익힙니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
-
-              <article class="feature-card interactive-card" data-game="worldcup">
-                <div class="card-top-row">
-                  <span class="num-badge">08</span>
-                  <span class="pill-badge">${bestScores.worldcupChamp ? '선호: ' + esc(bestScores.worldcupChamp) : '16강'}</span>
-                </div>
-                <h3>체육 종목 16강 토너먼트</h3>
-                <p class="muted-text mt-xs">16개 수업 종목 중 가장 관심 있는 종목을 고르고 특징을 살펴봅니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
-
-              <article class="feature-card interactive-card" data-game="speedquiz">
-                <div class="card-top-row">
-                  <span class="num-badge">09</span>
-                  <span class="pill-badge">최고 ${bestScores.speedquiz || 0}점</span>
-                </div>
-                <h3>60초 스피드 퀴즈</h3>
-                <p class="muted-text mt-xs">제한 시간 60초 동안 최대한 많은 체육 상식 문항을 풀어봅니다.</p>
-                <button class="btn btn-outline btn-sm full-width mt-sm">시작하기</button>
-              </article>
+              `).join('')}
             </div>
-          </div>
+          </section>
         ` : ''}
       </div>
 
@@ -1073,26 +1014,26 @@ function startTacticsSimulator(stage, { onBack, onRecordScore }) {
 }
 
 // ============================================================================
-// 8. 나의 최애 스포츠 월드컵 16강 토너먼트
+// 8. 체육 종목 16강 토너먼트 (장식 이모지·과장 문구 제거)
 // ============================================================================
 function startSportsWorldCup(stage, { onBack, onRecordScore }) {
   let roundPool = [
-    { name: '축구', icon: '⚽', desc: '11대11 전 세계 최고 인기 필드 구기 · 오프사이드와 팀 빌드업의 묘미' },
-    { name: '농구', icon: '🏀', desc: '5대5 코트 위 빠른 공수 전환 · 레이업과 3점슛, 픽앤롤 전술' },
-    { name: '배구', icon: '🏐', desc: '6대6 네트 너머 리시브-토스-스파이크 3단 협동의 정수' },
-    { name: '배드민턴', icon: '🏸', desc: '스매시와 헤어핀! 누구나 쉽게 시작해 깊게 빠져드는 라켓 스포츠' },
-    { name: '피클볼', icon: '🎾', desc: '배드민턴·탁구·테니스의 장점을 모은 키친 전술 뉴스포츠' },
-    { name: '츄크볼', icon: '🎯', desc: '몸싸움·가로채기 제로! 양방향 바운드 네트 평화의 뉴스포츠' },
-    { name: '킨볼', icon: '🟣', desc: '1.22m 초대형 공! 핑크·그레이·블랙 3팀 동시 협동 스포츠' },
-    { name: '플로어볼', icon: '🏑', desc: '체육관 마루 위에서 안전하고 박진감 넘치게 즐기는 실내 하키' },
-    { name: '플라잉디스크', icon: '🥏', desc: '심판 없는 자율 심판(SOTG)! 엔드존을 향한 짜릿한 원반 패스' },
-    { name: '티볼', icon: '🏏', desc: '투수 없이 배팅 티 위 공을 호쾌하게 타격하는 학교 체육 인기 구기' },
-    { name: '풋살', icon: '🥅', desc: '5대5 좁은 코트 위 현란한 발바닥 컨트롤과 쉼 없는 슈팅' },
-    { name: '탁구', icon: '🏓', desc: '0.1초 순발력과 스핀 회전 승부! 11점 랠리의 짜릿함' },
-    { name: '양궁', icon: '🏹', desc: '흔들림 없는 집중력으로 70m 노란 과녁 X10을 꿰뚫는 효자 종목' },
-    { name: '스포츠클라이밍', icon: '🧗', desc: '삼지점 균형과 두뇌 루트 파인딩으로 정상 홀드를 완등하는 도전' },
-    { name: '쇼트트랙·컬링', icon: '⛷️', desc: '짜릿한 코너 추월 레이스와 빙판 위의 체스 두뇌 전략' },
-    { name: '음악줄넘기', icon: '🎵', desc: '신나는 비트 위 모둠원 전원이 호흡을 맞추는 리듬 체육' }
+    { name: '축구', group: '구기', desc: '11대11 필드 구기 · 오프사이드 라인과 공간 패스 전술' },
+    { name: '농구', group: '구기', desc: '5대5 코트 구기 · 드리블, 레이업, 3점슛과 픽앤롤 전술' },
+    { name: '배구', group: '구기', desc: '6대6 네트 구기 · 리시브-토스-스파이크 3회 접촉 공격' },
+    { name: '배드민턴', group: '라켓', desc: '네트 라켓 종목 · 하이클리어, 드롭, 스매시 코스 공략' },
+    { name: '피클볼', group: '뉴스포츠', desc: '패들 라켓 뉴스포츠 · 투 바운드 룰과 키친(논발리존) 규칙' },
+    { name: '츄크볼', group: '뉴스포츠', desc: '비접촉 뉴스포츠 · 패스 가로채기 금지 및 양방향 바운드 네트' },
+    { name: '킨볼', group: '뉴스포츠', desc: '3팀 동시 경기 뉴스포츠 · 1.22m 대형 공과 4인 협동 타격' },
+    { name: '플로어볼', group: '뉴스포츠', desc: '실내 스틱 뉴스포츠 · 하이스틱 금지 안전 규칙과 빠른 패스' },
+    { name: '플라잉디스크', group: '뉴스포츠', desc: '얼티밋 원반 종목 · 자율 심판(SOTG)과 엔드존 터치다운' },
+    { name: '티볼', group: '뉴스포츠', desc: '타격형 뉴스포츠 · 배팅티 타격과 도루·번트 금지 규칙' },
+    { name: '풋살', group: '구기', desc: '5대5 미니 축구 · 발바닥 컨트롤과 4초 킥인 재개 규칙' },
+    { name: '탁구', group: '라켓', desc: '11점제 라켓 구기 · 16cm 오픈 서브와 2점 교대 회전 승부' },
+    { name: '양궁', group: '표적', desc: '표적 종목 · 사법 8단계, 바람 보정과 경계선 상위 점수 판정' },
+    { name: '스포츠클라이밍', group: '도전', desc: '인공 암벽 등반 · 삼지점 자세 유지와 홀드 루트 탐색' },
+    { name: '쇼트트랙 · 컬링', group: '동계', desc: '빙상 레이스 및 표적 전략 · 코너 주행과 하우스 스톤 배치' },
+    { name: '음악줄넘기', group: '표현', desc: '리듬 협동 체육 · 8박자 카운트 대형 전환과 손목 스냅 도약' }
   ].map(randomOrder).sort(byKey).map(unwrap);
 
   let nextRound = [];
@@ -1104,14 +1045,12 @@ function startSportsWorldCup(stage, { onBack, onRecordScore }) {
       onRecordScore('worldcupChamp', champ.name);
       stage.innerHTML = `
         <div class="panel-card center-box">
-          <div class="big-emoji">${champ.icon}</div>
-          <span class="pill-badge accent">체육 종목 16강 토너먼트 최종 선택</span>
+          <span class="pill-badge accent">최종 선택 종목</span>
           <h2 class="mt-xs">${esc(champ.name)}</h2>
-          <p class="mt-xs">${esc(champ.desc.replace(/!/g, ' ·'))}</p>
-          <p class="muted-text mt-sm">[종목 백과]와 [체육 퀴즈]에서 ${esc(champ.name)}의 공식 규칙과 학교 수업 변형 규칙을 확인해 보세요.</p>
+          <p class="mt-xs" style="color:var(--text-secondary);">${esc(champ.desc)}</p>
           <div class="btn-row justify-center mt-md">
-            <button class="btn btn-primary" id="retryWcBtn">다시 하기</button>
-            <button class="btn btn-outline" id="backWcBtn">게임 목록</button>
+            <button type="button" class="btn btn-primary" id="retryWcBtn">다시 선택</button>
+            <button type="button" class="btn btn-outline" id="backWcBtn">게임 목록</button>
           </div>
         </div>
       `;
@@ -1120,27 +1059,27 @@ function startSportsWorldCup(stage, { onBack, onRecordScore }) {
       return;
     }
 
-    const roundTitle = roundPool.length === 16 ? '16강' : roundPool.length === 8 ? '8강' : roundPool.length === 4 ? '준결승 (4강)' : '결승전';
+    const roundTitle = roundPool.length === 16 ? '16강' : roundPool.length === 8 ? '8강' : roundPool.length === 4 ? '4강' : '결승';
     const left = roundPool[matchIdx * 2];
     const right = roundPool[matchIdx * 2 + 1];
 
     stage.innerHTML = `
       <div class="panel-card">
         <div class="flex-between mb-sm">
-          <button class="btn btn-sm btn-outline" id="quitWcBtn">← 게임 목록</button>
-          <span class="pill-badge accent">${roundTitle} (${matchIdx + 1} / ${roundPool.length / 2})</span>
+          <button type="button" class="btn btn-sm btn-outline" id="quitWcBtn">← 목록</button>
+          <span class="pill-badge accent">${roundTitle} (${matchIdx + 1}/${roundPool.length / 2})</span>
         </div>
-        <h3 style="text-align:center;">체육 시간에 더 배우고 싶은 종목을 선택하세요</h3>
+        <h3 style="text-align:center;font-size:1rem;">수업에서 더 배우고 싶은 종목을 선택하세요</h3>
         <div class="card-grid cols-2 mt-md">
-          <button class="feature-card interactive-card center-box" id="pickLeftBtn" style="border:2px solid var(--border-color);">
-            <div class="big-emoji">${left.icon}</div>
-            <h3>${esc(left.name)}</h3>
-            <p class="muted-text mt-xs">${esc(left.desc.replace(/!/g, ' ·'))}</p>
+          <button type="button" class="feature-card interactive-card center-box" id="pickLeftBtn">
+            <span class="pill-badge">${esc(left.group)}</span>
+            <h3 class="mt-xs">${esc(left.name)}</h3>
+            <p class="muted-text mt-xs">${esc(left.desc)}</p>
           </button>
-          <button class="feature-card interactive-card center-box" id="pickRightBtn" style="border:2px solid var(--border-color);">
-            <div class="big-emoji">${right.icon}</div>
-            <h3>${esc(right.name)}</h3>
-            <p class="muted-text mt-xs">${esc(right.desc.replace(/!/g, ' ·'))}</p>
+          <button type="button" class="feature-card interactive-card center-box" id="pickRightBtn">
+            <span class="pill-badge">${esc(right.group)}</span>
+            <h3 class="mt-xs">${esc(right.name)}</h3>
+            <p class="muted-text mt-xs">${esc(right.desc)}</p>
           </button>
         </div>
       </div>

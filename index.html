@@ -66,7 +66,7 @@
               type="search"
               id="globalSearchInput"
               class="search-input"
-              placeholder="종목명, 규칙, 반칙, 체력 용어 검색 (예: 오프사이드, 피클볼, 왕복오래달리기)"
+              placeholder="종목·규칙·반칙·체력 용어 검색 (/ 입력)"
               aria-label="스포츠 통합 검색"
               autocomplete="off"
             />
@@ -79,15 +79,30 @@
           <button type="button" id="whiteboardToggleBtn" class="btn btn-outline btn-sm" title="교실 전자칠판 큰 글씨 모드" aria-label="전자칠판 큰 글씨 모드">
             전자칠판
           </button>
-          <button type="button" id="themeToggleBtn" class="btn btn-outline btn-sm" title="화면 색상 모드 전환" aria-label="다크 모드 전환">
-            다크모드
+          <button type="button" id="themeToggleBtn" class="btn btn-outline btn-sm" title="화면 색상 전환" aria-label="다크 모드 전환">
+            다크
           </button>
         </div>
       </header>
 
       <main id="appMain" class="page-content" tabindex="-1">
-        <div class="panel-card center-box">
-          <p class="muted-text">스포츠 학습 자료를 불러오는 중입니다.</p>
+        <div class="skeleton-wrap" aria-label="자료 불러오는 중">
+          <div class="skeleton-block" style="height:46px;">
+            <div class="skeleton-line" style="width:45%;"></div>
+          </div>
+          <div class="split-workspace equal-2">
+            <div class="skeleton-block" style="height:220px;">
+              <div class="skeleton-line" style="width:35%;"></div>
+              <div class="skeleton-line" style="width:90%;"></div>
+              <div class="skeleton-line" style="width:82%;"></div>
+              <div class="skeleton-line" style="width:76%;"></div>
+            </div>
+            <div class="skeleton-block" style="height:220px;">
+              <div class="skeleton-line" style="width:40%;"></div>
+              <div class="skeleton-line" style="width:88%;"></div>
+              <div class="skeleton-line" style="width:70%;"></div>
+            </div>
+          </div>
         </div>
       </main>
     </div>

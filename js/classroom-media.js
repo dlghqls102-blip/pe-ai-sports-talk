@@ -485,141 +485,125 @@ export function renderClassroomMedia(container, { wikiList, customVideos, onAddV
 
     container.innerHTML = `
       <div class="section-header">
-        <div>
-          <h2>교실 수업 영상 · 모션 교본</h2>
-          <p class="muted-text">우천·미세먼지 실내 수업이나 실기 전 규칙 안내에 바로 활용하는 오프라인 모션 시범기와 공식 영상 자료실입니다.</p>
-        </div>
+        <h2>수업 영상 · 모션 교본</h2>
         <button type="button" class="btn btn-outline btn-sm" id="mediaMuteToggleBtn">
-          ${muted ? '신호음 꺼짐 (켜기)' : '신호음 켜짐 (끄기)'}
+          ${muted ? '신호음 꺼짐' : '신호음 켜짐'}
         </button>
       </div>
 
-      <!-- 1. 오프라인 즉시 실행 인터랙티브 모션 시범기 -->
+      <!-- 1. 오프라인 내장 모션 시범기 -->
       <section class="panel-card mb-md">
-        <div class="flex-between mb-sm">
-          <div>
-            <span class="pill-badge accent">오프라인 내장 시범기</span>
-            <h3 class="mt-xs">전자칠판 모션 시범 & 실기 리듬 가이드</h3>
-          </div>
-          <span class="muted-text" style="font-size:0.82rem;">인터넷 연결 없이 즉시 동작</span>
+        <div class="panel-head">
+          <h3>오프라인 모션 시범기</h3>
+          <span class="pill-badge">인터넷 불필요</span>
         </div>
 
-        <div class="chip-row" style="margin-top:0;margin-bottom:0.85rem;">
-          <button type="button" class="prompt-chip surface ${presetBase === 'warmup' ? 'active' : ''}" data-preset="warmup">교실 준비운동 · 서킷 따라하기</button>
-          <button type="button" class="prompt-chip surface ${presetBase === 'shuttlerun' ? 'active' : ''}" data-preset="shuttlerun">PAPS 왕복오래달리기 페이스메이커</button>
-          <button type="button" class="prompt-chip surface ${presetBase === 'cpr' ? 'active' : ''}" data-preset="cpr">심폐소생술 110 BPM 압박 리듬</button>
-          <button type="button" class="prompt-chip surface ${presetBase === 'tactics' ? 'active' : ''}" data-preset="tactics:volleyball">구기 로테이션 · 핵심 규칙 모션</button>
+        <div class="chip-row" style="margin-top:0;margin-bottom:12px;">
+          <button type="button" class="prompt-chip ${presetBase === 'warmup' ? 'active' : ''}" data-preset="warmup">교실 준비운동 루틴</button>
+          <button type="button" class="prompt-chip ${presetBase === 'shuttlerun' ? 'active' : ''}" data-preset="shuttlerun">왕복오래달리기 신호음</button>
+          <button type="button" class="prompt-chip ${presetBase === 'cpr' ? 'active' : ''}" data-preset="cpr">심폐소생술 110 BPM</button>
+          <button type="button" class="prompt-chip ${presetBase === 'tactics' ? 'active' : ''}" data-preset="tactics:volleyball">구기 로테이션 · 규칙</button>
         </div>
 
         <div id="motionSimulatorStage"></div>
       </section>
 
-      <!-- 2. 교사용 수업 영상 플레이리스트 (등록된 유튜브 영상 칠판 극장 재생) -->
+      <!-- 2. 교사 등록 유튜브 영상 (칠판 극장 재생) -->
       <section class="panel-card mb-md">
-        <div class="flex-between">
-          <div>
-            <h3>우리 반 맞춤 수업 영상 (${customVideos.length}개)</h3>
-            <p class="muted-text mt-xs">선생님이 수업에 사용할 유튜브 영상 주소를 등록하면 전자칠판 극장 모드로 깔끔하게 재생됩니다.</p>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="toggleAddVideoFormBtn">+ 수업 영상 등록</button>
+        <div class="panel-head">
+          <h3>교사 등록 영상 (${customVideos.length})</h3>
+          <button type="button" class="btn btn-primary btn-sm" id="toggleAddVideoFormBtn">영상 추가</button>
         </div>
 
-        <form id="addCustomVideoForm" class="rule-box mt-sm hidden">
+        <form id="addCustomVideoForm" class="rule-box mb-sm hidden">
           <div class="card-grid cols-2">
             <div class="form-field">
-              <label for="cvTitleInput">영상 제목</label>
-              <input type="text" id="cvTitleInput" placeholder="예: 배드민턴 하이클리어 타점 슬로모션" required />
+              <label for="cvTitleInput">제목</label>
+              <input type="text" id="cvTitleInput" placeholder="예: 배드민턴 하이클리어 타점" required />
             </div>
             <div class="form-field">
-              <label for="cvUrlInput">유튜브 주소 (URL)</label>
-              <input type="url" id="cvUrlInput" placeholder="https://youtu.be/... 또는 https://www.youtube.com/watch?v=..." required />
+              <label for="cvUrlInput">유튜브 URL</label>
+              <input type="url" id="cvUrlInput" placeholder="https://youtu.be/... 또는 watch?v=..." required />
             </div>
             <div class="form-field">
               <label for="cvSportSelect">연결 단원 · 종목</label>
               <select id="cvSportSelect">
                 <option value="lab">교과 · 안전 · PAPS</option>
                 ${wikiList.map(w => `<option value="${w.id}">${mediaEsc(w.name)}</option>`).join('')}
-                <option value="general">기타 공통</option>
+                <option value="general">공통</option>
               </select>
             </div>
             <div class="form-field">
-              <label for="cvStartInput">시작 위치(초, 선택)</label>
-              <input type="number" id="cvStartInput" min="0" max="36000" value="0" placeholder="0" />
+              <label for="cvStartInput">시작 초 (선택)</label>
+              <input type="number" id="cvStartInput" min="0" max="36000" value="0" />
             </div>
           </div>
           <div class="form-field mt-xs">
-            <label for="cvNoteInput">학생 시청 전 질문 · 관찰 포인트 (선택)</label>
-            <input type="text" id="cvNoteInput" placeholder="예: 라켓을 맞히는 순간 팔꿈치가 펴져 있는지 살펴보세요." />
+            <label for="cvNoteInput">관찰 발문 (선택)</label>
+            <input type="text" id="cvNoteInput" placeholder="시청 전 학생에게 안내할 관찰 포인트" />
           </div>
           <div class="btn-row mt-sm">
-            <button type="submit" class="btn btn-primary btn-sm">저장하기</button>
-            <span id="cvFormError" class="muted-text" style="color:#dc2626;font-size:0.84rem;"></span>
+            <button type="submit" class="btn btn-primary btn-sm">저장</button>
+            <span id="cvFormError" class="muted-text" style="color:var(--danger);"></span>
           </div>
         </form>
 
         ${filteredCustom.length > 0 ? `
-          <div class="card-grid cols-3 mt-sm">
+          <div class="row-list">
             ${filteredCustom.map(v => `
-              <article class="feature-card">
-                <div class="card-top-row">
-                  <span class="tag-chip">${mediaEsc(sportNameOf(v.sportId))}</span>
-                  ${v.startSec > 0 ? `<span class="pill-badge">${v.startSec}초부터</span>` : '<span class="pill-badge">유튜브</span>'}
+              <div class="row-item">
+                <div class="row-main">
+                  <div class="row-title">
+                    <span>${mediaEsc(v.title)}</span>
+                    <span class="pill-badge">${mediaEsc(sportNameOf(v.sportId))}</span>
+                    ${v.startSec > 0 ? `<span class="pill-badge">${v.startSec}초~</span>` : ''}
+                  </div>
+                  ${v.note ? `<div class="row-sub">관찰: ${mediaEsc(v.note)}</div>` : ''}
                 </div>
-                <h4 class="mt-xs">${mediaEsc(v.title)}</h4>
-                ${v.note ? `<p class="muted-text mt-xs" style="font-size:0.85rem;">관찰: ${mediaEsc(v.note)}</p>` : ''}
-                <div class="btn-row mt-sm">
-                  <button type="button" class="btn btn-primary btn-sm" data-play-tv="${mediaEsc(v.id)}">${ICONS.play} <span>칠판 극장 재생</span></button>
-                  <button type="button" class="btn btn-outline btn-sm" data-del-tv="${mediaEsc(v.id)}">삭제</button>
+                <div class="row-right">
+                  <button type="button" class="btn btn-primary btn-sm" data-play-tv="${mediaEsc(v.id)}">재생</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-del-tv="${mediaEsc(v.id)}">삭제</button>
                 </div>
-              </article>
+              </div>
             `).join('')}
           </div>
         ` : `
-          <p class="muted-text mt-sm" style="font-size:0.88rem;">아직 등록된 맞춤 영상이 없습니다. [+ 수업 영상 등록] 버튼을 눌러 수업에 쓸 유튜브 주소를 추가해 두세요.</p>
+          <div class="empty-state" style="padding:18px 12px;">
+            등록된 수업 영상이 없습니다. 상단 [영상 추가] 버튼으로 유튜브 주소를 등록하세요.
+          </div>
         `}
       </section>
 
-      <!-- 3. 단원·종목별 공식 교육 영상 가이드 & 시청 발문 -->
-      <section class="panel-card">
-        <div class="flex-between mb-sm">
-          <div>
-            <h3>단원 · 종목별 추천 교육 영상 가이드</h3>
-            <p class="muted-text mt-xs">시청 전 학생들에게 던질 핵심 관찰 질문과 공식 기관 자료실·교육 영상 검색을 바로 연결합니다.</p>
+      <!-- 3. 단원·종목별 추천 교육 영상 및 관찰 발문 리스트 -->
+      <section>
+        <div class="toolbar-bar">
+          <div class="chip-row" style="margin-top:0;">
+            <button type="button" class="prompt-chip ${currentFilter === 'all' ? 'active' : ''}" data-vfilter="all">전체 (${CURATED_CLASSROOM_VIDEOS.length})</button>
+            <button type="button" class="prompt-chip ${currentFilter === 'lab' ? 'active' : ''}" data-vfilter="lab">안전 · PAPS</button>
+            <button type="button" class="prompt-chip ${currentFilter === 'ball' ? 'active' : ''}" data-vfilter="ball">구기</button>
+            <button type="button" class="prompt-chip ${currentFilter === 'newsports' ? 'active' : ''}" data-vfilter="newsports">뉴스포츠</button>
+            <button type="button" class="prompt-chip ${currentFilter === 'other' ? 'active' : ''}" data-vfilter="other">육상 · 수영 · 투기</button>
           </div>
+          <span class="muted-text" style="font-size:0.78rem;">단원별 관찰 발문 및 공식 자료</span>
         </div>
 
-        <div class="chip-row" style="margin-top:0;margin-bottom:0.9rem;">
-          <button type="button" class="prompt-chip surface ${currentFilter === 'all' ? 'active' : ''}" data-vfilter="all">전체 보기</button>
-          <button type="button" class="prompt-chip surface ${currentFilter === 'lab' ? 'active' : ''}" data-vfilter="lab">안전 · 응급 · PAPS</button>
-          <button type="button" class="prompt-chip surface ${currentFilter === 'ball' ? 'active' : ''}" data-vfilter="ball">구기 스포츠</button>
-          <button type="button" class="prompt-chip surface ${currentFilter === 'newsports' ? 'active' : ''}" data-vfilter="newsports">뉴스포츠</button>
-          <button type="button" class="prompt-chip surface ${currentFilter === 'other' ? 'active' : ''}" data-vfilter="other">육상 · 수영 · 투기 · 기타</button>
-        </div>
-
-        <div class="card-grid cols-2">
+        <div class="row-list">
           ${filteredCurated.map(cv => `
-            <article class="feature-card">
-              <div class="card-top-row">
-                <span class="pill-badge accent">${mediaEsc(cv.category)}</span>
-                <span class="pill-badge">권장 ${mediaEsc(cv.duration)}</span>
+            <div class="row-item">
+              <div class="row-main">
+                <div class="row-title">
+                  <span>${mediaEsc(cv.title)}</span>
+                  <span class="pill-badge">${mediaEsc(cv.category)}</span>
+                  <span class="muted-text" style="font-size:0.75rem;">${mediaEsc(cv.duration)}</span>
+                </div>
+                <div class="row-sub">· ${cv.points.map(pt => mediaEsc(pt)).join(' / ')}</div>
               </div>
-              <h3 class="mt-xs" style="font-size:1.03rem;">${mediaEsc(cv.title)}</h3>
-              <div class="rule-box mt-xs" style="padding:0.65rem 0.8rem;">
-                <strong style="font-size:0.82rem;color:var(--brand-primary);">수업 전 관찰 발문</strong>
-                <ul class="bullet-list mt-xs" style="font-size:0.86rem;">
-                  ${cv.points.map(pt => `<li>${mediaEsc(pt)}</li>`).join('')}
-                </ul>
+              <div class="row-right">
+                ${cv.motionPreset ? `<button type="button" class="btn btn-outline btn-sm" data-jump-preset="${mediaEsc(cv.motionPreset)}">모션 시범</button>` : ''}
+                <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(cv.ytQuery)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">영상 검색</a>
+                <a href="${mediaEsc(cv.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${mediaEsc(cv.officialName)}</a>
               </div>
-              <div class="btn-row mt-sm">
-                <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(cv.ytQuery)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                  ${ICONS.video} <span>교육 영상 검색 열기</span>
-                </a>
-                <a href="${mediaEsc(cv.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                  <span>${mediaEsc(cv.officialName)}</span> ${ICONS.external}
-                </a>
-                ${cv.motionPreset ? `<button type="button" class="btn btn-secondary btn-sm" data-jump-preset="${mediaEsc(cv.motionPreset)}">모션 시범 보기</button>` : ''}
-              </div>
-            </article>
+            </div>
           `).join('')}
         </div>
       </section>
@@ -627,7 +611,7 @@ export function renderClassroomMedia(container, { wikiList, customVideos, onAddV
 
     container.querySelector('#mediaMuteToggleBtn').onclick = () => {
       muted = !muted;
-      container.querySelector('#mediaMuteToggleBtn').textContent = muted ? '신호음 꺼짐 (켜기)' : '신호음 켜짐 (끄기)';
+      container.querySelector('#mediaMuteToggleBtn').textContent = muted ? '신호음 꺼짐' : '신호음 켜짐';
     };
 
     container.querySelectorAll('[data-preset]').forEach(btn => {

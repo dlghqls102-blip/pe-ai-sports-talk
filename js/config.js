@@ -13,7 +13,7 @@ export const TEACHER_CONFIG = {
   projectName: 'PE AI',
   serviceName: 'SPORTS TALK',
   slogan: '스포츠를 배우고 즐기는 새로운 방법',
-  version: '1.4.0',
+  version: '1.5.0',
   lastVerifiedDate: '2026-12-06',
 
   // 2. 이번 학기 중점 수업 종목 ID (홈 화면 상단 '이번 주 체육 수업 종목'에 우선 노출)
@@ -21,7 +21,7 @@ export const TEACHER_CONFIG = {
   featuredClassSports: ['soccer', 'basketball', 'volleyball', 'pickleball', 'badminton', 'tchoukball'],
 
   // 3. 학급/수업 안내 배너 문구 (비워두면 기본 슬로건 표시)
-  classNotice: '수행평가 전 종목별 규칙(공식 vs 학교 변형 규칙)과 안전수칙을 꼭 확인하세요!',
+  classNotice: '수행평가 전 종목별 공인 규칙과 학교 수업 변형 규칙·안전수칙을 확인하세요.',
 
   // 4. 퀴즈 점수 및 게임 배점 설정
   quizScoring: {
