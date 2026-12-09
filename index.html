@@ -76,7 +76,7 @@
         </form>
 
         <div class="header-actions">
-          <button type="button" id="whiteboardToggleBtn" class="btn btn-outline btn-sm" title="교실 전자칠판 큰 글씨 모드" aria-label="전자칠판 큰 글씨 모드">
+          <button type="button" id="whiteboardToggleBtn" class="btn btn-outline btn-sm" title="교실 전자칠판 집중 모드 (사이드바 접기 · 큰 글씨)" aria-label="전자칠판 집중 모드">
             전자칠판
           </button>
           <button type="button" id="themeToggleBtn" class="btn btn-outline btn-sm" title="화면 색상 전환" aria-label="다크 모드 전환">
@@ -84,6 +84,22 @@
           </button>
         </div>
       </header>
+
+      <!-- 전자칠판 집중 모드 상단 빠른 메뉴 바 (사이드바 접힘 시 표시) -->
+      <nav class="wb-top-nav no-print" id="wbTopNav" aria-label="전자칠판 빠른 메뉴">
+        <button type="button" class="prompt-chip active" data-route="home">홈</button>
+        <button type="button" class="prompt-chip" data-route="talk">스포츠 톡</button>
+        <button type="button" class="prompt-chip" data-route="wiki">종목 백과</button>
+        <button type="button" class="prompt-chip" data-route="lab">교과 · PAPS</button>
+        <button type="button" class="prompt-chip" data-route="media">수업 영상</button>
+        <button type="button" class="prompt-chip" data-route="quiz">체육 퀴즈</button>
+        <button type="button" class="prompt-chip" data-route="game">체육 게임</button>
+        <button type="button" class="prompt-chip" data-route="event">주요 대회</button>
+        <button type="button" class="prompt-chip" data-route="teacher">교사 도구</button>
+      </nav>
+
+      <!-- 전역 오류 복구 및 오프라인 상태 안내 배너 -->
+      <div id="globalAlertBanner" class="global-alert-banner no-print hidden" role="status" aria-live="polite"></div>
 
       <main id="appMain" class="page-content" tabindex="-1">
         <div class="skeleton-wrap" aria-label="자료 불러오는 중">

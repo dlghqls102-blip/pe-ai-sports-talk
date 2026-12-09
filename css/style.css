@@ -56,12 +56,55 @@
 }
 
 [data-whiteboard="true"] {
-  --base-font-size: 19px;
+  --base-font-size: 19.5px;
+  --text-primary: #030712;
+  --text-secondary: #1f2937;
   --text-muted: #374151;
+  --border-color: #d1d5db;
+  --border-strong: #9ca3af;
 }
 
 [data-theme="dark"][data-whiteboard="true"] {
+  --text-primary: #ffffff;
+  --text-secondary: #e5e7eb;
   --text-muted: #d1d5db;
+  --border-color: #374151;
+  --border-strong: #4b5563;
+}
+
+/* 1920×1080 전자칠판 수업 집중 모드: 좌측 사이드바 접기 + 본문 전체폭 확장 + 핵심 포인트 22~26px 고대비 */
+[data-whiteboard="true"] .sidebar {
+  display: none;
+}
+
+[data-whiteboard="true"] .main-area {
+  margin-left: 0;
+}
+
+[data-whiteboard="true"] .page-content {
+  max-width: 1760px;
+  padding: 22px 32px 64px;
+}
+
+[data-whiteboard="true"] .wb-top-nav {
+  display: flex;
+}
+
+[data-whiteboard="true"] .section-header h2,
+[data-whiteboard="true"] article h2 {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+[data-whiteboard="true"] .briefing-card li,
+[data-whiteboard="true"] .briefing-q-btn,
+[data-whiteboard="true"] .briefing-ans,
+[data-whiteboard="true"] .bullet-list li,
+[data-whiteboard="true"] .quiz-option-btn,
+[data-whiteboard="true"] .msg-bubble {
+  font-size: 22px;
+  line-height: 1.55;
+  font-weight: 600;
 }
 
 * {
@@ -1319,20 +1362,167 @@ body {
   padding: 16px;
 }
 
+/* ==========================================================================
+   4단 수업 브리핑 카드 · 상단 칠판 내비게이션 · 전역 복구 배너 · 모바일 접이식 목차
+   ========================================================================== */
+.wb-top-nav {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 20px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.global-alert-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--warning-soft);
+  border-bottom: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+
+.briefing-wrap {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+}
+
+.briefing-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.briefing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.briefing-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+
+.briefing-card.safety-card {
+  border-color: var(--danger-border);
+}
+
+.briefing-card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.briefing-q-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.briefing-q-item {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.briefing-q-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.briefing-q-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.briefing-ans {
+  padding: 8px 10px;
+  border-top: 1px solid var(--accent-border);
+  background: var(--bg-accent-soft);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+
+.mobile-toc-toggle {
+  display: none;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: none;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
 @media (max-width: 920px) {
   .sidebar { display: none; }
+  .wb-top-nav { display: none !important; }
   .main-area { margin-left: 0; }
   .mobile-bottom-nav { display: grid; }
   .top-header { padding: 8px 12px; }
   .page-content { padding: 14px 12px 78px; }
   .split-workspace,
   .split-workspace.equal-2,
-  .motion-sim-grid {
+  .motion-sim-grid,
+  .briefing-grid {
     grid-template-columns: 1fr;
   }
   .master-pane {
     position: static;
+    max-height: none;
+  }
+  .mobile-toc-toggle {
+    display: flex;
+  }
+  .master-pane:not(.is-open) .master-pane-head,
+  .master-pane:not(.is-open) .master-list {
+    display: none;
+  }
+  .master-pane.is-open .master-toc-body,
+  .master-pane.is-open .master-list {
     max-height: 240px;
+  }
+  .master-pane.is-open .mobile-toc-toggle {
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-elevated);
   }
   .chat-container { height: calc(100vh - 165px); }
   .msg-row { max-width: 94%; }

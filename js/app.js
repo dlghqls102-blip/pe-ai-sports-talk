@@ -8,15 +8,22 @@ import {
   renderClassroomMedia,
   stopActiveMedia,
   sanitizeTeacherVideo,
+  setClassroomVideoCatalog,
   getVideosForSport,
   openYoutubeTheaterModal
 } from './classroom-media.js';
+
+const VALID_ROUTES = new Set(['home', 'talk', 'wiki', 'event', 'quiz', 'lab', 'media', 'game', 'teacher']);
+let activeModalCloser = null;
+let activeModalPushedHistory = false;
+let suppressNextPopState = false;
 
 const state = {
   route: 'home',
   wikiList: [],
   eventList: [],
   labList: [],
+  videoList: [],
   baseQaList: [],
   baseQuizList: [],
   qaList: [],
@@ -26,10 +33,12 @@ const state = {
   selectedWikiId: null,
   wikiGroupFilter: '전체',
   wikiSearchKeyword: '',
+  wikiMobileTocOpen: false,
   eventCatFilter: '전체',
   selectedEventId: null,
   labDomainFilter: '전체',
   selectedLabId: null,
+  labMobileTocOpen: false,
 
   chatMessages: [],
   quizSession: null,
@@ -70,8 +79,78 @@ function escapeHtml(str) {
 
 function formatRichText(str) {
   return escapeHtml(str)
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\n/g, '<br/>');
+}
+
+// 4단 수업 브리핑 카드 렌더링 (① 핵심 동작 ② 실수·교정 ③ 안전 수칙 ④ 클릭형 확인 질문)
+function renderClassBriefingHTML(briefing) {
+  if (!briefing || typeof briefing !== 'object') return '';
+  const actions = (briefing.actionPoints || []).slice(0, 3);
+  const mistakes = briefing.commonMistakes || [];
+  const safety = briefing.safetyRules || [];
+  const questions = (briefing.checkQuestions || []).slice(0, 2);
+
+  return `
+    <section class="briefing-wrap" aria-label="4단 수업 브리핑">
+      <div class="briefing-head">
+        <strong>수업 핵심 브리핑 (4단 요약)</strong>
+        <span class="pill-badge accent">수업 시작 3분 가이드</span>
+      </div>
+      <div class="briefing-grid">
+        <div class="briefing-card">
+          <div class="briefing-card-title"><span class="num-badge">1</span><span>핵심 동작 포인트</span></div>
+          <ul class="bullet-list">
+            ${actions.map(pt => `<li>${formatRichText(pt)}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="briefing-card">
+          <div class="briefing-card-title"><span class="num-badge">2</span><span>자주 하는 실수와 교정법</span></div>
+          <ul class="bullet-list">
+            ${mistakes.map(m => `<li>${formatRichText(m)}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="briefing-card safety-card">
+          <div class="briefing-card-title"><span class="num-badge">3</span><span>필수 안전 수칙</span></div>
+          <ul class="bullet-list">
+            ${safety.map(sf => `<li>${formatRichText(sf)}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="briefing-card">
+          <div class="briefing-card-title"><span class="num-badge">4</span><span>수업 확인 질문 (누르면 정답 표시)</span></div>
+          <div class="briefing-q-list">
+            ${questions.map((item, idx) => `
+              <div class="briefing-q-item">
+                <button type="button" class="briefing-q-btn" data-brief-q="${idx}" aria-expanded="false">
+                  <span>Q. ${escapeHtml(item.q)}</span>
+                  <span class="pill-badge" data-brief-label="${idx}">정답 보기</span>
+                </button>
+                <div class="briefing-ans hidden" data-brief-ans="${idx}">
+                  <strong>정답:</strong> ${formatRichText(item.a)}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function bindClassBriefingEvents(root) {
+  if (!root) return;
+  root.querySelectorAll('[data-brief-q]').forEach(btn => {
+    btn.onclick = () => {
+      const idx = btn.dataset.briefQ;
+      const ans = root.querySelector(`[data-brief-ans="${idx}"]`);
+      const lbl = root.querySelector(`[data-brief-label="${idx}"]`);
+      if (!ans) return;
+      const willShow = ans.classList.contains('hidden');
+      ans.classList.toggle('hidden', !willShow);
+      btn.setAttribute('aria-expanded', String(willShow));
+      if (lbl) lbl.textContent = willShow ? '정답 닫기' : '정답 보기';
+    };
+  });
 }
 
 // Fisher-Yates 균등 셔플 (배열 복사본 반환)
@@ -241,27 +320,114 @@ function rebuildMergedDatabases() {
   }
 }
 
+function parseRouteFromHash() {
+  const raw = (location.hash || '').replace(/^#\/?/, '').split(/[?:]/)[0].trim().toLowerCase();
+  return VALID_ROUTES.has(raw) ? raw : null;
+}
+
+function showGlobalBanner(message, showRecoverBtn = false) {
+  const banner = document.getElementById('globalAlertBanner');
+  if (!banner) return;
+  if (!message) {
+    banner.classList.add('hidden');
+    banner.innerHTML = '';
+    return;
+  }
+  banner.innerHTML = `
+    <span>${escapeHtml(message)}</span>
+    <div class="btn-row">
+      ${showRecoverBtn ? `<button type="button" class="btn btn-primary btn-sm" id="globalRecoverBtn">화면 복구</button>` : ''}
+      <button type="button" class="btn btn-outline btn-sm" id="globalDismissBannerBtn">닫기</button>
+    </div>
+  `;
+  banner.classList.remove('hidden');
+  const recBtn = banner.querySelector('#globalRecoverBtn');
+  if (recBtn) {
+    recBtn.onclick = () => {
+      banner.classList.add('hidden');
+      const overlay = document.getElementById('fullscreenQuizOverlay');
+      if (overlay) { overlay.innerHTML = ''; overlay.classList.add('hidden'); }
+      activeModalCloser = null;
+      navigateTo(state.route || 'home', { fromHistory: true });
+    };
+  }
+  const closeBtn = banner.querySelector('#globalDismissBannerBtn');
+  if (closeBtn) closeBtn.onclick = () => banner.classList.add('hidden');
+}
+
+function setupGlobalSafetyAndNetworkHandlers() {
+  // 모달 열림/닫힘 히스토리 스택 보호 (브라우저·태블릿 뒤로가기 시 앱 이탈 대신 모달만 닫기)
+  window.__PE_AI_REGISTER_MODAL_CLOSE__ = (closerFn) => {
+    activeModalCloser = closerFn;
+    try {
+      history.pushState({ peModal: true, route: state.route }, '', location.hash || `#${state.route}`);
+      activeModalPushedHistory = true;
+    } catch (_) {
+      activeModalPushedHistory = false;
+    }
+  };
+  window.__PE_AI_CLEAR_MODAL_CLOSE__ = (fromPopState = false) => {
+    activeModalCloser = null;
+    if (!fromPopState && activeModalPushedHistory && history.state?.peModal) {
+      activeModalPushedHistory = false;
+      suppressNextPopState = true;
+      try { history.back(); } catch (_) { suppressNextPopState = false; }
+    } else {
+      activeModalPushedHistory = false;
+    }
+  };
+  window.__PE_AI_OPEN_MOTION_PRESET__ = (preset) => {
+    state.mediaPreset = preset || 'warmup';
+    navigateTo('media');
+  };
+
+  window.addEventListener('error', (ev) => {
+    console.error('전역 런타임 오류 감지:', ev.error || ev.message);
+    showGlobalBanner('일시적인 화면 오류가 감지되었습니다. [화면 복구]를 누르면 학습 기록을 유지한 채 안전하게 다시 불러옵니다.', true);
+  });
+
+  window.addEventListener('unhandledrejection', (ev) => {
+    console.error('미처리 비동기 오류 감지:', ev.reason);
+    showGlobalBanner('데이터 처리 중 일시적인 오류가 발생했습니다. [화면 복구]를 눌러 계속 진행하세요.', true);
+  });
+
+  const syncOfflineBanner = () => {
+    if (navigator.onLine === false) {
+      showGlobalBanner('현재 오프라인 상태입니다 — 백과·스포츠톡·퀴즈·게임·오프라인 모션 시범기는 인터넷 없이 모두 정상 작동합니다.', false);
+    } else {
+      const banner = document.getElementById('globalAlertBanner');
+      if (banner && banner.textContent.includes('오프라인 상태')) showGlobalBanner('');
+    }
+  };
+  window.addEventListener('offline', syncOfflineBanner);
+  window.addEventListener('online', syncOfflineBanner);
+  syncOfflineBanner();
+}
+
 async function initApp() {
   window.__PE_AI_APP_STARTED__ = true;
+  setupGlobalSafetyAndNetworkHandlers();
   injectStaticIcons();
   loadLocalData();
   updateHeaderToggleLabels();
 
-  let wikiRes, eventRes, labRes, qaRes, quizRes;
+  let wikiRes, eventRes, labRes, qaRes, quizRes, videoRes;
   try {
     if (window.__PE_AI_PRELOADED_DATA__) {
-      ({ wikiRes, eventRes, labRes, qaRes, quizRes } = window.__PE_AI_PRELOADED_DATA__);
+      ({ wikiRes, eventRes, labRes, qaRes, quizRes, videoRes } = window.__PE_AI_PRELOADED_DATA__);
+      videoRes = videoRes || [];
     } else {
       const getJSON = (url) => fetch(url).then(r => {
         if (!r.ok) throw new Error(`${url} (${r.status})`);
         return r.json();
       });
-      [wikiRes, eventRes, labRes, qaRes, quizRes] = await Promise.all([
+      [wikiRes, eventRes, labRes, qaRes, quizRes, videoRes] = await Promise.all([
         getJSON('./data/sports-wiki.json'),
         getJSON('./data/sports-events.json'),
         getJSON('./data/sports-lab.json'),
         getJSON('./data/qa-database.json'),
-        getJSON('./data/quiz-bank.json')
+        getJSON('./data/quiz-bank.json'),
+        getJSON('./data/videos.json')
       ]);
     }
   } catch (err) {
@@ -284,6 +450,8 @@ async function initApp() {
   state.teacherSettings = sanitizeTeacherSettings(state.teacherSettings);
   state.eventList = eventRes;
   state.labList = labRes;
+  state.videoList = Array.isArray(videoRes) ? videoRes : [];
+  setClassroomVideoCatalog(state.videoList);
   state.baseQaList = qaRes;
   state.baseQuizList = quizRes;
 
@@ -305,7 +473,11 @@ async function initApp() {
   }
 
   bindGlobalEvents();
-  navigateTo('home');
+  const initialRoute = parseRouteFromHash() || 'home';
+  try {
+    history.replaceState({ route: initialRoute }, '', `#${initialRoute}`);
+  } catch (_) { /* file: 등 무시 */ }
+  navigateTo(initialRoute, { fromHistory: true });
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -387,7 +559,7 @@ function attachSearchAutocomplete(inputEl, listEl) {
 function bindGlobalEvents() {
   document.getElementById('brandHomeTrigger').onclick = () => navigateTo('home');
 
-  document.querySelectorAll('#pcSidebarNav [data-route], #mobileBottomNav [data-route]').forEach(btn => {
+  document.querySelectorAll('#pcSidebarNav [data-route], #mobileBottomNav [data-route], #wbTopNav [data-route]').forEach(btn => {
     btn.addEventListener('click', () => {
       state.selectedWikiId = null;
       navigateTo(btn.dataset.route);
@@ -395,16 +567,62 @@ function bindGlobalEvents() {
   });
 
   const drawer = document.getElementById('mobileDrawer');
-  document.getElementById('mobileMoreBtn').onclick = () => drawer.classList.remove('hidden');
-  document.getElementById('closeDrawerBtn').onclick = () => drawer.classList.add('hidden');
+  const closeMobileDrawer = (fromPopState = false) => {
+    if (drawer.classList.contains('hidden')) return;
+    drawer.classList.add('hidden');
+    window.__PE_AI_CLEAR_MODAL_CLOSE__?.(fromPopState);
+  };
+  document.getElementById('mobileMoreBtn').onclick = () => {
+    drawer.classList.remove('hidden');
+    window.__PE_AI_REGISTER_MODAL_CLOSE__?.(() => closeMobileDrawer(true));
+  };
+  document.getElementById('closeDrawerBtn').onclick = () => closeMobileDrawer(false);
   drawer.addEventListener('click', (e) => {
-    if (e.target === drawer) drawer.classList.add('hidden');
+    if (e.target === drawer) closeMobileDrawer(false);
   });
   document.querySelectorAll('[data-drawer-route]').forEach(btn => {
     btn.onclick = () => {
-      drawer.classList.add('hidden');
+      closeMobileDrawer(false);
       navigateTo(btn.dataset.drawerRoute);
     };
+  });
+
+  // 브라우저·태블릿 뒤로가기(popstate / hashchange) 처리: 모달이 열려 있으면 모달만 닫고, 아니면 이전 탭으로 이동
+  window.addEventListener('popstate', () => {
+    if (suppressNextPopState) {
+      suppressNextPopState = false;
+      return;
+    }
+    if (typeof activeModalCloser === 'function') {
+      const closer = activeModalCloser;
+      activeModalCloser = null;
+      activeModalPushedHistory = false;
+      closer();
+      return;
+    }
+    const overlay = document.getElementById('fullscreenQuizOverlay');
+    if (overlay && !overlay.classList.contains('hidden')) {
+      overlay.innerHTML = '';
+      overlay.classList.add('hidden');
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      return;
+    }
+    if (drawer && !drawer.classList.contains('hidden')) {
+      drawer.classList.add('hidden');
+      return;
+    }
+    const targetRoute = parseRouteFromHash() || 'home';
+    if (targetRoute !== state.route) {
+      navigateTo(targetRoute, { fromHistory: true });
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    if (activeModalCloser) return;
+    const targetRoute = parseRouteFromHash();
+    if (targetRoute && targetRoute !== state.route) {
+      navigateTo(targetRoute, { fromHistory: true });
+    }
   });
 
   document.addEventListener('click', (e) => {
@@ -451,7 +669,8 @@ function bindGlobalEvents() {
   });
 }
 
-function navigateTo(route) {
+function navigateTo(route, options = {}) {
+  const safeRoute = VALID_ROUTES.has(route) ? route : 'home';
   if (state.quizSession?.timerId) {
     clearInterval(state.quizSession.timerId);
     state.quizSession.timerId = null;
@@ -459,16 +678,25 @@ function navigateTo(route) {
   // 게임·모션 시범기 타이머는 메뉴를 떠나면 정리 (전광판 타이머는 수업 중 다른 메뉴를 봐도 계속 진행)
   stopActiveGame();
   stopActiveMedia();
-  state.route = route;
+  const prevRoute = state.route;
+  state.route = safeRoute;
+
+  if (!options.fromHistory && (location.hash !== `#${safeRoute}` || prevRoute !== safeRoute)) {
+    try {
+      history.pushState({ route: safeRoute }, '', `#${safeRoute}`);
+    } catch (_) {
+      location.hash = safeRoute;
+    }
+  }
 
   document.querySelectorAll('[data-route]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.route === route);
+    btn.classList.toggle('active', btn.dataset.route === safeRoute);
   });
 
   const main = document.getElementById('appMain');
   window.scrollTo({ top: 0, behavior: 'instant' });
 
-  switch (route) {
+  switch (safeRoute) {
     case 'home': renderHome(main); break;
     case 'talk': renderTalk(main); break;
     case 'wiki': renderWiki(main); break;
@@ -478,6 +706,7 @@ function navigateTo(route) {
     case 'media':
       renderClassroomMedia(main, {
         wikiList: state.wikiList,
+        videoCatalog: state.videoList,
         customVideos: state.customVideos,
         initialPreset: state.mediaPreset || 'warmup',
         filterSportId: state.mediaFilterSportId || 'all',
@@ -972,7 +1201,11 @@ function renderWiki(container) {
     </div>
 
     <div class="split-workspace">
-      <aside class="master-pane no-print" aria-label="종목 목록">
+      <aside class="master-pane no-print ${state.wikiMobileTocOpen ? 'is-open' : ''}" id="wikiMasterPane" aria-label="종목 목록">
+        <button type="button" class="mobile-toc-toggle" id="wikiMobileTocBtn" aria-expanded="${state.wikiMobileTocOpen}">
+          <span id="wikiMobileTocLabel">종목 선택</span>
+          <span class="pill-badge" id="wikiMobileTocArrow">${state.wikiMobileTocOpen ? '목차 닫기' : '목차 열기'}</span>
+        </button>
         <div class="master-pane-head">
           <input
             type="search"
@@ -994,15 +1227,33 @@ function renderWiki(container) {
     </div>
   `;
 
+  const paneEl = container.querySelector('#wikiMasterPane');
+  const tocBtn = container.querySelector('#wikiMobileTocBtn');
+  const tocLabel = container.querySelector('#wikiMobileTocLabel');
+  const tocArrow = container.querySelector('#wikiMobileTocArrow');
   const listEl = container.querySelector('#wikiMasterList');
   const detailEl = container.querySelector('#wikiDetailPane');
   const countEl = container.querySelector('#wikiCountBadge');
+
+  const syncWikiTocBar = (sportName) => {
+    paneEl.classList.toggle('is-open', state.wikiMobileTocOpen);
+    tocBtn.setAttribute('aria-expanded', String(state.wikiMobileTocOpen));
+    tocLabel.textContent = sportName ? `선택 종목: ${sportName}` : '종목 선택';
+    tocArrow.textContent = state.wikiMobileTocOpen ? '목차 닫기' : '목차 변경';
+  };
+
+  tocBtn.onclick = () => {
+    state.wikiMobileTocOpen = !state.wikiMobileTocOpen;
+    const curSport = state.wikiList.find(w => w.id === state.selectedWikiId);
+    syncWikiTocBar(curSport?.name || '');
+  };
 
   const updateListAndDetail = (scrollDetailOnMobile = false) => {
     const filtered = getFiltered();
     countEl.textContent = `${filtered.length} / ${state.wikiList.length}종목`;
 
     if (filtered.length === 0) {
+      syncWikiTocBar('검색 결과 없음');
       listEl.innerHTML = `<div class="empty-state" style="border:none;border-radius:0;">일치하는 종목이 없습니다.</div>`;
       detailEl.innerHTML = `
         <div class="empty-state">
@@ -1032,11 +1283,13 @@ function renderWiki(container) {
     listEl.querySelectorAll('[data-select-sport]').forEach(btn => {
       btn.onclick = () => {
         state.selectedWikiId = btn.dataset.selectSport;
+        state.wikiMobileTocOpen = false;
         updateListAndDetail(true);
       };
     });
 
     const activeSport = state.wikiList.find(w => w.id === state.selectedWikiId) || filtered[0];
+    syncWikiTocBar(activeSport.name);
     renderWikiDetail(detailEl, activeSport);
     if (scrollDetailOnMobile && window.innerWidth <= 920) {
       detailEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1083,14 +1336,16 @@ function renderWikiDetail(container, s) {
         </div>
       </div>
 
-      <p style="font-size:0.93rem;color:var(--text-secondary);">${escapeHtml(s.summary)}</p>
+      <p style="font-size:0.93rem;color:var(--text-secondary);">${formatRichText(s.summary)}</p>
+
+      ${renderClassBriefingHTML(s.classBriefing)}
 
       <div class="data-table-wrap mt-sm">
         <table class="data-table">
           <tbody>
-            <tr><th style="width:110px;">경기 인원</th><td>${escapeHtml(s.players)}</td></tr>
-            <tr><th>경기장 규격</th><td>${escapeHtml(s.courtSize)}</td></tr>
-            <tr><th>시간 · 세트</th><td>${escapeHtml(s.duration)}</td></tr>
+            <tr><th style="width:110px;">경기 인원</th><td>${formatRichText(s.players)}</td></tr>
+            <tr><th>경기장 규격</th><td>${formatRichText(s.courtSize)}</td></tr>
+            <tr><th>시간 · 세트</th><td>${formatRichText(s.duration)}</td></tr>
           </tbody>
         </table>
       </div>
@@ -1167,7 +1422,7 @@ function renderWikiDetail(container, s) {
       <div class="card-grid cols-2 mt-md">
         <div class="rule-box">
           <strong>유래 · 역사</strong>
-          <p class="mt-xs" style="font-size:0.86rem;color:var(--text-secondary);">${escapeHtml(s.history)}</p>
+          <p class="mt-xs" style="font-size:0.86rem;color:var(--text-secondary);">${formatRichText(s.history)}</p>
         </div>
         <div class="rule-box">
           <strong>필요 장비 및 대표 대회</strong>
@@ -1187,22 +1442,29 @@ function renderWikiDetail(container, s) {
                   ${v.note ? `<div class="row-sub">${escapeHtml(v.note)}</div>` : ''}
                 </div>
                 <div class="row-right">
-                  <button type="button" class="btn btn-primary btn-sm" data-wiki-play-tv="${escapeHtml(v.id)}">재생</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-wiki-play-tv="${escapeHtml(v.id)}">극장 재생</button>
                 </div>
               </div>
             `).join('')}
-            ${sportVideos.curated.map(cv => `
-              <div class="row-item">
-                <div class="row-main">
-                  <div class="row-title"><span>${escapeHtml(cv.title)}</span><span class="pill-badge">${escapeHtml(cv.duration)}</span></div>
-                  <div class="row-sub">${escapeHtml(cv.points[0] || '')}</div>
+            ${sportVideos.curated.map(cv => {
+              const isVerified = cv.status === 'verified' && cv.verified && cv.youtubeId;
+              return `
+                <div class="row-item">
+                  <div class="row-main">
+                    <div class="row-title">
+                      <span>${escapeHtml(cv.title)}</span>
+                      <span class="pill-badge ${isVerified ? 'accent' : ''}">${escapeHtml(cv.durationLabel || cv.topic)}</span>
+                    </div>
+                    <div class="row-sub">${escapeHtml(cv.teachingTip || '')}</div>
+                  </div>
+                  <div class="row-right">
+                    ${isVerified ? `<button type="button" class="btn btn-primary btn-sm" data-wiki-play-curated="${escapeHtml(cv.id)}">칠판 재생</button>` : `<button type="button" class="btn btn-outline btn-sm" data-wiki-connect-slot="${escapeHtml(cv.sportId)}">링크 연결</button>`}
+                    <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(cv.searchQuery || cv.topic)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">추천 검색</a>
+                    ${cv.officialUrl ? `<a href="${escapeHtml(cv.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${escapeHtml(cv.officialName || '공식 자료')}</a>` : ''}
+                  </div>
                 </div>
-                <div class="row-right">
-                  <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(cv.ytQuery)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">영상 검색</a>
-                  <a href="${escapeHtml(cv.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${escapeHtml(cv.officialName)}</a>
-                </div>
-              </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         </div>
       ` : ''}
@@ -1214,7 +1476,7 @@ function renderWikiDetail(container, s) {
             <div class="row-item">
               <div class="row-main">
                 <div class="row-title">Q. ${escapeHtml(fq.q)}</div>
-                <div class="row-sub" style="color:var(--text-secondary);margin-top:4px;">A. ${escapeHtml(fq.a)}</div>
+                <div class="row-sub" style="color:var(--text-secondary);margin-top:4px;">A. ${formatRichText(fq.a)}</div>
               </div>
             </div>
           `).join('')}
@@ -1223,9 +1485,10 @@ function renderWikiDetail(container, s) {
     </article>
   `;
 
+  bindClassBriefingEvents(container);
   container.querySelector('#playSportQuizBtn').onclick = () => startCustomSportQuiz(s.id);
   container.querySelector('#openSportVideoBtn').onclick = () => {
-    state.mediaFilterSportId = 'all';
+    state.mediaFilterSportId = s.id;
     const presetMap = { volleyball: 'tactics:volleyball', pickleball: 'tactics:pickleball', soccer: 'tactics:offside', basketball: 'tactics:picknroll' };
     state.mediaPreset = presetMap[s.id] || 'warmup';
     navigateTo('media');
@@ -1234,6 +1497,18 @@ function renderWikiDetail(container, s) {
     btn.onclick = () => {
       const v = state.customVideos.find(x => x.id === btn.dataset.wikiPlayTv);
       if (v) openYoutubeTheaterModal(v);
+    };
+  });
+  container.querySelectorAll('[data-wiki-play-curated]').forEach(btn => {
+    btn.onclick = () => {
+      const cv = state.videoList.find(x => x.id === btn.dataset.wikiPlayCurated);
+      if (cv) openYoutubeTheaterModal(cv);
+    };
+  });
+  container.querySelectorAll('[data-wiki-connect-slot]').forEach(btn => {
+    btn.onclick = () => {
+      state.mediaFilterSportId = btn.dataset.wikiConnectSlot;
+      navigateTo('media');
     };
   });
   container.querySelector('#askSportChatBtn').onclick = () => askChatbotAndOpen(`${s.name}의 공식 경기 규칙과 학교 체육 수업 변형 규칙은 어떻게 달라?`);
@@ -1787,7 +2062,11 @@ function renderLab(container) {
     </section>
 
     <div class="split-workspace">
-      <aside class="master-pane" aria-label="교과 단원 목차">
+      <aside class="master-pane ${state.labMobileTocOpen ? 'is-open' : ''}" id="labMasterPane" aria-label="교과 단원 목차">
+        <button type="button" class="mobile-toc-toggle" id="labMobileTocBtn" aria-expanded="${state.labMobileTocOpen}">
+          <span>선택 단원: ${escapeHtml(activeItem?.title.split('(')[0].trim() || '단원 선택')}</span>
+          <span class="pill-badge">${state.labMobileTocOpen ? '목차 닫기' : '단원 변경'}</span>
+        </button>
         <div class="master-pane-head">
           <div class="chip-row" style="margin-top:0;">
             ${domains.map(d => `
@@ -1824,6 +2103,9 @@ function renderLab(container) {
               </div>
 
               <p style="font-weight:600;font-size:0.93rem;">${formatRichText(activeItem.summary)}</p>
+
+              ${renderClassBriefingHTML(activeItem.classBriefing)}
+
               <div class="mt-sm">${renderLabSVG(activeItem.visualType)}</div>
 
               <ul class="bullet-list mt-sm">
@@ -1831,7 +2113,7 @@ function renderLab(container) {
               </ul>
 
               <div class="rule-box school mt-sm">
-                <strong>적용 예시:</strong> ${escapeHtml(activeItem.example)}
+                <strong>적용 예시:</strong> ${formatRichText(activeItem.example)}
               </div>
 
               <div class="rule-box mt-sm" data-lab-quiz-box="${activeItem.id}">
@@ -1876,6 +2158,16 @@ function renderLab(container) {
     `;
   };
 
+  bindClassBriefingEvents(container);
+
+  const labTocBtn = container.querySelector('#labMobileTocBtn');
+  if (labTocBtn) {
+    labTocBtn.onclick = () => {
+      state.labMobileTocOpen = !state.labMobileTocOpen;
+      renderLab(container);
+    };
+  }
+
   container.querySelectorAll('[data-lab-dom]').forEach(btn => {
     btn.onclick = () => {
       state.labDomainFilter = btn.dataset.labDom;
@@ -1886,6 +2178,7 @@ function renderLab(container) {
   container.querySelectorAll('[data-pick-lab]').forEach(btn => {
     btn.onclick = () => {
       state.selectedLabId = btn.dataset.pickLab;
+      state.labMobileTocOpen = false;
       renderLab(container);
       if (window.innerWidth <= 920) {
         container.querySelector('#labDetailPane')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2250,13 +2543,19 @@ function openFullscreenWhiteboardQuiz(questions) {
 
   let idx = 0;
   let revealed = false;
+  let closed = false;
 
   // 키보드·프레젠터 리모컨: → / Space / PageDown 다음, ← / PageUp 이전, Enter 정답 공개, Esc 종료
-  const closeOverlay = () => {
+  const closeOverlay = (fromPopState = false) => {
+    if (closed) return;
+    closed = true;
+    overlay.innerHTML = '';
     overlay.classList.add('hidden');
     document.removeEventListener('keydown', onKey);
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    window.__PE_AI_CLEAR_MODAL_CLOSE__?.(fromPopState);
   };
+  window.__PE_AI_REGISTER_MODAL_CLOSE__?.(() => closeOverlay(true));
   const onKey = (e) => {
     if (overlay.classList.contains('hidden')) { document.removeEventListener('keydown', onKey); return; }
     if (['ArrowRight', 'PageDown', ' '].includes(e.key)) {
@@ -2270,7 +2569,7 @@ function openFullscreenWhiteboardQuiz(questions) {
       e.preventDefault();
       revealed = !revealed; renderSlide();
     } else if (e.key === 'Escape') {
-      closeOverlay();
+      closeOverlay(false);
     }
   };
   document.addEventListener('keydown', onKey);
@@ -2312,7 +2611,7 @@ function openFullscreenWhiteboardQuiz(questions) {
       <p style="text-align:center;opacity:0.6;font-size:0.85rem;margin-top:0.6rem;">키보드·리모컨: → 정답 공개/다음 · ← 이전 · Esc 종료</p>
     `;
 
-    overlay.querySelector('#closeWbOverlayBtn').onclick = closeOverlay;
+    overlay.querySelector('#closeWbOverlayBtn').onclick = () => closeOverlay(false);
     overlay.querySelector('#prevWbBtn').onclick = () => {
       if (idx > 0) { idx--; revealed = false; renderSlide(); }
     };

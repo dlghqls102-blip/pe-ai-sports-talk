@@ -76,4 +76,12 @@
 ## 4. 스포츠 이벤트 (`data/sports-events.json`) & 교과 학습 (`data/sports-lab.json`)
 
 - **스포츠 이벤트**: `id`, `name`, `englishName`, `category`, `icon`, `cycle`, `organizer`, `history`, `hosts`, `format`, `teams`, `scheduleInfo`, `recentResults`, `records`, `nextEvent`, `officialUrl`, `source`, `lastUpdated`
-- **체육 교과 학습**: `id`, `title`, `domain`, `gradeLevel`, `icon`, `visualType`, `summary`, `keyPoints`, `example`, `checkQuestion`(`{ q, options, answerIndex, explanation }`), `source`, `verifiedDate`
+- **체육 교과 학습**: `id`, `title`, `domain`, `gradeLevel`, `icon`, `visualType`, `summary`, `keyPoints`, `example`, `classBriefing`, `checkQuestion`(`{ q, options, answerIndex, explanation }`), `source`, `verifiedDate`
+- **4단 수업 브리핑 (`classBriefing`)**: `sports-wiki.json`(29종목) 및 `sports-lab.json`(18단원) 공통 포함 — `{ actionPoints: string[], commonMistakes: string[], safetyRules: string[], checkQuestions: [{ q, a }] }`
+
+---
+
+## 5. 교실 수업 영상 카탈로그 (`data/videos.json`)
+
+- **필수 속성**: `id`, `sportId`, `topic`, `title`, `channel`, `youtubeId`, `startSec`, `endSec`, `durationLabel`, `teachingTip`, `searchQuery`, `status` (`"verified"` | `"needs_teacher_link"`), `verified` (`true` | `false`)
+- **선택 속성**: `category`, `motionPreset`, `officialName`, `officialUrl` (`https://` 필수)

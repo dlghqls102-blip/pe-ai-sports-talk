@@ -80,390 +80,201 @@ export function extractYoutubeId(rawUrl) {
 
 export function sanitizeTeacherVideo(item) {
   if (!item || typeof item !== 'object') return null;
-  const videoId = extractYoutubeId(item.url || item.videoId);
-  const title = String(item.title ?? '').trim().slice(0, 120);
+  const videoId = extractYoutubeId(item.url || item.youtubeId || item.videoId);
+  const title = String(item.title ?? '').trim().slice(0, 140);
   if (!videoId || !title) return null;
   const startSec = Math.max(0, Math.min(36000, parseInt(item.startSec, 10) || 0));
+  const rawEnd = Math.max(0, Math.min(36000, parseInt(item.endSec, 10) || 0));
+  const endSec = rawEnd > startSec ? rawEnd : 0;
   return {
     id: String(item.id || `TV-${Date.now()}`).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) || `TV-${Date.now()}`,
     title,
     sportId: String(item.sportId || 'general').slice(0, 40),
     category: String(item.category || '교사 등록 영상').slice(0, 40),
+    topic: String(item.topic || title).slice(0, 60),
+    channel: String(item.channel || '교사 직접 연결').slice(0, 60),
     videoId,
+    youtubeId: videoId,
     url: `https://www.youtube.com/watch?v=${videoId}`,
     startSec,
-    note: String(item.note ?? '').trim().slice(0, 300)
+    endSec,
+    note: String(item.note ?? item.teachingTip ?? '').trim().slice(0, 300),
+    searchQuery: String(item.searchQuery || title).trim().slice(0, 120),
+    motionPreset: String(item.motionPreset || '').slice(0, 40)
   };
 }
 
-// 종목·단원별 공식 기관 영상 자료 및 교육 검색 큐레이션 (가짜 영상 ID 없이 검증된 공공 포털·정확한 검색어 연결)
-export const CURATED_CLASSROOM_VIDEOS = [
-  {
-    id: 'CV-WARMUP',
-    sportId: 'lab',
-    category: '안전 · 준비운동',
-    title: '국민체력100 표준 동적 준비운동 · 정리운동 루틴',
-    duration: '약 5분',
-    motionPreset: 'warmup',
-    points: [
-      '정적 스트레칭보다 가벼운 관절 가동(동적 스트레칭)을 먼저 시작하는 이유 확인하기',
-      '심장에서 먼 손목·발목부터 몸통 중심 순으로 체온을 올리는 순서 따라 하기'
-    ],
-    officialName: '국민체력100 운동처방 영상실',
-    officialUrl: 'https://nfa.kspo.or.kr/',
-    ytQuery: '국민체력100 준비운동 동적 스트레칭'
-  },
-  {
-    id: 'CV-CPR',
-    sportId: 'lab',
-    category: '안전 · 응급처치',
-    title: '심폐소생술(CPR) 가슴압박 30회 및 자동심장충격기(AED) 사용법',
-    duration: '약 4분',
-    motionPreset: 'cpr',
-    points: [
-      '어깨를 두드리며 반응 확인 후 특정인을 지목해 119 신고와 AED를 요청하는 절차 보기',
-      '성인 기준 깊이 5~6cm, 분당 100~120회 속도와 패드 부착 위치 두 곳 익히기'
-    ],
-    officialName: '대한심폐소생협회 교육자료실',
-    officialUrl: 'https://www.kacpr.org/',
-    ytQuery: '질병관리청 대한심폐소생협회 표준 심폐소생술 AED 교육영상'
-  },
-  {
-    id: 'CV-PAPS',
-    sportId: 'lab',
-    category: 'PAPS · 체력측정',
-    title: 'PAPS 왕복오래달리기 · 제자리멀리뛰기 · 악력 측정 바른 자세',
-    duration: '약 6분',
-    motionPreset: 'shuttlerun',
-    points: [
-      '왕복오래달리기에서 신호음이 울리기 전에 출발선을 밟고 기다려야 하는 규칙 확인하기',
-      '제자리멀리뛰기 출발선 침범 주의와 발뒤꿈치 기준 착지 계측 위치 살펴보기'
-    ],
-    officialName: '학생건강정보센터 PAPS 안내',
-    officialUrl: 'https://www.schoolhealth.kr/',
-    ytQuery: '중학교 PAPS 왕복오래달리기 제자리멀리뛰기 측정 요령'
-  },
-  {
-    id: 'CV-SOCCER',
-    sportId: 'soccer',
-    category: '구기 스포츠',
-    title: '축구 인사이드 패스 · 트래핑 기본기와 오프사이드 판정 장면',
-    duration: '약 5분',
-    motionPreset: 'tactics:offside',
-    points: [
-      '인사이드 패스 시 디딤발 위치와 발목 90도 고정 자세 관찰하기',
-      '공을 받는 순간이 아니라 동료의 발에서 공이 떠나는 순간 수비라인 위치 비교하기'
-    ],
-    officialName: '대한축구협회(KFA)',
-    officialUrl: 'https://www.kfa.or.kr/',
-    ytQuery: '중학교 체육 축구 인사이드 패스 오프사이드 규칙 설명'
-  },
-  {
-    id: 'CV-FUTSAL',
-    sportId: 'futsal',
-    category: '구기 스포츠',
-    title: '풋살 발바닥 컨트롤(솔 트래핑)과 4초 규칙 · 킥인 시범',
-    duration: '약 4분',
-    points: [
-      '바운드가 적은 풋살공을 발바닥으로 멈추는 솔 컨트롤 동작 익히기',
-      '터치라인 아웃 시 스로인이 아닌 4초 이내 킥인으로 재개하는 방식 확인하기'
-    ],
-    officialName: '한국풋살연맹',
-    officialUrl: 'https://www.kfk.or.kr/',
-    ytQuery: '풋살 규칙 킥인 발바닥 트래핑 기초'
-  },
-  {
-    id: 'CV-BASKETBALL',
-    sportId: 'basketball',
-    category: '구기 스포츠',
-    title: '농구 레이업 슛 스텝 · 피벗 동작과 트래블링 반칙 구분',
-    duration: '약 5분',
-    motionPreset: 'tactics:picknroll',
-    points: [
-      '오른손 레이업 시 오른발-왼발 스텝 리듬과 백보드 네모 상단 조준점 확인하기',
-      '공을 잡은 뒤 축발(피벗 풋)이 바닥에서 끌리거나 떨어지면 트래블링이 되는 순간 보기'
-    ],
-    officialName: '대한민국농구협회',
-    officialUrl: 'https://www.koreabasketball.or.kr/',
-    ytQuery: '중학교 체육 농구 오른손 레이업슛 트래블링 피벗'
-  },
-  {
-    id: 'CV-VOLLEYBALL',
-    sportId: 'volleyball',
-    category: '구기 스포츠',
-    title: '배구 언더핸드 · 오버핸드 패스 자세와 6인 시계방향 로테이션',
-    duration: '약 5분',
-    motionPreset: 'tactics:volleyball',
-    points: [
-      '언더핸드 리시브 시 팔을 휘두르지 않고 무릎 반동으로 공을 보내는 원리 확인하기',
-      '상대 서브권을 가져왔을 때 시계방향으로 한 자리씩 이동하는 순서 익히기'
-    ],
-    officialName: '대한배구협회',
-    officialUrl: 'https://www.kva.or.kr/',
-    ytQuery: '중학교 체육 배구 언더핸드 오버핸드 패스 로테이션 규칙'
-  },
-  {
-    id: 'CV-BADMINTON',
-    sportId: 'badminton',
-    category: '구기 스포츠',
-    title: '배드민턴 하이클리어 · 서비스 규칙 및 2027 BWF 15점제 안내',
-    duration: '약 5분',
-    points: [
-      '포핸드 그립(악수하듯 쥐기)과 임팩트 순간 팔꿈치를 펴 높은 타점 만들기',
-      '짝수 점수 오른쪽·홀수 점수 왼쪽 대각선 서브 구역과 단·복식 엔드라인 차이 비교하기'
-    ],
-    officialName: '대한배드민턴협회',
-    officialUrl: 'https://www.koreabadminton.org/',
-    ytQuery: '중학교 체육 배드민턴 하이클리어 서브 규칙 단식 복식 라인'
-  },
-  {
-    id: 'CV-PICKLEBALL',
-    sportId: 'pickleball',
-    category: '뉴스포츠',
-    title: '피클볼 입문 — 투 바운드 룰(4구 발리)과 논발리존(키친) 규칙',
-    duration: '약 4분',
-    motionPreset: 'tactics:pickleball',
-    points: [
-      '서브 리턴(2구)과 서버 팀 첫 타구(3구)까지 바운드시킨 뒤 4구부터 발리가 가능한 순서 보기',
-      '네트 앞 2.13m 키친 라인을 밟거나 공중 타격 후 관성으로 들어서면 폴트가 되는 장면 확인하기'
-    ],
-    officialName: '대한피클볼협회',
-    officialUrl: 'https://www.pickleballkorea.org/',
-    ytQuery: '피클볼 경기 규칙 투바운드룰 키친 입문 교육'
-  },
-  {
-    id: 'CV-TCHOUKBALL',
-    sportId: 'tchoukball',
-    category: '뉴스포츠',
-    title: '츄크볼 경기 방법 — 무접촉 수비 원칙과 바운드 네트 공격',
-    duration: '약 4분',
-    points: [
-      '상대 패스를 가로채거나 진로를 막지 않고 네트에 맞고 튀어나온 공만 수비하는 규칙 이해하기',
-      '3초·3걸음·3패스 이내에 양쪽 어느 네트로든 공격할 수 있는 특징 살펴보기'
-    ],
-    officialName: '한국츄크볼협회',
-    officialUrl: 'https://www.fitb.org/',
-    ytQuery: '중학교 뉴스포츠 츄크볼 경기 규칙 방법'
-  },
-  {
-    id: 'CV-KINBALL',
-    sportId: 'kinball',
-    category: '뉴스포츠',
-    title: '킨볼 3팀 동시 경기 방식과 옴니킨 콜 · 4인 협동 히트',
-    duration: '약 4분',
-    points: [
-      '핑크·그레이·블랙 3개 팀이 코트에 함께 들어가 1위 또는 동점 팀을 호명하는 전술 이해하기',
-      '타격 순간 팀원 4명 모두가 공에 신체를 접촉해야 인정되는 협동 규칙 확인하기'
-    ],
-    officialName: '한국킨볼협회',
-    officialUrl: 'https://www.kin-ball.kr/',
-    ytQuery: '뉴스포츠 킨볼 경기 규칙 옴니킨 수업'
-  },
-  {
-    id: 'CV-TBALL',
-    sportId: 'tball',
-    category: '뉴스포츠',
-    title: '티볼 안전한 배트 스윙(배트 던지기 금지)과 전원 타격제 규칙',
-    duration: '약 4분',
-    points: [
-      '타격 후 배트를 던지지 않고 지정 구역에 내려놓은 뒤 1루로 전력 질주하는 안전 습관 익히기',
-      '투수 없이 배팅티 위 공을 치므로 도루와 번트가 금지되는 이유 이해하기'
-    ],
-    officialName: '한국티볼연맹',
-    officialUrl: 'http://www.ktbf.or.kr/',
-    ytQuery: '중학교 체육 티볼 규칙 타격 자세 배트 던지기 안전'
-  },
-  {
-    id: 'CV-FLYINGDISC',
-    sportId: 'flyingdisc',
-    category: '뉴스포츠',
-    title: '플라잉디스크 백핸드 스로우와 얼티밋 자율 심판(SOTG) 문화',
-    duration: '약 4분',
-    points: [
-      '원반을 지면과 수평으로 유지하며 손목 스냅으로 회전력을 주는 백핸드 자세 보기',
-      '심판 없이 선수끼리 반칙을 선언하고 존중하며 해결하는 스피릿 오브 더 게임 이해하기'
-    ],
-    officialName: '대한민국플라잉디스크연맹',
-    officialUrl: 'http://www.kfdf.or.kr/',
-    ytQuery: '플라잉디스크 얼티밋 백핸드 패스 경기 규칙'
-  },
-  {
-    id: 'CV-FLOORBALL',
-    sportId: 'floorball',
-    category: '뉴스포츠',
-    title: '플로어볼 안전한 스틱 조작(하이스틱 금지) 및 드리블·패스',
-    duration: '약 4분',
-    points: [
-      '스틱 블레이드를 허리(무릎~골반) 높이 이상 들지 않는 안전 규칙 숙지하기',
-      '상대 스틱을 치거나 발을 걸지 않고 공만 컨트롤하는 비접촉 수비 확인하기'
-    ],
-    officialName: '대한플로어볼협회',
-    officialUrl: 'http://www.floorball.or.kr/',
-    ytQuery: '중학교 뉴스포츠 플로어볼 규칙 하이스틱 기초 기술'
-  },
-  {
-    id: 'CV-TABLETENNIS',
-    sportId: 'tabletennis',
-    category: '구기 스포츠',
-    title: '탁구 올바른 오픈 서브(16cm 토스)와 포핸드 랠리·복식 교대 타구',
-    duration: '약 4분',
-    points: [
-      '손바닥을 편 상태에서 공을 수직으로 16cm 이상 띄워 내 코트 → 상대 코트로 넣는 서브 보기',
-      '복식에서 서브는 오른쪽 대각선으로 넣고 파트너와 번갈아 공을 쳐야 하는 순서 익히기'
-    ],
-    officialName: '대한탁구협회',
-    officialUrl: 'http://www.koreatta.or.kr/',
-    ytQuery: '체육 수업 탁구 서브 규칙 복식 순서 포핸드 랠리'
-  },
-  {
-    id: 'CV-TRACK',
-    sportId: 'track',
-    category: '기타 스포츠',
-    title: '육상 크라우칭 스타트 · 이어달리기 테이크오버존 배턴 터치 · 허들링',
-    duration: '약 5분',
-    points: [
-      '총성 후 0.100초 미만 반응이 왜 부정출발로 판정되는지 과학적 근거 이해하기',
-      '이어달리기 30m 테이크오버존 안에서 속도를 살려 배턴을 주고받는 타이밍 관찰하기'
-    ],
-    officialName: '대한육상연맹',
-    officialUrl: 'http://www.kaaf.or.kr/',
-    ytQuery: '중학교 체육 육상 이어달리기 배턴터치 크라우칭 스타트 허들'
-  },
-  {
-    id: 'CV-JUMPROPE',
-    sportId: 'jumprope',
-    category: '기타 스포츠',
-    title: '줄넘기 2중뛰기(쌩쌩이) 손목 회전 요령과 음악줄넘기 박자 맞추기',
-    duration: '약 4분',
-    points: [
-      '팔 전체를 크게 벌리지 않고 겨드랑이를 붙인 채 손목 스냅으로 빠르게 돌리는 자세 보기',
-      '8박자 단위 음악 카운트에 맞춰 모둠 대형과 스텝을 동시에 전환하는 호흡 익히기'
-    ],
-    officialName: '대한민국줄넘기협회',
-    officialUrl: 'http://www.krf.or.kr/',
-    ytQuery: '중학교 체육 줄넘기 2중뛰기 요령 음악줄넘기 기본 스텝'
-  },
-  {
-    id: 'CV-SWIMMING',
-    sportId: 'swimming',
-    category: '기타 스포츠',
-    title: '수영 영법 기초 및 수상 안전 생존수영(잎새뜨기·구명조끼 착용법)',
-    duration: '약 5분',
-    points: [
-      '구명조끼 착용 시 다리 사이 생명줄을 반드시 채워야 조끼가 벗겨지지 않는 이유 확인하기',
-      '물에 빠졌을 때 힘을 빼고 턱을 들어 코와 입을 수면 위로 유지하는 잎새뜨기 자세 보기'
-    ],
-    officialName: '대한수영연맹',
-    officialUrl: 'https://www.korswim.co.kr/',
-    ytQuery: '학교 생존수영 잎새뜨기 구명조끼 착용법 교육영상'
-  },
-  {
-    id: 'CV-COMBAT',
-    sportId: 'judo',
-    category: '기타 스포츠',
-    title: '유도 · 태권도 매트 안전 낙법(후방·측방낙법)과 2025 유도 점수 체계',
-    duration: '약 4분',
-    points: [
-      '후방낙법 시 뒤통수가 매트에 닿지 않도록 턱을 당겨 배꼽을 바라보며 두 팔로 매트 치기',
-      '유도 한판·절반(2개 합산 한판)·유효(2025 부활) 점수의 차이와 예절 숙지하기'
-    ],
-    officialName: '대한유도회',
-    officialUrl: 'https://judo.sports.or.kr/',
-    ytQuery: '중학교 체육 유도 후방낙법 측방낙법 안전 자세'
-  },
-  {
-    id: 'CV-ARCHERY',
-    sportId: 'archery',
-    category: '기타 스포츠',
-    title: '양궁 기본 사법 8단계와 사로 안전수칙 · 경계선 점수 판정',
-    duration: '약 4분',
-    points: [
-      '모두 발사를 마치고 수거 신호가 난 뒤에야 표적지로 이동하는 절대 안전 원칙 확인하기',
-      '화살대가 두 점수 구역의 경계선에 닿아 있을 때 상위 점수로 인정하는 규칙 살펴보기'
-    ],
-    officialName: '대한양궁협회',
-    officialUrl: 'https://www.archery.or.kr/',
-    ytQuery: '양궁 경기 규칙 기본 자세 안전수칙 교육'
-  }
-];
+// data/videos.json에서 로드한 수업 영상 카탈로그 (하드코딩 제거 완료)
+let classroomVideoCatalog = [];
 
-export function getVideosForSport(sportId, customVideos = []) {
+export function setClassroomVideoCatalog(list) {
+  classroomVideoCatalog = Array.isArray(list) ? list : [];
+}
+
+export function getClassroomVideoCatalog() {
+  return classroomVideoCatalog;
+}
+
+export function getVideosForSport(sportId, customVideos = [], catalog = classroomVideoCatalog) {
   const custom = (customVideos || []).filter(v => v.sportId === sportId);
-  const curated = CURATED_CLASSROOM_VIDEOS.filter(v => v.sportId === sportId);
-  return { custom, curated };
+  const curated = (catalog || []).filter(v => v.sportId === sportId);
+  const verified = curated.filter(v => v.status === 'verified' && v.verified && v.youtubeId);
+  const needsLink = curated.filter(v => v.status === 'needs_teacher_link');
+  return { custom, curated, verified, needsLink };
+}
+
+export function buildYoutubeEmbedUrl(youtubeId, startSec = 0, endSec = 0) {
+  const cleanId = extractYoutubeId(youtubeId);
+  if (!cleanId) return '';
+  const s = Math.max(0, parseInt(startSec, 10) || 0);
+  const e = Math.max(0, parseInt(endSec, 10) || 0);
+  const endPart = e > s ? `&end=${e}` : '';
+  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(cleanId)}?rel=0&modestbranding=1&start=${s}${endPart}`;
 }
 
 // ============================================================================
-// 칠판 극장 유튜브 모달 (클릭 시에만 youtube-nocookie 로드, 개인정보 안내 표시)
+// 칠판 극장 유튜브 모달 (youtube-nocookie, 오프라인 폴백, 뒤로가기 모달 닫기 지원)
 // ============================================================================
-export function openYoutubeTheaterModal(video) {
+export function openYoutubeTheaterModal(video, options = {}) {
   const overlay = document.getElementById('fullscreenQuizOverlay');
-  if (!overlay || !video?.videoId) return;
+  const ytId = extractYoutubeId(video?.youtubeId || video?.videoId || video?.url);
+  if (!overlay || !ytId) return;
   overlay.classList.remove('hidden');
 
-  const startParam = video.startSec > 0 ? `&start=${Number(video.startSec)}` : '';
-  const embedSrc = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.videoId)}?rel=0&modestbranding=1${startParam}`;
-  const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(video.videoId)}${video.startSec > 0 ? `&t=${Number(video.startSec)}s` : ''}`;
+  const startSec = Math.max(0, Number(video.startSec) || 0);
+  const endSec = Math.max(0, Number(video.endSec) || 0);
+  const embedSrc = buildYoutubeEmbedUrl(ytId, startSec, endSec);
+  const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}${startSec > 0 ? `&t=${startSec}s` : ''}`;
+  const queryText = String(video.searchQuery || video.topic || video.title || '중학교 체육 수업').trim();
+  const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(queryText)}`;
+  const tipText = String(video.teachingTip || video.note || '').trim();
+  const preset = video.motionPreset || 'warmup';
+  const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
 
-  const closeModal = () => {
+  let closed = false;
+  const closeModal = (fromPopState = false) => {
+    if (closed) return;
+    closed = true;
     overlay.innerHTML = '';
     overlay.classList.add('hidden');
     document.removeEventListener('keydown', onKey);
+    if (typeof window.__PE_AI_CLEAR_MODAL_CLOSE__ === 'function') {
+      window.__PE_AI_CLEAR_MODAL_CLOSE__(fromPopState);
+    }
   };
   const onKey = (e) => {
-    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Escape') closeModal(false);
   };
   document.addEventListener('keydown', onKey);
+
+  if (typeof window.__PE_AI_REGISTER_MODAL_CLOSE__ === 'function') {
+    window.__PE_AI_REGISTER_MODAL_CLOSE__(() => closeModal(true));
+  }
 
   overlay.innerHTML = `
     <div class="flex-between mb-sm">
       <div>
-        <span class="pill-badge accent">${mediaEsc(video.category || '수업 영상')}</span>
-        <strong style="margin-left:0.5rem;font-size:1.15rem;">${mediaEsc(video.title)}</strong>
+        <span class="pill-badge accent">${mediaEsc(video.category || video.topic || '수업 영상')}</span>
+        ${video.channel ? `<span class="pill-badge" style="margin-left:4px;background:#1f2937;color:#e5e7eb;border-color:#374151;">${mediaEsc(video.channel)}</span>` : ''}
+        <strong style="margin-left:0.5rem;font-size:1.12rem;">${mediaEsc(video.title)}</strong>
       </div>
       <div class="btn-row">
-        <a href="${mediaEsc(watchUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="color:#f8fafc;border-color:#475569;">
-          <span>유튜브 새 탭으로 열기</span> ${ICONS.external}
-        </a>
         <button type="button" class="btn btn-danger btn-sm" id="closeTheaterModalBtn">닫기 (Esc)</button>
       </div>
     </div>
 
-    <div class="theater-frame-wrap">
-      <iframe
-        src="${embedSrc}"
-        title="${mediaEsc(video.title)}"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-        allowfullscreen
-        referrerpolicy="strict-origin-when-cross-origin"
-      ></iframe>
+    <div class="theater-frame-wrap" id="theaterFrameBox">
+      ${isOffline ? `
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;color:#f9fafb;">
+          <strong style="font-size:1.2rem;">현재 학교 인터넷(Wi-Fi)이 끊겨 있습니다</strong>
+          <p style="margin-top:8px;color:#d1d5db;max-width:560px;line-height:1.55;">
+            오프라인 상태에서는 외부 유튜브 영상을 불러올 수 없습니다. 아래 <strong>[오프라인 모션 시범기]</strong>를 눌러 인터넷 없이 바로 시범 애니메이션으로 수업을 이어 가세요.
+          </p>
+          <div class="btn-row justify-center mt-md">
+            <button type="button" class="btn btn-primary" id="offlineJumpMotionBtn">오프라인 모션 시범기 실행</button>
+            <button type="button" class="btn btn-outline" id="offlineRetryIframeBtn" style="color:#f8fafc;border-color:#475569;">연결 다시 시도</button>
+          </div>
+        </div>
+      ` : `
+        <iframe
+          src="${embedSrc}"
+          title="${mediaEsc(video.title)}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      `}
     </div>
 
-    ${video.note ? `
-      <div class="panel-card mt-sm" style="background:#0f172a;color:#e2e8f0;border-color:#334155;padding:0.75rem 1rem;">
-        <strong>시청 포인트:</strong> ${mediaEsc(video.note)}
+    ${tipText ? `
+      <div class="panel-card mt-sm" style="background:#171a21;color:#f3f4f6;border-color:#363d4d;padding:0.75rem 1rem;">
+        <strong>수업 관찰 포인트:</strong> ${mediaEsc(tipText)}
       </div>
     ` : ''}
-    <p style="font-size:0.8rem;opacity:0.68;margin-top:0.4rem;">
-      쿠키 최소화(youtube-nocookie) 모드로 재생됩니다. 게시자가 외부 삽입을 제한한 영상은 우측 상단 [유튜브 새 탭으로 열기]를 눌러 시청하세요.
-    </p>
+
+    <div class="flex-between mt-sm" style="gap:8px;">
+      <div class="btn-row">
+        <a href="${mediaEsc(watchUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="color:#f8fafc;border-color:#475569;">
+          <span>유튜브 새 탭에서 열기</span> ${ICONS.external}
+        </a>
+        <a href="${mediaEsc(searchUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="color:#f8fafc;border-color:#475569;">
+          <span>추천 검색어로 바로 찾기</span> ${ICONS.external}
+        </a>
+        <button type="button" class="btn btn-primary btn-sm" id="theaterOpenMotionBtn">오프라인 모션 시범기</button>
+      </div>
+      <span style="font-size:0.78rem;opacity:0.72;">youtube-nocookie 보호 모드 · 재생 제한 시 새 탭 또는 모션 시범기를 이용하세요.</span>
+    </div>
   `;
 
-  overlay.querySelector('#closeTheaterModalBtn').onclick = closeModal;
+  overlay.querySelector('#closeTheaterModalBtn').onclick = () => closeModal(false);
+
+  const launchMotion = () => {
+    closeModal(false);
+    if (typeof options.onOpenMotionPreset === 'function') {
+      options.onOpenMotionPreset(preset);
+    } else if (typeof window.__PE_AI_OPEN_MOTION_PRESET__ === 'function') {
+      window.__PE_AI_OPEN_MOTION_PRESET__(preset);
+    }
+  };
+
+  overlay.querySelector('#theaterOpenMotionBtn').onclick = launchMotion;
+  const offMotionBtn = overlay.querySelector('#offlineJumpMotionBtn');
+  if (offMotionBtn) offMotionBtn.onclick = launchMotion;
+  const retryBtn = overlay.querySelector('#offlineRetryIframeBtn');
+  if (retryBtn) {
+    retryBtn.onclick = () => {
+      const box = overlay.querySelector('#theaterFrameBox');
+      if (box) {
+        box.innerHTML = `<iframe src="${embedSrc}" title="${mediaEsc(video.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      }
+    };
+  }
 }
 
 // ============================================================================
 // 메인 렌더링: 수업 영상관 · 모션 교본 화면
 // ============================================================================
-export function renderClassroomMedia(container, { wikiList, customVideos, onAddVideo, onDeleteVideo, initialPreset = 'warmup', filterSportId = 'all' }) {
+export function renderClassroomMedia(container, { wikiList, videoCatalog = classroomVideoCatalog, customVideos, onAddVideo, onDeleteVideo, initialPreset = 'warmup', filterSportId = 'all' }) {
   stopActiveMedia();
+  if (Array.isArray(videoCatalog) && videoCatalog.length) {
+    setClassroomVideoCatalog(videoCatalog);
+  }
 
   let currentPreset = initialPreset || 'warmup';
   let currentFilter = filterSportId || 'all';
   let muted = false;
 
+  const jumpToMotion = (presetStr) => {
+    currentPreset = presetStr || 'warmup';
+    renderPage();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const renderPage = () => {
     stopActiveMedia();
+
+    const catalog = getClassroomVideoCatalog();
+    const verifiedCount = catalog.filter(v => v.status === 'verified' && v.verified).length;
 
     const sportNameOf = (sid) => {
       if (sid === 'lab') return '교과 · 안전 · PAPS';
@@ -472,11 +283,11 @@ export function renderClassroomMedia(container, { wikiList, customVideos, onAddV
     };
 
     const filteredCustom = customVideos.filter(v => currentFilter === 'all' || v.sportId === currentFilter);
-    const filteredCurated = CURATED_CLASSROOM_VIDEOS.filter(v => {
+    const filteredCurated = catalog.filter(v => {
       if (currentFilter === 'all') return true;
       if (currentFilter === 'lab') return v.sportId === 'lab';
-      if (currentFilter === 'newsports') return ['pickleball', 'tchoukball', 'kinball', 'tball', 'flyingdisc', 'floorball'].includes(v.sportId);
-      if (currentFilter === 'ball') return ['soccer', 'futsal', 'basketball', 'volleyball', 'badminton', 'tabletennis'].includes(v.sportId);
+      if (currentFilter === 'newsports') return ['pickleball', 'tchoukball', 'kinball', 'tball', 'flyingdisc', 'floorball', 'netball'].includes(v.sportId);
+      if (currentFilter === 'ball') return ['soccer', 'futsal', 'basketball', 'volleyball', 'badminton', 'tabletennis', 'handball'].includes(v.sportId);
       if (currentFilter === 'other') return ['track', 'jumprope', 'swimming', 'judo', 'archery'].includes(v.sportId);
       return v.sportId === currentFilter;
     });
@@ -486,9 +297,12 @@ export function renderClassroomMedia(container, { wikiList, customVideos, onAddV
     container.innerHTML = `
       <div class="section-header">
         <h2>수업 영상 · 모션 교본</h2>
-        <button type="button" class="btn btn-outline btn-sm" id="mediaMuteToggleBtn">
-          ${muted ? '신호음 꺼짐' : '신호음 켜짐'}
-        </button>
+        <div class="btn-row">
+          <span class="pill-badge accent">검증 영상 ${verifiedCount}건</span>
+          <button type="button" class="btn btn-outline btn-sm" id="mediaMuteToggleBtn">
+            ${muted ? '신호음 꺼짐' : '신호음 켜짐'}
+          </button>
+        </div>
       </div>
 
       <!-- 1. 오프라인 내장 모션 시범기 -->
@@ -511,7 +325,7 @@ export function renderClassroomMedia(container, { wikiList, customVideos, onAddV
       <!-- 2. 교사 등록 유튜브 영상 (칠판 극장 재생) -->
       <section class="panel-card mb-md">
         <div class="panel-head">
-          <h3>교사 등록 영상 (${customVideos.length})</h3>
+          <h3>교사 직접 등록 영상 (${customVideos.length})</h3>
           <button type="button" class="btn btn-primary btn-sm" id="toggleAddVideoFormBtn">영상 추가</button>
         </div>
 
@@ -519,7 +333,7 @@ export function renderClassroomMedia(container, { wikiList, customVideos, onAddV
           <div class="card-grid cols-2">
             <div class="form-field">
               <label for="cvTitleInput">제목</label>
-              <input type="text" id="cvTitleInput" placeholder="예: 배드민턴 하이클리어 타점" required />
+              <input type="text" id="cvTitleInput" placeholder="예: 풋살 발바닥 트래핑 시범" required />
             </div>
             <div class="form-field">
               <label for="cvUrlInput">유튜브 URL</label>
@@ -561,50 +375,68 @@ export function renderClassroomMedia(container, { wikiList, customVideos, onAddV
                   ${v.note ? `<div class="row-sub">관찰: ${mediaEsc(v.note)}</div>` : ''}
                 </div>
                 <div class="row-right">
-                  <button type="button" class="btn btn-primary btn-sm" data-play-tv="${mediaEsc(v.id)}">재생</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-play-tv="${mediaEsc(v.id)}">극장 재생</button>
                   <button type="button" class="btn btn-danger btn-sm" data-del-tv="${mediaEsc(v.id)}">삭제</button>
                 </div>
               </div>
             `).join('')}
           </div>
         ` : `
-          <div class="empty-state" style="padding:18px 12px;">
-            등록된 수업 영상이 없습니다. 상단 [영상 추가] 버튼으로 유튜브 주소를 등록하세요.
+          <div class="empty-state" style="padding:16px 12px;">
+            직접 추가한 수업 영상이 없습니다. 상단 [영상 추가] 버튼이나 아래 교사 연결 슬롯에 유튜브 주소를 붙여넣어 등록하세요.
           </div>
         `}
       </section>
 
-      <!-- 3. 단원·종목별 추천 교육 영상 및 관찰 발문 리스트 -->
+      <!-- 3. oEmbed 검증 완료 수업 영상 (23건) 및 교사 직접 연결 슬롯 -->
       <section>
         <div class="toolbar-bar">
           <div class="chip-row" style="margin-top:0;">
-            <button type="button" class="prompt-chip ${currentFilter === 'all' ? 'active' : ''}" data-vfilter="all">전체 (${CURATED_CLASSROOM_VIDEOS.length})</button>
+            <button type="button" class="prompt-chip ${currentFilter === 'all' ? 'active' : ''}" data-vfilter="all">전체 (${catalog.length})</button>
             <button type="button" class="prompt-chip ${currentFilter === 'lab' ? 'active' : ''}" data-vfilter="lab">안전 · PAPS</button>
             <button type="button" class="prompt-chip ${currentFilter === 'ball' ? 'active' : ''}" data-vfilter="ball">구기</button>
             <button type="button" class="prompt-chip ${currentFilter === 'newsports' ? 'active' : ''}" data-vfilter="newsports">뉴스포츠</button>
             <button type="button" class="prompt-chip ${currentFilter === 'other' ? 'active' : ''}" data-vfilter="other">육상 · 수영 · 투기</button>
           </div>
-          <span class="muted-text" style="font-size:0.78rem;">단원별 관찰 발문 및 공식 자료</span>
+          <span class="muted-text" style="font-size:0.78rem;">oEmbed 실측 검증 완료 영상 및 단원별 관찰 발문</span>
         </div>
 
         <div class="row-list">
-          ${filteredCurated.map(cv => `
-            <div class="row-item">
-              <div class="row-main">
-                <div class="row-title">
-                  <span>${mediaEsc(cv.title)}</span>
-                  <span class="pill-badge">${mediaEsc(cv.category)}</span>
-                  <span class="muted-text" style="font-size:0.75rem;">${mediaEsc(cv.duration)}</span>
+          ${filteredCurated.map(cv => {
+            const isVerified = cv.status === 'verified' && cv.verified && cv.youtubeId;
+            return `
+              <div class="row-item" style="align-items:flex-start;flex-wrap:wrap;">
+                <div class="row-main" style="min-width:240px;">
+                  <div class="row-title">
+                    <span class="pill-badge ${isVerified ? 'accent' : ''}">${mediaEsc(cv.topic || cv.category)}</span>
+                    <span>${mediaEsc(cv.title)}</span>
+                  </div>
+                  <div class="row-sub">
+                    <strong>${mediaEsc(cv.channel)}</strong> · ${mediaEsc(cv.durationLabel || '')} — ${mediaEsc(cv.teachingTip || '')}
+                  </div>
+                  ${!isVerified ? `
+                    <div class="btn-row mt-xs">
+                      <input
+                        type="url"
+                        class="search-input"
+                        data-slot-input="${mediaEsc(cv.id)}"
+                        placeholder="교사용 유튜브 링크 붙여넣기 (https://youtu.be/...)"
+                        aria-label="${mediaEsc(cv.topic)} 유튜브 링크 입력"
+                        style="max-width:320px;padding:5px 10px;font-size:0.82rem;"
+                      />
+                      <button type="button" class="btn btn-primary btn-sm" data-slot-save="${mediaEsc(cv.id)}">링크 연결</button>
+                    </div>
+                  ` : ''}
                 </div>
-                <div class="row-sub">· ${cv.points.map(pt => mediaEsc(pt)).join(' / ')}</div>
+                <div class="row-right" style="flex-wrap:wrap;">
+                  ${isVerified ? `<button type="button" class="btn btn-primary btn-sm" data-play-curated="${mediaEsc(cv.id)}">칠판 재생</button>` : ''}
+                  ${cv.motionPreset ? `<button type="button" class="btn btn-outline btn-sm" data-jump-preset="${mediaEsc(cv.motionPreset)}">모션 시범</button>` : ''}
+                  <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(cv.searchQuery || cv.topic)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">추천 검색</a>
+                  ${cv.officialUrl ? `<a href="${mediaEsc(cv.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${mediaEsc(cv.officialName || '공식 자료')}</a>` : ''}
+                </div>
               </div>
-              <div class="row-right">
-                ${cv.motionPreset ? `<button type="button" class="btn btn-outline btn-sm" data-jump-preset="${mediaEsc(cv.motionPreset)}">모션 시범</button>` : ''}
-                <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(cv.ytQuery)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">영상 검색</a>
-                <a href="${mediaEsc(cv.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">${mediaEsc(cv.officialName)}</a>
-              </div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       </section>
     `;
@@ -622,11 +454,7 @@ export function renderClassroomMedia(container, { wikiList, customVideos, onAddV
     });
 
     container.querySelectorAll('[data-jump-preset]').forEach(btn => {
-      btn.onclick = () => {
-        currentPreset = btn.dataset.jumpPreset;
-        renderPage();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      };
+      btn.onclick = () => jumpToMotion(btn.dataset.jumpPreset);
     });
 
     container.querySelectorAll('[data-vfilter]').forEach(btn => {
@@ -657,10 +485,41 @@ export function renderClassroomMedia(container, { wikiList, customVideos, onAddV
       renderPage();
     };
 
+    container.querySelectorAll('[data-slot-save]').forEach(btn => {
+      btn.onclick = () => {
+        const slotId = btn.dataset.slotSave;
+        const slotObj = catalog.find(v => v.id === slotId);
+        const inp = container.querySelector(`[data-slot-input="${slotId}"]`);
+        if (!slotObj || !inp) return;
+        const sanitized = sanitizeTeacherVideo({
+          title: `[${slotObj.topic}] 교사 연결 수업 영상`,
+          url: inp.value.trim(),
+          sportId: slotObj.sportId,
+          note: slotObj.teachingTip,
+          searchQuery: slotObj.searchQuery
+        });
+        if (!sanitized) {
+          inp.focus();
+          alert('유효한 유튜브 주소(https://www.youtube.com/watch?v=... 또는 https://youtu.be/...)를 붙여넣어 주세요.');
+          return;
+        }
+        onAddVideo(sanitized);
+        renderPage();
+        openYoutubeTheaterModal(sanitized, { onOpenMotionPreset: jumpToMotion });
+      };
+    });
+
     container.querySelectorAll('[data-play-tv]').forEach(btn => {
       btn.onclick = () => {
         const target = customVideos.find(v => v.id === btn.dataset.playTv);
-        if (target) openYoutubeTheaterModal(target);
+        if (target) openYoutubeTheaterModal(target, { onOpenMotionPreset: jumpToMotion });
+      };
+    });
+
+    container.querySelectorAll('[data-play-curated]').forEach(btn => {
+      btn.onclick = () => {
+        const target = catalog.find(v => v.id === btn.dataset.playCurated);
+        if (target) openYoutubeTheaterModal(target, { onOpenMotionPreset: jumpToMotion });
       };
     });
 
@@ -686,7 +545,7 @@ export function renderClassroomMedia(container, { wikiList, customVideos, onAddV
 // ============================================================================
 function mountWarmupSimulator(stage, isMuted) {
   const STEPS = [
-    { name: '1단계 · 어깨 · 팔 크게 원 그리기', sec: 20, cue: '양발을 어깨너비로 벌리고 팔꿈치를 편 채 앞에서 뒤로 크게 원을 그리며 견갑골을 풀어 줍니다.', mode: 'armCircle' },
+    { name: '1단계 · 어깨 · 팔 크게 원 그리기', sec: 20, cue: '양발을 어깨너비로 벌리고 팔꿈치를 편 채 앞에서 뒤로 크게 원을 그리며 날개뼈를 풀어 줍니다.', mode: 'armCircle' },
     { name: '2단계 · 몸통 좌우 회전 스트레칭', sec: 20, cue: '골반은 정면을 유지하고 상체와 팔을 좌우로 부드럽게 비틀어 척추와 옆구리 긴장을 완화합니다.', mode: 'twist' },
     { name: '3단계 · 맨몸 스쿼트 (하체 예열)', sec: 25, cue: '무릎이 발끝 방향과 일치하도록 엉덩이를 뒤로 빼며 허벅지가 지면과 수평에 가깝게 앉았다 일어납니다.', mode: 'squat' },
     { name: '4단계 · 제자리 무릎 높이 들기', sec: 25, cue: '상체를 세우고 양팔을 앞뒤로 경쾌하게 흔들며 무릎을 골반 높이까지 가볍게 들어 심박수를 올립니다.', mode: 'highKnee' },

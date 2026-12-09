@@ -13,7 +13,8 @@ const preloadedData = {
   eventRes: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/sports-events.json'), 'utf8')),
   labRes: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/sports-lab.json'), 'utf8')),
   qaRes: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/qa-database.json'), 'utf8')),
-  quizRes: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/quiz-bank.json'), 'utf8'))
+  quizRes: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/quiz-bank.json'), 'utf8')),
+  videoRes: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/videos.json'), 'utf8'))
 };
 
 // ES 모듈 import/export 문을 제거하여 단일 스크립트 블록으로 안전하게 인라인 결합

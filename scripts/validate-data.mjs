@@ -11,6 +11,7 @@ const quiz = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'quiz-bank.json'), '
 const wiki = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'sports-wiki.json'), 'utf8'));
 const events = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'sports-events.json'), 'utf8'));
 const lab = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'sports-lab.json'), 'utf8'));
+const videos = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'videos.json'), 'utf8'));
 
 let errors = 0;
 
@@ -39,7 +40,61 @@ for (const q of quiz) {
   }
 }
 
-// 3. 소스코드 내 외부 유료 AI API 호출 및 인증 키 노출 점검
+// 3. 4단 수업 브리핑(classBriefing) 및 수업 영상(videos.json) 무결성 검증
+for (const w of wiki) {
+  const cb = w.classBriefing;
+  if (!cb || !Array.isArray(cb.actionPoints) || cb.actionPoints.length === 0 || cb.actionPoints.length > 3 ||
+      !Array.isArray(cb.commonMistakes) || !cb.commonMistakes.length ||
+      !Array.isArray(cb.safetyRules) || !cb.safetyRules.length ||
+      !Array.isArray(cb.checkQuestions) || !cb.checkQuestions.length) {
+    console.error('Invalid/missing classBriefing in wiki:', w.id);
+    errors++;
+  }
+}
+for (const l of lab) {
+  const cb = l.classBriefing;
+  if (!cb || !Array.isArray(cb.actionPoints) || cb.actionPoints.length === 0 || cb.actionPoints.length > 3 ||
+      !Array.isArray(cb.commonMistakes) || !cb.commonMistakes.length ||
+      !Array.isArray(cb.safetyRules) || !cb.safetyRules.length ||
+      !Array.isArray(cb.checkQuestions) || !cb.checkQuestions.length) {
+    console.error('Invalid/missing classBriefing in lab:', l.id);
+    errors++;
+  }
+}
+
+const vidIds = new Set();
+const reqVideoFields = ['id', 'sportId', 'topic', 'title', 'channel', 'durationLabel', 'teachingTip', 'searchQuery', 'status'];
+for (const v of videos) {
+  if (!v.id || vidIds.has(v.id)) { console.error('Duplicate/missing video id:', v.id); errors++; }
+  vidIds.add(v.id);
+  for (const f of reqVideoFields) {
+    if (!v[f]) { console.error(`Missing field ${f} in video ${v.id}`); errors++; }
+  }
+  if (typeof v.startSec !== 'number' || typeof v.endSec !== 'number' || typeof v.verified !== 'boolean') {
+    console.error(`Invalid numeric/boolean fields in video ${v.id}`);
+    errors++;
+  }
+  if (v.status === 'verified') {
+    if (v.verified !== true || !/^[A-Za-z0-9_-]{11}$/.test(v.youtubeId)) {
+      console.error(`Invalid verified video entry ${v.id}: youtubeId=${v.youtubeId}`);
+      errors++;
+    }
+  } else if (v.status === 'needs_teacher_link') {
+    if (v.verified !== false || v.youtubeId !== '') {
+      console.error(`Invalid teacher slot entry ${v.id}`);
+      errors++;
+    }
+  } else {
+    console.error(`Unknown video status in ${v.id}: ${v.status}`);
+    errors++;
+  }
+  if (v.officialUrl && !v.officialUrl.startsWith('https://')) {
+    console.error(`Non-HTTPS officialUrl in ${v.id}: ${v.officialUrl}`);
+    errors++;
+  }
+}
+
+// 4. 소스코드 내 외부 유료 AI API 호출, 인증 키 노출, 비보안 http:// 외부 링크 점검
 const codeFiles = [
   'index.html',
   'js/config.js',
@@ -61,7 +116,12 @@ for (const rel of codeFiles) {
       errors++;
     }
   }
+  const insecureUrls = (content.match(/http:\/\/[^\s"'<>]+/g) || []).filter(u => !u.startsWith('http://www.w3.org/') && !u.startsWith('http://localhost') && !u.startsWith('http://127.0.0.1'));
+  if (insecureUrls.length > 0) {
+    console.error(`Insecure http:// link found in ${rel}:`, insecureUrls);
+    errors++;
+  }
 }
 
-console.log(`[DATA & SECURITY VALIDATION] QA=${qa.length}, Quiz=${quiz.length}, Wiki=${wiki.length}, Events=${events.length}, Lab=${lab.length}, Errors=${errors}`);
+console.log(`[DATA & SECURITY VALIDATION] QA=${qa.length}, Quiz=${quiz.length}, Wiki=${wiki.length}, Events=${events.length}, Lab=${lab.length}, Videos=${videos.length}, Errors=${errors}`);
 if (errors > 0) process.exit(1);
