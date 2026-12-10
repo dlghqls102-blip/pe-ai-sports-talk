@@ -45,6 +45,7 @@ const state = {
   quizSession: null,
   quizViewTab: 'solo', // 'solo' | 'race' | 'buzzer'
   liveJoinPin: '',
+  liveAutoJoin: false,
 
   // 교사용 전광판 상태
   scoreboard: {
@@ -325,10 +326,11 @@ function rebuildMergedDatabases() {
 
 function parseRouteFromHash() {
   const cleanHash = (location.hash || '').replace(/^#\/?/, '').trim();
-  const liveMatch = cleanHash.match(/^live=(\d{6})$/i);
+  const liveMatch = cleanHash.match(/^(?:live=)?(\d{4,6})$/i);
   if (liveMatch) {
     state.quizViewTab = 'race';
     state.liveJoinPin = liveMatch[1];
+    state.liveAutoJoin = true;
     state.quizSession = null;
     return 'quiz';
   }
@@ -485,8 +487,9 @@ async function initApp() {
 
   bindGlobalEvents();
   const initialRoute = parseRouteFromHash() || 'home';
+  const initialHash = (initialRoute === 'quiz' && state.liveJoinPin) ? `#${state.liveJoinPin}` : `#${initialRoute}`;
   try {
-    history.replaceState({ route: initialRoute }, '', `#${initialRoute}`);
+    history.replaceState({ route: initialRoute }, '', initialHash);
   } catch (_) { /* file: 등 무시 */ }
   navigateTo(initialRoute, { fromHistory: true });
 
@@ -630,8 +633,9 @@ function bindGlobalEvents() {
 
   window.addEventListener('hashchange', () => {
     if (activeModalCloser) return;
+    const prevPin = state.liveJoinPin;
     const targetRoute = parseRouteFromHash();
-    if (targetRoute && targetRoute !== state.route) {
+    if (targetRoute && (targetRoute !== state.route || (targetRoute === 'quiz' && state.liveJoinPin && state.liveJoinPin !== prevPin))) {
       navigateTo(targetRoute, { fromHistory: true });
     }
   });
@@ -693,7 +697,7 @@ function navigateTo(route, options = {}) {
   const prevRoute = state.route;
   state.route = safeRoute;
 
-  const desiredHash = (safeRoute === 'quiz' && state.liveJoinPin) ? `#live=${state.liveJoinPin}` : `#${safeRoute}`;
+  const desiredHash = (safeRoute === 'quiz' && state.liveJoinPin) ? `#${state.liveJoinPin}` : `#${safeRoute}`;
   if (!options.fromHistory && (location.hash !== desiredHash || prevRoute !== safeRoute)) {
     try {
       history.pushState({ route: safeRoute }, '', desiredHash);
@@ -790,7 +794,20 @@ function renderHome(container) {
         <span>${escapeHtml(state.teacherSettings?.classNotice || TEACHER_CONFIG.classNotice)}</span>
       </div>
       <div class="btn-row">
-        <button type="button" class="btn btn-primary btn-sm" id="homeOpenLiveRaceBtn">실시간 퀴즈 대결</button>
+        <form id="homeQuickJoinForm" class="btn-row" style="gap:4px;">
+          <input
+            type="text"
+            id="homeQuickPinInput"
+            class="search-input"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="방 번호 4자리"
+            aria-label="실시간 퀴즈 방 번호 4자리 입력"
+            style="width:120px;padding:5px 8px;font-weight:700;text-align:center;"
+          />
+          <button type="submit" class="btn btn-primary btn-sm">퀴즈 입장</button>
+        </form>
+        <button type="button" class="btn btn-outline btn-sm" id="homeOpenLiveRaceBtn">선생님 방 열기</button>
         <button type="button" class="btn btn-outline btn-sm" id="homeOpenScoreboardBtn">경기 전광판</button>
         <button type="button" class="btn btn-outline btn-sm" data-goto="media">모션 시범기</button>
       </div>
@@ -883,10 +900,26 @@ function renderHome(container) {
     </div>
   `;
 
+  container.querySelector('#homeQuickJoinForm').onsubmit = (e) => {
+    e.preventDefault();
+    const pinVal = container.querySelector('#homeQuickPinInput').value.replace(/\D/g, '');
+    if (pinVal.length < 4 || pinVal.length > 6) {
+      alert('칠판에 안내된 4자리 방 번호(예: 1001)를 입력해 주세요.');
+      container.querySelector('#homeQuickPinInput').focus();
+      return;
+    }
+    state.quizSession = null;
+    state.quizViewTab = 'race';
+    state.liveJoinPin = pinVal;
+    state.liveAutoJoin = true;
+    navigateTo('quiz');
+  };
+
   container.querySelector('#homeOpenLiveRaceBtn').onclick = () => {
     state.quizSession = null;
     state.quizViewTab = 'race';
     state.liveJoinPin = '';
+    state.liveAutoJoin = false;
     navigateTo('quiz');
   };
 
@@ -1673,18 +1706,24 @@ function renderQuiz(container) {
   }
 
   if (state.quizViewTab === 'race' || state.quizViewTab === 'buzzer') {
+    const clearLivePinState = () => {
+      state.liveJoinPin = '';
+      state.liveAutoJoin = false;
+      if (/^#(?:live=)?\d{4,6}$/i.test(location.hash)) {
+        try { history.replaceState({ route: 'quiz' }, '', '#quiz'); } catch (_) {}
+      }
+    };
     renderLiveQuizArena(container, {
       quizList: state.quizList,
       wikiList: state.wikiList,
       featuredSportIds: state.teacherSettings?.featuredClassSports || TEACHER_CONFIG.featuredClassSports,
       initialTab: state.quizViewTab,
       initialPin: state.liveJoinPin,
+      autoJoin: state.liveAutoJoin,
+      onClearPin: clearLivePinState,
       onSwitchToSolo: () => {
         state.quizViewTab = 'solo';
-        state.liveJoinPin = '';
-        if (location.hash.startsWith('#live=')) {
-          try { history.replaceState({ route: 'quiz' }, '', '#quiz'); } catch (_) {}
-        }
+        clearLivePinState();
         renderQuiz(container);
       }
     });
@@ -1712,7 +1751,7 @@ function renderQuiz(container) {
     <div class="toolbar-bar">
       <div class="chip-row" style="margin-top:0;">
         <button type="button" class="prompt-chip active" data-qtab="solo">개인 퀴즈 학습</button>
-        <button type="button" class="prompt-chip" data-qtab="race">실시간 스피드 레이스 (QR 접속)</button>
+        <button type="button" class="prompt-chip" data-qtab="race">실시간 스피드 레이스 (노트북 · 링크)</button>
         <button type="button" class="prompt-chip" data-qtab="buzzer">전자칠판 터치 버저 대결 (오프라인)</button>
       </div>
       <span class="muted-text" style="font-size:0.78rem;">개인 복습 또는 카훗형 실시간 반별 스피드 대결</span>

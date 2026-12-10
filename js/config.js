@@ -13,7 +13,7 @@ export const TEACHER_CONFIG = {
   projectName: 'PE AI',
   serviceName: 'SPORTS TALK',
   slogan: '스포츠를 배우고 즐기는 새로운 방법',
-  version: '1.7.0',
+  version: '1.7.1',
   lastVerifiedDate: '2026-12-10',
   publicDeployUrl: 'https://dlghqls102-blip.github.io/pe-ai-sports-talk/',
 

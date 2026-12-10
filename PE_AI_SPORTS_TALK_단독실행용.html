@@ -1840,7 +1840,7 @@ const TEACHER_CONFIG = {
   projectName: 'PE AI',
   serviceName: 'SPORTS TALK',
   slogan: '스포츠를 배우고 즐기는 새로운 방법',
-  version: '1.7.0',
+  version: '1.7.1',
   lastVerifiedDate: '2026-12-10',
   publicDeployUrl: 'https://dlghqls102-blip.github.io/pe-ai-sports-talk/',
 
@@ -7382,22 +7382,24 @@ function lqConcatBytes(...arrays) {
 }
 
 class LiveRoomTransport {
-  constructor({ pin, subTopic, brokerIndex = 0, onMessage, onStatus }) {
+  constructor({ pin, subTopic, onMessage, onStatus }) {
     this.pin = pin;
     this.subTopic = subTopic;
-    this.brokerUrl = LQ_BROKERS[brokerIndex] || LQ_BROKERS[0];
     this.onMessage = onMessage;
     this.onStatus = onStatus;
-    this.ws = null;
+    this.sockets = [];
     this.bc = null;
     this.pingTimer = null;
-    this.reconnectTimer = null;
+    this.reconnectTimers = [];
     this.closed = false;
-    this.ready = false;
+    this.readyBrokers = new Set();
     this.outbox = [];
     this.seenIds = new Set();
-    this.rxCarry = new Uint8Array(0);
-    this.clientId = `peai-${pin}-${Math.random().toString(36).slice(2, 9)}`;
+    this.baseClientId = `peai-${pin}-${Math.random().toString(36).slice(2, 8)}`;
+  }
+
+  get ready() {
+    return this.readyBrokers.size > 0;
   }
 
   connect() {
@@ -7414,33 +7416,35 @@ class LiveRoomTransport {
       } catch (_) { /* 무시 */ }
     }
 
-    // 2) 교사 전자칠판 ↔ 학생 스마트폰(LTE/Wi-Fi) 실시간 WebSocket MQTT 연결
-    this._openSocket();
-  }
-
-  _openSocket() {
-    if (this.closed || typeof WebSocket === 'undefined') return;
+    // 2) 기본·예비 WSS 브로커 동시 미러링 연결 (어떤 4자리 방 번호든 무손실 도달 + _mid 중복 자동 제거)
+    if (typeof WebSocket === 'undefined') return;
     if (navigator.onLine === false) {
       this.onStatus?.('offline');
       return;
     }
-
     this.onStatus?.('connecting');
+    LQ_BROKERS.forEach((url, idx) => this._openBrokerSocket(url, idx));
+    this._startPing();
+  }
+
+  _openBrokerSocket(brokerUrl, idx) {
+    if (this.closed || typeof WebSocket === 'undefined' || navigator.onLine === false) return;
+
     let ws;
     try {
-      ws = new WebSocket(this.brokerUrl, 'mqtt');
+      ws = new WebSocket(brokerUrl, 'mqtt');
     } catch (_) {
-      this.onStatus?.('error');
       return;
     }
-    this.ws = ws;
+    this.sockets[idx] = ws;
     ws.binaryType = 'arraybuffer';
+    let rxCarry = new Uint8Array(0);
 
     ws.onopen = () => {
       if (this.closed) { ws.close(); return; }
       const proto = lqEncodeStr('MQTT');
       const header = new Uint8Array([4, 0x02, 0, 45]);
-      const cid = lqEncodeStr(this.clientId);
+      const cid = lqEncodeStr(`${this.baseClientId}-${idx}`);
       const body = lqConcatBytes(proto, header, cid);
       ws.send(lqConcatBytes(new Uint8Array([0x10, ...lqEncodeVarLen(body.length)]), body));
     };
@@ -7448,7 +7452,7 @@ class LiveRoomTransport {
     ws.onmessage = (ev) => {
       if (this.closed) return;
       const chunk = new Uint8Array(ev.data);
-      const buf = this.rxCarry.length ? lqConcatBytes(this.rxCarry, chunk) : chunk;
+      const buf = rxCarry.length ? lqConcatBytes(rxCarry, chunk) : chunk;
       let pos = 0;
 
       while (pos < buf.length) {
@@ -7459,20 +7463,17 @@ class LiveRoomTransport {
         if (pktEnd > buf.length) break;
 
         if (type === 2) {
-          // CONNACK -> 구독 요청
           const subBody = lqConcatBytes(new Uint8Array([0, 1]), lqEncodeStr(this.subTopic), new Uint8Array([0]));
           ws.send(lqConcatBytes(new Uint8Array([0x82, ...lqEncodeVarLen(subBody.length)]), subBody));
         } else if (type === 9) {
-          // SUBACK -> 송수신 준비 완료
-          this.ready = true;
-          this.onStatus?.('connected');
-          this._startPing();
+          const wasReady = this.ready;
+          this.readyBrokers.add(idx);
+          if (!wasReady) this.onStatus?.('connected');
           while (this.outbox.length > 0) {
             const next = this.outbox.shift();
-            this._sendWsPublish(next.topic, next.obj);
+            this._broadcastWsPublish(next.topic, next.obj);
           }
         } else if (type === 3) {
-          // PUBLISH 수신
           const flags = buf[pos] & 0x0f;
           const qos = (flags >> 1) & 0x03;
           let cursor = rem.nextOffset;
@@ -7486,20 +7487,19 @@ class LiveRoomTransport {
         }
         pos = pktEnd;
       }
-      this.rxCarry = pos < buf.length ? buf.slice(pos) : new Uint8Array(0);
+      rxCarry = pos < buf.length ? buf.slice(pos) : new Uint8Array(0);
     };
 
     ws.onerror = () => {
-      if (!this.closed && !this.ready) this.onStatus?.('error');
+      if (!this.closed && !this.ready) this.onStatus?.('connecting');
     };
 
     ws.onclose = () => {
-      this.ready = false;
-      this._stopPing();
+      this.readyBrokers.delete(idx);
       if (!this.closed) {
-        this.onStatus?.('reconnecting');
-        clearTimeout(this.reconnectTimer);
-        this.reconnectTimer = setTimeout(() => this._openSocket(), 1800);
+        if (!this.ready) this.onStatus?.('reconnecting');
+        clearTimeout(this.reconnectTimers[idx]);
+        this.reconnectTimers[idx] = setTimeout(() => this._openBrokerSocket(brokerUrl, idx), 2000);
       }
     };
   }
@@ -7517,10 +7517,19 @@ class LiveRoomTransport {
     this.onMessage?.(obj);
   }
 
-  _sendWsPublish(topic, obj) {
-    if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
-    const body = lqConcatBytes(lqEncodeStr(topic), lqEnc.encode(JSON.stringify(obj)));
-    this.ws.send(lqConcatBytes(new Uint8Array([0x30, ...lqEncodeVarLen(body.length)]), body));
+  _broadcastWsPublish(topic, obj) {
+    const packet = lqConcatBytes(
+      new Uint8Array([0x30]),
+      (() => {
+        const body = lqConcatBytes(lqEncodeStr(topic), lqEnc.encode(JSON.stringify(obj)));
+        return lqConcatBytes(new Uint8Array(lqEncodeVarLen(body.length)), body);
+      })()
+    );
+    this.sockets.forEach((ws, idx) => {
+      if (ws && ws.readyState === WebSocket.OPEN && this.readyBrokers.has(idx)) {
+        try { ws.send(packet); } catch (_) { /* 무시 */ }
+      }
+    });
   }
 
   publish(topic, payloadObj) {
@@ -7531,8 +7540,8 @@ class LiveRoomTransport {
     if (this.bc) {
       try { this.bc.postMessage({ topic, payload: wrapped }); } catch (_) { /* 무시 */ }
     }
-    if (this.ready && this.ws?.readyState === WebSocket.OPEN) {
-      this._sendWsPublish(topic, wrapped);
+    if (this.ready) {
+      this._broadcastWsPublish(topic, wrapped);
     } else {
       this.outbox.push({ topic, obj: wrapped });
       if (this.outbox.length > 30) this.outbox.shift();
@@ -7542,9 +7551,11 @@ class LiveRoomTransport {
   _startPing() {
     this._stopPing();
     this.pingTimer = setInterval(() => {
-      if (this.ws?.readyState === WebSocket.OPEN) {
-        try { this.ws.send(new Uint8Array([0xc0, 0x00])); } catch (_) { /* 무시 */ }
-      }
+      this.sockets.forEach((ws) => {
+        if (ws?.readyState === WebSocket.OPEN) {
+          try { ws.send(new Uint8Array([0xc0, 0x00])); } catch (_) { /* 무시 */ }
+        }
+      });
     }, 20000);
   }
 
@@ -7557,17 +7568,18 @@ class LiveRoomTransport {
 
   close() {
     this.closed = true;
-    this.ready = false;
+    this.readyBrokers.clear();
     this._stopPing();
-    clearTimeout(this.reconnectTimer);
+    this.reconnectTimers.forEach(t => clearTimeout(t));
+    this.reconnectTimers = [];
     if (this.bc) {
       try { this.bc.close(); } catch (_) { /* 무시 */ }
       this.bc = null;
     }
-    if (this.ws) {
-      try { this.ws.close(); } catch (_) { /* 무시 */ }
-      this.ws = null;
-    }
+    this.sockets.forEach((ws) => {
+      try { ws?.close(); } catch (_) { /* 무시 */ }
+    });
+    this.sockets = [];
   }
 }
 
@@ -7595,15 +7607,45 @@ function renderLiveQuizArena(container, {
   featuredSportIds = [],
   initialTab = 'race',
   initialPin = '',
+  autoJoin = false,
+  onClearPin,
   onSwitchToSolo
 }) {
   stopActiveLiveQuiz();
 
   let subTab = initialTab === 'buzzer' ? 'buzzer' : 'race';
   let activePin = String(initialPin || '').replace(/\D/g, '').slice(0, 6);
+  let shouldAutoJoin = Boolean(autoJoin && activePin.length >= 4);
 
   const renderArenaShell = () => {
     stopActiveLiveQuiz();
+
+    // 학생이 선생님이 보낸 직접 링크(#1234)나 홈 빠른 입장으로 들어온 경우 상단 복잡한 탭 없이 즉시 대기실로 직행!
+    if (subTab === 'race' && shouldAutoJoin && activePin.length >= 4) {
+      container.innerHTML = `
+        <div class="section-header">
+          <h2>실시간 스피드 퀴즈</h2>
+          <button type="button" class="btn btn-outline btn-sm" id="lqMuteBtn">${lqSoundMuted ? '효과음 꺼짐' : '효과음 켜짐'}</button>
+        </div>
+        <div id="lqArenaBody"></div>
+      `;
+      container.querySelector('#lqMuteBtn').onclick = () => {
+        lqSoundMuted = !lqSoundMuted;
+        container.querySelector('#lqMuteBtn').textContent = lqSoundMuted ? '효과음 꺼짐' : '효과음 켜짐';
+      };
+      const body = container.querySelector('#lqArenaBody');
+      mountStudentLiveRace(body, {
+        pin: activePin,
+        nickname: generateRandomSportsNickname(),
+        onLeave: () => {
+          shouldAutoJoin = false;
+          activePin = '';
+          onClearPin?.();
+          renderArenaShell();
+        }
+      });
+      return;
+    }
 
     container.innerHTML = `
       <div class="section-header">
@@ -7617,7 +7659,7 @@ function renderLiveQuizArena(container, {
       <div class="toolbar-bar">
         <div class="chip-row" style="margin-top:0;">
           <button type="button" class="prompt-chip" id="lqGoSoloTabBtn">개인 퀴즈 학습</button>
-          <button type="button" class="prompt-chip ${subTab === 'race' ? 'active' : ''}" id="lqGoRaceTabBtn">실시간 스피드 레이스 (QR 접속)</button>
+          <button type="button" class="prompt-chip ${subTab === 'race' ? 'active' : ''}" id="lqGoRaceTabBtn">실시간 스피드 레이스 (노트북 · 링크)</button>
           <button type="button" class="prompt-chip ${subTab === 'buzzer' ? 'active' : ''}" id="lqGoBuzzerTabBtn">전자칠판 터치 버저 대결 (오프라인)</button>
         </div>
         <span class="muted-text" style="font-size:0.78rem;">실명 입력 없이 속도와 정확도로 순위를 겨룹니다</span>
@@ -7632,6 +7674,7 @@ function renderLiveQuizArena(container, {
     };
     container.querySelector('#lqGoSoloTabBtn').onclick = () => {
       stopActiveLiveQuiz();
+      onClearPin?.();
       onSwitchToSolo?.();
     };
     container.querySelector('#lqGoRaceTabBtn').onclick = () => {
@@ -7641,12 +7684,14 @@ function renderLiveQuizArena(container, {
     container.querySelector('#lqGoBuzzerTabBtn').onclick = () => {
       subTab = 'buzzer';
       activePin = '';
+      shouldAutoJoin = false;
+      onClearPin?.();
       renderArenaShell();
     };
 
     const body = container.querySelector('#lqArenaBody');
     if (subTab === 'race') {
-      mountQrSpeedRaceSetup(body, { quizList, wikiList, featuredSportIds, prefilledPin: activePin });
+      mountQrSpeedRaceSetup(body, { quizList, wikiList, featuredSportIds, prefilledPin: activePin, onClearPin });
     } else {
       mountOfflineBuzzerBattle(body, { quizList, wikiList, featuredSportIds });
     }
@@ -7656,52 +7701,54 @@ function renderLiveQuizArena(container, {
 }
 
 // ============================================================================
-// [모드 1] 카훗형 QR 실시간 스피드 레이스 (교사 호스트 & 학생 참가자)
+// [모드 1] 카훗형 실시간 스피드 레이스 (노트북 초간단 링크 #1234 & 4자리 방 번호 지원)
 // ============================================================================
-function mountQrSpeedRaceSetup(body, { quizList, wikiList, featuredSportIds, prefilledPin }) {
+function mountQrSpeedRaceSetup(body, { quizList, wikiList, featuredSportIds, prefilledPin, onClearPin }) {
   let myNickname = generateRandomSportsNickname();
+  let savedFixedPin = '';
+  try { savedFixedPin = localStorage.getItem('pe_ai_sportstalk_v1_fixed_pin') || ''; } catch (_) {}
 
   const renderSetup = () => {
     body.innerHTML = `
       <div class="split-workspace equal-2">
-        <!-- 학생 참가 카드 (QR 스캔 시 이 영역에 방 번호 자동 입력) -->
+        <!-- 학생 참가 카드 (학교 노트북·태블릿 4자리 숫자 입력) -->
         <section class="panel-card">
           <div class="panel-head">
-            <h3>학생 참여하기 (스마트폰 · 태블릿)</h3>
+            <h3>학생 참여하기 (학교 노트북 · 태블릿)</h3>
             <span class="pill-badge accent">개인정보 미수집</span>
           </div>
           <div class="form-grid">
             <div class="form-field">
-              <label for="lqJoinPinInput">전자칠판 6자리 방 번호</label>
+              <label for="lqJoinPinInput">칠판 4자리 방 번호 입력 (또는 선생님이 보낸 링크 클릭)</label>
               <input
                 type="text"
                 id="lqJoinPinInput"
                 inputmode="numeric"
                 maxlength="6"
-                placeholder="예: 482915"
+                placeholder="예: 1001"
                 value="${lqEsc(prefilledPin)}"
-                style="font-size:1.25rem;font-weight:800;letter-spacing:0.12em;text-align:center;"
+                style="font-size:1.35rem;font-weight:800;letter-spacing:0.16em;text-align:center;"
               />
             </div>
 
             <div class="form-field">
-              <label>내 익명 스포츠 별명 (실명·학번 대신 사용)</label>
+              <label>내 익명 스포츠 별명 (대기실에서도 변경 가능)</label>
               <div class="rule-box flex-between" style="background:var(--bg-accent-soft);border-color:var(--accent-border);">
                 <strong id="lqNickPreview" style="font-size:1.02rem;color:var(--brand-primary);">${lqEsc(myNickname)}</strong>
                 <button type="button" class="btn btn-outline btn-sm" id="lqRerollNickBtn">별명 다시 뽑기</button>
               </div>
             </div>
 
-            <button type="button" class="btn btn-primary btn-lg full-width" id="lqStudentJoinBtn">이 별명으로 방 입장하기</button>
+            <button type="button" class="btn btn-primary btn-lg full-width" id="lqStudentJoinBtn">바로 방 입장하기 (Enter)</button>
             <span id="lqJoinError" class="muted-text" style="color:var(--danger);"></span>
           </div>
         </section>
 
-        <!-- 선생님 방 만들기 카드 (전자칠판 호스트) -->
+        <!-- 선생님 방 만들기 카드 (전자칠판 · 교사 노트북 호스트) -->
         <section class="panel-card">
           <div class="panel-head">
-            <h3>선생님 실시간 레이스 방 열기 (전자칠판)</h3>
-            <span class="pill-badge">QR 자동 생성</span>
+            <h3>선생님 실시간 레이스 방 열기</h3>
+            <span class="pill-badge">클릭 한 번 입장 링크</span>
           </div>
           <div class="form-grid">
             <div class="form-field">
@@ -7735,9 +7782,23 @@ function mountQrSpeedRaceSetup(body, { quizList, wikiList, featuredSportIds, pre
               </div>
             </div>
 
-            <div class="rule-box" style="font-size:0.83rem;color:var(--text-secondary);">
-              · <strong>채점 방식</strong>: 문항당 기본 <strong>1,000점</strong> + 빠를수록 <strong>속도 보너스 최대 +500점</strong> + 연속 정답 콤보 최대 <strong>+300점</strong><br/>
-              · 출발 신호 후 각자 끝까지 빠르게 풀며, 전자칠판에 실시간 완주 순위가 올라갑니다.
+            <div class="form-field">
+              <label for="lqCustomPinInput">4자리 방 번호 (고정 번호를 쓰면 매 수업 같은 링크로 입장 가능!)</label>
+              <div class="btn-row">
+                <input
+                  type="text"
+                  id="lqCustomPinInput"
+                  inputmode="numeric"
+                  maxlength="4"
+                  placeholder="비워두면 4자리 자동 생성"
+                  value="${lqEsc(savedFixedPin)}"
+                  style="max-width:190px;font-weight:700;text-align:center;"
+                />
+                <button type="button" class="prompt-chip" data-pin-preset="1001">1반(1001)</button>
+                <button type="button" class="prompt-chip" data-pin-preset="1002">2반(1002)</button>
+                <button type="button" class="prompt-chip" data-pin-preset="1003">3반(1003)</button>
+                <button type="button" class="prompt-chip" data-pin-preset="">랜덤</button>
+              </div>
             </div>
 
             <button type="button" class="btn btn-primary btn-lg full-width" id="lqCreateHostRoomBtn">실시간 레이스 방 만들기</button>
@@ -7751,15 +7812,30 @@ function mountQrSpeedRaceSetup(body, { quizList, wikiList, featuredSportIds, pre
       body.querySelector('#lqNickPreview').textContent = myNickname;
     };
 
+    const customPinEl = body.querySelector('#lqCustomPinInput');
+    body.querySelectorAll('[data-pin-preset]').forEach(btn => {
+      btn.onclick = () => {
+        customPinEl.value = btn.dataset.pinPreset;
+      };
+    });
+
     const joinPinEl = body.querySelector('#lqJoinPinInput');
     const triggerJoin = () => {
       const pin = joinPinEl.value.replace(/\D/g, '');
-      if (pin.length !== 6) {
-        body.querySelector('#lqJoinError').textContent = '전자칠판에 표시된 6자리 숫자 방 번호를 입력해 주세요.';
+      if (pin.length < 4 || pin.length > 6) {
+        body.querySelector('#lqJoinError').textContent = '선생님이 안내한 4자리 방 번호(예: 1001)를 입력해 주세요.';
         joinPinEl.focus();
         return;
       }
-      mountStudentLiveRace(body, { pin, nickname: myNickname, onLeave: () => { prefilledPin = ''; renderSetup(); } });
+      mountStudentLiveRace(body, {
+        pin,
+        nickname: myNickname,
+        onLeave: () => {
+          prefilledPin = '';
+          onClearPin?.();
+          renderSetup();
+        }
+      });
     };
 
     body.querySelector('#lqStudentJoinBtn').onclick = triggerJoin;
@@ -7769,6 +7845,13 @@ function mountQrSpeedRaceSetup(body, { quizList, wikiList, featuredSportIds, pre
       const scope = body.querySelector('#lqHostScopeSelect').value;
       const qCount = Number(body.querySelector('#lqHostCountSelect').value) || 10;
       const limitSec = Number(body.querySelector('#lqHostLimitSelect').value) || 90;
+      const customPin = customPinEl.value.replace(/\D/g, '');
+      const chosenPin = customPin.length === 4 ? customPin : '';
+      try {
+        if (chosenPin) localStorage.setItem('pe_ai_sportstalk_v1_fixed_pin', chosenPin);
+        else localStorage.removeItem('pe_ai_sportstalk_v1_fixed_pin');
+      } catch (_) {}
+
       mountHostLiveRace(body, {
         quizList,
         wikiList,
@@ -7776,6 +7859,7 @@ function mountQrSpeedRaceSetup(body, { quizList, wikiList, featuredSportIds, pre
         scope,
         qCount,
         limitSec,
+        fixedPin: chosenPin,
         onCloseRoom: () => renderSetup()
       });
     };
@@ -7805,17 +7889,11 @@ function buildQuestionPool(quizList, scope, featuredSportIds, count) {
 // ----------------------------------------------------------------------------
 // 교사 전자칠판 호스트 컨트롤러 (대기실 -> 3초 카운트다운 -> 실시간 레이스 중계판 -> 시상대 & 오답 TOP 3)
 // ----------------------------------------------------------------------------
-function mountHostLiveRace(body, { quizList, wikiList, featuredSportIds, scope, qCount, limitSec, onCloseRoom }) {
+function mountHostLiveRace(body, { quizList, wikiList, featuredSportIds, scope, qCount, limitSec, fixedPin = '', onCloseRoom }) {
   stopActiveLiveQuiz();
 
-  let brokerIdx = 0;
-  const makePinForBroker = (bIdx) => {
-    const firstDigit = bIdx === 0 ? String(Math.floor(Math.random() * 8) + 1) : '9';
-    const rest = String(Math.floor(10000 + Math.random() * 90000));
-    return firstDigit + rest;
-  };
-
-  let pin = makePinForBroker(0);
+  const pin = /^\d{4,6}$/.test(fixedPin) ? fixedPin : String(Math.floor(1000 + Math.random() * 9000));
+  let showQr = false;
   let phase = 'lobby'; // 'lobby' | 'countdown' | 'racing' | 'finished'
   let connState = 'connecting';
   let countdownNum = 3;
@@ -7827,7 +7905,6 @@ function mountHostLiveRace(body, { quizList, wikiList, featuredSportIds, scope, 
 
   let mainTimer = null;
   let rankBroadcastTimer = null;
-  let failoverTimer = null;
   let transport = null;
 
   const h2cTopic = () => `pe-ai-st-v1/${pin}/h2c`;
@@ -7917,18 +7994,14 @@ function mountHostLiveRace(body, { quizList, wikiList, featuredSportIds, scope, 
     }
   };
 
-  const connectHostTransport = (bIdx) => {
+  const connectHostTransport = () => {
     if (transport) transport.close();
-    brokerIdx = bIdx;
-    pin = makePinForBroker(bIdx);
     transport = new LiveRoomTransport({
       pin,
       subTopic: c2hTopic(),
-      brokerIndex: bIdx,
       onMessage: handleStudentMsg,
       onStatus: (st) => {
         connState = st;
-        if (st === 'connected') clearTimeout(failoverTimer);
         const badge = body.querySelector('#lqHostConnBadge');
         if (badge) {
           badge.textContent = st === 'connected' ? '실시간 서버 연결됨'
@@ -7938,17 +8011,6 @@ function mountHostLiveRace(body, { quizList, wikiList, featuredSportIds, scope, 
       }
     });
     transport.connect();
-
-    // 기본 브로커가 4초 안에 연결 안 되면 예비 브로커(9번대 PIN)로 자동 전환
-    if (bIdx === 0) {
-      clearTimeout(failoverTimer);
-      failoverTimer = setTimeout(() => {
-        if (connState !== 'connected' && phase === 'lobby' && players.size === 0) {
-          connectHostTransport(1);
-          renderHostView();
-        }
-      }, 4000);
-    }
   };
 
   const startRaceCountdown = () => {
@@ -8073,7 +8135,7 @@ function mountHostLiveRace(body, { quizList, wikiList, featuredSportIds, scope, 
     const baseUrl = location.href.startsWith('http')
       ? location.href.split('#')[0]
       : (TEACHER_CONFIG.publicDeployUrl || 'https://dlghqls102-blip.github.io/pe-ai-sports-talk/');
-    const joinUrl = `${baseUrl}#live=${pin}`;
+    const joinUrl = `${baseUrl}#${pin}`;
 
     if (phase === 'lobby') {
       const pList = [...players.values()];
@@ -8088,15 +8150,33 @@ function mountHostLiveRace(body, { quizList, wikiList, featuredSportIds, scope, 
           </div>
 
           <div class="split-workspace equal-2">
-            <!-- 좌측: 대형 방 번호 + QR 코드 -->
+            <!-- 좌측: 학교 노트북 원클릭 링크 복사 + 4자리 방 번호 -->
             <div class="rule-box official center-box">
-              <span class="muted-text" style="font-weight:700;">학생 스마트폰 카메라로 QR 스캔 또는 방 번호 입력</span>
-              <div class="lq-pin-display mt-xs">${pin.slice(0, 3)} ${pin.slice(3)}</div>
-              <div class="mt-sm" style="display:flex;justify-content:center;">${generateQRCodeSVG(joinUrl, 210)}</div>
-              <div class="muted-text mt-xs" style="font-size:0.78rem;word-break:break-all;">${lqEsc(joinUrl)}</div>
-              <div class="btn-row justify-center mt-sm">
-                <button type="button" class="btn btn-outline btn-sm" id="lqCopyJoinLinkBtn">참여 링크 복사</button>
+              <span class="muted-text" style="font-weight:700;">학교 노트북 입장용 4자리 방 번호</span>
+              <div class="lq-pin-display mt-xs">${lqEsc(pin)}</div>
+
+              <div class="mt-sm">
+                <button type="button" class="btn btn-primary btn-lg full-width" id="lqCopyJoinLinkBtn">
+                  학생 입장 링크 한 번에 복사
+                </button>
               </div>
+              <div class="rule-box mt-xs" style="background:var(--bg-surface);font-size:0.84rem;word-break:break-all;user-select:all;">
+                <strong>${lqEsc(joinUrl)}</strong>
+              </div>
+              <div id="lqCopyNotice" class="text-accent mt-xs" style="font-size:0.8rem;font-weight:700;min-height:1.2em;"></div>
+
+              <div class="rule-box school mt-xs" style="text-align:left;font-size:0.82rem;">
+                <strong>학생 노트북 입장 방법 (둘 중 하나)</strong>
+                <ul class="bullet-list">
+                  <li><strong>링크 클릭 시</strong>: 클래스룸·웨일·채팅창에 공유된 위 링크를 누르면 <strong>입력 없이 즉시 자동 입장</strong>!</li>
+                  <li><strong>직접 접속 시</strong>: 홈 화면 상단 <strong>[퀴즈 방 번호]</strong> 칸에 <strong>${lqEsc(pin)}</strong> 입력 후 Enter!</li>
+                </ul>
+              </div>
+
+              <div class="mt-xs">
+                <button type="button" class="btn btn-outline btn-sm" id="lqToggleQrBtn">${showQr ? 'QR코드 접기' : '스마트폰·태블릿용 QR코드 보기'}</button>
+              </div>
+              ${showQr ? `<div class="mt-sm" style="display:flex;justify-content:center;">${generateQRCodeSVG(joinUrl, 190)}</div>` : ''}
             </div>
 
             <!-- 우측: 입장 현황 및 출발 버튼 -->
@@ -8108,7 +8188,7 @@ function mountHostLiveRace(body, { quizList, wikiList, featuredSportIds, scope, 
                 </div>
                 ${pList.length === 0 ? `
                   <div class="empty-state" style="padding:22px 12px;">
-                    학생들이 QR코드를 스캔해 입장하면 여기에 별명이 실시간으로 뜹니다.
+                    학생들이 링크(<strong>#${lqEsc(pin)}</strong>)를 클릭하거나 방 번호 <strong>${lqEsc(pin)}</strong>을 입력하면 여기에 별명이 실시간으로 뜹니다.
                   </div>
                 ` : `
                   <div class="chip-row" style="max-height:220px;overflow-y:auto;">
@@ -8129,10 +8209,21 @@ function mountHostLiveRace(body, { quizList, wikiList, featuredSportIds, scope, 
         stopActiveLiveQuiz();
         onCloseRoom?.();
       };
-      body.querySelector('#lqCopyJoinLinkBtn').onclick = (e) => {
-        navigator.clipboard?.writeText(joinUrl).then(() => {
-          e.target.textContent = '링크 복사됨!';
-        }).catch(() => {});
+      body.querySelector('#lqCopyJoinLinkBtn').onclick = () => {
+        const noticeEl = body.querySelector('#lqCopyNotice');
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(joinUrl).then(() => {
+            if (noticeEl) noticeEl.textContent = '복사 완료! 클래스룸·웨일스페이스·채팅창에 붙여넣기(Ctrl+V) 하세요.';
+          }).catch(() => {
+            if (noticeEl) noticeEl.textContent = '위 주소 박스를 드래그해 복사(Ctrl+C)해 주세요.';
+          });
+        } else if (noticeEl) {
+          noticeEl.textContent = '위 주소 박스를 드래그해 복사(Ctrl+C)해 주세요.';
+        }
+      };
+      body.querySelector('#lqToggleQrBtn').onclick = () => {
+        showQr = !showQr;
+        renderHostView();
       };
       body.querySelector('#lqStartRaceNowBtn').onclick = startRaceCountdown;
       return;
@@ -8276,24 +8367,23 @@ function mountHostLiveRace(body, { quizList, wikiList, featuredSportIds, scope, 
   activeCleanupFn = () => {
     clearInterval(mainTimer);
     clearInterval(rankBroadcastTimer);
-    clearTimeout(failoverTimer);
     if (transport) {
       transport.close();
       transport = null;
     }
   };
 
-  connectHostTransport(0);
+  connectHostTransport();
   renderHostView();
 }
 
 // ----------------------------------------------------------------------------
-// 학생 스마트폰 · 태블릿 참가자 컨트롤러
+// 학생 학교 노트북 · 태블릿 참가자 컨트롤러 (원클릭 자동 입장 · 대기 중 별명 변경 · 키보드 1~4 단축키 지원)
 // ----------------------------------------------------------------------------
 function mountStudentLiveRace(body, { pin, nickname, onLeave }) {
   stopActiveLiveQuiz();
 
-  const brokerIdx = pin.startsWith('9') ? 1 : 0;
+  let currentNick = nickname || generateRandomSportsNickname();
   const pid = `P-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
   const h2cTopic = `pe-ai-st-v1/${pin}/h2c`;
   const c2hTopic = `pe-ai-st-v1/${pin}/c2h`;
@@ -8322,7 +8412,7 @@ function mountStudentLiveRace(body, { pin, nickname, onLeave }) {
       t: 'prog',
       raceId,
       pid,
-      nick: nickname,
+      nick: currentNick,
       score,
       solved: qIdx,
       correct: correctCount,
@@ -8372,15 +8462,14 @@ function mountStudentLiveRace(body, { pin, nickname, onLeave }) {
   const transport = new LiveRoomTransport({
     pin,
     subTopic: h2cTopic,
-    brokerIndex: brokerIdx,
     onStatus: (st) => {
       if (st === 'connected') {
-        transport.publish(c2hTopic, { t: 'join', pid, nick: nickname });
+        transport.publish(c2hTopic, { t: 'join', pid, nick: currentNick });
       }
       const stEl = body.querySelector('#lqStuConnText');
       if (stEl && !welcomed) {
         stEl.textContent = st === 'connected'
-          ? '방 연결됨 · 선생님 전자칠판 신호 확인 중...'
+          ? '방 연결됨 · 선생님 전자칠판 대기실 확인 중... (선생님이 아직 방을 열지 않았다면 열자마자 자동 입장됩니다)'
           : '방 서버 연결 중...';
       }
     },
@@ -8419,20 +8508,48 @@ function mountStudentLiveRace(body, { pin, nickname, onLeave }) {
     }
   });
 
+  // 학교 노트북 키보드 숫자키 1~4 (OX는 1·2 또는 O·X) 즉시 선택 지원
+  const onStudentKey = (e) => {
+    if (phase !== 'racing' || lockedChoice) return;
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+    const k = e.key.toLowerCase();
+    let idx = -1;
+    if (k === '1' || k === 'o') idx = 0;
+    else if (k === '2' || k === 'x') idx = 1;
+    else if (k === '3') idx = 2;
+    else if (k === '4') idx = 3;
+    if (idx >= 0) {
+      const targetBtn = body.querySelector(`[data-stu-opt="${idx}"]`);
+      if (targetBtn && !targetBtn.disabled) {
+        e.preventDefault();
+        targetBtn.click();
+      }
+    }
+  };
+  document.addEventListener('keydown', onStudentKey);
+
   const renderStudentView = () => {
     if (phase === 'waiting') {
       body.innerHTML = `
-        <div class="panel-card center-box" style="padding:36px 16px;">
-          <span class="pill-badge accent">방 번호 ${lqEsc(pin)}</span>
-          <h3 class="mt-sm" style="font-size:1.3rem;">내 별명: <span class="text-accent">${lqEsc(nickname)}</span></h3>
+        <div class="panel-card center-box" style="padding:36px 20px;max-width:580px;margin:0 auto;">
+          <span class="pill-badge accent">방 번호 ${lqEsc(pin)} 대기실</span>
+          <h3 class="mt-sm" style="font-size:1.35rem;">내 별명: <span class="text-accent" id="lqWaitNickText">${lqEsc(currentNick)}</span></h3>
           <p class="muted-text mt-xs" id="lqStuConnText">
-            ${welcomed ? `입장 완료! (현재 ${totalPlayers}명 대기 중) — 선생님이 레이스를 시작하면 자동으로 문제가 열립니다.` : '실시간 방에 입장 요청을 보내고 있습니다...'}
+            ${welcomed ? `선생님 칠판에 내 별명이 올라갔습니다! (현재 ${totalPlayers}명 입장) — 시작 신호가 울리면 문제가 자동으로 열립니다.` : '방 연결 중입니다. 선생님이 방을 열면 자동으로 입장됩니다...'}
           </p>
-          <div class="mt-md">
+          <p class="muted-text mt-xs" style="font-size:0.8rem;">노트북 키보드 숫자키 <strong>1 · 2 · 3 · 4</strong> 또는 마우스 클릭으로 빠르게 답할 수 있습니다.</p>
+          <div class="btn-row justify-center mt-md">
+            <button type="button" class="btn btn-secondary btn-sm" id="lqWaitRerollBtn">별명 다시 뽑기</button>
             <button type="button" class="btn btn-outline btn-sm" id="lqStuLeaveBtn">방 나가기</button>
           </div>
         </div>
       `;
+      body.querySelector('#lqWaitRerollBtn').onclick = () => {
+        currentNick = generateRandomSportsNickname();
+        const nkEl = body.querySelector('#lqWaitNickText');
+        if (nkEl) nkEl.textContent = currentNick;
+        transport.publish(c2hTopic, { t: 'join', pid, nick: currentNick });
+      };
       body.querySelector('#lqStuLeaveBtn').onclick = () => {
         stopActiveLiveQuiz();
         onLeave?.();
@@ -8457,7 +8574,7 @@ function mountStudentLiveRace(body, { pin, nickname, onLeave }) {
               ${streak >= 2 ? `<span class="pill-badge accent">${streak}연속</span>` : ''}
             </div>
             <div class="btn-row">
-              <span class="pill-badge" id="lqStuRankBadge">${myRank ? `현재 ${myRank}위 / ${totalPlayers}명` : lqEsc(nickname)}</span>
+              <span class="pill-badge" id="lqStuRankBadge">${myRank ? `현재 ${myRank}위 / ${totalPlayers}명` : lqEsc(currentNick)}</span>
               <strong id="lqStuClock" style="font-variant-numeric:tabular-nums;">${fmtClockMmSs(leftSec)}</strong>
             </div>
           </div>
@@ -8468,7 +8585,7 @@ function mountStudentLiveRace(body, { pin, nickname, onLeave }) {
           <div class="option-grid ${curQ.type === 'ox' ? 'cols-2' : ''} mt-md">
             ${curQ.opts.map((opt, idx) => `
               <button type="button" class="quiz-option-btn ${curQ.type === 'ox' ? 'ox-big-btn' : ''}" data-stu-opt="${idx}" style="min-height:52px;font-size:0.98rem;">
-                ${curQ.type === 'mcq' ? `<strong>${idx + 1}.</strong> ` : ''}${lqEsc(opt)}
+                <strong>[${idx + 1}]</strong> ${lqEsc(opt)}
               </button>
             `).join('')}
           </div>
@@ -8535,7 +8652,7 @@ function mountStudentLiveRace(body, { pin, nickname, onLeave }) {
     // phase === 'done'
     body.innerHTML = `
       <div class="panel-card center-box">
-        <span class="pill-badge accent">${lqEsc(nickname)} 완주 결과</span>
+        <span class="pill-badge accent">${lqEsc(currentNick)} 완주 결과</span>
         <h2 class="mt-xs">${score.toLocaleString()}점</h2>
         <p class="mt-xs" style="font-weight:700;font-size:1.05rem;" id="lqStuRankBadge">
           ${myRank ? `현재 ${myRank}위 / ${totalPlayers}명` : '전자칠판에서 최종 순위를 확인하세요'}
@@ -8574,21 +8691,22 @@ function mountStudentLiveRace(body, { pin, nickname, onLeave }) {
   };
 
   activeCleanupFn = () => {
+    document.removeEventListener('keydown', onStudentKey);
     clearInterval(studentTimer);
     clearInterval(joinRetryTimer);
     transport.close();
   };
 
   transport.connect();
-  // 호스트 응답이 올 때까지 2.5초 간격 재요청 (최대 6회)
+  // 선생님이 학생보다 몇 초 늦게 방을 열더라도 자동으로 연결되도록 대기 중 3초 간격으로 입장 신호 전송 (최대 40회 = 2분)
   let tries = 0;
   joinRetryTimer = setInterval(() => {
-    if (welcomed || tries++ >= 6) {
+    if (welcomed || tries++ >= 40) {
       clearInterval(joinRetryTimer);
       return;
     }
-    transport.publish(c2hTopic, { t: 'join', pid, nick: nickname });
-  }, 2500);
+    transport.publish(c2hTopic, { t: 'join', pid, nick: currentNick });
+  }, 3000);
 
   renderStudentView();
 }
@@ -8861,6 +8979,7 @@ const state = {
   quizSession: null,
   quizViewTab: 'solo', // 'solo' | 'race' | 'buzzer'
   liveJoinPin: '',
+  liveAutoJoin: false,
 
   // 교사용 전광판 상태
   scoreboard: {
@@ -9141,10 +9260,11 @@ function rebuildMergedDatabases() {
 
 function parseRouteFromHash() {
   const cleanHash = (location.hash || '').replace(/^#\/?/, '').trim();
-  const liveMatch = cleanHash.match(/^live=(\d{6})$/i);
+  const liveMatch = cleanHash.match(/^(?:live=)?(\d{4,6})$/i);
   if (liveMatch) {
     state.quizViewTab = 'race';
     state.liveJoinPin = liveMatch[1];
+    state.liveAutoJoin = true;
     state.quizSession = null;
     return 'quiz';
   }
@@ -9301,8 +9421,9 @@ async function initApp() {
 
   bindGlobalEvents();
   const initialRoute = parseRouteFromHash() || 'home';
+  const initialHash = (initialRoute === 'quiz' && state.liveJoinPin) ? `#${state.liveJoinPin}` : `#${initialRoute}`;
   try {
-    history.replaceState({ route: initialRoute }, '', `#${initialRoute}`);
+    history.replaceState({ route: initialRoute }, '', initialHash);
   } catch (_) { /* file: 등 무시 */ }
   navigateTo(initialRoute, { fromHistory: true });
 
@@ -9446,8 +9567,9 @@ function bindGlobalEvents() {
 
   window.addEventListener('hashchange', () => {
     if (activeModalCloser) return;
+    const prevPin = state.liveJoinPin;
     const targetRoute = parseRouteFromHash();
-    if (targetRoute && targetRoute !== state.route) {
+    if (targetRoute && (targetRoute !== state.route || (targetRoute === 'quiz' && state.liveJoinPin && state.liveJoinPin !== prevPin))) {
       navigateTo(targetRoute, { fromHistory: true });
     }
   });
@@ -9509,7 +9631,7 @@ function navigateTo(route, options = {}) {
   const prevRoute = state.route;
   state.route = safeRoute;
 
-  const desiredHash = (safeRoute === 'quiz' && state.liveJoinPin) ? `#live=${state.liveJoinPin}` : `#${safeRoute}`;
+  const desiredHash = (safeRoute === 'quiz' && state.liveJoinPin) ? `#${state.liveJoinPin}` : `#${safeRoute}`;
   if (!options.fromHistory && (location.hash !== desiredHash || prevRoute !== safeRoute)) {
     try {
       history.pushState({ route: safeRoute }, '', desiredHash);
@@ -9606,7 +9728,20 @@ function renderHome(container) {
         <span>${escapeHtml(state.teacherSettings?.classNotice || TEACHER_CONFIG.classNotice)}</span>
       </div>
       <div class="btn-row">
-        <button type="button" class="btn btn-primary btn-sm" id="homeOpenLiveRaceBtn">실시간 퀴즈 대결</button>
+        <form id="homeQuickJoinForm" class="btn-row" style="gap:4px;">
+          <input
+            type="text"
+            id="homeQuickPinInput"
+            class="search-input"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="방 번호 4자리"
+            aria-label="실시간 퀴즈 방 번호 4자리 입력"
+            style="width:120px;padding:5px 8px;font-weight:700;text-align:center;"
+          />
+          <button type="submit" class="btn btn-primary btn-sm">퀴즈 입장</button>
+        </form>
+        <button type="button" class="btn btn-outline btn-sm" id="homeOpenLiveRaceBtn">선생님 방 열기</button>
         <button type="button" class="btn btn-outline btn-sm" id="homeOpenScoreboardBtn">경기 전광판</button>
         <button type="button" class="btn btn-outline btn-sm" data-goto="media">모션 시범기</button>
       </div>
@@ -9699,10 +9834,26 @@ function renderHome(container) {
     </div>
   `;
 
+  container.querySelector('#homeQuickJoinForm').onsubmit = (e) => {
+    e.preventDefault();
+    const pinVal = container.querySelector('#homeQuickPinInput').value.replace(/\D/g, '');
+    if (pinVal.length < 4 || pinVal.length > 6) {
+      alert('칠판에 안내된 4자리 방 번호(예: 1001)를 입력해 주세요.');
+      container.querySelector('#homeQuickPinInput').focus();
+      return;
+    }
+    state.quizSession = null;
+    state.quizViewTab = 'race';
+    state.liveJoinPin = pinVal;
+    state.liveAutoJoin = true;
+    navigateTo('quiz');
+  };
+
   container.querySelector('#homeOpenLiveRaceBtn').onclick = () => {
     state.quizSession = null;
     state.quizViewTab = 'race';
     state.liveJoinPin = '';
+    state.liveAutoJoin = false;
     navigateTo('quiz');
   };
 
@@ -10489,18 +10640,24 @@ function renderQuiz(container) {
   }
 
   if (state.quizViewTab === 'race' || state.quizViewTab === 'buzzer') {
+    const clearLivePinState = () => {
+      state.liveJoinPin = '';
+      state.liveAutoJoin = false;
+      if (/^#(?:live=)?\d{4,6}$/i.test(location.hash)) {
+        try { history.replaceState({ route: 'quiz' }, '', '#quiz'); } catch (_) {}
+      }
+    };
     renderLiveQuizArena(container, {
       quizList: state.quizList,
       wikiList: state.wikiList,
       featuredSportIds: state.teacherSettings?.featuredClassSports || TEACHER_CONFIG.featuredClassSports,
       initialTab: state.quizViewTab,
       initialPin: state.liveJoinPin,
+      autoJoin: state.liveAutoJoin,
+      onClearPin: clearLivePinState,
       onSwitchToSolo: () => {
         state.quizViewTab = 'solo';
-        state.liveJoinPin = '';
-        if (location.hash.startsWith('#live=')) {
-          try { history.replaceState({ route: 'quiz' }, '', '#quiz'); } catch (_) {}
-        }
+        clearLivePinState();
         renderQuiz(container);
       }
     });
@@ -10528,7 +10685,7 @@ function renderQuiz(container) {
     <div class="toolbar-bar">
       <div class="chip-row" style="margin-top:0;">
         <button type="button" class="prompt-chip active" data-qtab="solo">개인 퀴즈 학습</button>
-        <button type="button" class="prompt-chip" data-qtab="race">실시간 스피드 레이스 (QR 접속)</button>
+        <button type="button" class="prompt-chip" data-qtab="race">실시간 스피드 레이스 (노트북 · 링크)</button>
         <button type="button" class="prompt-chip" data-qtab="buzzer">전자칠판 터치 버저 대결 (오프라인)</button>
       </div>
       <span class="muted-text" style="font-size:0.78rem;">개인 복습 또는 카훗형 실시간 반별 스피드 대결</span>
