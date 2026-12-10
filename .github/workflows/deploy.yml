@@ -32,6 +32,9 @@ jobs:
       - name: Run Korean search accuracy & safety tests
         run: npm test
 
+      - name: Run E2E HTTP, SVG, Briefing & Video catalog verification
+        run: node scripts/e2e-integration-test.mjs
+
   deploy:
     needs: validate-and-test
     environment:

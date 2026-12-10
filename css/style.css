@@ -1552,14 +1552,14 @@ body {
 }
 
 @media print {
-  .sidebar, .top-header, .mobile-bottom-nav, .no-print, .btn, .master-pane {
+  .sidebar, .top-header, .wb-top-nav, .global-alert-banner, .mobile-bottom-nav, .mobile-toc-toggle, .no-print, .btn, .master-pane {
     display: none !important;
   }
   .main-area { margin: 0 !important; }
   .page-content { padding: 0 !important; max-width: 100% !important; }
   .split-workspace { display: block !important; }
   body { background: #ffffff !important; color: #000000 !important; font-size: 11pt !important; }
-  .panel-card, .feature-card, .rule-box {
+  .panel-card, .feature-card, .rule-box, .briefing-wrap, .briefing-card {
     border: 1px solid #9ca3af !important;
     break-inside: avoid;
   }

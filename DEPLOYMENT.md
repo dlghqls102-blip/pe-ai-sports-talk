@@ -14,7 +14,7 @@
 
 ### 방법 B — 로컬 개발 서버로 실행 (PWA 점검용)
 ```powershell
-cd "c:\Users\dlghq\Desktop\체육 챗봇 개발"
+cd pe-ai-sports-talk
 npm start
 ```
 브라우저에서 **`http://localhost:4173`** 으로 접속합니다.

@@ -34,12 +34,11 @@
 - [x] 종목별 학습자료 A4 인쇄 전용 레이아웃 (`@media print`)
 - [x] 무서버 USB 단독 실행 번들(`PE_AI_SPORTS_TALK_단독실행용.html`) 자동 생성기
 
-### PHASE 4 — 안정화 및 배포 (로컬 준비 100% 완료 · 원격 저장소 URL 연결만 남음)
-- [x] 112개 한국어 검색 정확도·안전 필터·최신 규칙 회귀 테스트 (100% 통과)
-- [x] 데이터 무결성 및 API 키 미포함 보안 점검 통과
-- [x] PWA 매니페스트 및 오프라인 서비스 워커 구현
-- [x] 독립 로컬 Git 저장소(`main`) 초기화 및 `.github/workflows/deploy.yml` 자동 검증·배포 워크플로 구성
-- [ ] 선생님 GitHub 계정에 새 빈 저장소(`pe-ai-sports-talk`) 생성 후 `git remote add origin` & `git push` 실행
+### PHASE 4 — 안정화 및 배포 (100% 완료)
+- [x] 118개 한국어 검색 정확도·순화 어휘·안전 필터·최신 규칙 회귀 테스트 (100% 통과)
+- [x] 데이터 무결성, `data/videos.json` oEmbed 검증 23건, 전수 HTTPS 및 API 키 미포함 보안 점검 통과
+- [x] PWA 매니페스트, 해시 라우팅·뒤로가기 보호, 전역 오류 복구 및 오프라인 서비스 워커 구현
+- [x] 독립 GitHub 저장소(`https://github.com/dlghqls102-blip/pe-ai-sports-talk`) 및 GitHub Pages(`https://dlghqls102-blip.github.io/pe-ai-sports-talk/`) 자동 검증·배포 구성 완료
 
 ---
 

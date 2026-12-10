@@ -2116,6 +2116,52 @@ function renderLab(container) {
                 <strong>적용 예시:</strong> ${formatRichText(activeItem.example)}
               </div>
 
+              ${(() => {
+                const labVidMap = {
+                  'warmup-cooldown': ['VID-WARMUP', 'VID-COOL'],
+                  flexibility: ['VID-WARMUP', 'VID-COOL'],
+                  'injury-prevention': ['VID-CPR', 'VID-AED'],
+                  'sports-safety': ['VID-CPR', 'VID-AED'],
+                  paps: ['VID-PAPS'],
+                  'cardio-endurance': ['VID-PAPS'],
+                  'health-fitness': ['VID-PAPS', 'VID-WARMUP']
+                };
+                const targetIds = labVidMap[activeItem.id] || [];
+                const matchedCurated = targetIds.map(id => state.videoList.find(v => v.id === id)).filter(Boolean);
+                const matchedCustom = state.customVideos.filter(v => v.sportId === 'lab');
+                if (!matchedCurated.length && !matchedCustom.length) return '';
+                return `
+                  <div class="mt-sm no-print">
+                    <strong style="font-size:0.9rem;">연관 수업 영상 · 모션 시범</strong>
+                    <div class="row-list mt-xs">
+                      ${matchedCustom.map(tv => `
+                        <div class="row-item">
+                          <div class="row-main">
+                            <div class="row-title"><span>${escapeHtml(tv.title)}</span><span class="pill-badge accent">교사 등록</span></div>
+                            ${tv.note ? `<div class="row-sub">${escapeHtml(tv.note)}</div>` : ''}
+                          </div>
+                          <div class="row-right">
+                            <button type="button" class="btn btn-primary btn-sm" data-lab-play-tv="${escapeHtml(tv.id)}">극장 재생</button>
+                          </div>
+                        </div>
+                      `).join('')}
+                      ${matchedCurated.map(cv => `
+                        <div class="row-item">
+                          <div class="row-main">
+                            <div class="row-title"><span>${escapeHtml(cv.title)}</span><span class="pill-badge accent">${escapeHtml(cv.durationLabel)}</span></div>
+                            <div class="row-sub">${escapeHtml(cv.teachingTip)}</div>
+                          </div>
+                          <div class="row-right">
+                            <button type="button" class="btn btn-primary btn-sm" data-lab-play-curated="${escapeHtml(cv.id)}">칠판 재생</button>
+                            ${cv.motionPreset ? `<button type="button" class="btn btn-outline btn-sm" data-lab-jump-motion="${escapeHtml(cv.motionPreset)}">모션 시범</button>` : ''}
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                `;
+              })()}
+
               <div class="rule-box mt-sm" data-lab-quiz-box="${activeItem.id}">
                 <strong>확인 문제: ${escapeHtml(activeItem.checkQuestion.q)}</strong>
                 <div class="option-grid cols-2 mt-xs">
@@ -2194,6 +2240,26 @@ function renderLab(container) {
       navigateTo('media');
     };
   }
+
+  container.querySelectorAll('[data-lab-play-curated]').forEach(btn => {
+    btn.onclick = () => {
+      const cv = state.videoList.find(x => x.id === btn.dataset.labPlayCurated);
+      if (cv) openYoutubeTheaterModal(cv);
+    };
+  });
+  container.querySelectorAll('[data-lab-play-tv]').forEach(btn => {
+    btn.onclick = () => {
+      const tv = state.customVideos.find(x => x.id === btn.dataset.labPlayTv);
+      if (tv) openYoutubeTheaterModal(tv);
+    };
+  });
+  container.querySelectorAll('[data-lab-jump-motion]').forEach(btn => {
+    btn.onclick = () => {
+      state.mediaPreset = btn.dataset.labJumpMotion || 'warmup';
+      state.mediaFilterSportId = 'lab';
+      navigateTo('media');
+    };
+  });
 
   container.querySelectorAll('[data-toggle-lab]').forEach(btn => {
     btn.onclick = () => {
@@ -2989,7 +3055,7 @@ async function readTextFileSmart(file) {
 
 function renderTeacherQrPrintTab(body) {
   const isWeb = location.href.startsWith('http');
-  const defaultUrl = isWeb ? location.href.split('#')[0] : '';
+  const defaultUrl = isWeb ? location.href.split('#')[0] : (TEACHER_CONFIG.publicDeployUrl || '');
   body.innerHTML = `
     <div class="card-grid cols-2">
       <section class="panel-card center-box">
@@ -2997,9 +3063,9 @@ function renderTeacherQrPrintTab(body) {
         <p class="muted-text mt-xs">태블릿·스마트폰 카메라로 스캔해 바로 접속할 수 있도록 전자칠판에 띄우거나 인쇄할 수 있습니다.</p>
         <div class="form-field mt-sm" style="text-align:left;">
           <label for="qrUrlInput">접속 주소(URL)</label>
-          <input type="url" id="qrUrlInput" value="${escapeHtml(defaultUrl)}" placeholder="https://학교계정.github.io/pe-ai-sports-talk/" />
+          <input type="url" id="qrUrlInput" value="${escapeHtml(defaultUrl)}" placeholder="https://dlghqls102-blip.github.io/pe-ai-sports-talk/" />
         </div>
-        <div id="qrPreviewBox" class="mt-md">${defaultUrl ? generateQRCodeSVG(defaultUrl, 200) : '<p class="muted-text">파일로 실행 중이라 접속 주소를 알 수 없습니다. 배포한 웹 주소를 위 칸에 입력하면 QR코드가 만들어집니다.</p>'}</div>
+        <div id="qrPreviewBox" class="mt-md">${defaultUrl ? generateQRCodeSVG(defaultUrl, 200) : '<p class="muted-text">배포한 웹 주소를 위 칸에 입력하면 QR코드가 만들어집니다.</p>'}</div>
         <button class="btn btn-outline btn-sm mt-sm" id="printQrSheetBtn">${ICONS.printer} <span>QR 인쇄</span></button>
       </section>
 

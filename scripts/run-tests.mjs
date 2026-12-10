@@ -147,7 +147,15 @@ const TEST_CASES = [
   { category: '최신대회', query: '2026 북중미 월드컵 우승팀 어디야?', expectStatus: 'found', expectSportId: 'event', expectInclude: '스페인' },
   { category: '최신대회', query: '월드컵 통산 최다 득점 선수는 누구야?', expectStatus: 'found', expectSportId: 'event', expectInclude: '음바페' },
   { category: '사실검증', query: '유도 유효 점수 있어?', expectStatus: 'found', expectSportId: 'judo', expectInclude: '유효' },
-  { category: '사실검증', query: '농구 골텐딩 반칙 기준이 뭐야?', expectStatus: 'found', expectSportId: 'basketball', expectInclude: '림보다 높은' }
+  { category: '사실검증', query: '농구 골텐딩 반칙 기준이 뭐야?', expectStatus: 'found', expectSportId: 'basketball', expectInclude: '림보다 높은' },
+
+  // [L] v1.6.0 중학생 눈높이 순화 어휘 · 기존 전문 용어 양방향 동의어 검색 검증 (6케이스 추가 → 총 118케이스)
+  { category: '순화어휘', query: '줄넘기 2중뛰기 잘하는 요령', expectStatus: 'found', expectSportId: 'jumprope', expectInclude: '손목' },
+  { category: '순화어휘', query: '생활습관병 예방하는 기초 체력', expectStatus: 'found', expectSportId: 'lab', expectInclude: '생활습관병' },
+  { category: '순화어휘', query: '성인병 예방에 필요한 건강체력', expectStatus: 'found', expectSportId: 'lab', expectInclude: '생활습관병' },
+  { category: '순화어휘', query: '태권도 높은 발차기 전 엉덩관절 스트레칭', expectStatus: 'found', expectSportId: 'taekwondo', expectInclude: '엉덩관절' },
+  { category: '순화어휘', query: '티볼 치고 나서 배트 던지기 하면 어떻게 돼?', expectStatus: 'found', expectSportId: 'tball', expectInclude: '배트' },
+  { category: '순화어휘', query: '티볼 배트 투척 반칙', expectStatus: 'found', expectSportId: 'tball', expectInclude: '배트' }
 ];
 
 let passed = 0;

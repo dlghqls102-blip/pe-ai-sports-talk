@@ -13,8 +13,9 @@ export const TEACHER_CONFIG = {
   projectName: 'PE AI',
   serviceName: 'SPORTS TALK',
   slogan: '스포츠를 배우고 즐기는 새로운 방법',
-  version: '1.5.0',
-  lastVerifiedDate: '2026-12-06',
+  version: '1.6.0',
+  lastVerifiedDate: '2026-12-10',
+  publicDeployUrl: 'https://dlghqls102-blip.github.io/pe-ai-sports-talk/',
 
   // 2. 이번 학기 중점 수업 종목 ID (홈 화면 상단 '이번 주 체육 수업 종목'에 우선 노출)
   // 사용 가능 ID 예시: 'soccer', 'basketball', 'volleyball', 'badminton', 'pickleball', 'tchoukball', 'kinball', 'tball', 'flyingdisc', 'jumprope', 'track'
