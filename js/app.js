@@ -4,6 +4,7 @@ import { SportsSearchEngine } from './korean-search.js';
 import { renderCourtSVG, renderLabSVG } from './svg-diagrams.js';
 import { generateQRCodeSVG } from './qr-svg.js';
 import { renderGamesHub, stopActiveGame } from './games.js';
+import { renderLiveQuizArena, stopActiveLiveQuiz } from './live-quiz.js';
 import {
   renderClassroomMedia,
   stopActiveMedia,
@@ -42,6 +43,8 @@ const state = {
 
   chatMessages: [],
   quizSession: null,
+  quizViewTab: 'solo', // 'solo' | 'race' | 'buzzer'
+  liveJoinPin: '',
 
   // 교사용 전광판 상태
   scoreboard: {
@@ -321,7 +324,15 @@ function rebuildMergedDatabases() {
 }
 
 function parseRouteFromHash() {
-  const raw = (location.hash || '').replace(/^#\/?/, '').split(/[?:]/)[0].trim().toLowerCase();
+  const cleanHash = (location.hash || '').replace(/^#\/?/, '').trim();
+  const liveMatch = cleanHash.match(/^live=(\d{6})$/i);
+  if (liveMatch) {
+    state.quizViewTab = 'race';
+    state.liveJoinPin = liveMatch[1];
+    state.quizSession = null;
+    return 'quiz';
+  }
+  const raw = cleanHash.split(/[?:]/)[0].trim().toLowerCase();
   return VALID_ROUTES.has(raw) ? raw : null;
 }
 
@@ -675,17 +686,19 @@ function navigateTo(route, options = {}) {
     clearInterval(state.quizSession.timerId);
     state.quizSession.timerId = null;
   }
-  // 게임·모션 시범기 타이머는 메뉴를 떠나면 정리 (전광판 타이머는 수업 중 다른 메뉴를 봐도 계속 진행)
+  // 게임·모션 시범기·실시간 퀴즈 소켓은 메뉴를 떠나면 정리 (전광판 타이머는 수업 중 다른 메뉴를 봐도 계속 진행)
   stopActiveGame();
   stopActiveMedia();
+  stopActiveLiveQuiz();
   const prevRoute = state.route;
   state.route = safeRoute;
 
-  if (!options.fromHistory && (location.hash !== `#${safeRoute}` || prevRoute !== safeRoute)) {
+  const desiredHash = (safeRoute === 'quiz' && state.liveJoinPin) ? `#live=${state.liveJoinPin}` : `#${safeRoute}`;
+  if (!options.fromHistory && (location.hash !== desiredHash || prevRoute !== safeRoute)) {
     try {
-      history.pushState({ route: safeRoute }, '', `#${safeRoute}`);
+      history.pushState({ route: safeRoute }, '', desiredHash);
     } catch (_) {
-      location.hash = safeRoute;
+      location.hash = desiredHash.slice(1);
     }
   }
 
@@ -777,6 +790,7 @@ function renderHome(container) {
         <span>${escapeHtml(state.teacherSettings?.classNotice || TEACHER_CONFIG.classNotice)}</span>
       </div>
       <div class="btn-row">
+        <button type="button" class="btn btn-primary btn-sm" id="homeOpenLiveRaceBtn">실시간 퀴즈 대결</button>
         <button type="button" class="btn btn-outline btn-sm" id="homeOpenScoreboardBtn">경기 전광판</button>
         <button type="button" class="btn btn-outline btn-sm" data-goto="media">모션 시범기</button>
       </div>
@@ -868,6 +882,13 @@ function renderHome(container) {
       </div>
     </div>
   `;
+
+  container.querySelector('#homeOpenLiveRaceBtn').onclick = () => {
+    state.quizSession = null;
+    state.quizViewTab = 'race';
+    state.liveJoinPin = '';
+    navigateTo('quiz');
+  };
 
   container.querySelector('#homeOpenScoreboardBtn').onclick = () => {
     state.teacherTab = 'scoreboard';
@@ -1623,6 +1644,8 @@ function renderEvents(container) {
 // ⑤ 체육 퀴즈 (단일 Primary CTA + 수치 우측 정렬 기록 테이블)
 // ============================================================================
 function startCustomSportQuiz(sportId) {
+  state.quizViewTab = 'solo';
+  state.liveJoinPin = '';
   const pool = state.quizList.filter(q => q.sportId === sportId);
   const questions = shuffleArray(pool.length ? pool : state.quizList).slice(0, 5);
   state.quizSession = {
@@ -1644,7 +1667,27 @@ function startCustomSportQuiz(sportId) {
 
 function renderQuiz(container) {
   if (state.quizSession) {
+    stopActiveLiveQuiz();
     renderActiveQuizSession(container);
+    return;
+  }
+
+  if (state.quizViewTab === 'race' || state.quizViewTab === 'buzzer') {
+    renderLiveQuizArena(container, {
+      quizList: state.quizList,
+      wikiList: state.wikiList,
+      featuredSportIds: state.teacherSettings?.featuredClassSports || TEACHER_CONFIG.featuredClassSports,
+      initialTab: state.quizViewTab,
+      initialPin: state.liveJoinPin,
+      onSwitchToSolo: () => {
+        state.quizViewTab = 'solo';
+        state.liveJoinPin = '';
+        if (location.hash.startsWith('#live=')) {
+          try { history.replaceState({ route: 'quiz' }, '', '#quiz'); } catch (_) {}
+        }
+        renderQuiz(container);
+      }
+    });
     return;
   }
 
@@ -1664,6 +1707,15 @@ function renderQuiz(container) {
     <div class="section-header">
       <h2>체육 퀴즈</h2>
       <span class="pill-badge">수록 ${state.quizList.length}문항</span>
+    </div>
+
+    <div class="toolbar-bar">
+      <div class="chip-row" style="margin-top:0;">
+        <button type="button" class="prompt-chip active" data-qtab="solo">개인 퀴즈 학습</button>
+        <button type="button" class="prompt-chip" data-qtab="race">실시간 스피드 레이스 (QR 접속)</button>
+        <button type="button" class="prompt-chip" data-qtab="buzzer">전자칠판 터치 버저 대결 (오프라인)</button>
+      </div>
+      <span class="muted-text" style="font-size:0.78rem;">개인 복습 또는 카훗형 실시간 반별 스피드 대결</span>
     </div>
 
     <div class="split-workspace equal-2">
@@ -1745,6 +1797,16 @@ function renderQuiz(container) {
       </section>
     </div>
   `;
+
+  container.querySelectorAll('[data-qtab]').forEach(btn => {
+    btn.onclick = () => {
+      const nextTab = btn.dataset.qtab;
+      if (nextTab === 'solo') return;
+      state.quizViewTab = nextTab;
+      state.liveJoinPin = '';
+      renderQuiz(container);
+    };
+  });
 
   container.querySelector('#startQuizBtn').onclick = () => {
     const mode = container.querySelector('#quizModeSelect').value;
@@ -2574,7 +2636,11 @@ function renderTeacherClassTab(body) {
               <option value="15">15문항</option>
             </select>
           </div>
-          <button class="btn btn-outline btn-lg full-width" id="launchFullscreenQuizBtn">전체화면 퀴즈</button>
+          <button class="btn btn-outline btn-lg full-width" id="launchFullscreenQuizBtn">전체화면 퀴즈 (교사 진행)</button>
+          <div class="card-grid cols-2">
+            <button type="button" class="btn btn-primary" id="launchTeacherLiveRaceBtn">실시간 QR 스피드 레이스</button>
+            <button type="button" class="btn btn-outline" id="launchTeacherBuzzerBtn">칠판 터치 버저 대결</button>
+          </div>
         </div>
       </section>
     </div>
@@ -2588,6 +2654,20 @@ function renderTeacherClassTab(body) {
     };
     storeSet(TEACHER_CONFIG.storageKeys.teacherSettings, JSON.stringify(state.teacherSettings));
     body.querySelector('#saveClassMsg').textContent = '저장됨';
+  };
+
+  body.querySelector('#launchTeacherLiveRaceBtn').onclick = () => {
+    state.quizSession = null;
+    state.quizViewTab = 'race';
+    state.liveJoinPin = '';
+    navigateTo('quiz');
+  };
+
+  body.querySelector('#launchTeacherBuzzerBtn').onclick = () => {
+    state.quizSession = null;
+    state.quizViewTab = 'buzzer';
+    state.liveJoinPin = '';
+    navigateTo('quiz');
   };
 
   body.querySelector('#launchFullscreenQuizBtn').onclick = () => {

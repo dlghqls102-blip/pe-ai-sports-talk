@@ -33,6 +33,7 @@ const jsModules = [
   'js/classroom-media.js',
   'js/arcade-games.js',
   'js/games.js',
+  'js/live-quiz.js',
   'js/app.js'
 ].map(rel => `// --- ${rel} ---\n` + stripModuleSyntax(fs.readFileSync(path.join(ROOT, rel), 'utf8'))).join('\n\n');
 

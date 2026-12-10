@@ -102,6 +102,7 @@ const codeFiles = [
   'js/korean-search.js',
   'js/classroom-media.js',
   'js/arcade-games.js',
+  'js/live-quiz.js',
   'js/app.js',
   'js/games.js',
   'js/svg-diagrams.js',

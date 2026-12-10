@@ -15,6 +15,7 @@ import {
   getVideosForSport
 } from '../js/classroom-media.js';
 import { ARCADE_CATALOG } from '../js/arcade-games.js';
+import { calculateSpeedScore, generateRandomSportsNickname, sanitizeSportsNickname } from '../js/live-quiz.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -93,6 +94,7 @@ try {
     '/js/classroom-media.js',
     '/js/arcade-games.js',
     '/js/games.js',
+    '/js/live-quiz.js',
     '/js/app.js',
     '/data/sports-wiki.json',
     '/data/sports-events.json',
@@ -182,11 +184,23 @@ try {
   if (/linear-gradient|radial-gradient|backdrop-filter|--brand-secondary|--bg-blue-soft/.test(cssBody)) {
     throw new Error('Forbidden gradient/glassmorphism/secondary-accent detected in style.css');
   }
-  for (const uiPath of ['/', '/js/app.js', '/js/games.js', '/js/classroom-media.js', '/js/arcade-games.js']) {
+  for (const uiPath of ['/', '/js/app.js', '/js/games.js', '/js/live-quiz.js', '/js/classroom-media.js', '/js/arcade-games.js']) {
     const txt = results.find(r => r.urlPath === uiPath).body;
     if (/sport-emoji|big-emoji|hero-banner/.test(txt)) {
       throw new Error(`Residual template cliché class found in ${uiPath}`);
     }
+  }
+
+  // 카훗형 스피드 퀴즈 배점(속도+콤보) 및 익명 별명 개인정보 마스킹 검증
+  const fastHit = calculateSpeedScore(800, 1, 15000);   // 0.8초 정답 -> 1000 + 500 = 1500
+  const midHit = calculateSpeedScore(8000, 3, 15000);   // 8.0초 3연속 -> 1000 + 250 + 200 = 1450
+  const slowHit = calculateSpeedScore(20000, 1, 15000); // 20초 정답 -> 1000 + 0 = 1000
+  if (fastHit.totalGain !== 1500 || midHit.totalGain !== 1450 || slowHit.totalGain !== 1000) {
+    throw new Error(`Live speed score formula mismatch: fast=${fastHit.totalGain}, mid=${midHit.totalGain}, slow=${slowHit.totalGain}`);
+  }
+  const sampleNick = generateRandomSportsNickname();
+  if (!sampleNick.includes('#') || sanitizeSportsNickname('01012345678') === '01012345678') {
+    throw new Error('Live quiz nickname privacy filter failed');
   }
 
   // 퀴즈 점수·스트릭·정답률 시뮬레이션 검증

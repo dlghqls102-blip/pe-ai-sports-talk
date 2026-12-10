@@ -1,5 +1,5 @@
 // 앱 데이터·코드를 고치면 이 이름의 버전을 올려 주세요 (예전 캐시 자동 삭제)
-const CACHE_NAME = 'pe-ai-sports-talk-v1.6.0';
+const CACHE_NAME = 'pe-ai-sports-talk-v1.7.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const CORE_ASSETS = [
   './js/classroom-media.js',
   './js/arcade-games.js',
   './js/games.js',
+  './js/live-quiz.js',
   './js/app.js',
   './data/sports-wiki.json',
   './data/sports-events.json',
