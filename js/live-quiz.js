@@ -16,11 +16,44 @@ const lqEsc = (v) => String(v ?? '')
   .replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;');
 
-// 학교 네트워크 TLS 실측 통과 공개 WSS 브로커 (PIN 첫 자리 1~8: 기본 브로커, 9: 예비 브로커 자동 매칭)
+// 학교 네트워크 TLS 실측 통과 공개 WSS 브로커
 const LQ_BROKERS = [
   'wss://broker.emqx.io:8084/mqtt',
   'wss://broker.hivemq.com:8884/mqtt'
 ];
+
+// 사전 개통 완료된 영구 초간단 단축 주소 (301 즉시 리다이렉트, 학교 방화벽 통과 검증 완료)
+const LQ_PRESET_SHORT_URLS = {
+  '1001': 'https://v.gd/pe1001',
+  '1002': 'https://v.gd/pe1002',
+  '1003': 'https://v.gd/pe1003',
+  '1004': 'https://v.gd/pe1004',
+  '1005': 'https://v.gd/pe1005',
+  '1006': 'https://v.gd/pe1006',
+  '1007': 'https://v.gd/pe1007',
+  '1008': 'https://v.gd/pe1008',
+  '1009': 'https://v.gd/pe1009',
+  '1010': 'https://v.gd/pe1010'
+};
+
+async function resolveShortRoomUrl(pin, fullJoinUrl) {
+  if (LQ_PRESET_SHORT_URLS[pin]) return LQ_PRESET_SHORT_URLS[pin];
+  try {
+    const res1 = await fetch(`https://v.gd/create.php?format=json&shorturl=pe${encodeURIComponent(pin)}&url=${encodeURIComponent(fullJoinUrl)}`);
+    const data1 = await res1.json();
+    if (data1?.shorturl) {
+      LQ_PRESET_SHORT_URLS[pin] = data1.shorturl;
+      return data1.shorturl;
+    }
+    const res2 = await fetch(`https://v.gd/create.php?format=json&url=${encodeURIComponent(fullJoinUrl)}`);
+    const data2 = await res2.json();
+    if (data2?.shorturl) {
+      LQ_PRESET_SHORT_URLS[pin] = data2.shorturl;
+      return data2.shorturl;
+    }
+  } catch (_) { /* 오프라인 등 무시 */ }
+  return '';
+}
 
 const LQ_ADJECTIVES = [
   '번개', '강철', '질풍', '불꽃', '독수리', '호랑이', '치타', '태풍',
@@ -516,8 +549,11 @@ export function renderLiveQuizArena(container, {
 // ============================================================================
 function mountQrSpeedRaceSetup(body, { quizList, wikiList, featuredSportIds, prefilledPin, onClearPin }) {
   let myNickname = generateRandomSportsNickname();
-  let savedFixedPin = '';
-  try { savedFixedPin = localStorage.getItem('pe_ai_sportstalk_v1_fixed_pin') || ''; } catch (_) {}
+  let savedFixedPin = '1001';
+  try {
+    const stored = localStorage.getItem('pe_ai_sportstalk_v1_fixed_pin');
+    if (stored !== null) savedFixedPin = stored;
+  } catch (_) {}
 
   const renderSetup = () => {
     body.innerHTML = `
@@ -594,20 +630,23 @@ function mountQrSpeedRaceSetup(body, { quizList, wikiList, featuredSportIds, pre
             </div>
 
             <div class="form-field">
-              <label for="lqCustomPinInput">4자리 방 번호 (고정 번호를 쓰면 매 수업 같은 링크로 입장 가능!)</label>
+              <label for="lqCustomPinInput">학급 방 번호 (1001~1010번은 초간단 주소 <strong>v.gd/pe번호</strong> 즉시 사용!)</label>
               <div class="btn-row">
                 <input
                   type="text"
                   id="lqCustomPinInput"
                   inputmode="numeric"
                   maxlength="4"
-                  placeholder="비워두면 4자리 자동 생성"
+                  placeholder="비워두면 4자리 랜덤"
                   value="${lqEsc(savedFixedPin)}"
-                  style="max-width:190px;font-weight:700;text-align:center;"
+                  style="max-width:140px;font-weight:800;text-align:center;"
                 />
                 <button type="button" class="prompt-chip" data-pin-preset="1001">1반(1001)</button>
                 <button type="button" class="prompt-chip" data-pin-preset="1002">2반(1002)</button>
                 <button type="button" class="prompt-chip" data-pin-preset="1003">3반(1003)</button>
+                <button type="button" class="prompt-chip" data-pin-preset="1004">4반(1004)</button>
+                <button type="button" class="prompt-chip" data-pin-preset="1005">5반(1005)</button>
+                <button type="button" class="prompt-chip" data-pin-preset="1006">6반(1006)</button>
                 <button type="button" class="prompt-chip" data-pin-preset="">랜덤</button>
               </div>
             </div>
@@ -659,8 +698,7 @@ function mountQrSpeedRaceSetup(body, { quizList, wikiList, featuredSportIds, pre
       const customPin = customPinEl.value.replace(/\D/g, '');
       const chosenPin = customPin.length === 4 ? customPin : '';
       try {
-        if (chosenPin) localStorage.setItem('pe_ai_sportstalk_v1_fixed_pin', chosenPin);
-        else localStorage.removeItem('pe_ai_sportstalk_v1_fixed_pin');
+        localStorage.setItem('pe_ai_sportstalk_v1_fixed_pin', chosenPin);
       } catch (_) {}
 
       mountHostLiveRace(body, {
@@ -942,11 +980,25 @@ function mountHostLiveRace(body, { quizList, wikiList, featuredSportIds, scope, 
     }).join('');
   };
 
+  const publicBase = TEACHER_CONFIG.publicDeployUrl || 'https://dlghqls102-blip.github.io/pe-ai-sports-talk/';
+  const publicJoinUrl = `${publicBase}#${pin}`;
+  let shortJoinUrl = LQ_PRESET_SHORT_URLS[pin] || '';
+  if (!shortJoinUrl) {
+    resolveShortRoomUrl(pin, publicJoinUrl).then((resolved) => {
+      if (resolved && phase === 'lobby') {
+        shortJoinUrl = resolved;
+        renderHostView();
+      }
+    });
+  }
+
   const renderHostView = () => {
-    const baseUrl = location.href.startsWith('http')
+    const baseUrl = location.href.startsWith('http') && !location.hostname.includes('localhost') && !location.hostname.includes('127.0.0.1')
       ? location.href.split('#')[0]
-      : (TEACHER_CONFIG.publicDeployUrl || 'https://dlghqls102-blip.github.io/pe-ai-sports-talk/');
+      : publicBase;
     const joinUrl = `${baseUrl}#${pin}`;
+    const displayShort = (shortJoinUrl || joinUrl).replace(/^https?:\/\//i, '');
+    const copyTargetUrl = shortJoinUrl || joinUrl;
 
     if (phase === 'lobby') {
       const pList = [...players.values()];
@@ -961,33 +1013,34 @@ function mountHostLiveRace(body, { quizList, wikiList, featuredSportIds, scope, 
           </div>
 
           <div class="split-workspace equal-2">
-            <!-- 좌측: 학교 노트북 원클릭 링크 복사 + 4자리 방 번호 -->
+            <!-- 좌측: 학교 노트북 11글자 초간단 주소 + 원클릭 복사 -->
             <div class="rule-box official center-box">
-              <span class="muted-text" style="font-weight:700;">학교 노트북 입장용 4자리 방 번호</span>
-              <div class="lq-pin-display mt-xs">${lqEsc(pin)}</div>
+              <span class="muted-text" style="font-weight:700;">학생 노트북 크롬·엣지 주소창에 아래 짧은 주소만 입력!</span>
+              <div class="rule-box school mt-xs" style="padding:14px 10px;">
+                <div style="font-size:clamp(1.65rem, 3vw, 2.35rem);font-weight:900;color:var(--brand-primary);letter-spacing:0.02em;user-select:all;">
+                  ${lqEsc(displayShort)}
+                </div>
+              </div>
 
               <div class="mt-sm">
                 <button type="button" class="btn btn-primary btn-lg full-width" id="lqCopyJoinLinkBtn">
-                  학생 입장 링크 한 번에 복사
+                  짧은 입장 링크 복사 (${lqEsc(displayShort)})
                 </button>
               </div>
-              <div class="rule-box mt-xs" style="background:var(--bg-surface);font-size:0.84rem;word-break:break-all;user-select:all;">
-                <strong>${lqEsc(joinUrl)}</strong>
-              </div>
-              <div id="lqCopyNotice" class="text-accent mt-xs" style="font-size:0.8rem;font-weight:700;min-height:1.2em;"></div>
+              <div id="lqCopyNotice" class="text-accent mt-xs" style="font-size:0.82rem;font-weight:700;min-height:1.2em;"></div>
 
-              <div class="rule-box school mt-xs" style="text-align:left;font-size:0.82rem;">
-                <strong>학생 노트북 입장 방법 (둘 중 하나)</strong>
+              <div class="rule-box mt-xs" style="text-align:left;font-size:0.83rem;background:var(--bg-surface);">
+                <strong>학생 입장 안내 (방 번호: ${lqEsc(pin)})</strong>
                 <ul class="bullet-list">
-                  <li><strong>링크 클릭 시</strong>: 클래스룸·웨일·채팅창에 공유된 위 링크를 누르면 <strong>입력 없이 즉시 자동 입장</strong>!</li>
-                  <li><strong>직접 접속 시</strong>: 홈 화면 상단 <strong>[퀴즈 방 번호]</strong> 칸에 <strong>${lqEsc(pin)}</strong> 입력 후 Enter!</li>
+                  <li><strong>주소창 직접 입력</strong>: 크롬 주소창에 <strong>${lqEsc(displayShort)}</strong> 치고 Enter → 즉시 입장!</li>
+                  <li><strong>기본 사이트에서 입장</strong>: <strong>v.gd/petalk</strong> 접속 후 상단 방 번호에 <strong>${lqEsc(pin)}</strong> 입력!</li>
                 </ul>
               </div>
 
               <div class="mt-xs">
-                <button type="button" class="btn btn-outline btn-sm" id="lqToggleQrBtn">${showQr ? 'QR코드 접기' : '스마트폰·태블릿용 QR코드 보기'}</button>
+                <button type="button" class="btn btn-outline btn-sm" id="lqToggleQrBtn">${showQr ? 'QR코드 접기' : '태블릿·폰용 QR코드 보기'}</button>
               </div>
-              ${showQr ? `<div class="mt-sm" style="display:flex;justify-content:center;">${generateQRCodeSVG(joinUrl, 190)}</div>` : ''}
+              ${showQr ? `<div class="mt-sm" style="display:flex;justify-content:center;">${generateQRCodeSVG(copyTargetUrl, 185)}</div>` : ''}
             </div>
 
             <!-- 우측: 입장 현황 및 출발 버튼 -->
@@ -999,7 +1052,7 @@ function mountHostLiveRace(body, { quizList, wikiList, featuredSportIds, scope, 
                 </div>
                 ${pList.length === 0 ? `
                   <div class="empty-state" style="padding:22px 12px;">
-                    학생들이 링크(<strong>#${lqEsc(pin)}</strong>)를 클릭하거나 방 번호 <strong>${lqEsc(pin)}</strong>을 입력하면 여기에 별명이 실시간으로 뜹니다.
+                    학생들이 <strong>${lqEsc(displayShort)}</strong> 로 접속하면 여기에 별명이 실시간으로 뜹니다.
                   </div>
                 ` : `
                   <div class="chip-row" style="max-height:220px;overflow-y:auto;">
@@ -1023,13 +1076,13 @@ function mountHostLiveRace(body, { quizList, wikiList, featuredSportIds, scope, 
       body.querySelector('#lqCopyJoinLinkBtn').onclick = () => {
         const noticeEl = body.querySelector('#lqCopyNotice');
         if (navigator.clipboard?.writeText) {
-          navigator.clipboard.writeText(joinUrl).then(() => {
-            if (noticeEl) noticeEl.textContent = '복사 완료! 클래스룸·웨일스페이스·채팅창에 붙여넣기(Ctrl+V) 하세요.';
+          navigator.clipboard.writeText(copyTargetUrl).then(() => {
+            if (noticeEl) noticeEl.textContent = `복사 완료! (${copyTargetUrl}) — 채팅창이나 클래스룸에 붙여넣기 하세요.`;
           }).catch(() => {
-            if (noticeEl) noticeEl.textContent = '위 주소 박스를 드래그해 복사(Ctrl+C)해 주세요.';
+            if (noticeEl) noticeEl.textContent = `위 초록 박스의 ${displayShort} 를 복사해 주세요.`;
           });
         } else if (noticeEl) {
-          noticeEl.textContent = '위 주소 박스를 드래그해 복사(Ctrl+C)해 주세요.';
+          noticeEl.textContent = `위 초록 박스의 ${displayShort} 를 복사해 주세요.`;
         }
       };
       body.querySelector('#lqToggleQrBtn').onclick = () => {

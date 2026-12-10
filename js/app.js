@@ -3178,11 +3178,14 @@ function renderTeacherQrPrintTab(body) {
   body.innerHTML = `
     <div class="card-grid cols-2">
       <section class="panel-card center-box">
-        <h3>학생 접속용 QR코드 생성</h3>
-        <p class="muted-text mt-xs">태블릿·스마트폰 카메라로 스캔해 바로 접속할 수 있도록 전자칠판에 띄우거나 인쇄할 수 있습니다.</p>
+        <h3>학생 접속용 짧은 주소 · QR코드</h3>
+        <div class="rule-box school mt-xs">
+          <span class="muted-text" style="font-size:0.8rem;">학생 노트북 주소창 입력용 초간단 주소</span>
+          <div style="font-size:1.55rem;font-weight:900;color:var(--brand-primary);user-select:all;">v.gd/petalk</div>
+        </div>
         <div class="form-field mt-sm" style="text-align:left;">
-          <label for="qrUrlInput">접속 주소(URL)</label>
-          <input type="url" id="qrUrlInput" value="${escapeHtml(defaultUrl)}" placeholder="https://dlghqls102-blip.github.io/pe-ai-sports-talk/" />
+          <label for="qrUrlInput">QR 생성 대상 주소(URL)</label>
+          <input type="url" id="qrUrlInput" value="${escapeHtml(defaultUrl)}" placeholder="https://v.gd/petalk" />
         </div>
         <div id="qrPreviewBox" class="mt-md">${defaultUrl ? generateQRCodeSVG(defaultUrl, 200) : '<p class="muted-text">배포한 웹 주소를 위 칸에 입력하면 QR코드가 만들어집니다.</p>'}</div>
         <button class="btn btn-outline btn-sm mt-sm" id="printQrSheetBtn">${ICONS.printer} <span>QR 인쇄</span></button>
